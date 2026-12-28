@@ -1,5 +1,5 @@
 // Point d'entrée : navigation, rendu et actions globales.
-import * as store from '../core/store.js'; import * as db from '../core/db.js'; import * as llm from '../ai/llm.js'; import * as notes from '../notebook/pages.js'; import * as books from '../notebook/books.js';
+import * as store from '../core/store.js'; import * as db from '../core/db.js'; import * as llm from '../ai/llm.js'; import * as notes from '../notebook/pages.js'; import * as books from '../notebook/books.js'; import * as recorder from '../notebook/recorder.js';
 import '../privacy/monitor.js';
 import { html, raw, $, $$, icon, toast, fmtDate } from './dom.js';
 import { views, actions, leave } from './registry.js'; import { closePop, confirmBox } from './overlay.js'; export { confirmBox };
@@ -42,6 +42,7 @@ for (const ev of ['dragover', 'drop']) document.addEventListener(ev, e => { if (
 // Tout est écrit avant que l'application passe en arrière-plan ; au retour, on reprend ce qu'un autre onglet a pu changer.
 const saveAll = () => { db.urgent([...store.unsaved(), ...notes.unsaved()]); notes.flushAll(); store.flush(); };
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveAll(); else store.refresh(); }); addEventListener('pagehide', saveAll);
+addEventListener('beforeunload', saveAll); // Chromium peut ouvrir la nouvelle page avant d'annoncer à l'ancienne qu'elle disparaît
 store.onReload(() => { if (!$('#dialog').open && !document.activeElement?.matches('input,textarea,[contenteditable=true]')) render(true); });
 db.onProblem(t => toast(t));
 llm.onStatus(() => { const r = route().split('--')[0]; if (r === 'reglages' || r === 'prof') views[r].status?.(); });
@@ -50,11 +51,11 @@ export const hydrate = root => $$('img[data-file]:not([src])', root).forEach(asy
 globalThis.LOS = { store, llm, render, notes, books, db, actions };
 async function worker() {
   if (!globalThis.LOS_ASSETS || !('serviceWorker' in navigator)) return;
-  try { const reg = await navigator.serviceWorker.register('./sw.js'), offer = w => { if (!w || !navigator.serviceWorker.controller) return; const b = $('#update'); b.hidden = false; b.onclick = async () => { b.disabled = true; await notes.flushAll(); await store.flush(); navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true }); w.postMessage('activer'); }; };
+  try { const reg = await navigator.serviceWorker.register('./sw.js'), offer = w => { if (!w || !navigator.serviceWorker.controller) return; const b = $('#update'); b.hidden = false; b.onclick = async () => { b.disabled = true; await recorder.stop(); await notes.flushAll(); await store.flush(); navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true }); w.postMessage('activer'); }; };
     offer(reg.waiting); reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => w.state === 'installed' && offer(w)); }); } catch {}
 }
 (async () => {
-  try { await store.load(); await notes.recover(); } catch (e) { console.error(e); }
+  try { await store.load(); await notes.recover(); const n = await recorder.recover(); if (n) setTimeout(() => toast('Un enregistrement interrompu a été récupéré'), 600); } catch (e) { console.error(e); }
   render(); if (!db.persistent) toast('Ce navigateur refuse le stockage local : enregistre une sauvegarde avant de fermer.'); worker(); document.body.dataset.ready = '1';
   // Demander un stockage durable n'a de sens qu'une fois qu'il y a quelque chose à garder.
   if (store.courses().length || books.all().length) navigator.storage?.persist?.().catch(() => {}); setTimeout(() => books.purge().then(() => notes.sweep()).catch(() => {}), 8000);

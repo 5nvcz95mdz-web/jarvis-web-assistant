@@ -14,7 +14,8 @@ export async function load(id) {
   return p;
 }
 const stamp = p => { const d = store.state.device; p.v = { ...p.v, [d]: (p.v?.[d] || 0) + 1 }; p.updatedAt = Math.max(Date.now(), (p.updatedAt || 0) + 1); };
-export function touch(page, wait = 250) { cache.set(page.id, page); clearTimeout(dirty.get(page.id)); dirty.set(page.id, setTimeout(() => save(page), wait)); tell('attente'); }
+// Écrire sans pause ne repousse pas l'enregistrement plus d'une seconde.
+const since = new Map(); export function touch(page, wait = 250) { const now = Date.now(); if (!dirty.has(page.id)) since.set(page.id, now); cache.set(page.id, page); clearTimeout(dirty.get(page.id)); dirty.set(page.id, setTimeout(() => save(page), Math.min(wait, Math.max(0, since.get(page.id) + 1000 - now)))); tell('attente'); }
 const writes = new Map();
 export function save(page) { // les écritures d'une même page se suivent, jamais en parallèle
   clearTimeout(dirty.get(page.id)); dirty.delete(page.id);
@@ -27,9 +28,9 @@ export function save(page) { // les écritures d'une même page se suivent, jama
 // Pages en attente ou en cours d'écriture. Celles qui ont changé depuis reçoivent un nouveau numéro de version.
 export const unsaved = () => [...new Set([...dirty.keys(), ...writes.keys()])].filter(id => cache.has(id)).map(id => { const page = cache.get(id); if (dirty.has(id)) stamp(page); return ['page:' + id, { page, base: base.get(id) }]; });
 export async function recover() {
-  for (const [id, u] of Object.entries(await db.prefix('urgent:page:'))) {
-    const mine = await db.get(id, 'pages'), done = !u?.page || store.state.gone[id] || (mine && dominates(mine.v, u.page.v)); if (done) { await db.del('urgent:page:' + id); continue; }
-    cache.set(id, u.page); base.set(id, mine && dominates(u.page.v, mine.v) ? mine.updatedAt : u.base); await save(u.page);
+  for (const [id, u] of Object.entries(await db.deposits('page:'))) {
+    const mine = await db.get(id, 'pages'), done = !u?.page || store.state.gone[id] || (mine && dominates(mine.v, u.page.v)); if (done) { await db.settled('page:' + id); continue; }
+    cache.set(id, u.page); base.set(id, mine && dominates(u.page.v, mine.v) ? mine.updatedAt : u.base); await save(u.page); await db.settled('page:' + id);
   }
 }
 export async function flushAll() { await Promise.all([...dirty.keys()].map(id => cache.has(id) && save(cache.get(id)))); await Promise.all([...writes.values()]); }
@@ -53,14 +54,15 @@ export async function receive(p) { // page venue d'une sauvegarde
 }
 
 export const filesOf = p => [...new Set([p.pdf?.file, ...(p.items || []).map(i => i.file), ...docImages(p.doc)].filter(Boolean))];
+const recent = id => Date.now() - parseInt(id.slice(1, 9), 36) < 36e5; // ajouté il y a moins d'une heure : la page qui le cite n'est peut-être pas encore enregistrée
 export const addFile = async blob => { const id = uid('f'); await db.set(id, { blob }, 'blobs'); return id; };
 const fileCache = new Map();
-export async function file(id) { if (!fileCache.has(id)) { const b = (await db.get(id, 'blobs').catch(() => null))?.blob || null; if (fileCache.size > 30) fileCache.delete(fileCache.keys().next().value); fileCache.set(id, b); } return fileCache.get(id); }
+export async function file(id) { if (!fileCache.has(id)) { const b = (await db.get(id, 'blobs').catch(() => null))?.blob || null; if (!b) return null; if (fileCache.size > 30) fileCache.delete(fileCache.keys().next().value); fileCache.set(id, b); } return fileCache.get(id); }
 // Fichiers qu'aucune page ne cite plus : retirés pour ne pas remplir l'appareil.
 export async function sweep() {
-  const used = new Set(), known = new Set(); for (const nb of Object.values(store.state.notebooks)) { const ids = nb.pages.map(p => p.id); ids.forEach(i => known.add(i)); for (const p of await db.getMany(ids)) if (p) filesOf(p).forEach(f => used.add(f)); }
+  const used = new Set(), known = new Set(); for (const nb of Object.values(store.state.notebooks)) { const ids = [...nb.pages, ...(nb.bin || [])].map(p => p.id); for (const r of nb.recs || []) { if (r.file) used.add(r.file); if (r.live) known.add('rec:' + r.id); } ids.forEach(i => known.add(i)); for (const p of await db.getMany(ids)) if (p) filesOf(p).forEach(f => used.add(f)); }
   for (const c of Object.values(store.state.cards)) if (c.image) used.add(c.image);
-  let n = 0; for (const k of await db.keys('blobs')) if (/^f/.test(k) && !used.has(k) && !fileCache.has(k)) { await db.del(k, 'blobs'); n++; } else if (/^thumb:/.test(k) && !known.has(k.slice(6))) await db.del(k, 'blobs'); return n;
+  let n = 0; for (const k of await db.keys('blobs')) if (/^f/.test(k) && !used.has(k) && !fileCache.has(k) && !recent(k)) { await db.del(k, 'blobs'); n++; } else if ((/^thumb:/.test(k) && !known.has(k.slice(6))) || (/^rec:/.test(k) && !known.has(k.split(':').slice(0, 2).join(':')))) await db.del(k, 'blobs'); return n;
 }
 
 // Texte de chaque page, pour la recherche et pour créer un cours. Gardé à part : pas besoin de relire les tracés.

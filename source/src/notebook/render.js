@@ -9,7 +9,7 @@ export const strokePath = s => s.line ? polyPath(pointsOf(s), s.close) : svgPath
 const cache = new WeakMap();
 export function shape(s) { let c = cache.get(s); if (!c) { const pts = pointsOf(s); c = { pts, box: grow(bboxOf(pts), s.s), path: new Path2D(strokePath(s)) }; cache.set(s, c); } return c; }
 export function paint(ctx, s, path) {
-  const hi = s.tool === 'surligneur'; ctx.save(); if (hi) { ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = .75; }
+  const hi = s.tool === 'surligneur'; ctx.save(); if (hi) { ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha *= .75; }
   if (s.line) { ctx.strokeStyle = s.c; ctx.lineWidth = s.s; ctx.lineCap = ctx.lineJoin = 'round'; ctx.stroke(path); } else { ctx.fillStyle = s.c; ctx.fill(path); } ctx.restore();
 }
 export const TEXT_FONT = '"Atkinson Hyperlegible Next",sans-serif', LEAD = 1.35;
@@ -30,11 +30,11 @@ export function drawItem(ctx, i) {
 }
 export const itemBox = i => ({ x: i.x, y: i.y, w: i.w, h: i.type === 'text' ? textHeight(i) : i.h });
 // `skip` : objets en cours de déplacement. `area` : partie visible, pour ne dessiner que l'utile.
-export function drawPage(ctx, page, { background = true, pdf = null, skip = null, area = null, tapes = true, ink = true } = {}) {
+export function drawPage(ctx, page, { background = true, pdf = null, skip = null, area = null, tapes = true, ink = true, dim = null } = {}) {
   if (background) { if (page.pdf) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, page.w, page.h); if (pdf) ctx.drawImage(pdf, 0, 0, page.w, page.h); } else drawPaper(ctx, page.paper, page.w, page.h); }
   for (const i of page.items) if (i.type === 'image' && !skip?.has(i.id)) drawItem(ctx, i);
-  if (ink) for (const s of page.strokes) { if (skip?.has(s.id)) continue; const c = shape(s); if (area && (c.box.x > area.x + area.w || c.box.x + c.box.w < area.x || c.box.y > area.y + area.h || c.box.y + c.box.h < area.y)) continue; paint(ctx, s, c.path); }
-  for (const i of page.items) if (i.type === 'text' && !skip?.has(i.id)) drawItem(ctx, i);
+  if (ink) for (const s of page.strokes) { if (skip?.has(s.id)) continue; const c = shape(s); if (area && (c.box.x > area.x + area.w || c.box.x + c.box.w < area.x || c.box.y > area.y + area.h || c.box.y + c.box.h < area.y)) continue; if (dim?.(s)) { ctx.save(); ctx.globalAlpha = .14; paint(ctx, s, c.path); ctx.restore(); } else paint(ctx, s, c.path); }
+  for (const i of page.items) if (i.type === 'text' && !skip?.has(i.id)) { ctx.save(); if (dim?.(i)) ctx.globalAlpha = .14; drawItem(ctx, i); ctx.restore(); }
   if (tapes) for (const i of page.items) if (i.type === 'tape' && !skip?.has(i.id)) drawItem(ctx, i);
 }
 export async function toCanvas(page, width, o = {}) {

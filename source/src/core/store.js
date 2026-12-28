@@ -21,18 +21,18 @@ export const blank = () => ({
 });
 export let state = blank();
 const subs = new Set(); export const onChange = f => { subs.add(f); return () => subs.delete(f); };
-let timer = null, saving = Promise.resolve(), rev = 0, writing = 0; const reloads = new Set();
+let timer = null, last = 0, saving = Promise.resolve(), rev = 0, writing = 0; const reloads = new Set();
 export const onReload = f => reloads.add(f);
 export const pending = () => timer !== null;
 export const unsaved = () => timer === null && !writing ? [] : [['state', { state, rev }]];
 export const flush = () => {
-  clearTimeout(timer); timer = null; writing++;
+  clearTimeout(timer); timer = null; writing++; last = Date.now(); // tout de suite si rien n'a été écrit depuis un quart de seconde, sinon au bout de ce délai
   return saving = saving.then(async () => {
     const r = await db.commit('state', structuredClone(state), rev, other => { mergeState(migrate(other)); return structuredClone(state); });
     if (r) { rev = r.rev; if (r.merged) { memo.clear(); reloads.forEach(f => f()); } }
   }).finally(() => { writing--; });
 };
-export function changed() { memo.clear(); subs.forEach(f => f()); clearTimeout(timer); timer = setTimeout(flush, 250); }
+export function changed() { memo.clear(); subs.forEach(f => f()); if (timer === null) timer = setTimeout(flush, Math.max(0, last + 250 - Date.now())); }
 export function migrate(s) {
   const b = blank(), out = { ...b, ...s, profile: { ...b.profile, ...s?.profile }, focus: { ...b.focus, ...s?.focus }, v: VERSION };
   for (const k of ['folders', 'notebooks', 'tasks', 'subjects', 'gone']) out[k] ||= {};
@@ -43,7 +43,7 @@ export async function load() {
   // Avant la première ouverture avec le nouveau format, on garde une copie intacte de l'ancien.
   if (s && (s.v || 1) < VERSION) await db.set('state-v' + (s.v || 1), s);
   if (s) state = migrate(s); rev = await db.get('state-rev') || 0;
-  const late = await db.get('urgent:state'); if (late?.state) { state = migrate(late.state); rev = late.rev; await flush(); } // fermeture en plein travail
+  const late = (await db.deposits('state'))['']; if (late?.state) { state = migrate(late.state); rev = late.rev; await flush(); await db.settled('state'); } // fermeture en plein travail
   state.device ||= uid('a'); state.startedAt ||= Date.now();
   if (state.profile.fatigueDay !== startOfDay()) state.profile.fatigue = 0; return state;
 }
@@ -124,7 +124,8 @@ export function mergeState(o) {
   for (const [id, x] of Object.entries(o.notebooks)) {
     if (!alive(id, x.updatedAt)) continue; const m = state.notebooks[id]; if (!m) { state.notebooks[id] = x; continue; }
     const [a, b] = newer(m, x, 'updatedAt') ? [x, m] : [m, x], bin = a.bin || [], have = new Set([...a.pages, ...bin].map(p => p.id)), pages = [...a.pages, ...b.pages.filter(p => !have.has(p.id))].filter(p => !gone[p.id]), kept = new Set(pages.map(p => p.id));
-    state.notebooks[id] = { ...a, pages, bin: [...bin, ...(b.bin || []).filter(p => !have.has(p.id))].filter(p => !gone[p.id] && !kept.has(p.id)) };
+    const recs = union((a.recs || []), b.recs || [], r => r.id).filter(r => !gone[r.id]).map(r => { const o = (b.recs || []).find(x => x.id === r.id); const full = x => (x.file ? 1e9 : 0) + x.marks.length * 1e5 + x.dur; return o && full(o) > full(r) ? o : r; });
+    state.notebooks[id] = { ...a, ...(recs.length || a.recs ? { recs } : {}), pages, bin: [...bin, ...(b.bin || []).filter(p => !have.has(p.id))].filter(p => !gone[p.id] && !kept.has(p.id)) };
   }
   for (const id of Object.keys(gone)) for (const k of ['courses', 'cards', 'tasks', 'folders', 'notebooks']) if (state[k][id] && !alive(id, state[k][id].updatedAt)) delete state[k][id];
   if (!state.profile.level && o.profile.level) state.profile = { ...o.profile };
