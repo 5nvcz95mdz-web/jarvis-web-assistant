@@ -1,0 +1,20 @@
+[
+  { "demande": "Est-ce qu'il existe une bibliothèque libre pour reconnaître les formules écrites à la main ?", "attendu": "los-recherche" },
+  { "demande": "Que disent les études sur les cartes mentales, et est-ce qu'on doit en faire plus ?", "attendu": "los-recherche" },
+  { "demande": "Ajoute un exercice où l'élève remet des étapes dans l'ordre.", "attendu": "los-pedagogie" },
+  { "demande": "La correction dit juste « faux ». Améliore-la.", "attendu": "los-pedagogie" },
+  { "demande": "L'écran Agenda est trop chargé sur téléphone, simplifie-le.", "attendu": "los-interface" },
+  { "demande": "Réécris le message quand le stockage est plein.", "attendu": "los-interface" },
+  { "demande": "Vérifie que la nouvelle fenêtre se ferme au clavier et qu'un lecteur d'écran la comprend.", "attendu": "los-accessibilite" },
+  { "demande": "Quand j'écris vite au stylet, certains traits manquent.", "attendu": "los-cahier" },
+  { "demande": "Dans l'export PDF, les accents sont décalés.", "attendu": "los-cahier" },
+  { "demande": "Le prof donne la solution tout de suite. Il devrait guider d'abord.", "attendu": "los-ia" },
+  { "demande": "Ajoute la possibilité d'utiliser Mistral comme fournisseur.", "attendu": "los-ia" },
+  { "demande": "Je veux enregistrer un emploi du temps dans les données de l'app.", "attendu": "los-hors-ligne" },
+  { "demande": "Après la fusion de deux sauvegardes, un cahier est en double.", "attendu": "los-hors-ligne" },
+  { "demande": "Quels tests je relance après avoir changé le calendrier ?", "attendu": "los-tests" },
+  { "demande": "On a une semaine. Qu'est-ce qu'on améliore en premier dans l'app ?", "attendu": "los-priorites" },
+  { "demande": "Le skill du cahier ne se déclenche jamais, corrige-le.", "attendu": "los-auditeur" },
+  { "demande": "Quelle est la capitale du Pérou ?", "attendu": null },
+  { "demande": "Traduis « bonjour » en espagnol.", "attendu": null }
+]

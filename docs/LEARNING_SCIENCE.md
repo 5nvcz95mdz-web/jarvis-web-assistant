@@ -1,6 +1,6 @@
-# Recherche scientifique
+# Sciences de l'apprentissage
 
-**Méthode.** Recherche web de décembre 2026 : méta-analyses d'abord, puis essais contrôlés. Les chiffres viennent des articles ou de leurs résumés, ouverts pendant la recherche. Les affirmations sans source lue sont signalées. Ce n'est pas une revue systématique.
+**Méthode.** Recherche web de décembre 2026, complétée le 28 décembre 2026 : méta-analyses d'abord, puis essais contrôlés. Les chiffres viennent des articles ou de leurs résumés, ouverts pendant la recherche. Les affirmations sans source lue sont signalées. Ce n'est pas une revue systématique.
 
 **Lire les chiffres.** *d* et *g* mesurent un écart entre groupes : 0,2 petit, 0,5 moyen, 0,8 grand. Deux chiffres issus d'études différentes ne se comparent pas directement.
 
@@ -40,6 +40,28 @@
 | **Correction immédiate** | Corriger l'erreur et dire pourquoi | [Wisniewski, 2020](https://doi.org/10.3389/fpsyg.2019.03087) : d = 0,48 ; riche en information 0,99 ; récompense ou punition 0,24 | forte | Un simple « faux » aide peu | Tous | Attendu, manque, origine de l'erreur, source |
 | **Apprentissage adaptatif** | Ajuster au niveau réel | [Kulik et Fletcher, 2016](https://doi.org/10.3102/0034654315581420) : médiane d'environ 0,66 écart-type | moyenne | Effet plus grand sur des tests proches de l'outil. Notre logiciel n'a pas été évalué | Tous | Sélecteur et planning |
 | **Métacognition** | Savoir ce qu'on sait | [de Boer, 2018](https://doi.org/10.1016/j.edurev.2018.03.002) : 0,50, puis 0,63 plus tard | forte | Demande de l'entraînement | Tous | Confiance avant correction, bilan |
+
+## Compléments du 28 décembre 2026
+
+| Méthode ou cadre | Preuves lues | Confiance | Quand cela marche moins | Décision pour le logiciel |
+|---|---|---|---|---|
+| **Se questionner avant de lire** | [St. Hilaire et coll., 2023](https://doi.org/10.3758/s13423-023-02353-8) : g = 0,54 sur ce qui a été demandé (97 études), 0,04 sur le reste (91 études) | forte, mais étroite | N'aide pas ce qui n'a pas été demandé | **Ajouter** « Devine avant de lire » : deux ou trois questions sur les notions centrales, jamais notées |
+| **Apprendre de ses erreurs** | [Metcalfe, 2017](https://annualreviews.org/doi/abs/10.1146/annurev-psych-010416-044022), revue : se tromper puis être corrigé aide, surtout quand on était sûr de soi | forte chez l'adulte | Sans correction expliquée, l'erreur reste | Garder la question « Sûr de toi ? » ; expliquer l'erreur ; revoir vite une erreur sûre |
+| **Difficultés désirables** | [Chen et coll., 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6099118) : l'effet disparaît ou s'inverse quand la matière est complexe et l'élève débutant | moyenne | Débutant face à beaucoup d'éléments liés | **Ajouter une règle** : exemple d'abord, rappel ensuite, pour une notion nouvelle et complexe |
+| **Charge cognitive** | Même source, et exemples résolus ci-dessus | forte | Cadre général : ne donne pas de seuil chiffré | Une action par écran, texte près du schéma, aide retirée peu à peu |
+| **Évaluation formative** | [Méta-analyse de 118 études](https://scholars.georgiasouthern.edu/en/publications/the-impact-of-formative-assessment-on-k-12-learning-a-meta-analys/) : g = 0,25 | moyenne | Effet modeste, plus fort au lycée | Chaque réponse sert à choisir la suite, pas à donner une note |
+| **Pédagogie de la maîtrise** | [Education Endowment Foundation](https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/mastery-learning) : 5 mois de progrès en moyenne, 80 études, preuves jugées faibles ; 8 mois au primaire, 3 au secondaire | faible | Beaucoup moins efficace quand chacun avance seul | Seuil de 80 à 90 % gardé, mais ne pas bloquer l'élève sur une notion |
+| **Récupérer en construisant une carte** | [Blunt et Karpicke, 2014](https://andymatuschak.org/prompts/Blunt2014.pdf), 80 étudiants, une semaine après : 0,48 contre 0,38 en relisant ; carte ou paragraphe, même résultat | moyenne | C'est le rappel qui compte, pas le format carte | Carte à compléter de mémoire, pas seulement à regarder |
+| **Simulations** | [Chernikova et coll., 2020](https://epub.ub.uni-muenchen.de/84298/1/0034654320933544.pdf) : g = 0,85, 145 études dans le supérieur, résultats très variables | moyenne | Les différences selon l'aide apportée ne sont pas nettes | **Ajouter** des expériences où l'élève prévoit, manipule, puis explique |
+| **Écrire à la main** | [Méta-analyse de 24 études](https://scholars.georgiasouthern.edu/en/publications/typed-versus-handwritten-lecture-notes-and-college-student-achiev/) : g = 0,25 en faveur du manuscrit ; au clavier, on note beaucoup plus (0,92) | moyenne | Étudiants seulement | Rendre l'écriture au stylet aussi facile que le clavier, et la rendre cherchable |
+
+### Prof par IA : ce que disent les essais récents
+* [Bastani et coll., 2025](https://ideas.repec.org/a/nas/journl/v122y2025pe2422633122.html), près de mille lycéens : avec une IA ordinaire, les exercices sont mieux réussis (+48 %), mais une fois l'IA retirée, ces élèves font **17 % de moins** que ceux qui ne l'ont jamais eue. Avec une IA qui guide sans donner la réponse, les exercices montent de 127 %.
+* [Kestin et coll., 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/), 194 étudiants de physique : une IA très encadrée, dont les solutions étaient **écrites à l'avance par des enseignants**, fait mieux qu'un cours actif (0,63 écart-type ou plus). Un seul cours, une seule université.
+* [Liu et coll., 2026](https://edworkingpapers.com/sites/default/files/ai26-1598.pdf), 2 379 étudiants : un assistant intégré au cours s'accompagne de notes **plus basses** dans l'échantillon le plus comparable (0,37 écart-type), et 74 % des demandes cherchaient une réponse toute faite. Seuls 15 % l'ont utilisé ; la cause n'est pas démontrée.
+* [Eastwood et coll., 2026](https://arxiv.org/pdf/2609.29995), 132 étudiants : trop de questions socratiques donne l'impression de ne pas être aidé, et pousse à aller ailleurs.
+
+**Conséquences pour le logiciel.** Le prof s'appuie sur le cours, pas sur la mémoire de l'IA. Il demande un essai avant de donner la solution d'un exercice. Il ne questionne pas sans fin : après deux tentatives, il explique. Il propose toujours de refaire seul.
 
 ## Comment fonctionne l'apprentissage
 

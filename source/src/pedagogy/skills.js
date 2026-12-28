@@ -1,4 +1,4 @@
-// LEARNING SKILLS : bibliothèque de compétences pédagogiques. « evidence » résume docs/SCIENTIFIC_RESEARCH.md (0 à 1, jugement prudent, pas une taille d'effet).
+// LEARNING SKILLS : bibliothèque de compétences pédagogiques. « evidence » résume docs/LEARNING_SCIENCE.md (0 à 1, jugement prudent, pas une taille d'effet).
 const S = (id, name, goal, methods, when, prereq, params, success, limits, combine, activities, fit, evidence, refs) => ({ id, name, goal, methods, when, prereq, params, success, limits, combine, activities, fit, evidence, refs });
 export const SKILLS = [
   S('memorisation', 'Mémorisation', 'Retrouver une information sans aide, longtemps après.', ['Active recall', 'Répétition espacée', 'Cartes', 'Questions progressives', 'Récupération sans indice'],

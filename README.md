@@ -39,7 +39,7 @@ Statuts : *non commencée*, *en développement*, *implémentée* (codée, jamais
 
 [État du projet](docs/PROJECT_STATUS.md) · [Défauts connus](docs/KNOWN_ISSUES.md) · [Prochaines tâches](docs/NEXT_TASKS.md) · [Suite](docs/ROADMAP.md) · [Historique](docs/CHANGELOG.md)
 
-[Installation](docs/INSTALLATION.md) · [Mode d'emploi](docs/USER_GUIDE.md) · [Confidentialité](docs/PRIVACY.md) · [Sécurité](docs/SECURITY.md) · [Tests](docs/TESTING.md) · [Architecture](docs/ARCHITECTURE.md) · [Dépendances et modèles](docs/DEPENDENCIES.md) · [Recherche scientifique](docs/SCIENTIFIC_RESEARCH.md) · [Learning Skills](docs/LEARNING_SKILLS.md)
+[Installation](docs/INSTALLATION.md) · [Mode d'emploi](docs/USER_GUIDE.md) · [Confidentialité](docs/PRIVACY.md) · [Sécurité](docs/SECURITY.md) · [Tests](docs/TESTING.md) · [Architecture](docs/ARCHITECTURE.md) · [Dépendances et modèles](docs/DEPENDENCIES.md) · [Recherche scientifique](docs/LEARNING_SCIENCE.md) · [Learning Skills](docs/LEARNING_SKILLS.md)
 
 ## Développer
 
