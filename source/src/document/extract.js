@@ -4,6 +4,7 @@ import { toBlocks } from './analyze.js';
 import { assetUrl, assetBytes } from '../core/assets.js';
 import { uid } from '../core/util.js';
 import { open, refuse, pdfTrouble } from './kind.js';
+import * as hand from './hand.js'; import { readHand } from './photo.js';
 import Tesseract from 'tesseract.js/dist/tesseract.esm.min.js';
 const { createWorker } = Tesseract;
 const xml = s => new DOMParser().parseFromString(s, 'application/xml');
@@ -18,7 +19,7 @@ let pdfjs; export const loadPdf = async () => pdfjs ??= (async () => { globalThi
 // Un seul lecteur pour tous les écrans : les lectures passent l'une après l'autre, et il ne s'éteint qu'une fois inoccupé.
 let ocrW, listen, failOcr, line = Promise.resolve(), jobs = 0, stopping = false; const STALL = 90000;
 export function ocr(...a) { jobs++; const job = line.then(() => readImage(...a)); line = job.catch(() => {}); return job.finally(() => { if (!--jobs && stopping) return quit(); }); }
-export const stopOcr = () => { if (jobs) stopping = true; else return quit(); };
+export const stopOcr = () => { hand.stop(); if (jobs) stopping = true; else return quit(); };
 async function quit() { stopping = false; const p = ocrW; ocrW = null; await (await p?.catch(() => null))?.terminate(); }
 async function readImage(source, onProgress, { sparse = false } = {}) { // sparse : textes épars d'un schéma, avec leur place
   ocrW ??= new Promise((ok, no) => { failOcr = () => { ocrW = null; no(new Error('La reconnaissance de texte n’a pas pu démarrer.')); }; (async () => createWorker([{ code: 'fra', data: await assetBytes('ocrfra') }], 1, { workerPath: await assetUrl('ocr'), workerBlobURL: false, corePath: 'integre.js', cacheMethod: 'none', logger: m => listen?.(m), errorHandler: e => failOcr?.(e) }))().then(ok, failOcr); });
@@ -30,10 +31,16 @@ async function readImage(source, onProgress, { sparse = false } = {}) { // spars
   try { return await Promise.race([run(), dead]); } finally { clearTimeout(timer); }
 }
 
+// Imprimé ou écrit à la main ? Le lecteur d'imprimé passe d'abord ; s'il doute, l'autre essaie, et le plus sûr des deux est gardé. Devant des carreaux, le premier invente des lettres : la longueur de son texte ne prouve rien.
+const SURE = 85; async function readSheet(c, say) {
+  const r = await ocr(c, q => say(q)); if (r.confidence >= SURE || !hand.available()) return r;
+  try { const h = await readHand(c, q => say(q)); if (h.confidence > r.confidence + 5 && (h.confidence >= 85 || h.confidence >= 70 && h.text.length > r.text.trim().length * .5)) return h; } catch (e) { console.warn(e); } return r;
+}
+
 // Une police sans table de caractères donne un texte illisible : mieux vaut alors lire l'image de la page.
 const garbled = t => { const n = t.replace(/\s/g, ''); return n.length > 40 && (n.match(/[\uE000-\uF8FF\uFFFD\u0000-\u001f\u007f-\u009f]/g) || []).length > n.length * .2; };
 async function pdf(file, bytes, say) {
-  const lib = await loadPdf(), doc = await lib.getDocument({ data: bytes, isEvalSupported: false, useWorkerFetch: false, disableFontFace: true }).promise.catch(e => { console.warn(e); throw pdfTrouble(e); }), blocks = [], missed = []; let scanned = 0, conf = [], dead = null;
+  const lib = await loadPdf(), doc = await lib.getDocument({ data: bytes, isEvalSupported: false, useWorkerFetch: false, disableFontFace: true }).promise.catch(e => { console.warn(e); throw pdfTrouble(e); }), blocks = [], missed = []; let scanned = 0, conf = [], dead = null, byHand = false;
   const pages = [], sizes = {};
   for (let p = 1; p <= doc.numPages; p++) {
     say(`Lecture de la page ${p} sur ${doc.numPages}`); const page = await doc.getPage(p), tc = await page.getTextContent(), lines = [];
@@ -51,7 +58,7 @@ async function pdf(file, bytes, say) {
     if (g.page) {
       say(`Reconnaissance du texte, page ${g.p}`); const vp0 = g.page.getViewport({ scale: 1 }), vp = g.page.getViewport({ scale: Math.min(3, 1800 / vp0.width) }), c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
       // Une page qui ne se lit pas (image trop lourde, lecteur arrêté) ne fait pas perdre les autres. Une page sans texte, une illustration, ne compte pas dans la confiance.
-      if (!dead) try { await g.page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise; const r = await ocr(c, q => say(`Reconnaissance du texte, page ${g.p} : ${Math.round(q * 100)} %`)); if (r.text.replace(/[^\p{L}\p{N}]/gu, '').length >= 20) { conf.push(r.confidence); blocks.push(...cutUp(r.text, g.p)); } } catch (e) { console.warn(e); dead = e; }
+      if (!dead) try { await g.page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise; const r = await readSheet(c, q => say(`Reconnaissance du texte, page ${g.p} : ${Math.round(q * 100)} %`)); if (r.text.replace(/[^\p{L}\p{N}]/gu, '').length >= 20) { conf.push(r.confidence); byHand ||= !!r.hand; blocks.push(...cutUp(r.text, g.p)); } } catch (e) { console.warn(e); dead = e; }
       if (dead) missed.push(g.p); c.width = 0; continue;
     }
     let buf = [], prev = null; const flush = () => { if (buf.length) blocks.push(...cutUp(buf.join('\n'), g.p)); buf = []; };
@@ -66,7 +73,7 @@ async function pdf(file, bytes, say) {
     flush();
   }
   await doc.destroy(); if (!blocks.length && dead) throw refuse('Les pages de ce PDF sont des images, et leur texte n’a pas pu être lu.', 'Ferme les autres applications et réessaie, ou ajoute des captures d’écran, une page à la fois.');
-  return mkDoc(file.name, scanned ? 'pdf scanné' : 'pdf', blocks, { pages: pages.length, ...(missed.length ? { missed } : {}), confidence: conf.length ? conf.reduce((a, b) => a + b) / conf.length : null });
+  return mkDoc(file.name, scanned ? 'pdf scanné' : 'pdf', blocks, { pages: pages.length, ...(missed.length ? { missed } : {}), ...(byHand ? { hand: true } : {}), confidence: conf.length ? conf.reduce((a, b) => a + b) / conf.length : null });
 }
 async function docx(file, bytes) {
   const z = unzipSync(bytes, { filter: f => /^word\/(document|styles)\.xml$/.test(f.name) });
@@ -105,7 +112,7 @@ function rtf(src) { // le texte seul : polices, styles et images sont sautés
 }
 async function image(file, say) {
   say('Préparation de l’image'); const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }), k = Math.min(3, Math.max(1, 1600 / bmp.width), 4000 / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas'); c.width = bmp.width * k; c.height = bmp.height * k; const x = c.getContext('2d'); x.filter = 'grayscale(1) contrast(1.25)'; x.drawImage(bmp, 0, 0, c.width, c.height);
-  const r = await ocr(c, q => say(`Reconnaissance du texte : ${Math.round(q * 100)} %`)); return mkDoc(file.name, 'image', cutUp(r.text), { confidence: r.confidence });
+  const r = await readSheet(c, q => say(`Reconnaissance du texte : ${Math.round(q * 100)} %`)); return mkDoc(file.name, 'image', cutUp(r.text), { confidence: r.confidence, ...(r.hand ? { hand: true } : {}) });
 }
 export const fromText = (text, name = 'Texte collé') => mkDoc(name, 'texte', cutUp(text));
 export async function extract(file, say = () => {}) {

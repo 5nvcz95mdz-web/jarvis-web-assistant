@@ -4,7 +4,8 @@
 |---|---|---|
 | Haute | Jamais lancé par nous sur un vrai iPad ou iPhone : un problème propre à Safari peut exister | dire ce qui se passe, sauvegarder |
 | Moyenne | Les anciens fichiers Word et PowerPoint (.doc, .ppt), Pages, Keynote et Excel ne sont pas lus : l'application le dit | les enregistrer en PDF |
-| Moyenne | L'écriture attachée est mal lue (moteur prévu pour l'imprimé) | lettres détachées, page au clavier, ou Griffonnage de l'iPad dans une zone de texte |
+| Moyenne | L'écriture attachée est lue avec quelques erreurs : 3 % des lettres sur nos pages d'essai régulières, 10,5 % sur une vraie page anglaise écrite vite. Aucune vraie page d'élève français n'a été essayée | relire le texte trouvé, il est toujours modifiable |
+| Moyenne | Les formules, tableaux et mots pivotés écrits à la main ne sont pas compris : seules les lignes de texte sont lues | les taper, ou garder la page en image |
 | Moyenne | iPhone et iPad coupent le micro si l'app passe derrière une autre | l'enregistrement se met en pause et le dit |
 | Moyenne | Aucun rappel application fermée : il faudrait un serveur | exporter vers l'agenda du téléphone |
 | Moyenne | Pas de synchronisation automatique | sauvegarde ouverte sur l'autre appareil, fusionnée |

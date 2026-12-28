@@ -10,7 +10,7 @@ Consultée le 28 décembre 2026. « Essayé ici » veut dire lancé dans cet env
 
 | Lecteur | Taille | Licence | Erreurs de caractères |
 |---|---|---|---|
-| Tesseract, français (actuel) | 2 Mo | Apache 2.0 | 18,5 % |
+| Tesseract, français (avant la 4.1) | 2 Mo | Apache 2.0 | 18,5 % |
 | [PP-OCRv5 latin mobile](https://huggingface.co/monkt/paddleocr-onnx) | 7,9 Mo | Apache 2.0 | **1,8 %** |
 | [PP-OCRv6 small](https://paddleocr.dev/models) | 21 Mo | Apache 2.0 | 1,8 % |
 | PP-OCRv6 tiny | 4,5 Mo | Apache 2.0 | 3,5 % |
@@ -18,6 +18,18 @@ Consultée le 28 décembre 2026. « Essayé ici » veut dire lancé dans cet env
 
 **Limite de l'essai** : ce sont des polices, plus régulières qu'une vraie main. L'éditeur du modèle annonce des résultats bien plus faibles sur de vraies écritures anglaises et chinoises.
 **Décision** : adopter PP-OCRv5 latin pour l'écriture, garder Tesseract pour l'imprimé. handwriting-reader est écarté à cause de sa licence. **Difficulté** : moyenne, il faut un moteur de plus (ONNX Runtime Web, licence MIT).
+
+**Mesuré dans l'application (4.1)**, sur un processeur de serveur sous Linux, un seul cœur, dans Chromium :
+
+| Essai | Avant | Après |
+|---|---|---|
+| 16 pages de cahier tracées trait par trait (cursive et script, lignes penchées) | 22,4 % | 2,9 % au premier réglage |
+| 12 pages de plus, mots tracés d'un seul geste (28 pages en tout) | non mesuré | 3,0 % |
+| 28 photos fabriquées : carreaux, ombre, page penchée, flou, bruit | texte inutilisable | 4,5 % |
+| Une vraie page manuscrite de 11 lignes, en anglais | 45,7 % | 10,5 % |
+
+Poids ajouté : 5,7 Mo (moteur 3,8 ; modèle 1,8 après réduction des poids à 8 bits, sans perte mesurée). Première lecture : 1,8 s, puis 0,3 à 1 s par page. Mémoire : 130 Mo de plus pendant la lecture, rendus au plus tard 90 secondes après la dernière.
+**Ce qui a compté** : ranger les traits par ligne avant de lire, redresser chaque ligne, et la retracer d'une plume fine (de 8,2 à 2,9 % d'erreurs avec le même modèle).
 
 ### 2. Transcrire un cours enregistré, sans internet
 **Problème** : aucune transcription.

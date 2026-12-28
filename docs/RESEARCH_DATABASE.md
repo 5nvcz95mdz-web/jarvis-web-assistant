@@ -4,7 +4,7 @@ Chaque piste étudiée, son intérêt et la décision. Consultation : 28 décemb
 
 | Piste | Source | Problème résolu | Intérêt | Difficulté | Limites | Décision |
 |---|---|---|---|---|---|---|
-| Lecture de l’écriture attachée avec PP-OCRv5 latin | [modèle](https://huggingface.co/monkt/paddleocr-onnx), essai ici | écriture attachée mal lue | très fort | moyenne | plus faible sur de vraies mains | **À faire** |
+| Lecture de l’écriture attachée avec PP-OCRv5 latin | [modèle](https://huggingface.co/monkt/paddleocr-onnx), essai ici | écriture attachée mal lue | très fort | moyenne | plus faible sur de vraies mains | **Fait en 4.1** |
 | Transcription en français avec Kroko | [modèle](https://huggingface.co/Banafo/Kroko-ASR), essai ici | aucun texte à partir d’un cours enregistré | très fort | élevée | 71 Mo, vocabulaire spécialisé non mesuré | **À faire** |
 | Le prof demande un essai avant la solution | [Bastani, 2025](https://ideas.repec.org/a/nas/journl/v122y2025pe2422633122.html), [Liu, 2026](https://edworkingpapers.com/sites/default/files/ai26-1598.pdf) | une IA qui répond à la place de l’élève peut nuire | fort | faible | trop de questions décourage | **Fait en 4.0** |
 | Deviner avant de lire | [St. Hilaire, 2023](https://doi.org/10.3758/s13423-023-02353-8) | lecture passive au début | moyen | faible | n’aide que ce qui est demandé | **Fait en 4.0** |

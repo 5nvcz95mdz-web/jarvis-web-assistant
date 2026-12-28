@@ -16,7 +16,7 @@ Statuts : *non commencée*, *en développement*, *implémentée* (codée, jamais
 | | Page au clavier : titres, listes, tableaux, formules, images, liens | testée |
 | | Sept papiers, couvertures, dossiers, chapitres, favoris, archives, corbeille, recherche | testée |
 | | Import, annotation et export de PDF | testée |
-| | Lecture de l'écriture | testée sur des capitales détachées ; l'écriture attachée est mal lue |
+| | Lecture de l'écriture | testée sur de l'écriture attachée simulée et des photos fabriquées ; quelques lettres fausses, à relire |
 | | Réviser ces notes : cartes, exercices, fiche, résumé et cours depuis un cahier, sans changer les pages | testée |
 | | Cours enregistré, lié à ce qu'on écrit | testée avec un micro simulé |
 | | Enregistrement continu, reprise après une fermeture brutale, deux fenêtres ouvertes | testée |

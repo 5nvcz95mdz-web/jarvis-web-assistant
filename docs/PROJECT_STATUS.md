@@ -4,14 +4,14 @@ Mis à jour le 28 décembre 2026. Ce fichier dit ce qui est vrai maintenant. L'h
 
 ## Où en est-on
 
-**Version 4.0.0.** 93 modules, 0,8 Mo d'application. Tous les tests décrits dans TESTING.md réussissent. Aucun essai sur un appareil réel.
+**Version 4.1.0.** 95 modules, 0,8 Mo d'application. Tous les tests décrits dans TESTING.md réussissent. Aucun essai sur un appareil réel.
 
 | Domaine | Statut | Reste à faire |
 |---|---|---|
 | Cahiers au stylet | testée (stylet simulé) | essai avec un vrai Apple Pencil |
 | Cahiers au clavier | testée (clavier à l'écran simulé) | essai sur iPad |
 | PDF : import, annotation, export | testée | |
-| Lecture de l'écriture | testée en capitales détachées, faible en écriture attachée | meilleur modèle |
+| Lecture de l'écriture, cahiers et photos | testée (écriture attachée simulée, photos fabriquées, deux vraies pages anglaises) | vraies pages d'élèves, vrai iPad |
 | Cours enregistré | testée (micro simulé, 10 s) | long enregistrement sur iPad |
 | Prof sans IA, avec cours, photo, PDF ou page | testée | |
 | IA locale, IA d'un serveur choisi | testée (Qwen3 0.6B, faux serveur) | modèles conseillés |

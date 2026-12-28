@@ -1,5 +1,13 @@
 # Historique
 
+## 4.1.0, 28 décembre 2026
+**L'écriture attachée se lit.** Un deuxième lecteur, fait pour les lignes d'écriture (PP-OCRv5, alphabet latin), est maintenant dans l'application. Rien n'est envoyé, et il marche sans internet.
+
+* **Cahiers** : chaque trait est rangé dans sa ligne, même si la main monte ou descend ; les soulignements, cadres et dessins sont laissés de côté. Sur 28 pages d'essai : 3,0 % de lettres fausses. L'ancien lecteur en laissait 22,4 % sur les 16 premières.
+* **Photos et scans** : l'encre est séparée du papier, des carreaux et des ombres. L'ancien lecteur passe d'abord, le nouveau prend la suite s'il doute, et le plus sûr des deux est gardé.
+* Après l'ajout d'une photo manuscrite, l'application le dit et invite à relire.
+* Poids : la version web passe de 13,4 à 19,1 Mo, le fichier unique de 11,4 à 19 Mo. Première lecture en 2 secondes, puis moins d'une par page.
+
 ## 4.0.0, 28 décembre 2026
 **Refonte de tous les écrans.** L'application est maintenant un classeur à intercalaires : sept espaces, une couleur chacun, la même place partout. Menu en bas sur téléphone, intercalaires sur iPad et ordinateur, thème sombre en tableau noir. Règles dans DESIGN_SYSTEM.md.
 

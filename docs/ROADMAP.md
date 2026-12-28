@@ -4,7 +4,7 @@
 
 | Étape | Contenu | Ce qu'il faut |
 |---|---|---|
-| 4.1 | Lecture de l'écriture attachée | ONNX Runtime Web et PP-OCRv5, mesurés sur iPad |
+| 4.1, fait | Lecture de l'écriture attachée, cahiers et photos | reste à mesurer sur un vrai iPad et de vraies pages d'élèves |
 | 4.x | Médecine : tests de concordance de script (TCS) | un vrai corrigé de panel d'experts pour vérifier la notation |
 | 4.2 | Transcription locale d'un cours enregistré | Kroko, 71 Mo en téléchargement facultatif |
 | Dès que possible | Corrections venues du vrai iPad et du vrai iPhone | un essai sur l'appareil |

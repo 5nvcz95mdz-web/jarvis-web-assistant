@@ -13,6 +13,8 @@ for (const [k, f] of Object.entries(A)) bin[k] = gzipSync(await readFile(f), { l
 const fix = t => { const o = t.replace('t.data})).join("+")', 't.code})).join("+")'); if (o === t) throw Error('Correctif tesseract introuvable'); return o; };
 bin.ocr = gzipSync(Buffer.concat([await readFile(nm('tesseract.js-core/tesseract-core-simd-lstm.wasm.js')), Buffer.from('\n;self.TesseractCore = TesseractCore;\n'), Buffer.from(fix(await readFile(nm('tesseract.js/dist/worker.min.js'), 'utf8')))]), { level: 9 });
 for (const [k, f] of [['editor', 'src/notebook/editor.entry.js'], ['pdflib', 'src/notebook/pdflib.entry.js']]) bin[k] = gzipSync(await js(f, 'esm'), { level: 9 });
+// Lecteur d'écriture : moteur ONNX Runtime (MIT) et modèle PP-OCRv5 latin (Apache 2.0), voir vendor/ecriture.
+for (const [k, f] of Object.entries({ hand: nm('onnxruntime-web/dist/ort.wasm.bundle.min.mjs'), handwasm: nm('onnxruntime-web/dist/ort-wasm-simd-threaded.wasm'), handmodel: R + '/vendor/ecriture/latin-ppocrv5-int8.onnx' })) bin[k] = gzipSync(await readFile(f), { level: 9 });
 bin.voice = gzipSync(await js('src/learning/voice.worker.js', 'iife'), { level: 9 });
 // Captures du centre d'aide, faites par build/captures.mjs sur la vraie application.
 bin.guides = gzipSync(await readFile(R + '/src/ui/guides.json').catch(() => '{}'), { level: 9 });

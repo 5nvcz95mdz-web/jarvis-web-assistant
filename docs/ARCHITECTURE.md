@@ -22,7 +22,8 @@ pwa/      : hors ligne et mise à jour
 | Forme | Web, un fichier unique et une version installable | Un seul code pour tous les appareils, sans magasin d'applications ni compte développeur payant | Natif : un projet par système, publication payante sur iPhone. Electron : lourd, pas de téléphone |
 | Moteur d'IA | wllama (llama.cpp en WebAssembly) | Seul essai réussi depuis un fichier local hors ligne ; format GGUF très répandu ; marche sans carte graphique | WebLLM et MLC : exigent WebGPU. Transformers.js et ONNX : plusieurs fichiers par modèle. MLX : Apple seulement |
 | Répétition | FSRS-6 | Prévoit mieux l'oubli que SM-2 pour 99,6 % des utilisateurs du comparatif public. Limite : SM-2 n'a pas été conçu pour donner des probabilités | SM-2 |
-| OCR | Tesseract, français | Local, libre, 2 Mo | Services en ligne |
+| Texte imprimé en image | Tesseract, français | Local, libre, 2 Mo | Services en ligne |
+| Écriture à la main | PP-OCRv5 latin, dans ONNX Runtime Web, un seul fil | Six à sept fois moins d'erreurs que Tesseract sur l'écriture attachée, 5,7 Mo. Un seul fil : pas besoin d'en-têtes de serveur particuliers | PP-OCRv6 : plus lourd sans gain ; lecteurs à licence non commerciale |
 | Voix | Voix locales de l'appareil, sinon eSpeak | Les navigateurs ne permettent pas d'enregistrer la voix du système : les fichiers exportés utilisent donc eSpeak | Voix neuronales : dizaines de Mo, à étudier |
 | Vidéo | Dessin image par image et WebCodecs | Aucun serveur, 92 s de vidéo en moins de 10 s sur la machine de test | FFmpeg WASM : 30 Mo |
 | Encre | Deux calques de dessin, tracés vectoriels | Net à tout zoom, une page de 4 000 traits s'affiche en 57 ms avec un processeur ralenti 4 fois | SVG : trop lent avec des milliers de traits |

@@ -6,6 +6,8 @@
 | pdfjs-dist | 4.10.38 | Apache-2.0 | PDF |
 | tesseract.js et -core | 7.0.0 | Apache-2.0 | OCR |
 | @tesseract.js-data/fra | 1.0.0 | MIT | OCR français |
+| onnxruntime-web | 1.31.1 | MIT | moteur du lecteur d'écriture |
+| PP-OCRv5 latin mobile (PaddleOCR), poids réduits à 8 bits | `source/vendor/ecriture` | Apache-2.0 | lecture de l'écriture |
 | ts-fsrs | 5.4.2 | MIT | répétition espacée |
 | mespeak (eSpeak) | 2.0.2 | GPL | voix intégrée |
 | mp4-muxer | 5.2.2 | MIT | fichier vidéo |
@@ -21,7 +23,7 @@
 
 Deux corrections sont appliquées à la construction (`build/build.mjs`) : l'ouvrier de wllama est rendu compatible avec un fichier local, et un défaut de tesseract.js sur les langues fournies en mémoire est corrigé.
 
-**Tailles** : `LearningOS.html` 11,4 Mo ; version web 13,4 Mo, dont 1,1 Mo de captures pour l'aide.
+**Tailles** : `LearningOS.html` 19 Mo ; version web 19,1 Mo, dont 1,1 Mo de captures pour l'aide.
 
 **Modèles** (non inclus, téléchargés depuis Hugging Face par l'élève) : Qwen3.5 0.8B (0,53 Go), Qwen3.5 2B (1,3 Go), Gemma 4 E2B (3,1 Go), tous Apache 2.0. Phi-4-mini (MIT), Ministral 3 3B (Apache 2.0) et Llama 3.2 3B (licence communautaire) ont été comparés sur leurs fiches : plus lourds, sans gain établi en français dans les sources lues. Seul Qwen3 0.6B a réellement été lancé ici ; ses réponses contenaient des maladresses et des erreurs.
 
