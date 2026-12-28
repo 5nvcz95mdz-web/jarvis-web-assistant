@@ -22,9 +22,9 @@ export class InkView {
     await prepare(page); if (this.page === page) { this.dirtyAll(); await this.sharpen(); }
   }
   resize(refit = false) {
-    const r = this.host.getBoundingClientRect(); if (!r.width || !r.height) return; const changed = r.width !== this.W || r.height !== this.H; this.W = r.width; this.H = r.height; const d = this.d = DPR();
+    const r = this.host.getBoundingClientRect(); if (!r.width || !r.height) return; const changed = r.width !== this.W || r.height !== this.H, wide = r.width !== this.W; this.W = r.width; this.H = r.height; const d = this.d = DPR();
     if (changed || !this.base.width) for (const c of [this.base, this.live]) { c.width = Math.round(r.width * d); c.height = Math.round(r.height * d); c.style.width = r.width + 'px'; c.style.height = r.height + 'px'; }
-    if (!this.page) return; if (refit || changed) this.fit(this.mode || 'largeur'); this.dirtyAll();
+    if (!this.page) return; if (refit || (wide && this.mode !== 'libre') || (changed && this.mode === 'page')) this.fit(this.mode || 'largeur'); else if (changed) { this.clampView(); this.changedView(); } this.dirtyAll(); // le clavier qui s'ouvre ne doit pas changer le zoom
   }
   fit(mode = 'largeur') { this.mode = mode; const m = this.W > 700 ? 28 : 8, w = Math.min(this.W - 2 * m, mode === 'page' ? Infinity : 1080), k = mode === 'page' ? Math.min(w / this.page.w, (this.H - 2 * m) / this.page.h) : w / this.page.w; this.v = { k, x: (this.W - this.page.w * k) / 2, y: m }; this.clampView(); this.changedView(); }
   clampView() { const { k } = this.v, w = this.page.w * k, h = this.page.h * k, m = this.W > 700 ? 28 : 8, foot = this.foot || 90; this.v.x = w + 2 * m <= this.W ? (this.W - w) / 2 : clamp(this.v.x, this.W - w - m, m); this.v.y = h + 2 * m <= this.H ? (mode => mode === 'page' ? (this.H - h) / 2 : m)(this.mode) : clamp(this.v.y, this.H - h - foot, m); }

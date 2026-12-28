@@ -1,5 +1,15 @@
 # Historique
 
+## 3.1.0, 28 décembre 2026
+**Nouveau** : un paragraphe tapé pendant un enregistrement est relié au son, comme un trait ; un clic dessus pendant la réécoute ramène à ce moment du cours.
+
+**Amélioré** : jours de repos regroupés dans les révisions prévues, méthodes jamais mesurées repliées dans Progrès, raccourci ⌘ K affiché sur Mac et iPad, la touche Entrée envoie le message au prof sur tous les appareils.
+
+Défauts trouvés et corrigés :
+* sur iPhone et iPad, le clavier à l'écran cachait la barre d'outils et la ligne en cours (reproduit en simulation) ;
+* le zoom d'une page était perdu quand le clavier s'ouvrait ;
+* « Annuler » et « Rétablir » restaient éteints sur les pages au clavier.
+
 ## 3.0.0, 28 décembre 2026
 **Nouveau** : cahiers au stylet et au clavier, PDF annotés, lecture de l'écriture, cours enregistré lié aux notes, agenda, minuteur, accueil personnalisable, recherche partout, prof à partir d'une photo, d'un PDF ou d'une page, choix de l'IA, mise à jour annoncée.
 

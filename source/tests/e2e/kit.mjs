@@ -8,8 +8,8 @@ export const launch = (o = {}) => chromium.launch({ ...base, ...o }); export con
 export const traffic = []; let shared; export const browser = async () => shared ??= await launch(); export const simple = await readFile(R + '/tests/fixtures/simple.txt', 'utf8'), complexe = await readFile(R + '/tests/fixtures/complexe.txt', 'utf8');
 export const watch = p => { p.errs = []; p.on('pageerror', e => p.errs.push(e.message + (process.env.LOS_PILE ? '\n' + e.stack : ''))); p.on('console', m => m.type() === 'error' && p.errs.push(m.text())); p.on('request', r => { if (!/^(file|blob|data|about):/.test(r.url())) traffic.push(r.url()); }); return p; };
 export const IPAD = { viewport: { width: 1180, height: 820 }, hasTouch: true, deviceScaleFactor: 1 }, IPHONE = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
-export async function open({ url = FILE, offline = true, level = '3e', opt = {}, ctx = null, hash = '' } = {}) {
-  ctx ??= await (await browser()).newContext({ viewport: { width: 1200, height: 850 }, acceptDownloads: true, ...opt }); if (offline) await ctx.setOffline(true); const p = watch(await ctx.newPage());
+export async function open({ url = FILE, offline = true, level = '3e', opt = {}, ctx = null, hash = '', prep = null } = {}) {
+  ctx ??= await (await browser()).newContext({ viewport: { width: 1200, height: 850 }, acceptDownloads: true, ...opt }); if (prep) await prep(ctx); if (offline) await ctx.setOffline(true); const p = watch(await ctx.newPage());
   await p.goto(url + hash); await p.waitForSelector('body[data-ready]'); if (level && await p.locator(`[data-id="${level}"][data-act=set-level]`).count()) await p.click(`[data-id="${level}"][data-act=set-level]`); return p;
 }
 export const nav = async (p, h) => { await p.evaluate(h => { location.hash = h; }, h); await p.waitForTimeout(80); }, st = (p, f, a) => p.evaluate(`(${f})(LOS.store.state, ${JSON.stringify(a ?? null)})`);

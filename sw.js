@@ -1,5 +1,5 @@
 // Garde toute l'application sur l'appareil. Aucune requête vers un autre site.
-const V = 'los-596841e95a45', FILES = ["app.js","app.css","atkinson.woff2","assets/llm.gz.bin","assets/pdf.gz.bin","assets/pdfworker.gz.bin","assets/ocrfra.gz.bin","assets/ocr.gz.bin","assets/editor.gz.bin","assets/pdflib.gz.bin","assets/voice.gz.bin","assets/llmcompat.gz.bin","icon-180.png","icon-192.png","icon-512.png","manifest.webmanifest","connecte.html","./"];
+const V = 'los-4e7a08585b99', FILES = ["app.js","app.css","atkinson.woff2","assets/llm.gz.bin","assets/pdf.gz.bin","assets/pdfworker.gz.bin","assets/ocrfra.gz.bin","assets/ocr.gz.bin","assets/editor.gz.bin","assets/pdflib.gz.bin","assets/voice.gz.bin","assets/llmcompat.gz.bin","icon-180.png","icon-192.png","icon-512.png","manifest.webmanifest","connecte.html","./"];
 addEventListener('install', e => e.waitUntil((async () => {
   await caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))));
   // Une nouvelle version attend le feu vert de l'élève. Seule la version 1, qui ne savait pas demander, est remplacée directement.

@@ -10,5 +10,4 @@
 | Moyenne | Un petit modèle d'IA local fait des erreurs | sa réponse est étiquetée « à vérifier » |
 | Faible | Dans le PDF exporté, une formule est une image, donc introuvable par la recherche. Sur Safari, si l'image est refusée, elle est écrite en LaTeX | exporter depuis un ordinateur |
 | Faible | Le double toucher de l'Apple Pencil n'est pas transmis aux applications web | changer d'outil dans la barre |
-| Faible | Le son n'est pas relié aux phrases tapées au clavier, seulement aux pages et aux repères | poser un repère |
 | Faible | Sur un processeur ralenti 4 fois, un blocage de 50 à 75 ms suit un trait sur une page de 4 000 traits | ajouter une page |

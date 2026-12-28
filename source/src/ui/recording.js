@@ -20,10 +20,10 @@ const pageAt = t => P.rec.marks.filter(m => m.a <= t + .05).at(-1)?.page;
 // Accorde la page affichée et les traits avec le moment écouté.
 function follow(force = false) {
   if (!P) return; const t = P.audio.currentTime, i = $('#play-at'), l = $('#play-t'), w = where(); if (i && document.activeElement !== i || force) i && (i.value = t); if (i) i.setAttribute('aria-valuetext', span(t)); if (l && l.textContent !== span(t)) l.textContent = span(t);
-  const pg = pageAt(t); if (pg !== P.page) { P.page = pg; if (pg && w?.nb.id === P.nb.id && w.page?.id !== pg && P.nb.pages.some(p => p.id === pg)) P.open(pg); } w?.ink?.listen(P.rec.id, t);
+  const pg = pageAt(t); if (pg !== P.page) { P.page = pg; if (pg && w?.nb.id === P.nb.id && w.page?.id !== pg && P.nb.pages.some(p => p.id === pg)) P.open(pg); } (w?.ink || w?.editor)?.listen(P.rec.id, t);
 }
 function seek(t) { if (!P) return; P.audio.currentTime = Math.max(0, Math.min(P.rec.dur - .05, t)); follow(true); }
-export const hear = t => { seek(t - .4); P?.audio.play().catch(() => {}); };
+export const playing = () => P?.rec.id; export const hear = t => { seek(t - .4); P?.audio.play().catch(() => {}); };
 export async function play(nb, r, open) {
   close(); const b = await file(r.file); if (!b) return toast('Le son est resté sur l’appareil où il a été enregistré. Une sauvegarde qui contient les enregistrements l’apportera ici.');
   const audio = new Audio(), url = URL.createObjectURL(b), me = P = { nb, rec: r, audio, url, open }; audio.preload = 'auto'; audio.src = url;
@@ -32,9 +32,9 @@ export async function play(nb, r, open) {
   if (audio.error) { close(); return toast('Ce navigateur ne sait pas lire cet enregistrement. Exporte le son pour l’ouvrir ailleurs.'); }
   audio.ontimeupdate = () => follow(); audio.onplay = audio.onpause = face; audio.onended = () => { face(); follow(); }; draw(); audio.currentTime = 0; follow(true); audio.play().catch(() => {});
 }
-export function close() { if (!P) return; const { audio, url } = P; P = null; audio.pause(); audio.removeAttribute('src'); URL.revokeObjectURL(url); where()?.ink?.listen(null); draw(); }
+export function close() { if (!P) return; const { audio, url } = P; P = null; audio.pause(); audio.removeAttribute('src'); URL.revokeObjectURL(url); (where()?.ink || where()?.editor)?.listen(null); draw(); }
 // Appelé quand une page s'affiche ou quand on quitte le cahier.
-export function shown(w) { const c = rec.current(); if (c && w && c.nbId === w.nb.id) rec.mark(w.page.id); if (P && w?.nb.id !== P.nb.id) close(); draw(); if (P) { P.page = pageAt(P.audio.currentTime); w.ink?.listen(P.rec.id, P.audio.currentTime); } }
+export function shown(w) { const c = rec.current(); if (c && w && c.nbId === w.nb.id) rec.mark(w.page.id); if (P && w?.nb.id !== P.nb.id) close(); draw(); if (P) { P.page = pageAt(P.audio.currentTime); (w.ink || w.editor)?.listen(P.rec.id, P.audio.currentTime); } }
 
 export async function begin(nb, page) {
   close(); if (!store.state.recOk) { const r = await ask({ title: 'Enregistrer le cours', yes: 'Démarrer', body: html`<p>Le son est lié à ce que tu écris. En réécoutant, tu touches un mot et tu retrouves ce qui se disait à ce moment.</p><ul><li>Demande d’abord l’accord de la personne qui parle.</li><li>Le son reste sur cet appareil. Une heure prend environ 20 Mo.</li><li>Garde l’application à l’écran. Sur iPhone et iPad, l’enregistrement se met en pause si tu ouvres une autre application.</li></ul>` }); if (!r) return; store.state.recOk = true; }

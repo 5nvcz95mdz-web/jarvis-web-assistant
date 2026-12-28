@@ -4,12 +4,12 @@ Mis à jour le 28 décembre 2026. Ce fichier dit ce qui est vrai maintenant. L'h
 
 ## Où en est-on
 
-**Version 3.0.0.** 72 modules, 0,6 Mo d'application. Tous les tests décrits dans TESTING.md réussissent. Aucun essai sur un appareil réel.
+**Version 3.1.0.** 72 modules, 0,6 Mo d'application. Tous les tests décrits dans TESTING.md réussissent. Aucun essai sur un appareil réel.
 
 | Domaine | Statut | Reste à faire |
 |---|---|---|
 | Cahiers au stylet | testée (stylet simulé) | essai avec un vrai Apple Pencil |
-| Cahiers au clavier | testée | son relié aux paragraphes |
+| Cahiers au clavier | testée (clavier à l'écran simulé) | essai sur iPad |
 | PDF : import, annotation, export | testée | |
 | Lecture de l'écriture | testée en capitales détachées, faible en écriture attachée | meilleur modèle |
 | Cours enregistré | testée (micro simulé, 10 s) | long enregistrement sur iPad |
@@ -27,6 +27,7 @@ Mis à jour le 28 décembre 2026. Ce fichier dit ce qui est vrai maintenant. L'h
 |---|---|---|
 | 0 | Perte de données à deux fenêtres ; pas de cahier ; pas d'organisation | corrigé, écrit, testé |
 | 1 | Boutons et plantages jamais cherchés au hasard ; pas de lien entre la voix du professeur et les notes ; passage de page et zoom peu fluides | 2 plantages corrigés, enregistrement lié à l'écriture, page tirée. En route, 4 pertes de données trouvées et corrigées |
+| 2 | Barre d'outils cachée par le clavier à l'écran ; son non relié au texte tapé ; écrans bavards quand ils sont vides | corrigés, plus « Annuler » éteint sur les pages au clavier. Fonctions absentes de Safari retirées une à une : l'app marche |
 
 ## Audit de la version 1.0.0 (avant Learning OS 3.0)
 

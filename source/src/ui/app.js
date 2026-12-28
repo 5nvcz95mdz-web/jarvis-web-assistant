@@ -9,6 +9,7 @@ const NAV = [
   ['Apprendre', [['cours', 'book', 'Cours'], ['prof', 'chat', 'Prof'], ['cartes', 'cards', 'Cartes'], ['examens', 'exam', 'Examens'], ['calcul', 'calc', 'Exercices']]],
   ['Plus', [['ecouter', 'ear', 'Écouter'], ['video', 'video', 'Vidéo'], ['progres', 'chart', 'Progrès'], ['reglages', 'gear', 'Réglages']]],
 ];
+const KEY = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
 const ALL = NAV.flatMap(g => g[1]), MAIN = ['accueil', 'cahiers', 'cours', 'agenda', 'plus']; export const destinations = ALL;
 const decode = s => { try { return decodeURIComponent(s); } catch { return s; } };
 export const route = () => decode(location.hash.slice(1)) || 'accueil';
@@ -20,7 +21,7 @@ export function render(keep = false) {
   if (last !== null && moved) leave.forEach(f => f(r));
   // Un écran qui sait se mettre à jour tout seul (le cahier) n'est pas redessiné : le trait en cours n'est jamais perdu.
   if (drawn === v && v.update?.(...rest)) { last = r; return; }
-  $('#rail').innerHTML = html`<a class="logo" href="#accueil" title="Aujourd’hui"><i></i><span>Learning OS</span></a><button class="seek" data-act="palette" title="Rechercher (Ctrl K)">${icon('search', 20)}<span>Rechercher</span><kbd>Ctrl K</kbd></button><nav aria-label="Navigation principale">${NAV.map(([g, l]) => html`${g ? html`<h2>${g}</h2>` : ''}${l.map(x => link(cur, x))}`)}</nav><p class="foot">${globalThis.LOS_REMOTE ? 'Mode connecté' : 'Tout reste sur cet appareil.'}</p>`;
+  $('#rail').innerHTML = html`<a class="logo" href="#accueil" title="Aujourd’hui"><i></i><span>Learning OS</span></a><button class="seek" data-act="palette" title="Rechercher (${KEY})">${icon('search', 20)}<span>Rechercher</span><kbd>${KEY}</kbd></button><nav aria-label="Navigation principale">${NAV.map(([g, l]) => html`${g ? html`<h2>${g}</h2>` : ''}${l.map(x => link(cur, x))}`)}</nav><p class="foot">${globalThis.LOS_REMOTE ? 'Mode connecté' : 'Tout reste sur cet appareil.'}</p>`;
   $('#tabs').innerHTML = html`${MAIN.map(id => id === 'plus' ? link(MAIN.includes(cur) ? '' : 'plus', ['plus', 'grid', 'Plus']) : link(cur, ALL.find(n => n[0] === id)))}`;
   document.body.classList.toggle('focus', !!v.focus || first); document.body.classList.toggle('full', !!v.full); document.body.dataset.view = first ? 'bienvenue' : name;
   const top = scrollY, view = $('#view'); view.className = v.wide ? 'wide' : ''; view.innerHTML = String(v.render(...rest)); drawn = v; v.after?.(view, ...rest);
@@ -46,6 +47,12 @@ addEventListener('beforeunload', saveAll); // Chromium peut ouvrir la nouvelle p
 store.onReload(() => { if (!$('#dialog').open && !document.activeElement?.matches('input,textarea,[contenteditable=true]')) render(true); });
 db.onProblem(t => toast(t));
 llm.onStatus(() => { const r = route().split('--')[0]; if (r === 'reglages' || r === 'prof') views[r].status?.(); });
+// iPhone, iPad et Android ne réduisent pas la page quand le clavier s'ouvre : ils la recouvrent. On mesure donc la hauteur qui reste.
+const vv = globalThis.visualViewport; let kb = false; function keyboard() {
+  const full = Math.max(innerHeight, document.documentElement.clientHeight), on = vv.scale < 1.02 && full - vv.height > 60 && !!document.activeElement?.matches('input,textarea,select,[contenteditable=true]'), was = kb; kb = on; document.body.toggleAttribute('data-kb', on);
+  if (on) document.documentElement.style.setProperty('--h', Math.round(vv.height) + 'px'); else document.documentElement.style.removeProperty('--h'); if (on && (document.body.classList.contains('full') || route() === 'prof')) scrollTo(0, 0); if (on || was) dispatchEvent(new CustomEvent('clavier', { detail: on }));
+}
+vv?.addEventListener('resize', keyboard); vv?.addEventListener('scroll', () => kb && keyboard()); document.addEventListener('focusout', () => kb && setTimeout(keyboard, 60));
 // Images rangées dans la base : <img data-file="…"> est rempli après l'affichage.
 export const hydrate = root => $$('img[data-file]:not([src])', root).forEach(async i => { const b = await notes.file(i.dataset.file); if (b) { i.src = URL.createObjectURL(b); i.onload = () => URL.revokeObjectURL(i.src); } else i.replaceWith('Image absente'); });
 globalThis.LOS = { store, llm, render, notes, books, db, actions };
