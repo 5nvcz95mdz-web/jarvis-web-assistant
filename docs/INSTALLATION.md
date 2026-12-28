@@ -10,10 +10,10 @@ Chrome, Edge ou un navigateur Chromium récent est conseillé : c'est le seul mo
 ## iPhone et iPad
 1. Avec internet, ouvre <https://5nvcz95mdz-web.github.io/jarvis-web-assistant/> dans Safari.
 2. Partager, puis « Sur l'écran d'accueil ».
-3. Ouvre l'app **depuis son icône**, encore une fois avec internet, et attends dix secondes. C'est à ce moment qu'elle se copie sur l'appareil.
+3. Ouvre l'app **depuis son icône**, encore une fois avec internet, et attends qu'elle affiche « Prête sans wifi ». C'est à ce moment qu'elle se copie sur l'appareil.
 4. Coupe le wifi et les données, rouvre l'icône : elle marche.
 
-iOS 16.4 ou plus récent. L'aperçu de l'app Fichiers n'exécute pas les programmes : `LearningOS.html` ne sert donc qu'à l'ordinateur. Safari peut effacer les données d'un site peu utilisé : l'ajout à l'écran d'accueil réduit ce risque, une sauvegarde régulière l'élimine.
+iOS 16.4 ou plus récent. Safari et l'app installée ont chacun leurs données : pour emporter ce que tu as fait dans Safari, enregistre une sauvegarde et ouvre-la dans l'app. L'aperçu de l'app Fichiers n'exécute pas les programmes : `LearningOS.html` ne sert donc qu'à l'ordinateur. Safari peut effacer les données d'un site peu utilisé : l'ajout à l'écran d'accueil réduit ce risque, une sauvegarde régulière l'élimine.
 
 **Mise à jour** : quand une nouvelle version est prête, un bandeau le dit. Tes données restent.
 

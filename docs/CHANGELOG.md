@@ -1,5 +1,21 @@
 # Historique
 
+## 3.2.0, 28 décembre 2026
+**Nouveau**
+* Schémas à légender : une image, une photo, une page de PDF ou de cahier devient un schéma à trous. Les légendes imprimées sont repérées et cachées ; on montre l'endroit ou on écrit le nom, et chaque légende revient au bon moment.
+* Annales et QCM : un sujet collé, en PDF ou en photo devient une épreuve notée. Les corrigés écrits dans le sujet sont lus. Une réponse absente est demandée, jamais inventée.
+* Dossiers progressifs : les questions s'ouvrent une par une, sans retour en arrière. « Refaire mes erreurs » après chaque épreuve.
+* Questions « où est… ? » sur un schéma dans les examens.
+* L'application explique comment l'installer sur l'appareil utilisé, et affiche « Prête sans wifi » seulement quand sa copie est vraiment là.
+
+Défauts trouvés et corrigés :
+* **dans l'agenda, une tâche créée par le formulaire (« Ajouter ce jour ») effaçait la précédente créée de la même façon, et ne pouvait être ni cochée ni supprimée** (3.0 et 3.1). La dernière tâche ainsi rangée est réparée à l'ouverture ; celles déjà effacées ne peuvent pas être retrouvées. La phrase rapide n'était pas touchée ;
+* **le prof pouvait ne plus répondre jusqu'au redémarrage** si on quittait son écran juste après avoir demandé de l'aide sur une notion ;
+* une réponse lente du prof arrivait dans la mauvaise conversation si on changeait de cours entre-temps, et un message envoyé pendant ce temps était perdu ;
+* quitter un cahier pendant qu'une image était lue ailleurs bloquait la fenêtre de lecture pour toujours. Un lecteur qui ne répond plus est maintenant arrêté au bout de 90 secondes, avec un message ;
+* quitter un cahier pendant la préparation d'un schéma faisait une erreur ;
+* un guillemet pouvait se retrouver seul au bord d'une ligne.
+
 ## 3.1.0, 28 décembre 2026
 **Nouveau** : un paragraphe tapé pendant un enregistrement est relié au son, comme un trait ; un clic dessus pendant la réécoute ramène à ce moment du cours.
 

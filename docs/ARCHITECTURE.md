@@ -5,7 +5,7 @@ Fichier → document/ (lecture, OCR, analyse, provenance)
         → core/ (état, base locale, fusion, sauvegarde)
         → pedagogy/ (maîtrise, 10 compétences, sélecteur, correction)
         → planning/ (FSRS, planning, pauses)
-        → learning/ (cartes, examens, exercices, fiches, voix, schéma, vidéo)
+        → learning/ (cartes, examens, exercices, schémas à légender, annales, fiches, voix, vidéo)
 notebook/ : encre, pages, papiers, PDF, éditeur, lecture de l'écriture, son
 organize/ : tâches, dates en français, minuteur
 ai/       : fournisseurs interchangeables (appareil, ordinateur, internet)

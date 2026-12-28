@@ -9,7 +9,7 @@ export const on = key => all().filter(t => t.date === key).sort(order);
 export const upcoming = (days = 14, now = Date.now()) => open().filter(t => t.date && parseDay(t.date) <= startOfDay(now) + days * DAY);
 export const late = (now = Date.now()) => open().filter(t => t.date && t.date < dayKey(now));
 export function save(o) {
-  const old = S().tasks[o.id], t = { id: uid('t'), type: 'devoir', subject: '', courseId: null, date: null, time: null, done: null, minutes: null, notes: '', createdAt: Date.now(), ...old, ...o, updatedAt: Date.now() };
+  const id = o.id || uid('t'), old = S().tasks[id], t = { type: 'devoir', subject: '', courseId: null, date: null, time: null, done: null, minutes: null, notes: '', createdAt: Date.now(), ...old, ...o, id, updatedAt: Date.now() };
   S().tasks[t.id] = t; if (t.subject) color(t.subject); link(t, old); store.changed(); return t;
 }
 export function link(t, old) { // la date du prochain contrôle devient la date d'examen du cours

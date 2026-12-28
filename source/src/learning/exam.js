@@ -5,12 +5,14 @@ import { shuffle, pick, uid } from '../core/util.js';
 import { strip, cut, stems, near, cap } from '../core/text.js';
 import { assess } from '../pedagogy/feedback.js';
 const bare = (n, t = n.def.text) => cut(t.replace(new RegExp(n.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'ig'), '…'), 190);
-export function buildExam(course, { count = 10, types = ['qcm', 'ouverte'], choices = 4, rand = Math.random, notionIds = null, cards = [] } = {}) {
+export function buildExam(course, { count = 10, types = ['qcm', 'ouverte'], choices = 4, rand = Math.random, notionIds = null, cards = [], zones = [] } = {}) {
   const a = course.analysis, defs = a.notions.filter(n => n.def), out = [], used = new Set();
   const target = shuffle(notionIds ? a.notions.filter(n => notionIds.includes(n.id)) : a.notions, rand);
   const wrong = (n, k) => shuffle(defs.filter(d => d.id !== n.id && strip(d.def.text) !== strip(n.def.text)), rand).sort((x, y) => (y.chapterId === n.chapterId) - (x.chapterId === n.chapterId)).slice(0, k);
   const add = q => { const k = q.type + strip(q.q); if (used.has(k)) return false; used.add(k); out.push({ id: uid('q'), ...q }); return true; };
+  const spots = shuffle(zones, rand);
   const make = {
+    zone: () => { const s = spots.shift(); return s && { type: 'zone', dim: 'reconnaissance', notionId: s.notionId, q: `Sur « ${s.title} », où est : ${s.name} ?`, plate: s.plate, zone: s.zone, names: s.names, expected: s.name, explain: `${s.name}, sur le schéma « ${s.title} ».`, src: null }; },
     qcm: n => { if (!n.def) return; const w = wrong(n, choices - 1); if (w.length < 2) return; const rev = rand() < .5;
       return rev ? { type: 'qcm', dim: 'reconnaissance', notionId: n.id, q: `Quel terme correspond à : ${bare(n)}`, options: shuffle([{ t: n.title, ok: true }, ...w.map(x => ({ t: x.title, of: x.id }))], rand), expected: n.title, explain: n.def.text, src: n.def.src }
         : { type: 'qcm', dim: 'reconnaissance', notionId: n.id, q: `Quelle est la bonne définition : ${withArticle(n)} ?`, options: shuffle([{ t: bare(n), ok: true }, ...w.map(x => ({ t: bare(x), of: x.id }))], rand), expected: n.def.text, explain: n.def.text, src: n.def.src }; },
@@ -25,13 +27,14 @@ export function buildExam(course, { count = 10, types = ['qcm', 'ouverte'], choi
     pourquoi: n => { const c = a.causes.find(c => c.chapterId === n.chapterId && !used.has('pourquoi' + strip(`Explique pourquoi : ${c.claim}.`))); return c && { type: 'pourquoi', dim: 'raisonnement', notionId: n.id, q: `Explique pourquoi : ${c.claim}.`, expected: c.why, explain: `${c.claim}, ${c.why}`, src: c.src }; },
     cas: n => { const r = a.relations.find(r => (r.a === n.id || r.b === n.id) && !used.has('cas' + r.text)); if (!r) return; const A = a.notions.find(x => x.id === r.a), B = a.notions.find(x => x.id === r.b); used.add('cas' + r.text); return { type: 'cas', dim: 'raisonnement', notionId: n.id, q: `Quel est le lien entre « ${A.title} » et « ${B.title} » ? Justifie.`, expected: r.text, explain: r.text, src: r.src }; },
   };
-  for (let round = 0; round < 6 && out.length < count; round++) target.forEach((n, i) => { if (out.length >= count) return; const order = [types[(i + round) % types.length], ...types]; for (const t of order) { const q = make[t]?.(n); if (q && add(q)) break; } });
+  for (let round = 0; round < 6 && out.length < count; round++) (target.length ? target : spots.map(() => ({ id: null }))).forEach((n, i) => { if (out.length >= count) return; const order = [types[(i + round) % types.length], ...types]; for (const t of order) { const q = make[t]?.(n); if (q && add(q)) break; } });
   return out;
 }
 export function correct(q, given, course, confidence) {
   const notion = course.analysis.notions.find(n => n.id === q.notionId), name = id => course.analysis.notions.find(n => n.id === id);
   let ok = 0, cause = null, found = [], missing = [];
-  if (q.options) {
+  if (q.type === 'zone') { const g = [].concat(given ?? [])[0]; ok = g === q.zone ? 1 : 0; if (!ok) cause = g ? { id: 'confusion', text: q.names[g] ? `Tu as montré « ${q.names[g]} ».` : 'Ce n’est pas le bon endroit.' } : { id: 'oubli', text: 'Pas de réponse.' }; }
+  else if (q.options) {
     const g = new Set([].concat(given ?? []).map(Number)), diff = q.options.filter((o, i) => !!o.ok !== g.has(i)).length;
     ok = !g.size ? 0 : diff === 0 ? 1 : q.type === 'qrm' ? (diff === 1 ? .5 : diff === 2 ? .2 : 0) : 0; // barème inspiré des QRM : 1 discordance 0,5, 2 discordances 0,2
     const bad = q.options.find((o, i) => !o.ok && g.has(i) && o.of);

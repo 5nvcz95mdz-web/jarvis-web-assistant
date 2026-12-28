@@ -61,7 +61,7 @@ export async function file(id) { if (!fileCache.has(id)) { const b = (await db.g
 // Fichiers qu'aucune page ne cite plus : retirés pour ne pas remplir l'appareil.
 export async function sweep() {
   const used = new Set(), known = new Set(); for (const nb of Object.values(store.state.notebooks)) { const ids = [...nb.pages, ...(nb.bin || [])].map(p => p.id); for (const r of nb.recs || []) { if (r.file) used.add(r.file); if (r.live) known.add('rec:' + r.id); } ids.forEach(i => known.add(i)); for (const p of await db.getMany(ids)) if (p) filesOf(p).forEach(f => used.add(f)); }
-  for (const c of Object.values(store.state.cards)) if (c.image) used.add(c.image);
+  for (const c of Object.values(store.state.cards)) if (c.image) used.add(c.image); for (const p of Object.values(store.state.plates)) used.add(p.image);
   let n = 0; for (const k of await db.keys('blobs')) if (/^f/.test(k) && !used.has(k) && !fileCache.has(k) && !recent(k)) { await db.del(k, 'blobs'); n++; } else if ((/^thumb:/.test(k) && !known.has(k.slice(6))) || (/^rec:/.test(k) && !known.has(k.split(':').slice(0, 2).join(':')))) await db.del(k, 'blobs'); return n;
 }
 

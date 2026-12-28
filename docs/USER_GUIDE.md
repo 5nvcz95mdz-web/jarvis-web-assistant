@@ -17,6 +17,8 @@
 3. **Dis si tu es sûr de toi** avant chaque correction. C'est ce qui repère les fausses certitudes.
 4. **Reviens le lendemain.** La réussite du jour même ne prouve pas que c'est mémorisé.
 
+* **Schéma à légender** : dans un cours, onglet Cartes, « Nouveau schéma ». Choisis une image, une photo ou une page de PDF. Vérifie les légendes trouvées, ajoute celles qui manquent, puis joue : montrer l'endroit, ou écrire le nom.
+* **Annales** : dans Examens, « Ajouter un sujet ». Colle le sujet, ou donne le PDF ou la photo. Si le corrigé manque, tu coches les bonnes réponses une seule fois.
 * **Prof** : pose une question, joins une photo, un PDF ou la page ouverte. Chaque réponse dit si elle vient de ton cours, d'une IA, ou si ton cours n'en parle pas.
 * **Une correction te semble fausse ?** « Ma réponse disait la même chose » rétablit la note.
 

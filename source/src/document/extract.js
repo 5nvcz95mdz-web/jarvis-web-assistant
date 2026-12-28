@@ -9,13 +9,25 @@ const xml = s => new DOMParser().parseFromString(s, 'application/xml');
 const all = (n, t) => [...n.getElementsByTagName(t)];
 const mkDoc = (name, kind, blocks, extra = {}) => ({ id: uid('d'), name, kind, addedAt: Date.now(), blocks, ...extra });
 
+// Pour lire un sujet d'annales, il faut le texte ligne par ligne, sans regroupement en paragraphes.
+let raw = false; const cutUp = (text, page) => raw ? [{ type: 'p', page, text }] : toBlocks(text, page);
+export async function rawText(file, say) { raw = true; try { return (await extract(file, say)).blocks.map(b => b.type === 'li' ? '• ' + b.text : b.text).join('\n'); } finally { raw = false; } }
+
 let pdfjs; export const loadPdf = async () => pdfjs ??= (async () => { globalThis.pdfjsWorker = await import(await assetUrl('pdfworker')); return import(await assetUrl('pdf')); })();
-let ocrW, listen, failOcr; export async function ocr(source, onProgress) {
+// Un seul lecteur pour tous les écrans : les lectures passent l'une après l'autre, et il ne s'éteint qu'une fois inoccupé.
+let ocrW, listen, failOcr, line = Promise.resolve(), jobs = 0, stopping = false; const STALL = 90000;
+export function ocr(...a) { jobs++; const job = line.then(() => readImage(...a)); line = job.catch(() => {}); return job.finally(() => { if (!--jobs && stopping) return quit(); }); }
+export const stopOcr = () => { if (jobs) stopping = true; else return quit(); };
+async function quit() { stopping = false; const p = ocrW; ocrW = null; await (await p?.catch(() => null))?.terminate(); }
+async function readImage(source, onProgress, { sparse = false } = {}) { // sparse : textes épars d'un schéma, avec leur place
   ocrW ??= new Promise((ok, no) => { failOcr = () => { ocrW = null; no(new Error('La reconnaissance de texte n’a pas pu démarrer.')); }; (async () => createWorker([{ code: 'fra', data: await assetBytes('ocrfra') }], 1, { workerPath: await assetUrl('ocr'), workerBlobURL: false, corePath: 'integre.js', cacheMethod: 'none', logger: m => listen?.(m), errorHandler: e => failOcr?.(e) }))().then(ok, failOcr); });
-  const w = await ocrW; listen = m => m.status === 'recognizing text' && onProgress?.(m.progress);
-  const { data } = await w.recognize(source); return { text: data.text, confidence: data.confidence };
+  const w = await ocrW; let timer; const dead = new Promise((_, no) => { const arm = () => { clearTimeout(timer); timer = setTimeout(() => { quit(); no(new Error('La lecture de l’image s’est arrêtée. Réessaie avec une image plus petite.')); }, STALL); }; arm(); listen = m => { arm(); if (m.status === 'recognizing text') onProgress?.(m.progress); }; }); // un lecteur tué par manque de mémoire ne répond plus jamais
+  const run = async () => {
+    if (!sparse) { const { data } = await w.recognize(source); return { text: data.text, confidence: data.confidence }; }
+    await w.setParameters({ tessedit_pageseg_mode: '11', user_defined_dpi: '300' }); try { const { data } = await w.recognize(source, {}, { blocks: true, text: false }); return { confidence: data.confidence, lines: (data.blocks || []).flatMap(b => b.paragraphs).flatMap(p => p.lines).map(l => l.words) }; } finally { await w.setParameters({ tessedit_pageseg_mode: '3', user_defined_dpi: '0' }).catch(() => {}); }
+  };
+  try { return await Promise.race([run(), dead]); } finally { clearTimeout(timer); }
 }
-export const stopOcr = async () => { if (ocrW) { const w = await ocrW.catch(() => null); ocrW = null; await w?.terminate(); } };
 
 async function pdf(file, say) {
   const lib = await loadPdf(), doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false, useWorkerFetch: false, disableFontFace: true }).promise, blocks = []; let scanned = 0, conf = [];
@@ -35,9 +47,9 @@ async function pdf(file, say) {
   for (const g of pages) {
     if (g.page) {
       say(`Reconnaissance du texte, page ${g.p}`); const vp0 = g.page.getViewport({ scale: 1 }), vp = g.page.getViewport({ scale: Math.min(3, 1800 / vp0.width) }), c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
-      await g.page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise; const r = await ocr(c, q => say(`Reconnaissance du texte, page ${g.p} : ${Math.round(q * 100)} %`)); conf.push(r.confidence); blocks.push(...toBlocks(r.text, g.p)); c.width = 0; continue;
+      await g.page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise; const r = await ocr(c, q => say(`Reconnaissance du texte, page ${g.p} : ${Math.round(q * 100)} %`)); conf.push(r.confidence); blocks.push(...cutUp(r.text, g.p)); c.width = 0; continue;
     }
-    let buf = [], prev = null; const flush = () => { if (buf.length) blocks.push(...toBlocks(buf.join('\n'), g.p)); buf = []; };
+    let buf = [], prev = null; const flush = () => { if (buf.length) blocks.push(...cutUp(buf.join('\n'), g.p)); buf = []; };
     for (const l of g.lines) {
       l.parts = l.parts.filter(q => q.s.trim()).sort((a, b) => a.x - b.x); // les blancs sont recalculés d'après l'écart réel, sinon les colonnes d'un tableau se collent
       let t = '', end = null;
@@ -56,22 +68,22 @@ async function docx(file) {
   const body = all(xml(strFromU8(z['word/document.xml'])), 'w:body')[0], blocks = [], text = p => { let t = ''; const go = n => { for (const c of n.childNodes) { if (c.nodeName === 'w:t' || c.nodeName === 'm:t') t += c.textContent; else if (c.nodeName === 'w:tab') t += ' '; else if (c.nodeName === 'w:br') t += '\n'; else if (c.nodeName !== 'w:del' && c.nodeName !== 'w:pPr') go(c); } }; go(p); return t.trim(); };
   for (const n of body.childNodes) {
     if (n.nodeName === 'w:tbl') { const rows = [...n.childNodes].filter(r => r.nodeName === 'w:tr').map(r => [...r.childNodes].filter(c => c.nodeName === 'w:tc').map(text)); if (rows.length) blocks.push({ id: uid('b'), type: 'table', rows, text: rows.map(r => r.join(' | ')).join('\n') }); continue; }
-    if (n.nodeName !== 'w:p') continue; const t = text(n); if (!t) continue;
+    if (n.nodeName !== 'w:p') continue; const t = text(n); if (!t) { if (raw) blocks.push(...cutUp('')); continue; }
     const st = styles[all(n, 'w:pStyle')[0]?.getAttribute('w:val')] || '', h = st.match(/^(?:heading|titre) (\d)/i);
-    if (h || /^(title|titre)$/i.test(st)) blocks.push({ id: uid('b'), type: 'h', level: h ? +h[1] : 1, text: t }); else if (all(n, 'w:numPr').length) blocks.push({ id: uid('b'), type: 'li', text: t }); else blocks.push(...toBlocks(t));
+    if (h || /^(title|titre)$/i.test(st)) blocks.push({ id: uid('b'), type: 'h', level: h ? +h[1] : 1, text: t }); else if (all(n, 'w:numPr').length) blocks.push({ id: uid('b'), type: 'li', text: t }); else blocks.push(...cutUp(t));
   }
   return mkDoc(file.name, 'docx', blocks);
 }
 async function pptx(file) {
   const z = unzipSync(new Uint8Array(await file.arrayBuffer()), { filter: f => /^ppt\/slides\/slide\d+\.xml$/.test(f.name) }), blocks = [], num = s => +s.match(/(\d+)\.xml/)[1];
-  for (const k of Object.keys(z).sort((a, b) => num(a) - num(b))) for (const sp of all(xml(strFromU8(z[k])), 'p:sp')) { const ps = all(sp, 'a:p').map(p => all(p, 'a:t').map(t => t.textContent).join('').trim()).filter(Boolean); if (!ps.length) continue; const title = /title/i.test(all(sp, 'p:ph')[0]?.getAttribute('type') || ''); if (title) blocks.push({ id: uid('b'), type: 'h', level: 2, page: num(k), text: ps.join(' ') }); else blocks.push(...ps.flatMap(p => toBlocks(p, num(k)))); }
+  for (const k of Object.keys(z).sort((a, b) => num(a) - num(b))) for (const sp of all(xml(strFromU8(z[k])), 'p:sp')) { const ps = all(sp, 'a:p').map(p => all(p, 'a:t').map(t => t.textContent).join('').trim()).filter(Boolean); if (!ps.length) continue; const title = /title/i.test(all(sp, 'p:ph')[0]?.getAttribute('type') || ''); if (title) blocks.push({ id: uid('b'), type: 'h', level: 2, page: num(k), text: ps.join(' ') }); else blocks.push(...ps.flatMap(p => cutUp(p, num(k)))); }
   return mkDoc(file.name, 'pptx', blocks);
 }
 async function image(file, say) {
   say('Préparation de l’image'); const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }), k = Math.min(3, Math.max(1, 1600 / bmp.width), 4000 / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas'); c.width = bmp.width * k; c.height = bmp.height * k; const x = c.getContext('2d'); x.filter = 'grayscale(1) contrast(1.25)'; x.drawImage(bmp, 0, 0, c.width, c.height);
-  const r = await ocr(c, q => say(`Reconnaissance du texte : ${Math.round(q * 100)} %`)); return mkDoc(file.name, 'image', toBlocks(r.text), { confidence: r.confidence });
+  const r = await ocr(c, q => say(`Reconnaissance du texte : ${Math.round(q * 100)} %`)); return mkDoc(file.name, 'image', cutUp(r.text), { confidence: r.confidence });
 }
-export const fromText = (text, name = 'Texte collé') => mkDoc(name, 'texte', toBlocks(text));
+export const fromText = (text, name = 'Texte collé') => mkDoc(name, 'texte', cutUp(text));
 export async function extract(file, say = () => {}) {
   const n = file.name.toLowerCase(); if (file.size > 150e6) throw new Error('Fichier trop lourd (150 Mo maximum).');
   if (/\.pdf$/.test(n) || file.type === 'application/pdf') return pdf(file, say);

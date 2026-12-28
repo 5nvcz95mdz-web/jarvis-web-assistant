@@ -23,6 +23,8 @@ Statuts : *non commencée*, *en développement*, *implémentée* (codée, jamais
 | | IA dans l'appareil | testée avec Qwen3 0.6B seulement |
 | | IA d'un serveur choisi par l'élève (Ollama, LM Studio, service compatible OpenAI), page à part | testée avec un faux serveur |
 | Mémoriser | Dix méthodes et leur sélecteur, cartes FSRS-6, séances, examens, exercices, lecture au CP | testée |
+| | Schémas à légender : légendes imprimées repérées et cachées, à montrer ou à nommer | testée sur des images fabriquées pour l'essai |
+| | Annales et QCM depuis un texte, un PDF ou une photo, dossiers progressifs | testée sur des sujets fabriqués pour l'essai |
 | Organiser | Devoirs, contrôles, phrases comme « DM de maths vendredi », semaine, mois, export vers l'agenda du téléphone | testée |
 | | Minuteur, pauses, sons, historique | testée |
 | | Accueil personnalisable, recherche partout | testée |

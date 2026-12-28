@@ -3,7 +3,7 @@ import * as store from '../core/store.js'; import * as db from '../core/db.js'; 
 import '../privacy/monitor.js';
 import { html, raw, $, $$, icon, toast, fmtDate } from './dom.js';
 import { views, actions, leave } from './registry.js'; import { closePop, confirmBox } from './overlay.js'; export { confirmBox };
-import './home.js'; import './library.js'; import './notebook.js'; import './agenda.js'; import './focus.js'; import './palette.js'; import './course.js'; import './session.js'; import './teacher.js'; import './exam.js'; import './media.js'; import './progress.js'; import './settings.js'; import './practice.js';
+import './home.js'; import './library.js'; import './notebook.js'; import './agenda.js'; import './focus.js'; import './palette.js'; import './course.js'; import './session.js'; import './teacher.js'; import './exam.js'; import './media.js'; import './progress.js'; import './settings.js'; import './practice.js'; import './plates.js'; import './annals.js';
 const NAV = [
   ['', [['accueil', 'home', 'Aujourd’hui'], ['cahiers', 'notebook', 'Cahiers'], ['agenda', 'plan', 'Agenda'], ['concentration', 'timer', 'Concentration']]],
   ['Apprendre', [['cours', 'book', 'Cours'], ['prof', 'chat', 'Prof'], ['cartes', 'cards', 'Cartes'], ['examens', 'exam', 'Examens'], ['calcul', 'calc', 'Exercices']]],
@@ -54,7 +54,11 @@ const vv = globalThis.visualViewport; let kb = false; function keyboard() {
 }
 vv?.addEventListener('resize', keyboard); vv?.addEventListener('scroll', () => kb && keyboard()); document.addEventListener('focusout', () => kb && setTimeout(keyboard, 60));
 // Images rangées dans la base : <img data-file="…"> est rempli après l'affichage.
-export const hydrate = root => $$('img[data-file]:not([src])', root).forEach(async i => { const b = await notes.file(i.dataset.file); if (b) { i.src = URL.createObjectURL(b); i.onload = () => URL.revokeObjectURL(i.src); } else i.replaceWith('Image absente'); });
+// L'image d'un schéma est gardée d'un affichage à l'autre : sans cela, elle clignoterait à chaque réponse.
+const kept = new Map(), keep1 = (id, i) => { kept.set(id, i); if (kept.size > 4) { const [k, o] = kept.entries().next().value; if (o.isConnected) return; kept.delete(k); URL.revokeObjectURL(o.src); } };
+export const hydrate = root => $$('img[data-file]:not([src])', root).forEach(async i => {
+  const id = i.dataset.file; if (i.closest('.plate')) { const o = kept.get(id); if (o && !o.isConnected) { o.alt = i.alt; return i.replaceWith(o); } const b = await notes.file(id); if (!b) return i.replaceWith('Image absente'); i.src = URL.createObjectURL(b); return keep1(id, i); }
+   const b = await notes.file(i.dataset.file); if (b) { i.src = URL.createObjectURL(b); i.onload = () => URL.revokeObjectURL(i.src); } else i.replaceWith('Image absente'); });
 globalThis.LOS = { store, llm, render, notes, books, db, actions };
 async function worker() {
   if (!globalThis.LOS_ASSETS || !('serviceWorker' in navigator)) return;

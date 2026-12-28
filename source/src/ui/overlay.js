@@ -25,7 +25,7 @@ export function popover(anchor, body, { cls = '', label = 'Options' } = {}) {
 export function menu(anchor, items, label) { const list = items.filter(x => x !== false), p = popover(anchor, html`<div class="menu" role="menu">${list.map((x, k) => x ? html`<button role="menuitem" data-k="${k}" class="${x.danger ? 'danger' : ''}" ${raw(x.off ? 'disabled' : '')}>${icon(x.i || 'more', 20)}<span>${x.t}${x.sub ? html`<small>${x.sub}</small>` : ''}</span>${x.on ? icon('check', 18) : ''}</button>` : html`<hr>`)}</div>`, { label }); p.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; const x = list[b.dataset.k]; closePop(); x.run?.(); }); return p; }
 
 // Remise d'un fichier. Sur iPhone et iPad, une application installée ne sait pas télécharger : on passe par la feuille de partage, qui exige un toucher.
-const ios = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+export const ios = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 export function save(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); }
 export async function deliver(blob, name, note = 'Fichier enregistré') {
   const file = new File([blob], name, { type: blob.type }); let share = false; try { share = ios() && navigator.canShare?.({ files: [file] }); } catch {} if (!share) { save(blob, name); toast(note); return 'téléchargé'; }

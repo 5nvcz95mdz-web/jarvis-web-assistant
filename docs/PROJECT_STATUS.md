@@ -4,7 +4,7 @@ Mis à jour le 28 décembre 2026. Ce fichier dit ce qui est vrai maintenant. L'h
 
 ## Où en est-on
 
-**Version 3.1.0.** 72 modules, 0,6 Mo d'application. Tous les tests décrits dans TESTING.md réussissent. Aucun essai sur un appareil réel.
+**Version 3.2.0.** 77 modules, 0,7 Mo d'application. Tous les tests décrits dans TESTING.md réussissent. Aucun essai sur un appareil réel.
 
 | Domaine | Statut | Reste à faire |
 |---|---|---|
@@ -16,6 +16,8 @@ Mis à jour le 28 décembre 2026. Ce fichier dit ce qui est vrai maintenant. L'h
 | Prof sans IA, avec cours, photo, PDF ou page | testée | |
 | IA locale, IA d'un serveur choisi | testée (Qwen3 0.6B, faux serveur) | modèles conseillés |
 | Mémorisation, séances, examens, exercices | testée | essais avec des élèves |
+| Schémas à légender | testée (image nette, photo inclinée, PDF) | légendes manuscrites ou très petites : à placer à la main |
+| Annales, QCM, dossiers progressifs | testée (sujets fabriqués pour l'essai) | essai avec de vraies annales |
 | Agenda, minuteur, accueil, recherche | testée | rappels application fermée : impossible sans serveur |
 | Hors ligne, mise à jour, sauvegarde, fusion | testée | |
 | Synchronisation automatique | non commencée | demande un serveur |
@@ -28,6 +30,7 @@ Mis à jour le 28 décembre 2026. Ce fichier dit ce qui est vrai maintenant. L'h
 | 0 | Perte de données à deux fenêtres ; pas de cahier ; pas d'organisation | corrigé, écrit, testé |
 | 1 | Boutons et plantages jamais cherchés au hasard ; pas de lien entre la voix du professeur et les notes ; passage de page et zoom peu fluides | 2 plantages corrigés, enregistrement lié à l'écriture, page tirée. En route, 4 pertes de données trouvées et corrigées |
 | 2 | Barre d'outils cachée par le clavier à l'écran ; son non relié au texte tapé ; écrans bavards quand ils sont vides | corrigés, plus « Annuler » éteint sur les pages au clavier. Fonctions absentes de Safari retirées une à une : l'app marche |
+| 3 | Rien pour l'anatomie ni pour les annales, base des études de santé ; on ne sait pas si l'app est prête sans wifi ; le formulaire de l'agenda n'avait aucun test | schémas à légender, annales et dossiers progressifs, état hors ligne affiché. Les clics au hasard ont trouvé quatre défauts, dont deux graves (tâche effacée, prof muet) : corrigés, chacun avec son test, et une règle ajoutée : aucun objet rangé sous un mauvais identifiant |
 
 ## Audit de la version 1.0.0 (avant Learning OS 3.0)
 

@@ -5,6 +5,8 @@ import { uid } from '../core/util.js';
 export const DIM = { definition: 'rappel', terme: 'rappel', trou: 'rappel', liste: 'rappel', pourquoi: 'comprehension', formule: 'rappel', tableau: 'rappel', trad: 'rappel', lecture: 'rappel', libre: 'rappel' };
 export const isAbout = (a, n) => a.chapterId === n.chapterId && n.k.split(' ').every(k => stems(a.text || a.claim || a.lead || a.about || '').includes(k));
 
+// Notion créée par l'élève, hors de l'analyse du cours : elle porte les cartes faites à la main.
+export function ownNotion(course, title) { const l = course.own ||= [], o = l.find(n => n.title === title); if (o) return o; const n = { id: uid('o'), title, art: '', own: true, chapterId: null, k: title.toLowerCase(), def: null, sentences: [], examples: [], related: [], prereq: [], terms: [], nature: 'fait', difficulty: 2, main: false }; l.push(n); return n; }
 export function mask(sentence, target) {
   const i = sentence.indexOf(target); if (i < 0) return null;
   return sentence.slice(0, i) + '_____' + sentence.slice(i + target.length);

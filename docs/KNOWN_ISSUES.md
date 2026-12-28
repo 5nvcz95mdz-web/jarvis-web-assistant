@@ -8,6 +8,9 @@
 | Moyenne | Aucun rappel application fermée : il faudrait un serveur | exporter vers l'agenda du téléphone |
 | Moyenne | Pas de synchronisation automatique | sauvegarde ouverte sur l'autre appareil, fusionnée |
 | Moyenne | Un petit modèle d'IA local fait des erreurs | sa réponse est étiquetée « à vérifier » |
+| Moyenne | Une légende manuscrite, très petite ou pivotée n'est pas repérée sur un schéma | tracer la zone et écrire le nom à la main |
+| Moyenne | Un sujet d'annales à la mise en page inhabituelle (deux colonnes, tableaux) peut être mal découpé | corriger le texte, l'épreuve se met à jour |
+| Moyenne | Les données de Safari et celles de l'app installée sont séparées sur iPhone et iPad | sauvegarde enregistrée dans Safari, ouverte dans l'app |
 | Faible | Dans le PDF exporté, une formule est une image, donc introuvable par la recherche. Sur Safari, si l'image est refusée, elle est écrite en LaTeX | exporter depuis un ordinateur |
 | Faible | Le double toucher de l'Apple Pencil n'est pas transmis aux applications web | changer d'outil dans la barre |
 | Faible | Sur un processeur ralenti 4 fois, un blocage de 50 à 75 ms suit un trait sur une page de 4 000 traits | ajouter une page |

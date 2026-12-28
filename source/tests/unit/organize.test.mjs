@@ -38,3 +38,10 @@ test('fusion des cahiers : une page mise à la corbeille n’apparaît pas deux 
   store.state.notebooks.nb1 = { id: 'nb1', updatedAt: 20, pages: [{ id: 'p1' }], bin: [{ id: 'p2', t: 1, index: 1 }] }; store.mergeState(other(o => { o.notebooks.nb1 = { id: 'nb1', updatedAt: 10, pages: [{ id: 'p1' }, { id: 'p2' }], bin: [{ id: 'p9', t: 1, index: 0 }] }; })); const n = store.state.notebooks.nb1; assert.deepEqual(n.pages.map(p => p.id), ['p1']); assert.deepEqual(n.bin.map(p => p.id).sort(), ['p2', 'p9']);
 });
 test('ancien état de la version 1 : complété sans rien perdre', () => { const s = store.migrate({ v: 1, profile: { level: '3e', minutes: 45 }, courses: { c1: { id: 'c1' } }, cards: {}, evidence: [{ t: 1 }], sessions: [], stats: {}, taught: {}, exams: [], chats: {}, practice: {} }); assert.equal(s.v, 2); assert.equal(s.profile.minutes, 45); assert.ok(s.courses.c1 && s.evidence.length === 1); assert.deepEqual(s.notebooks, {}); assert.equal(s.focus.work, 25); });
+test('tâche du formulaire : un identifiant à elle, même quand on n’en donne pas', () => {
+  store.state.tasks = {}; const a = tasks.save({ id: undefined, title: 'DM' }), b = tasks.save({ id: undefined, title: 'Exposé' }); assert.ok(a.id && b.id && a.id !== b.id); assert.equal(Object.keys(store.state.tasks).length, 2); assert.ok(tasks.toggle(a.id).done);
+});
+test('tâche rangée sans identifiant par une version passée : réparée à l’ouverture', () => {
+  const make = () => ({ courses: { c1: { id: 'c1', examDate: '2027-01-08' } }, tasks: { undefined: { type: 'examen', title: 'Partiel', courseId: 'c1', date: '2027-01-08', createdAt: 1798430330849, updatedAt: 1 }, t2: { id: 't2', title: 'DM' } } }), s = store.migrate(make()), ids = Object.keys(s.tasks);
+  assert.equal(ids.length, 2); assert.ok(!('undefined' in s.tasks)); for (const k of ids) assert.equal(s.tasks[k].id, k); assert.equal(s.tasks[s.courses.c1.examTask].title, 'Partiel'); assert.deepEqual(Object.keys(store.migrate(make()).tasks), ids, 'même identifiant sur deux appareils');
+});
