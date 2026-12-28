@@ -1,5 +1,5 @@
 // Fenêtres, menus et livraison de fichiers. Un menu devient une feuille en bas de l'écran sur téléphone.
-import { html, raw, $, icon, toast } from './dom.js';
+import { html, raw, $, icon, toast } from './dom.js'; import { explain } from '../core/errors.js';
 const dlg = () => $('#dialog');
 // L'événement « close » arrive en différé : celui de la fenêtre précédente ne doit pas fermer la suivante, déjà ouverte.
 export const closed = (d, f) => { d.onclose = () => { if (!d.open) { d.onclose = null; f(); } }; };
@@ -31,6 +31,8 @@ export async function deliver(blob, name, note = 'Fichier enregistré') {
   const file = new File([blob], name, { type: blob.type }); let share = false; try { share = ios() && navigator.canShare?.({ files: [file] }); } catch {} if (!share) { save(blob, name); toast(note); return 'téléchargé'; }
   return new Promise(ok => { const d = show(html`<form method="dialog"><h2>Fichier prêt</h2><p>${name}<br><small>${(blob.size / 1e6).toFixed(1).replace('.', ',')} Mo. Choisis « Enregistrer dans Fichiers » pour le garder.</small></p><div class="row end wrap"><button class="btn" value="">Fermer</button><button type="button" class="btn main" id="share">${icon('share')}Enregistrer ou envoyer</button></div></form>`); closed(d, () => ok('fermé')); $('#share', d).onclick = async () => { try { await navigator.share({ files: [file], title: name }); d.close(); toast(note); } catch (e) { if (e.name !== 'AbortError') { save(blob, name); d.close(); } } }; });
 }
-export const progress = text => { const d = show(html`<div class="wait" role="status"><span class="spin" aria-hidden="true"></span><p>${text}</p></div>`); d.oncancel = e => e.preventDefault(); return { say: t => { const p = $('p', d); if (p) p.textContent = t; }, end: () => { d.oncancel = null; d.close(); } }; };
+export const progress = (text, stop) => { const d = show(html`<div class="wait" role="status"><span class="spin" aria-hidden="true"></span><p>${text}</p>${stop ? html`<button type="button" class="btn" id="halt">Arrêter</button>` : ''}</div>`); d.oncancel = e => { e.preventDefault(); stop?.(); }; if (stop) $('#halt', d).onclick = stop; return { say: t => { const p = $('p', d); if (p) p.textContent = t; }, end: () => { d.oncancel = null; d.close(); } }; };
+export const trouble = e => { const x = explain(e); toast(x.t, x.to ? () => { location.hash = x.to; } : null, 'Que faire ?'); };
 // Exécute un travail long derrière une fenêtre d'attente et montre l'erreur en clair s'il échoue.
-export async function busy(text, f) { const p = progress(text); try { const r = await f(p.say); p.end(); return r; } catch (e) { p.end(); console.error(e); toast(e?.constructor === Error && e.message ? e.message : 'Cette action n’a pas abouti. Réessaie, et si cela recommence, enregistre une sauvegarde.'); return null; } }
+// Avec « stop », l'élève peut arrêter : la suite est abandonnée sans message d'erreur.
+export async function busy(text, f, { stop } = {}) { let off = false, free; const halted = new Promise(ok => free = ok), p = progress(text, stop && (() => { if (off) return; off = true; stop(); free(null); })); try { const r = await (stop ? Promise.race([f(p.say), halted]) : f(p.say)); p.end(); return off ? null : r; } catch (e) { p.end(); if (off) return null; console.warn(e); trouble(e); return null; } }

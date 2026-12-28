@@ -24,14 +24,14 @@ Même méthode avec Chrome : menu, « Installer l'application ».
 Depuis le dossier `web/` : `npx serve` ou `python3 -m http.server`. Sur le même ordinateur, `http://localhost` suffit. Un téléphone exige HTTPS pour garder l'application hors ligne.
 
 ## Ajouter l'IA locale (facultatif)
-1. Réglages, IA locale : ouvre la page du modèle conseillé, avec internet.
-2. Télécharge le fichier `Q4_K_M.gguf`.
-3. Choisis ce fichier dans Réglages. Il reste sur l'appareil et fonctionne ensuite sans internet.
+1. Réglages, « Intelligence artificielle » : touche « Télécharger » à côté du modèle « conseillé ici ».
+2. Attends la fin du téléchargement. Il se fait une seule fois, avec internet.
+3. Au même endroit, touche « Choisir le fichier ». Il reste sur l'appareil et fonctionne ensuite sans internet.
 
 | Profil | Modèle | Fichier | Mémoire environ | Appareil |
 |---|---|---|---|---|
 | Léger | Qwen3.5 0.8B | 0,53 Go | 1 Go | téléphone récent, petit ordinateur |
 | Intermédiaire | Qwen3.5 2B | 1,3 Go | 2,1 Go | ordinateur avec 8 Go |
-| Avancé | Gemma 4 E2B | 3,5 Go | 4,5 Go | ordinateur avec 16 Go |
+| Avancé | Gemma 4 E2B | 3,1 Go | 4,5 Go | ordinateur avec 16 Go |
 
 Sur téléphone, Safari peut fermer la page si le modèle prend trop de mémoire. Sans IA, tout le reste fonctionne.

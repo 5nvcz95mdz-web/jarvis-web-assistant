@@ -1,6 +1,6 @@
 import { html, raw, plural, fmtDate } from './dom.js'; import * as store from '../core/store.js'; import { STATUS } from '../pedagogy/mastery.js'; import { daysUntil, parseDay } from '../core/util.js';
 export const pill = s => html`<span class="pill ${s}">${STATUS[s]}</span>`;
-export const sourceLink = src => { const f = store.blockOf(src); return f ? html`<a class="src" href="#c--${f.c.id}--source--${src.block}">${f.d.name}${src.page ? `, page ${src.page}` : ''}</a>` : ''; };
+export const sourceLink = (src, label) => { const f = store.blockOf(src); return f ? html`<a class="src" href="#c--${f.c.id}--source--${src.block}">${typeof label === 'string' && label || f.d.name}${src.page ? `, page ${src.page}` : ''}</a>` : ''; };
 export const examIn = c => { const d = daysUntil(c.examDate); return d == null ? '' : d < 0 ? 'examen passé' : d === 0 ? 'examen aujourd’hui' : d === 1 ? 'examen demain' : `examen dans ${d} jours`; };
 export const courseStats = c => { const m = c.analysis.notions.map(n => store.info(n)); return { n: m.length, by: Object.fromEntries(Object.keys(STATUS).map(k => [k, m.filter(x => x.status === k).length])) }; };
 export const bar = (by, n) => html`<div class="bar" role="img" aria-label="${Object.entries(by).filter(x => x[1]).map(([k, v]) => `${STATUS[k]} : ${v}`).join(', ') || 'aucune notion'}">${['maitrisee', 'encours', 'oubliee', 'fragile', 'nouvelle'].map(k => by[k] ? html`<i class="${k}" style="flex:${by[k]}"></i>` : '')}</div>`;

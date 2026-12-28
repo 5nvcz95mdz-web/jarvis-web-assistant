@@ -17,17 +17,22 @@ Statuts : *non commencée*, *en développement*, *implémentée* (codée, jamais
 | | Sept papiers, couvertures, dossiers, chapitres, favoris, archives, corbeille, recherche | testée |
 | | Import, annotation et export de PDF | testée |
 | | Lecture de l'écriture | testée sur des capitales détachées ; l'écriture attachée est mal lue |
+| | Réviser ces notes : cartes, exercices, fiche, résumé et cours depuis un cahier, sans changer les pages | testée |
 | | Cours enregistré, lié à ce qu'on écrit | testée avec un micro simulé |
 | | Enregistrement continu, reprise après une fermeture brutale, deux fenêtres ouvertes | testée |
-| Prof | Expliquer, simplifier, résumer, donner des exemples, interroger, corriger, faire des cartes, une fiche, un examen, à partir d'un cours, d'une photo, d'un PDF ou d'une page de cahier | testée sans IA |
+| Prof | Six rôles : professeur, tuteur, examinateur, coach de mémorisation, correcteur, créateur d'exercices | testée sans IA |
+| | Expliquer, simplifier, résumer, donner des exemples, interroger, corriger, faire des cartes, une fiche, un examen, à partir d'un cours, d'une photo, d'un PDF ou d'une page de cahier | testée sans IA |
 | | IA dans l'appareil | testée avec Qwen3 0.6B seulement |
 | | IA d'un serveur choisi par l'élève (Ollama, LM Studio, service compatible OpenAI), page à part | testée avec un faux serveur |
 | Mémoriser | Dix méthodes et leur sélecteur, cartes FSRS-6, séances, examens, exercices, lecture au CP | testée |
 | | Schémas à légender : légendes imprimées repérées et cachées, à montrer ou à nommer | testée sur des images fabriquées pour l'essai |
+| | Frises à remettre en ordre, formules à manipuler, deviner avant de lire | testée |
 | | Annales et QCM depuis un texte, un PDF ou une photo, dossiers progressifs | testée sur des sujets fabriqués pour l'essai |
 | Organiser | Devoirs, contrôles, phrases comme « DM de maths vendredi », semaine, mois, export vers l'agenda du téléphone | testée |
+| | Emploi du temps, semaines A et B, import d'un calendrier .ics | testée sur des calendriers fabriqués |
 | | Minuteur, pauses, sons, historique | testée |
 | | Accueil personnalisable, recherche partout | testée |
+| Débuter | Premier lancement guidé, 19 guides illustrés, vérification de l'appareil | testée |
 | Écouter, voir | Voix de l'appareil ou intégrée, fichier WAV, vidéo MP4 | testée avec la voix intégrée |
 | Données | Hors ligne, aucun envoi, sauvegarde chiffrée, fusion de deux appareils | testée |
 | | Synchronisation automatique entre appareils | non commencée : elle demande un serveur ; la sauvegarde la remplace |
@@ -37,7 +42,7 @@ Statuts : *non commencée*, *en développement*, *implémentée* (codée, jamais
 
 ## Documentation
 
-[État du projet](docs/PROJECT_STATUS.md) · [Défauts connus](docs/KNOWN_ISSUES.md) · [Prochaines tâches](docs/NEXT_TASKS.md) · [Suite](docs/ROADMAP.md) · [Historique](docs/CHANGELOG.md)
+[État du projet](docs/PROJECT_STATUS.md) · [Défauts connus](docs/KNOWN_ISSUES.md) · [Prochaines tâches](docs/NEXT_TASKS.md) · [Suite](docs/ROADMAP.md) · [Design](docs/DESIGN_SYSTEM.md) · [Recherche](docs/RESEARCH_DATABASE.md) · [Historique](docs/CHANGELOG.md)
 
 [Installation](docs/INSTALLATION.md) · [Mode d'emploi](docs/USER_GUIDE.md) · [Confidentialité](docs/PRIVACY.md) · [Sécurité](docs/SECURITY.md) · [Tests](docs/TESTING.md) · [Architecture](docs/ARCHITECTURE.md) · [Dépendances et modèles](docs/DEPENDENCIES.md) · [Recherche scientifique](docs/LEARNING_SCIENCE.md) · [Learning Skills](docs/LEARNING_SKILLS.md)
 

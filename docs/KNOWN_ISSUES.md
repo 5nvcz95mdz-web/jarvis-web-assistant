@@ -15,3 +15,6 @@
 | Faible | Dans le PDF exporté, une formule est une image, donc introuvable par la recherche. Sur Safari, si l'image est refusée, elle est écrite en LaTeX | exporter depuis un ordinateur |
 | Faible | Le double toucher de l'Apple Pencil n'est pas transmis aux applications web | changer d'outil dans la barre |
 | Faible | Sur un processeur ralenti 4 fois, un blocage de 50 à 75 ms suit un trait sur une page de 4 000 traits | ajouter une page |
+| Moyenne | Les captures de l'aide sont prises dans Chromium sous Linux, avec des données inventées : un détail peut différer sur l'appareil | suivre le texte de l'étape |
+| Faible | Le calendrier d'école est importé une fois : un cours déplacé plus tard ne se met pas à jour seul | importer de nouveau, rien n'est mis en double |
+| Faible | Changer de cours pendant une conversation avec le prof ouvre celle de ce cours, pour le rôle en cours | la conversation précédente est gardée |

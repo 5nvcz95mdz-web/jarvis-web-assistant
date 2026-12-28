@@ -7,9 +7,9 @@ Fichier → document/ (lecture, OCR, analyse, provenance)
         → planning/ (FSRS, planning, pauses)
         → learning/ (cartes, examens, exercices, schémas à légender, annales, fiches, voix, vidéo)
 notebook/ : encre, pages, papiers, PDF, éditeur, lecture de l'écriture, son
-organize/ : tâches, dates en français, minuteur
-ai/       : fournisseurs interchangeables (appareil, ordinateur, internet)
-ui/       : écrans, un registre de vues et d'actions
+organize/ : tâches, dates en français, emploi du temps, calendriers .ics, minuteur
+ai/       : fournisseurs interchangeables (appareil, ordinateur, internet), prof et ses six rôles
+ui/       : écrans, un registre de vues et d'actions, guides et leurs images
 pwa/      : hors ligne et mise à jour
 ```
 
@@ -29,8 +29,14 @@ pwa/      : hors ligne et mise à jour
 | Page au clavier | TipTap | Clavier d'iPad, collage et historique éprouvés | Éditeur maison |
 | Interface | Modules JavaScript sans cadriciel | 0,6 Mo, peu de dépendances à surveiller | React |
 
+## Écrans et aide
+* Une vue par écran (`views`) et une action par bouton (`actions`). Un test unitaire refuse un bouton sans action ou un lien sans écran.
+* Les rôles du prof (`ai/roles.js`) sont des règles : ce que chacun dit, demande et refuse de dire. Ils marchent sans IA ; avec une IA, chacun a sa consigne.
+* Les images de l'aide (`ui/guides.json`) sont prises par `build/captures.mjs` dans la vraie application, avec des données inventées. Les icônes viennent de `build/icones.mjs`.
+* Un message d'erreur passe par `core/errors.js`, qui remplace tout texte technique par la cause et la solution.
+
 ## Données
-* **État** : profil, cours, cartes, cahiers (sommaire), tâches et un journal de réponses `{notion, dimension, réussite, confiance, indices, durée, méthode, erreur, délai}`. Tout état de maîtrise est recalculé depuis ce journal. Cinq dimensions sont suivies séparément ; une notion n'est « maîtrisée » que si elle a été réussie un autre jour.
+* **État** : profil, cours, cartes, cahiers (sommaire), tâches, heures de cours et un journal de réponses `{notion, dimension, réussite, confiance, indices, durée, méthode, erreur, délai}`. Tout état de maîtrise est recalculé depuis ce journal. Cinq dimensions sont suivies séparément ; une notion n'est « maîtrisée » que si elle a été réussie un autre jour.
 * **Pages** : une entrée par page de cahier, écrite avec son texte cherchable dans la même transaction. Un trait n'oblige donc jamais à réécrire tout le cahier.
 * **Fichiers** : PDF, images, sons, modèle d'IA.
 

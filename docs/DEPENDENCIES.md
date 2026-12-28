@@ -14,14 +14,16 @@
 | perfect-freehand | 1.2.3 | MIT | forme des traits selon la pression |
 | pdf-lib | 1.17.1 | MIT | export en PDF |
 | temml | 0.14.1 | MIT | formules |
-| Atkinson Hyperlegible Next | 6.0.0 | OFL-1.1 | police très lisible |
+| Atkinson Hyperlegible Next | 6.0.0 | OFL-1.1 | police du texte, très lisible |
+| Radio Canada Big | 6.0.1 | OFL-1.1 | police des titres |
+| Playwrite FR Trad | 6.0.0 | OFL-1.1 | la date, en écriture d'école |
 | esbuild, playwright, axe-core | voir package.json | MIT, Apache-2.0, MPL-2.0 | construction et tests seulement |
 
 Deux corrections sont appliquées à la construction (`build/build.mjs`) : l'ouvrier de wllama est rendu compatible avec un fichier local, et un défaut de tesseract.js sur les langues fournies en mémoire est corrigé.
 
-**Tailles** : `LearningOS.html` 9,7 Mo ; version web 12,1 Mo.
+**Tailles** : `LearningOS.html` 11,4 Mo ; version web 13,4 Mo, dont 1,1 Mo de captures pour l'aide.
 
-**Modèles** (non inclus) : Qwen3.5 0.8B et 2B, Gemma 4 E2B, tous Apache 2.0. Phi-4-mini (MIT), Ministral 3 3B (Apache 2.0) et Llama 3.2 3B (licence communautaire) ont été comparés sur leurs fiches : plus lourds, sans gain établi en français dans les sources lues. Seul Qwen3 0.6B a réellement été lancé ici ; ses réponses contenaient des maladresses et des erreurs.
+**Modèles** (non inclus, téléchargés depuis Hugging Face par l'élève) : Qwen3.5 0.8B (0,53 Go), Qwen3.5 2B (1,3 Go), Gemma 4 E2B (3,1 Go), tous Apache 2.0. Phi-4-mini (MIT), Ministral 3 3B (Apache 2.0) et Llama 3.2 3B (licence communautaire) ont été comparés sur leurs fiches : plus lourds, sans gain établi en français dans les sources lues. Seul Qwen3 0.6B a réellement été lancé ici ; ses réponses contenaient des maladresses et des erreurs.
 
 **Minimum** : navigateur de 2023 ou plus récent (Chrome 111, Safari 16.4), 2 Go de mémoire sans IA.
 
@@ -34,3 +36,5 @@ Deux corrections sont appliquées à la construction (`build/build.mjs`) : l'ouv
 | Firefox | attendu | attendu | attendu | selon version | non |
 | iPhone, iPad | non depuis Fichiers | attendu, iOS 16.4 | petit modèle, mémoire limitée | selon version | non |
 | Android (Chrome) | selon l'app de fichiers | attendu | petit modèle | attendu | non |
+
+L'écriture de la page de démonstration (`build/encre.json`, images de l'aide) est tracée avec les polices Hershey, du domaine public.

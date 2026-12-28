@@ -1,5 +1,24 @@
 # Historique
 
+## 4.0.0, 28 décembre 2026
+**Refonte de tous les écrans.** L'application est maintenant un classeur à intercalaires : sept espaces, une couleur chacun, la même place partout. Menu en bas sur téléphone, intercalaires sur iPad et ordinateur, thème sombre en tableau noir. Règles dans DESIGN_SYSTEM.md.
+
+**Nouveau**
+* Premier lancement en deux questions, puis un point de départ : premier cahier, premier cours ou visite.
+* **Aide et guides** : 19 guides pas à pas avec de vraies captures de l'application (iPad et téléphone), neuf pannes expliquées, et « Vérifier que tout va bien » qui contrôle l'appareil.
+* **Le prof a six rôles** : professeur, tuteur, examinateur, coach de mémorisation, correcteur, créateur d'exercices. Chacun agit autrement et garde sa conversation. Le tuteur ne donne jamais la réponse d'emblée ; l'examinateur note à la fin.
+* **Réviser ces notes** : un cahier devient des cartes, des exercices, une fiche, un résumé, des titres de page ou un cours. Les pages d'origine ne changent jamais, et ce qui est fabriqué est rangé à part.
+* **Emploi du temps** à la semaine, semaines A et B, import d'un calendrier d'école (.ics).
+* **Frises** à remettre en ordre, **formules** à manipuler avec des curseurs, **deviner avant de lire**, exemple d'abord pour une notion nouvelle et complexe, ponts entre matières.
+* Recherche unique : cahiers, cours, cartes, devoirs, réglages et guides.
+* Réglages en six pages, IA gratuite en trois étapes avec téléchargement direct.
+
+**Corrigé**
+* Certains messages d'erreur utiles étaient remplacés par une phrase générale, et un échec du modèle d'IA montrait un texte technique.
+* Un cahier ne prenait pas toute la largeur de l'écran.
+* Une adresse d'écran inconnue ouvrait l'accueil sans indiquer où l'on est.
+* Les deux-points et points d'interrogation ne passent plus seuls à la ligne.
+
 ## 3.2.1, 28 décembre 2026
 **Corrigé** : un fichier refusé affichait son nom avec un message technique en anglais (« Invalid PDF structure »), puis « Analyser le cours » demandait d'ajouter un fichier. Constaté avec deux « PDF » téléchargés depuis un site scolaire, qui contenaient en réalité la page d'erreur du site.
 * Chaque fichier montre un état : lu, en cours de lecture, ou pas lu avec la raison et ce qu'il faut faire. « Analyser le cours » ramène au fichier refusé.

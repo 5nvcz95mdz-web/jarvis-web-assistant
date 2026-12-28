@@ -50,11 +50,11 @@ export class InkView {
   drawLive() {
     const c = this.lctx; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, this.live.width, this.live.height); if (!this.page) return; this.frame(c); const k = this.v.k, a = this.act;
     if (a?.type === 'trait') { c.save(); c.beginPath(); c.rect(0, 0, this.page.w, this.page.h); c.clip(); const s = a.style; if (a.shape) paint(c, { ...s, line: true }, new Path2D(polyPath(a.shape.pts, a.shape.close))); else paint(c, s, new Path2D(svgPath(outline(a.next ? [...a.pts, ...a.next] : a.pts, s, false)))); c.restore(); }
-    if (a?.type === 'lasso') { c.strokeStyle = '#5b3fc4'; c.lineWidth = 1.8 / k; c.setLineDash([6 / k, 5 / k]); c.beginPath(); a.pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.stroke(); c.setLineDash([]); }
+    if (a?.type === 'lasso') { c.strokeStyle = '#1f54c9'; c.lineWidth = 1.8 / k; c.setLineDash([6 / k, 5 / k]); c.beginPath(); a.pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.stroke(); c.setLineDash([]); }
     if (a?.type === 'cadre') { const b = a.box; if (b) { c.fillStyle = a.fill; c.globalAlpha = .6; c.fillRect(b.x, b.y, b.w, b.h); c.globalAlpha = 1; } }
     if (this.sel) {
       const m = this.sel.move; c.save(); if (m) { c.translate(m.ox + m.dx, m.oy + m.dy); c.scale(m.s, m.s); c.translate(-m.ox, -m.oy); for (const i of this.sel.items) if (i.type === 'image') drawItem(c, i); for (const s of this.sel.strokes) paint(c, s, shape(s).path); for (const i of this.sel.items) if (i.type !== 'image') drawItem(c, i); }
-      const b = this.sel.box, z = k * (m?.s || 1); c.strokeStyle = '#5b3fc4'; c.lineWidth = 1.6 / z; c.setLineDash([6 / z, 5 / z]); c.strokeRect(b.x, b.y, b.w, b.h); c.setLineDash([]); c.fillStyle = '#fff'; c.beginPath(); c.arc(b.x + b.w, b.y + b.h, 8 / z, 0, 7); c.fill(); c.stroke(); c.restore();
+      const b = this.sel.box, z = k * (m?.s || 1); c.strokeStyle = '#1f54c9'; c.lineWidth = 1.6 / z; c.setLineDash([6 / z, 5 / z]); c.strokeRect(b.x, b.y, b.w, b.h); c.setLineDash([]); c.fillStyle = '#fff'; c.beginPath(); c.arc(b.x + b.w, b.y + b.h, 8 / z, 0, 7); c.fill(); c.stroke(); c.restore();
     }
     if (this.hover && (!a || a.type === 'gomme') && this.tool === 'gomme') { const r = this.radius(); c.strokeStyle = '#6b6385'; c.lineWidth = 1.4 / k; c.fillStyle = '#ffffff80'; c.beginPath(); c.arc(...this.hover, r, 0, 7); c.fill(); c.stroke(); }
     else if (this.hover && !a && this.pens() && this.hoverPen) { c.fillStyle = this.style().c; c.beginPath(); c.arc(...this.hover, Math.max(1.2 / k, this.style().s / 2), 0, 7); c.fill(); }

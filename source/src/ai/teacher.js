@@ -4,7 +4,7 @@ import { Search, strip, cap, stems } from '../core/text.js';
 import { withArticle } from '../document/analyze.js';
 import { assess, hints } from '../pedagogy/feedback.js';
 import { level, bandOf } from '../core/levels.js';
-import * as llm from './providers.js';
+import * as llm from './providers.js'; import { act, PROMPT } from './roles.js';
 const INTENT = [
   ['gaps', /\b(lacunes?|points? faibles?|ce que je (?:ne )?sais pas|mes erreurs)\b/], ['progress', /\b(mes progres|ou j en suis|mon niveau)\b/], ['quiz', /\b(interroge|questionne|teste)[ -]?(moi)?\b|pose[ -]moi|une question$|quiz/], ['stop', /^(stop|arrete|fini|on arrete)/], ['indice', /\b(indice|aide[ -]moi|je bloque|coup de pouce)\b/], ['solution', /\b(la reponse|la solution|donne la reponse|je donne ma langue)\b/],
   ['simple', /plus simple|simplifie|pas compris|comprends? (?:pas|rien)|autrement|reformule|comme si j/], ['exemple', /\bexemples?\b/], ['resume', /\b(resume|synthese|l essentiel|fais le point)\b/], ['analogie', /\b(analogie|metaphore|image pour)\b/],
@@ -15,7 +15,8 @@ const passages = course => course.docs.flatMap(d => d.blocks.filter(b => b.type 
 export const notionIn = (course, text, all = false) => { const s = new Set(stems(text)), r = course.analysis.notions.filter(n => n.k.split(' ').every(k => s.has(k))).sort((a, b) => b.k.length - a.k.length); return all ? r : r[0] || null; };
 const plain = n => n.def?.text || n.sentences[0]?.text || '';
 
-export async function reply(course, chat, text, { info, profile, onText, image } = {}) {
+export async function reply(course, chat, text, { info, profile, onText, image, role = 'prof', cards, grade, rand } = {}) {
+  const done = act(role, course, chat, text, { cards, grade, rand, level: profile?.level }); if (done && !(role === 'correcteur' && llm.free())) return done;
   const say = (t, o = {}) => ({ role: 'prof', text: t, origin: 'cours', sources: [], ...o }), ctx = chat.ctx ??= {}, wants = intent(text), named = notionIn(course, text);
   // Une question est en attente : tout message qui n'est pas une commande est traité comme une réponse.
   if (ctx.ask && !['stop', 'indice', 'solution', 'quiz', 'simple', 'exemple'].includes(wants) && !/\?\s*$/.test(text)) {
@@ -23,7 +24,7 @@ export async function reply(course, chat, text, { info, profile, onText, image }
     const ev = { notionId: n.id, dim: 'comprehension', ok: r.verdict === 'juste' ? 1 : r.verdict === 'partiel' ? .5 : 0, hints: ctx.ask.hints, cause: r.cause, skill: 'enseignement', source: 'prof' };
     if (r.verdict === 'juste') { const src = [ctx.ask.src]; ctx.ask = null; ctx.notionId = n.id; return say(`Oui, c’est ça. Le cours le dit ainsi : « ${plain(n)} »\n\n${n.prereq.length || n.related.length ? `Pour aller plus loin : quel lien vois-tu avec ${course.analysis.notions.find(x => x.id === (n.related[0] || n.prereq[0]))?.title} ?` : 'Peux-tu en donner un exemple à toi ?'}`, { sources: src, evidence: ev }); }
     ctx.ask.tries++;
-    if (ctx.ask.tries >= 3) { const src = [ctx.ask.src]; ctx.ask = null; return say(`On regarde ensemble. ${r.cause.text}\n\nCe que dit le cours : « ${plain(n)} »\n\nRedis-le maintenant avec tes mots, sans relire. On y reviendra plus tard.`, { sources: src, evidence: ev }); }
+    if (ctx.ask.tries >= (ctx.ask.max || 2)) { const src = [ctx.ask.src]; ctx.ask = null; return say(`On regarde ensemble. ${r.cause.text}\n\nCe que dit le cours : « ${plain(n)} »\n\nRedis-le maintenant avec tes mots, sans relire. On y reviendra plus tard.`, { sources: src, evidence: ev }); }
     const h = hints(ctx.ask.expected, n.title)[Math.min(2, ctx.ask.hints++)];
     return say(`${r.verdict === 'partiel' ? `Tu tiens une partie : ${r.found.slice(0, 4).join(', ')}.` : 'Pas encore.'} ${r.cause?.text || ''}\n\nIndice : ${h}`, { evidence: ev });
   }
@@ -58,10 +59,10 @@ export async function reply(course, chat, text, { info, profile, onText, image }
     return say(`Voici ce que dit ton cours : « ${top.item.text.slice(0, 500)} »`, { sources: src.slice(0, 3) });
   };
   if (!llm.free()) return offline(); const who = llm.current();
-  const lv = level(course.level || profile.level), sys = `Tu es un professeur particulier patient. Élève : ${lv.name}. Réponds en français, avec un vocabulaire adapté à ce niveau, en 120 mots au plus. Appuie-toi d'abord sur les EXTRAITS du cours. Si l'information n'y est pas, dis-le clairement avant de compléter. N'invente ni chiffre ni référence. Termine par une courte question qui fait réfléchir.${lv.band === 'sante' ? ' Finalité pédagogique uniquement, jamais de conseil médical personnel.' : ''}`;
+  const lv = level(course.level || profile.level), sys = `${PROMPT[role] || PROMPT.prof} Élève : ${lv.name}. Réponds en français, avec un vocabulaire adapté à ce niveau, en 120 mots au plus. Appuie-toi d'abord sur les EXTRAITS du cours. Si l'information n'y est pas, dis-le clairement avant de compléter. N'invente ni chiffre ni référence.${lv.band === 'sante' ? ' Finalité pédagogique uniquement, jamais de conseil médical personnel.' : ''}`;
   const hist = chat.messages.slice(-5, -1).map(m => ({ role: m.role === 'prof' ? 'assistant' : 'user', content: m.text.slice(0, 500) }));
   while (hist[0]?.role === 'assistant') hist.shift();
   const user = `EXTRAITS DU COURS « ${course.title} » :\n${facts.length && strong ? facts.map((f, i) => `[${i + 1}] ${f.slice(0, 700)}`).join('\n') : '(aucun extrait pertinent)'}\n\nDEMANDE : ${text}${cur && !named ? ` (à propos de : ${cur.title})` : ''}`;
-  try { const t = await llm.chat([{ role: 'system', content: sys }, ...hist, { role: 'user', content: image && who.vision ? [{ type: 'text', text: user }, { type: 'image_url', image_url: { url: image } }] : user }], { onText }); if (!t.trim()) return offline(); return say(t, { origin: 'ia', place: who.place, by: who.name, grounded: strong && facts.length > 0, sources: strong ? src.slice(0, 3) : [] }); }
-  catch (e) { const o = offline(); o.warn = e.message; return o; }
+  try { const t = await llm.chat([{ role: 'system', content: sys }, ...hist, { role: 'user', content: image && who.vision ? [{ type: 'text', text: user }, { type: 'image_url', image_url: { url: image } }] : user }], { onText }); if (!t.trim()) return done || offline(); return say(t, { origin: 'ia', place: who.place, by: who.name, grounded: strong && facts.length > 0, sources: strong ? src.slice(0, 3) : [] }); }
+  catch (e) { const o = done || offline(); o.warn = e.message; return o; }
 }

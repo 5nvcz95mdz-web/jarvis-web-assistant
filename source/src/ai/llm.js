@@ -3,9 +3,9 @@ import { Wllama, LoggerWithoutDebug } from '@wllama/wllama';
 import { assetUrl } from '../core/assets.js';
 import * as db from '../core/db.js';
 export const MODELS = [
-  { id: 'qwen35-08', name: 'Qwen3.5 0.8B', size: 0.53, ram: 1, tier: 'Léger', licence: 'Apache 2.0', url: 'https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF', note: 'Téléphones récents et petits ordinateurs. Explications simples, erreurs fréquentes.' },
-  { id: 'qwen35-2', name: 'Qwen3.5 2B', size: 1.3, ram: 2.1, tier: 'Intermédiaire', licence: 'Apache 2.0', url: 'https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/blob/main/Qwen3.5-2B-Q4_K_M.gguf', note: 'Le meilleur départ sur un ordinateur avec 8 Go de mémoire.' },
-  { id: 'gemma4-e2b', name: 'Gemma 4 E2B', size: 3.5, ram: 4.5, tier: 'Avancé', licence: 'Apache 2.0', url: 'https://huggingface.co/moonbox-dev/gemma-4-E2B-it-GGUF', note: 'Ordinateur avec 16 Go de mémoire, de préférence avec carte graphique.' },
+  { id: 'qwen35-08', name: 'Qwen3.5 0.8B', size: 0.53, ram: 1, tier: 'Léger', licence: 'Apache 2.0', url: 'https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF', dl: 'https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/main/Qwen3.5-0.8B-Q4_K_M.gguf', note: 'Pour un téléphone ou une tablette récents. Explications simples, erreurs fréquentes.' },
+  { id: 'qwen35-2', name: 'Qwen3.5 2B', size: 1.3, ram: 2.1, tier: 'Intermédiaire', licence: 'Apache 2.0', url: 'https://huggingface.co/unsloth/Qwen3.5-2B-GGUF', dl: 'https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-Q4_K_M.gguf', note: 'Pour un ordinateur avec 8 Go de mémoire. Plus juste, plus lent.' },
+  { id: 'gemma4-e2b', name: 'Gemma 4 E2B', size: 3.1, ram: 4.5, tier: 'Avancé', licence: 'Apache 2.0', url: 'https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF', dl: 'https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q4_K_M.gguf', note: 'Pour un ordinateur avec 16 Go de mémoire, de préférence avec une carte graphique.' },
 ];
 export const status = { state: 'off', name: '', speed: null, error: '' };
 const subs = new Set(); export const onStatus = f => { subs.add(f); return () => subs.delete(f); }; const set = o => { Object.assign(status, o); subs.forEach(f => f()); };
@@ -20,7 +20,7 @@ export async function load(file, { remember = false } = {}) {
     w.setCompat(globalThis.LOS_ASSETS && needsCompat() ? { wasm: await assetUrl('llmcompat', 'application/wasm') } : null);
     await w.loadModel([file], { n_ctx: 4096, n_batch: 256 }); set({ state: 'ready' });
     if (remember) try { await db.set('model', { name: file.name, blob: file }, 'blobs'); } catch { set({ error: 'Le modèle est chargé, mais trop lourd pour être gardé ici : il faudra le rechoisir à la prochaine ouverture.' }); }
-  } catch (e) { w = null; set({ state: 'off', error: 'Le modèle n’a pas pu démarrer sur cet appareil. ' + (/memory|alloc|OOM/i.test(e.message) ? 'La mémoire est insuffisante : essaie un modèle plus petit.' : 'Le reste de l’application fonctionne sans lui.') + ` (${e.message})` }); throw new Error(status.error); }
+  } catch (e) { w = null; set({ state: 'off', error: 'Le modèle n’a pas pu démarrer sur cet appareil. ' + (/memory|alloc|OOM/i.test(e.message) ? 'Il est trop gros pour sa mémoire : prends le modèle « Léger ».' : 'Essaie le modèle « Léger », ou télécharge-le de nouveau. Tout le reste de l’application fonctionne sans lui.') }); console.warn(e); throw new Error(status.error); }
 }
 // Safari a besoin d'une version compatible, plus lente : on ne la charge que si le navigateur l'exige.
 const needsCompat = () => !('Suspending' in WebAssembly) && !/firefox/i.test(navigator.userAgent);

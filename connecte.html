@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data: https: http://localhost:* http://127.0.0.1:*; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src blob: data:; font-src 'self' data:; manifest-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#f4f2f8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#130d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#17463c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c211c" media="(prefers-color-scheme: dark)">
 <title>Learning OS</title>
 <link rel="icon" href="icon-192.png"><link rel="stylesheet" href="app.css">
 </head>
 <body>
 <a class="skip" href="#view" onclick="document.querySelector('#view h1')?.focus();return false">Aller au contenu</a>
 <aside id="rail"></aside>
-<main id="view"><p>Ouverture…</p></main>
+<main id="view"><div class="opening" role="status"><span class="spin" aria-hidden="true"></span><p>J’ouvre ton classeur</p></div></main>
 <nav id="tabs" aria-label="Navigation principale"></nav>
 <dialog id="dialog"></dialog>
 <div id="float" hidden></div>

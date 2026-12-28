@@ -20,7 +20,7 @@ description: Cahier numérique de Learning OS, encre, Apple Pencil, pages, PDF, 
 1. **Un trait posé est enregistré dans le quart de seconde.** À la fermeture, IndexedDB annule ce qui est en cours : le dépôt dans localStorage (`core/db.js`) prend le relais. Ne jamais contourner `pages.save`.
 2. **Le stylet a priorité.** Dès qu'un stylet touche l'écran, le doigt déplace. Pas d'outil qui se déclenche au doigt sans l'avoir demandé.
 3. **Rien ne redessine l'écran pendant un trait.** L'écran du cahier a un `update()` ; `render()` complet est interdit pendant l'écriture.
-4. **Coordonnées de page, pas d'écran.** Une page fait 794 × 1123 ; tout le reste est une échelle.
+4. **Coordonnées de page, pas d'écran.** Une page fait 1000 × 1414 unités ; tout le reste est une échelle.
 5. **Une version par appareil.** Si deux copies d'une page ont divergé, garder les deux.
 6. L'original et ce qui est généré restent séparés : un texte lu ou résumé ne remplace jamais l'encre.
 

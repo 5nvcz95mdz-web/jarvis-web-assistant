@@ -12,7 +12,7 @@ export function choose({ notion, m, levelId, examDays = null, stats = {}, fatigu
     if (s.id === 'organisation') continue;
     const fit = s.fit[notion.nature] ?? .3; if (!fit) continue;
     const acts = s.activities.filter(a => available[a] !== false); if (!acts.length) continue;
-    const r = []; let v = fit * s.evidence; r.push(`adaptée à : ${({ fait: 'des faits', concept: 'un concept', procedure: 'une méthode', vocabulaire: 'du vocabulaire' })[notion.nature]}`);
+    const r = []; let v = fit * s.evidence; r.push(`adaptée à ${({ fait: 'des faits', concept: 'un concept', procedure: 'une méthode', vocabulaire: 'du vocabulaire' })[notion.nature]}`);
     if (m.status === 'nouvelle') { if (['comprehension', 'pratique', 'langues'].includes(s.id)) { v += .3; r.push('première rencontre avec la notion'); } if (s.id === 'examens' || s.id === 'metacognition') v -= .5; }
     if (m.status === 'oubliee' && s.id === 'memorisation') { v += .3; r.push('notion sue puis oubliée'); }
     if (m.status === 'encours' && m.dims.comprehension == null && s.id === 'comprehension') { v += .3; r.push('rappel correct, explication pas encore vérifiée'); }

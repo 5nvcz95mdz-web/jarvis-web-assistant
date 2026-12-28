@@ -2,7 +2,7 @@
 
 Exécutés le 28 décembre 2026 sous Linux, 4 cœurs, sans carte graphique, dans Chromium (Playwright). Sauf mention, le navigateur est mis hors ligne **avant** l'ouverture.
 
-**Moteurs** (`npm test`) : 56 réussis sur 56. **Application** (`npm run test:e2e`) : 89 scénarios réussis sur 89, plus des parcours de clics au hasard. Un scénario seul : `node tests/e2e/cahiers.mjs stylet`.
+**Moteurs** (`npm test`) : 74 réussis sur 74. **Application** (`npm run test:e2e`) : 98 scénarios réussis sur 98, plus des parcours de clics au hasard. Un scénario seul : `node tests/e2e/cahiers.mjs stylet`.
 
 | Fichier | Ce qui est vérifié | Résultats notables |
 |---|---|---|
@@ -11,12 +11,15 @@ Exécutés le 28 décembre 2026 sous Linux, 4 cœurs, sans carte graphique, dans
 | `son` (7) | cours enregistré, son décodé et comparé à la durée, réécoute, pages qui suivent, navigateur arrêté, deux fenêtres, sauvegarde, micro absent | 8 s gardées sur 9,3 s après un arrêt brutal. **Micro simulé** |
 | `application` (19) | hors ligne, reprise des données de la version 1, sauvegardes, deux versions d'une page, effacement, mise à jour, mode connecté, réseau, installation et état hors ligne, agenda, formulaire de l'agenda, réponse lente du prof et changement de cours, minuteur, recherche, stockage plein, fermeture immédiate, corbeille | 0 perte sur 120 fermetures dans l'instant qui suit un trait et une tâche. Stockage plein **simulé** |
 | `fichiers` (4) | page d'erreur d'un site enregistrée comme PDF, neuf refus en français, dix sortes de documents lus sans les fonctions récentes que Safari n'a pas (page et tâches de fond), PDF avec des pages en image | |
-| `ecrans` (13) | 28 écrans en six tailles sans débordement, règles WCAG 2.1 A et AA (axe-core) en clair et en sombre, clavier seul, zoom 200 %, clavier à l'écran simulé, fonctions récentes retirées comme dans un Safari plus ancien | 0 violation automatique. Cela ne remplace pas un essai avec un lecteur d'écran |
+| `nouveautes` (9) | premier lancement jusqu'au premier trait, six rôles du prof et leurs conversations, « Réviser ces notes » sans toucher aux pages, calendrier .ics importé deux fois, semaines A et B, heure de cours, frise, deviner, réglages, tous les guides avec leurs images et leurs boutons | 9 sur 9 |
+| `ecrans` (13) | 43 écrans en six tailles sans débordement, règles WCAG 2.1 A et AA (axe-core) en clair et en sombre, clavier seul, zoom 200 %, clavier à l'écran simulé, fonctions récentes retirées comme dans un Safari plus ancien | 0 violation automatique. Cela ne remplace pas un essai avec un lecteur d'écran |
 | `schemas` (8) | légendes repérées, montrer, nommer, dessiner les zones, doigt à côté d'une petite zone, séance, sauvegarde, page de PDF, lecteur d'images partagé | 8 légendes sur 8 sur l'image nette, la photo inclinée et le PDF, tous fabriqués pour l'essai |
 | `annales` (5) | sujet collé, PDF, photo, réponses absentes, épreuve notée, dossier progressif verrouillé, schéma à pointer | 3 questions sur 3 lues depuis le PDF et la photo, corrigé en fin de sujet compris |
 | `cours` (12) | documents, séance, erreurs, veille d'examen, examen, prof, reprise, audio, vidéo, IA locale, primaire, appareil faible | Vidéo de 92 s en 8 s. Qwen3 0.6B : réponse en 30 à 40 s. 76 000 caractères analysés en 1,6 s, processeur ralenti 6 fois |
-| `hasard` | clics au hasard sur tous les écrans, graine fixe ; aucun objet rangé sous un mauvais identifiant | plus de 6 000 actions sur la version publiée, sans erreur ; six défauts trouvés depuis la 3.0, tous corrigés |
+| `hasard` | clics au hasard sur tous les écrans, graine fixe ; aucun objet rangé sous un mauvais identifiant | 7 700 actions sur la 4.0, 230 commandes différentes, sans erreur ; six défauts trouvés depuis la 3.0, tous corrigés |
 | `boutons` (unitaire) | chaque bouton écrit dans le code mène à une action, chaque lien à un écran | aucun bouton sans effet |
+
+**Mise à jour réelle** : la 3.2.1 publiée est installée, un cours, un cahier, une tâche et une conversation y sont créés, puis la 4.0 est servie à la même adresse. Tout est retrouvé, et l'application marche ensuite réseau coupé.
 
 ## Pas testé
 * **Aucun appareil réel** : iPad, iPhone, Android, Windows, macOS. L'Apple Pencil est remplacé par un stylet simulé qui passe par le vrai chemin d'entrée de Chromium. « Hors ligne » veut dire réseau coupé dans le navigateur, pas le mode avion.
