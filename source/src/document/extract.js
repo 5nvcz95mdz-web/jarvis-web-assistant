@@ -9,8 +9,8 @@ const xml = s => new DOMParser().parseFromString(s, 'application/xml');
 const all = (n, t) => [...n.getElementsByTagName(t)];
 const mkDoc = (name, kind, blocks, extra = {}) => ({ id: uid('d'), name, kind, addedAt: Date.now(), blocks, ...extra });
 
-let pdfjs; const loadPdf = async () => pdfjs ??= (async () => { globalThis.pdfjsWorker = await import(await assetUrl('pdfworker')); return import(await assetUrl('pdf')); })();
-let ocrW, listen, failOcr; async function ocr(source, onProgress) {
+let pdfjs; export const loadPdf = async () => pdfjs ??= (async () => { globalThis.pdfjsWorker = await import(await assetUrl('pdfworker')); return import(await assetUrl('pdf')); })();
+let ocrW, listen, failOcr; export async function ocr(source, onProgress) {
   ocrW ??= new Promise((ok, no) => { failOcr = () => { ocrW = null; no(new Error('La reconnaissance de texte n’a pas pu démarrer.')); }; (async () => createWorker([{ code: 'fra', data: await assetBytes('ocrfra') }], 1, { workerPath: await assetUrl('ocr'), workerBlobURL: false, corePath: 'integre.js', cacheMethod: 'none', logger: m => listen?.(m), errorHandler: e => failOcr?.(e) }))().then(ok, failOcr); });
   const w = await ocrW; listen = m => m.status === 'recognizing text' && onProgress?.(m.progress);
   const { data } = await w.recognize(source); return { text: data.text, confidence: data.confidence };

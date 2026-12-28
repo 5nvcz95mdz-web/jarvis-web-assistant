@@ -1,36 +1,61 @@
 // Point d'entrée : navigation, rendu et actions globales.
-import * as store from '../core/store.js'; import * as db from '../core/db.js'; import * as llm from '../ai/llm.js';
+import * as store from '../core/store.js'; import * as db from '../core/db.js'; import * as llm from '../ai/llm.js'; import * as notes from '../notebook/pages.js'; import * as books from '../notebook/books.js';
 import '../privacy/monitor.js';
-import { html, raw, $, $$, icon, toast } from './dom.js';
-import { views, actions, leave } from './registry.js';
-import './home.js'; import './course.js'; import './session.js'; import './teacher.js'; import './exam.js'; import './media.js'; import './progress.js'; import './settings.js'; import './practice.js';
-const NAV = [['accueil', 'home', 'Aujourd’hui'], ['cours', 'book', 'Cours'], ['prof', 'chat', 'Prof'], ['cartes', 'cards', 'Cartes'], ['examens', 'exam', 'Examens'], ['calcul', 'calc', 'Exercices'], ['ecouter', 'ear', 'Écouter'], ['video', 'video', 'Vidéo'], ['planning', 'plan', 'Planning'], ['progres', 'chart', 'Progrès'], ['reglages', 'gear', 'Réglages']];
-const MAIN = ['accueil', 'cours', 'prof', 'examens', 'plus'];
-export const route = () => decodeURIComponent(location.hash.slice(1)) || 'accueil';
-let last = null, y = {};
+import { html, raw, $, $$, icon, toast, fmtDate } from './dom.js';
+import { views, actions, leave } from './registry.js'; import { closePop, confirmBox } from './overlay.js'; export { confirmBox };
+import './home.js'; import './library.js'; import './notebook.js'; import './agenda.js'; import './focus.js'; import './palette.js'; import './course.js'; import './session.js'; import './teacher.js'; import './exam.js'; import './media.js'; import './progress.js'; import './settings.js'; import './practice.js';
+const NAV = [
+  ['', [['accueil', 'home', 'Aujourd’hui'], ['cahiers', 'notebook', 'Cahiers'], ['agenda', 'plan', 'Agenda'], ['concentration', 'timer', 'Concentration']]],
+  ['Apprendre', [['cours', 'book', 'Cours'], ['prof', 'chat', 'Prof'], ['cartes', 'cards', 'Cartes'], ['examens', 'exam', 'Examens'], ['calcul', 'calc', 'Exercices']]],
+  ['Plus', [['ecouter', 'ear', 'Écouter'], ['video', 'video', 'Vidéo'], ['progres', 'chart', 'Progrès'], ['reglages', 'gear', 'Réglages']]],
+];
+const ALL = NAV.flatMap(g => g[1]), MAIN = ['accueil', 'cahiers', 'cours', 'agenda', 'plus']; export const destinations = ALL;
+const decode = s => { try { return decodeURIComponent(s); } catch { return s; } };
+export const route = () => decode(location.hash.slice(1)) || 'accueil';
+let last = null, drawn = null;
+const link = (cur, [id, ic, t]) => html`<a href="#${id}" title="${t}" ${raw(cur === id ? 'aria-current="page"' : '')}>${icon(ic)}<span>${t}</span></a>`;
+export function applyTheme() { const p = store.state.profile, root = document.documentElement; if (p.theme === 'auto') root.removeAttribute('data-theme'); else root.dataset.theme = p.theme; root.classList.toggle('big', !!p.big); root.classList.toggle('spaced', !!p.spaced); }
 export function render(keep = false) {
-  const p = store.state.profile, r = route(), [name, ...rest] = r.split('--'), root = document.documentElement;
-  if (p.theme === 'auto') root.removeAttribute('data-theme'); else root.dataset.theme = p.theme; root.classList.toggle('big', !!p.big); root.classList.toggle('spaced', !!p.spaced);
-  const first = !p.level, v = first && name !== 'reglages' ? views.bienvenue : views[name] || views.accueil, cur = v.nav || name;
-  if (last !== null && last !== r) { y[last] = scrollY; leave.forEach(f => f(r)); }
-  $('#rail').innerHTML = html`<a class="logo" href="#accueil"><i></i>Learning OS</a><nav aria-label="Navigation principale">${NAV.map(([id, ic, t]) => html`<a href="#${id}" ${raw(cur === id ? 'aria-current="page"' : '')}>${icon(ic)}<span>${t}</span></a>`)}</nav><p class="foot">Tout reste sur cet appareil.</p>`;
-  $('#tabs').innerHTML = html`${MAIN.map(id => id === 'plus' ? ['plus', 'chart', 'Plus'] : NAV.find(n => n[0] === id)).map(([id, ic, t]) => html`<a href="#${id}" ${raw(cur === id || id === 'plus' && !MAIN.includes(cur) ? 'aria-current="page"' : '')}>${icon(ic)}<span>${t}</span></a>`)}`;
-  document.body.classList.toggle('focus', !!v.focus || first);
-  const top = scrollY, view = $('#view'); view.innerHTML = String(v.render(...rest)); v.after?.(view, ...rest);
-  if (last !== r) { scrollTo(0, 0); if (last !== null) $('h1', view)?.focus({ preventScroll: true }); } else if (keep) scrollTo(0, top); last = r;
-  document.title = ($('h1', view)?.textContent || 'Aujourd’hui') + ' · Learning OS';
+  const p = store.state.profile, r = route(), [name, ...rest] = r.split('--'), first = !p.level, v = first && name !== 'reglages' ? views.bienvenue : views[name] || views.accueil, cur = v.nav || name, moved = last !== r; applyTheme(); closePop(false);
+  if (last !== null && moved) leave.forEach(f => f(r));
+  // Un écran qui sait se mettre à jour tout seul (le cahier) n'est pas redessiné : le trait en cours n'est jamais perdu.
+  if (drawn === v && v.update?.(...rest)) { last = r; return; }
+  $('#rail').innerHTML = html`<a class="logo" href="#accueil" title="Aujourd’hui"><i></i><span>Learning OS</span></a><button class="seek" data-act="palette" title="Rechercher (Ctrl K)">${icon('search', 20)}<span>Rechercher</span><kbd>Ctrl K</kbd></button><nav aria-label="Navigation principale">${NAV.map(([g, l]) => html`${g ? html`<h2>${g}</h2>` : ''}${l.map(x => link(cur, x))}`)}</nav><p class="foot">${globalThis.LOS_REMOTE ? 'Mode connecté' : 'Tout reste sur cet appareil.'}</p>`;
+  $('#tabs').innerHTML = html`${MAIN.map(id => id === 'plus' ? link(MAIN.includes(cur) ? '' : 'plus', ['plus', 'grid', 'Plus']) : link(cur, ALL.find(n => n[0] === id)))}`;
+  document.body.classList.toggle('focus', !!v.focus || first); document.body.classList.toggle('full', !!v.full); document.body.dataset.view = first ? 'bienvenue' : name;
+  const top = scrollY, view = $('#view'); view.className = v.wide ? 'wide' : ''; view.innerHTML = String(v.render(...rest)); drawn = v; v.after?.(view, ...rest);
+  if (moved) { scrollTo(0, 0); if (last !== null) $('h1', view)?.focus({ preventScroll: true }); } else if (keep) scrollTo(0, top); last = r; titleOf(view);
 }
-views.plus = { render: () => html`<h1 tabindex="-1">Tous les outils</h1><div class="tools">${NAV.filter(n => !MAIN.includes(n[0])).map(([id, ic, t]) => html`<a href="#${id}">${icon(ic)}<span>${t}</span></a>`)}</div>` };
-export const go = h => { if (route() === h) render(); else location.hash = h; };
+export const titleOf = (view = $('#view')) => { document.title = ($('h1', view)?.textContent || 'Aujourd’hui') + ' · Learning OS'; };
+// Change l'adresse sans empiler l'historique : tourner vingt pages ne demande pas vingt retours.
+export const setRoute = h => { history.replaceState(null, '', '#' + h); last = route(); };
+views.plus = { render: () => html`<h1 tabindex="-1">Tous les outils</h1><button class="seek wideseek" data-act="palette">${icon('search', 20)}<span>Rechercher partout</span></button>${NAV.map(([g, l]) => { const x = l.filter(n => !MAIN.includes(n[0])); return x.length ? html`<div class="tools">${x.map(([id, ic, t]) => html`<a href="#${id}">${icon(ic)}<span>${t}</span></a>`)}</div>` : ''; })}` };
+export const go = h => { if (route() === h) { drawn = null; render(); } else location.hash = h; };
 actions.go = el => go(el.dataset.to);
 addEventListener('hashchange', () => render());
 document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el || el.disabled) return; if (el.tagName === 'A' || el.tagName === 'BUTTON') e.preventDefault(); actions[el.dataset.act]?.(el, e); });
 document.addEventListener('submit', e => { const f = e.target.closest('form[data-submit]'); if (f) { e.preventDefault(); actions[f.dataset.submit]?.(f, e); } });
 document.addEventListener('change', e => { const el = e.target.closest('[data-change]'); if (el) actions[el.dataset.change]?.(el, e); });
-document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('g[data-act]')) { e.preventDefault(); actions[e.target.dataset.act](e.target, e); } if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && e.target.form) e.target.form.requestSubmit(); views[route().split('--')[0]]?.key?.(e); });
-for (const ev of ['dragover', 'drop']) document.addEventListener(ev, e => { e.preventDefault(); if (ev === 'drop' && e.dataTransfer.files.length) { const i = $('input[type=file][data-drop]'); if (i) { i.files = e.dataTransfer.files; i.dispatchEvent(new Event('change', { bubbles: true })); } } });
-document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && store.flush()); addEventListener('pagehide', () => store.flush());
+document.addEventListener('input', e => { const el = e.target.closest('[data-input]'); if (el) actions[el.dataset.input]?.(el, e); });
+document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && !e.shiftKey && !e.altKey) { e.preventDefault(); return actions.palette(); } if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('g[data-act]')) { e.preventDefault(); actions[e.target.dataset.act](e.target, e); } if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && e.target.form) e.target.form.requestSubmit(); if (!$('#dialog').open) views[route().split('--')[0]]?.key?.(e); });
+for (const ev of ['dragover', 'drop']) document.addEventListener(ev, e => { if (e.defaultPrevented) return; e.preventDefault(); if (ev === 'drop' && e.dataTransfer.files.length) { const i = $('input[type=file][data-drop]'); if (i) { i.files = e.dataTransfer.files; i.dispatchEvent(new Event('change', { bubbles: true })); } } });
+// Tout est écrit avant que l'application passe en arrière-plan ; au retour, on reprend ce qu'un autre onglet a pu changer.
+const saveAll = () => { db.urgent([...store.unsaved(), ...notes.unsaved()]); notes.flushAll(); store.flush(); };
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveAll(); else store.refresh(); }); addEventListener('pagehide', saveAll);
+store.onReload(() => { if (!$('#dialog').open && !document.activeElement?.matches('input,textarea,[contenteditable=true]')) render(true); });
+db.onProblem(t => toast(t));
 llm.onStatus(() => { const r = route().split('--')[0]; if (r === 'reglages' || r === 'prof') views[r].status?.(); });
-export const confirmBox = (text, yes = 'Supprimer') => new Promise(ok => { const d = $('#dialog'); d.innerHTML = html`<form method="dialog"><p>${text}</p><div class="row end"><button value="" class="btn">Annuler</button><button value="1" class="btn danger">${yes}</button></div></form>`; d.returnValue = ''; d.onclose = () => ok(d.returnValue === '1'); d.showModal(); });
-globalThis.LOS = { store, llm, render };
-(async () => { await store.load(); render(); if (!db.persistent) toast('Ce navigateur refuse le stockage local : exporte tes données avant de fermer.'); navigator.storage?.persist?.().catch(() => {}); if (globalThis.LOS_ASSETS && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {}); document.body.dataset.ready = '1'; })();
+// Images rangées dans la base : <img data-file="…"> est rempli après l'affichage.
+export const hydrate = root => $$('img[data-file]:not([src])', root).forEach(async i => { const b = await notes.file(i.dataset.file); if (b) { i.src = URL.createObjectURL(b); i.onload = () => URL.revokeObjectURL(i.src); } else i.replaceWith('Image absente'); });
+globalThis.LOS = { store, llm, render, notes, books, db, actions };
+async function worker() {
+  if (!globalThis.LOS_ASSETS || !('serviceWorker' in navigator)) return;
+  try { const reg = await navigator.serviceWorker.register('./sw.js'), offer = w => { if (!w || !navigator.serviceWorker.controller) return; const b = $('#update'); b.hidden = false; b.onclick = async () => { b.disabled = true; await notes.flushAll(); await store.flush(); navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true }); w.postMessage('activer'); }; };
+    offer(reg.waiting); reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => w.state === 'installed' && offer(w)); }); } catch {}
+}
+(async () => {
+  try { await store.load(); await notes.recover(); } catch (e) { console.error(e); }
+  render(); if (!db.persistent) toast('Ce navigateur refuse le stockage local : enregistre une sauvegarde avant de fermer.'); worker(); document.body.dataset.ready = '1';
+  // Demander un stockage durable n'a de sens qu'une fois qu'il y a quelque chose à garder.
+  if (store.courses().length || books.all().length) navigator.storage?.persist?.().catch(() => {}); setTimeout(() => books.purge().then(() => notes.sweep()).catch(() => {}), 8000);
+})();

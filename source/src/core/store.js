@@ -9,15 +9,50 @@ import { schedule, recall, GRADE, isNew } from '../planning/memory.js';
 import { plan } from '../planning/planner.js';
 import { bandOf } from './levels.js';
 import { strip } from './text.js';
-export const VERSION = 1;
-export const blank = () => ({ v: VERSION, profile: { level: null, minutes: 30, fatigue: 0, fatigueDay: null, theme: 'auto', big: false, spaced: false, voice: null, rate: 1 }, courses: {}, cards: {}, evidence: [], sessions: [], stats: {}, taught: {}, exams: [], chats: {}, practice: {} });
+export const VERSION = 2;
+export const blank = () => ({
+  v: VERSION,
+  profile: { level: null, minutes: 30, fatigue: 0, fatigueDay: null, theme: 'auto', big: false, spaced: false, voice: null, rate: 1 },
+  courses: {}, cards: {}, evidence: [], sessions: [], stats: {}, taught: {}, exams: [], chats: {}, practice: {},
+  // Learning OS 3 : cahiers, organisation, concentration
+  folders: {}, notebooks: {}, tasks: {}, subjects: {}, gone: {},
+  focus: { work: 25, short: 5, long: 15, every: 4, auto: false, sound: true, notify: false, ambient: 'aucun', goal: 50 }, focusLog: [], timer: null,
+  board: null, ink: null, ai: null, device: null, lastBackup: null, startedAt: null,
+});
 export let state = blank();
 const subs = new Set(); export const onChange = f => { subs.add(f); return () => subs.delete(f); };
-let timer = null, saving = Promise.resolve();
-export const flush = () => { clearTimeout(timer); timer = null; const snap = structuredClone(state); return saving = saving.then(() => db.set('state', snap)); };
+let timer = null, saving = Promise.resolve(), rev = 0, writing = 0; const reloads = new Set();
+export const onReload = f => reloads.add(f);
+export const pending = () => timer !== null;
+export const unsaved = () => timer === null && !writing ? [] : [['state', { state, rev }]];
+export const flush = () => {
+  clearTimeout(timer); timer = null; writing++;
+  return saving = saving.then(async () => {
+    const r = await db.commit('state', structuredClone(state), rev, other => { mergeState(migrate(other)); return structuredClone(state); });
+    if (r) { rev = r.rev; if (r.merged) { memo.clear(); reloads.forEach(f => f()); } }
+  }).finally(() => { writing--; });
+};
 export function changed() { memo.clear(); subs.forEach(f => f()); clearTimeout(timer); timer = setTimeout(flush, 250); }
-export function migrate(s) { const b = blank(); return { ...b, ...s, profile: { ...b.profile, ...s?.profile }, v: VERSION }; }
-export async function load() { const s = await db.get('state'); if (s) state = migrate(s); if (state.profile.fatigueDay !== startOfDay()) state.profile.fatigue = 0; return state; }
+export function migrate(s) {
+  const b = blank(), out = { ...b, ...s, profile: { ...b.profile, ...s?.profile }, focus: { ...b.focus, ...s?.focus }, v: VERSION };
+  for (const k of ['folders', 'notebooks', 'tasks', 'subjects', 'gone']) out[k] ||= {};
+  return out;
+}
+export async function load() {
+  const s = await db.get('state');
+  // Avant la première ouverture avec le nouveau format, on garde une copie intacte de l'ancien.
+  if (s && (s.v || 1) < VERSION) await db.set('state-v' + (s.v || 1), s);
+  if (s) state = migrate(s); rev = await db.get('state-rev') || 0;
+  const late = await db.get('urgent:state'); if (late?.state) { state = migrate(late.state); rev = late.rev; await flush(); } // fermeture en plein travail
+  state.device ||= uid('a'); state.startedAt ||= Date.now();
+  if (state.profile.fatigueDay !== startOfDay()) state.profile.fatigue = 0; return state;
+}
+// Au retour sur l'application : reprend ce qu'un autre onglet a enregistré.
+export async function refresh() {
+  if (timer) return flush(); const r = await db.get('state-rev') || 0; if (r === rev) return;
+  const s = await db.get('state'); if (!s || timer) return; state = migrate(s); rev = r; memo.clear(); reloads.forEach(f => f());
+}
+export const forget = id => { state.gone[id] = Date.now(); };
 
 const memo = new Map();
 export function info(n, now = Date.now()) {
@@ -28,7 +63,7 @@ export function info(n, now = Date.now()) {
 }
 export const courses = () => Object.values(state.courses).sort((a, b) => b.createdAt - a.createdAt);
 export const courseCards = id => Object.values(state.cards).filter(c => c.courseId === id);
-export const notionOf = id => { for (const c of Object.values(state.courses)) { const n = c.analysis.notions.find(n => n.id === id); if (n) return { c, n }; } return null; };
+export const notionOf = id => { for (const c of Object.values(state.courses)) { const n = c.analysis.notions.find(n => n.id === id) || c.own?.find(n => n.id === id); if (n) return { c, n }; } return null; };
 export const blockOf = src => { for (const c of Object.values(state.courses)) for (const d of c.docs) if (d.id === src?.doc) { const b = d.blocks.find(b => b.id === src.block); if (b) return { c, d, b }; } return null; };
 
 // Ajoute un document et refait l'analyse. Les notions déjà connues gardent leur identifiant, donc leur historique.
@@ -50,7 +85,7 @@ export function addCourse({ title, subject = '', level, examDate = null, docs, k
   rebuild(c); state.courses[c.id] = c; changed(); return c;
 }
 export function addDocs(id, docs) { const c = state.courses[id]; c.docs.push(...docs); rebuild(c); changed(); return c; }
-export function removeCourse(id) { const ids = new Set(state.courses[id].analysis.notions.map(n => n.id)); delete state.courses[id]; delete state.chats[id]; for (const c of Object.values(state.cards)) if (c.courseId === id) delete state.cards[c.id]; state.evidence = state.evidence.filter(e => !ids.has(e.notionId)); state.exams = state.exams.filter(e => e.courseId !== id); changed(); }
+export function removeCourse(id) { forget(id); const ids = new Set([...state.courses[id].analysis.notions, ...(state.courses[id].own || [])].map(n => n.id)); delete state.courses[id]; delete state.chats[id]; for (const c of Object.values(state.cards)) if (c.courseId === id) delete state.cards[c.id]; for (const n of Object.values(state.notebooks)) if (n.courseId === id) n.courseId = null; for (const t of Object.values(state.tasks)) if (t.courseId === id) t.courseId = null; state.evidence = state.evidence.filter(e => !ids.has(e.notionId)); state.exams = state.exams.filter(e => e.courseId !== id); changed(); }
 
 // Toute réponse passe ici : trace, maîtrise et efficacité différée de la méthode qui avait servi à apprendre.
 export function record({ notionId, dim, ok, conf = null, hints = 0, ms = 0, skill = null, cause = null, difficulty = 2, t = Date.now(), source = '' }) {
@@ -72,28 +107,27 @@ export function today(horizon = 14) {
   return plan({ courses: courses().filter(c => c.kind !== 'lecture'), cards: Object.values(state.cards), info, profile: state.profile, stats: state.stats, recent, horizon });
 }
 
-// Export, import et fusion : sert de sauvegarde et de synchronisation manuelle entre appareils, sans serveur.
-const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s); }, ub = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-const derive = async (pw, salt) => crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256' }, await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
-export async function exportData(pw) {
-  const body = JSON.stringify(state); if (!pw) return JSON.stringify({ app: 'learning-os', v: VERSION, data: state });
-  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), k = await derive(pw, salt);
-  return JSON.stringify({ app: 'learning-os', v: VERSION, enc: 'AES-256-GCM, PBKDF2-SHA256 310000', salt: b64(salt), iv: b64(iv), data: b64(new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, new TextEncoder().encode(body)))) });
+// Fusion de deux états (autre onglet, autre appareil). Rien n'est effacé, sauf ce qui a été supprimé volontairement (state.gone).
+const newer = (mine, theirs, k) => !mine || (theirs[k] || 0) > (mine[k] || 0);
+export function mergeState(o) {
+  const gone = state.gone = { ...o.gone, ...state.gone }, alive = (id, t = 0) => !gone[id] || gone[id] < t;
+  for (const [id, c] of Object.entries(o.courses)) if (alive(id) && (!state.courses[id] || c.docs.length > state.courses[id].docs.length || (c.docs.length === state.courses[id].docs.length && newer(state.courses[id], c, 'updatedAt')))) state.courses[id] = c;
+  for (const [id, c] of Object.entries(o.cards)) if (alive(id) && alive(c.courseId)) { const m = state.cards[id]; if (!m || (c.fsrs?.last_review || 0) > (m.fsrs?.last_review || 0)) state.cards[id] = c; }
+  const union = (list, extra, key) => { const seen = new Set(list.map(key)); return [...list, ...extra.filter(x => !seen.has(key(x)))]; };
+  state.evidence = union(state.evidence, o.evidence, e => e.t + e.notionId + e.dim).sort((a, b) => a.t - b.t);
+  state.exams = union(state.exams, o.exams, e => e.id); state.sessions = union(state.sessions, o.sessions, s => s.t); state.focusLog = union(state.focusLog, o.focusLog || [], f => f.t).sort((a, b) => a.t - b.t);
+  for (const [id, t] of Object.entries(o.taught)) if (newer(state.taught[id], t, 't')) state.taught[id] = t;
+  for (const [id, h] of Object.entries(o.practice)) if ((h?.length || 0) > (state.practice[id]?.length || 0)) state.practice[id] = h;
+  for (const [id, h] of Object.entries(o.chats)) if ((h?.messages?.length || 0) > (state.chats[id]?.messages?.length || 0)) state.chats[id] = h;
+  for (const k of ['folders', 'tasks']) for (const [id, x] of Object.entries(o[k])) if (alive(id, x.updatedAt) && newer(state[k][id], x, 'updatedAt')) state[k][id] = x;
+  for (const [n, x] of Object.entries(o.subjects)) state.subjects[n] ??= x;
+  for (const [id, x] of Object.entries(o.notebooks)) {
+    if (!alive(id, x.updatedAt)) continue; const m = state.notebooks[id]; if (!m) { state.notebooks[id] = x; continue; }
+    const [a, b] = newer(m, x, 'updatedAt') ? [x, m] : [m, x], bin = a.bin || [], have = new Set([...a.pages, ...bin].map(p => p.id)), pages = [...a.pages, ...b.pages.filter(p => !have.has(p.id))].filter(p => !gone[p.id]), kept = new Set(pages.map(p => p.id));
+    state.notebooks[id] = { ...a, pages, bin: [...bin, ...(b.bin || []).filter(p => !have.has(p.id))].filter(p => !gone[p.id] && !kept.has(p.id)) };
+  }
+  for (const id of Object.keys(gone)) for (const k of ['courses', 'cards', 'tasks', 'folders', 'notebooks']) if (state[k][id] && !alive(id, state[k][id].updatedAt)) delete state[k][id];
+  if (!state.profile.level && o.profile.level) state.profile = { ...o.profile };
 }
-export async function readExport(text, pw) {
-  let j; try { j = JSON.parse(text); } catch { throw new Error('Ce fichier n’est pas une sauvegarde Learning OS.'); }
-  if (j.app !== 'learning-os') throw new Error('Ce fichier n’est pas une sauvegarde Learning OS.');
-  if (!j.enc) return migrate(j.data); if (!pw) throw new Error('Cette sauvegarde est protégée : entre son mot de passe.');
-  try { return migrate(JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: ub(j.iv) }, await derive(pw, ub(j.salt)), ub(j.data))))); } catch { throw new Error('Mot de passe incorrect ou fichier abîmé.'); }
-}
-export function merge(o) {
-  for (const [id, c] of Object.entries(o.courses)) if (!state.courses[id] || c.docs.length > state.courses[id].docs.length) state.courses[id] = c;
-  for (const [id, c] of Object.entries(o.cards)) { const m = state.cards[id]; if (!m || (c.fsrs?.last_review || 0) > (m.fsrs?.last_review || 0)) state.cards[id] = c; }
-  const seen = new Set(state.evidence.map(e => e.t + e.notionId + e.dim)); state.evidence = [...state.evidence, ...o.evidence.filter(e => !seen.has(e.t + e.notionId + e.dim))].sort((a, b) => a.t - b.t);
-  const ex = new Set(state.exams.map(e => e.id)); state.exams.push(...o.exams.filter(e => !ex.has(e.id)));
-  const se = new Set(state.sessions.map(s => s.t)); state.sessions.push(...o.sessions.filter(s => !se.has(s.t)));
-  for (const [id, t] of Object.entries(o.taught)) if (!state.taught[id] || state.taught[id].t < t.t) state.taught[id] = t;
-  if (!state.profile.level) state.profile = o.profile; changed();
-}
-export const replace = s => { state = s; changed(); };
-export async function wipeAll() { clearTimeout(timer); await saving; await db.wipe(); state = blank(); memo.clear(); subs.forEach(f => f()); }
+export function merge(o) { mergeState(o); changed(); }
+export async function wipeAll() { clearTimeout(timer); timer = null; await saving; await db.wipe(); state = blank(); rev = 0; state.device = uid('a'); state.startedAt = Date.now(); memo.clear(); subs.forEach(f => f()); }

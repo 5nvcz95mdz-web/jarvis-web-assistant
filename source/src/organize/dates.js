@@ -1,0 +1,30 @@
+// Comprend les dates écrites en français : « contrôle de maths vendredi à 10h », « rendre le DM le 12 mars », « dans 3 jours ».
+import { dayKey, addDays, startOfDay, parseDay } from '../core/util.js'; import { strip } from '../core/text.js';
+const DAYS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'], MONTHS = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre'];
+export const TYPES = { devoir: 'Devoir', controle: 'Contrôle', examen: 'Examen', objectif: 'Objectif', evenement: 'Événement' };
+const KIND = [['examen', /\b(examen|exam|partiel|concours|bac|brevet|epreuve|oral)\b/], ['controle', /\b(controle|interro|interrogation|ds|test|evaluation|eval|colle|khole|qcm)\b/], ['objectif', /\b(objectif|but)\b/], ['evenement', /\b(rendez[ -]vous|rdv|reunion|sortie|tp|cours de|conference|voyage)\b/], ['devoir', /\b(devoir|dm|exo|exercices?|rendre|lire|apprendre|reviser|expose|dissertation|redaction|faire)\b/]];
+const NUM = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, dix: 10, quinze: 15 };
+// Retire les accents sans changer la longueur, pour pouvoir découper le texte d'origine aux mêmes positions.
+const flat = s => [...s].map(c => { const f = c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); return f.length === c.length ? f : c.toLowerCase().length === c.length ? c.toLowerCase() : c; }).join('').replace(/[’]/g, "'");
+export function parseEntry(input, now = Date.now(), subjects = []) {
+  let text = input.trim(), date = null, time = null; const today = startOfDay(now), wd = new Date(today).getDay();
+  const take = (re, f) => { const t = flat(text), m = re.exec(t); if (!m) return false; const r = f(m); if (r === false) return false; text = (text.slice(0, m.index) + ' ' + text.slice(m.index + m[0].length)).replace(/\s+/g, ' ').trim(); return true; };
+  const set = t => { date = dayKey(t); }, valid = (y, m, d) => { const x = new Date(y, m, d); return x.getMonth() === m && x.getDate() === d ? x.getTime() : null; };
+  take(/(?:\b(?:a|vers|des)\s+)?\b([01]?\d|2[0-3])\s?(?:h|:)\s?([0-5]\d)?\b(?!\s?\/)/, m => { time = m[1].padStart(2, '0') + ':' + (m[2] || '00'); }) || take(/\b(?:a|vers)\s+midi\b/, () => { time = '12:00'; });
+  const future = (y, m, d) => { let t = valid(y ?? new Date(now).getFullYear(), m, d); if (t == null) return false; if (y == null && t < today) t = valid(new Date(now).getFullYear() + 1, m, d); if (t == null) return false; set(t); };
+  take(/\b(20\d\d)-(\d\d)-(\d\d)\b/, m => future(+m[1], m[2] - 1, +m[3]))
+    || take(new RegExp(`(?:\\bpour\\s+)?(?:\\ble\\s+)?(?:(?:${DAYS.join('|')})\\s+)?\\b(\\d{1,2})(?:er)?\\s+(${MONTHS.join('|')}|janv|fev|avr|juil|sept|oct|nov|dec)\\b\\.?(?:\\s+(20\\d\\d))?`), m => future(m[3] ? +m[3] : null, MONTHS.findIndex(x => x.startsWith(m[2].slice(0, 4)) || x.startsWith(m[2])), +m[1]))
+    || take(/(?:\bpour\s+)?(?:\ble\s+)?\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/, m => future(m[3] ? +m[3] + (m[3].length === 2 ? 2000 : 0) : null, m[2] - 1, +m[1]))
+    || take(/(?:\bpour\s+)?\ble\s+(\d{1,2})(?:er)?\b(?!\s*(?:h\b|:|[a-z]))/, m => { const d = new Date(today); for (let i = 0; i < 13; i++) { const t = valid(d.getFullYear(), d.getMonth() + i > 11 ? d.getMonth() + i - 12 : d.getMonth() + i, +m[1]), y = t == null ? null : new Date(d.getFullYear(), d.getMonth() + i, +m[1]).getTime(); if (y != null && y >= today) { set(y); return; } } return false; })
+    || take(/(?:\bpour\s+)?\bapres[ -]demain\b/, () => set(addDays(today, 2))) || take(/(?:\bpour\s+)?\bdemain\b(?:\s+(matin|soir|midi|apres[ -]midi))?/, m => { set(addDays(today, 1)); if (m[1] && !time) time = { matin: '08:00', midi: '12:00', soir: '18:00' }[m[1]] || '14:00'; })
+    || take(/(?:\bpour\s+)?\b(?:aujourd'?hui|ce soir|ce matin|cet apres[ -]midi)\b/, m => { set(today); if (/soir/.test(m[0]) && !time) time = '18:00'; })
+    || take(/\bdans\s+(\d{1,3}|un|une|deux|trois|quatre|cinq|six|sept|huit|dix|quinze)\s+(jours?|semaines?|mois)\b/, m => { const n = +m[1] || NUM[m[1]]; if (/^m/.test(m[2])) { const d = new Date(today); d.setMonth(d.getMonth() + n); set(d.getTime()); } else set(addDays(today, n * (/^s/.test(m[2]) ? 7 : 1))); })
+    || take(new RegExp(`(?:\\b(?:pour|ce|le)\\s+)?\\b(${DAYS.join('|')})\\b(\\s+(?:prochain|en huit))?`), m => { let d = (DAYS.indexOf(m[1]) - wd + 7) % 7 || 7; if (/huit/.test(m[2] || '')) d += 7; set(addDays(today, d)); })
+    || take(/\b(?:la\s+)?semaine prochaine\b/, () => set(addDays(today, (8 - wd) % 7 || 7))) || take(/\bce week-?end\b/, () => set(addDays(today, (6 - wd + 7) % 7)));
+  const f = strip(input), type = KIND.find(([, r]) => r.test(f))?.[0] || 'devoir', words = new Set(f.split(/[\s'’-]+/));
+  const SHORT = { maths: 'Mathématiques', math: 'Mathématiques', mathematiques: 'Mathématiques', histoire: 'Histoire-géographie', geo: 'Histoire-géographie', hg: 'Histoire-géographie', svt: 'SVT', physique: 'Physique-chimie', chimie: 'Physique-chimie', pc: 'Physique-chimie', francais: 'Français', anglais: 'Anglais', espagnol: 'Espagnol', allemand: 'Allemand', philo: 'Philosophie', philosophie: 'Philosophie', ses: 'SES', eco: 'Économie', anatomie: 'Anatomie', physiologie: 'Physiologie', pharmaco: 'Pharmacologie', droit: 'Droit' };
+  const subject = subjects.find(s => strip(s).split(' ').every(w => words.has(w))) || [...words].map(w => SHORT[w]).find(Boolean) || '';
+  const title = text.replace(/\s+([,.;])/g, '$1').replace(/^(?:pour|le|a|à)\s+/i, '').replace(/[\s,;]+(?:pour|le|à|de|du)?$/i, '').trim();
+  return { title: title ? title[0].toUpperCase() + title.slice(1) : TYPES[type], date, time, type, subject };
+}
+export const when = (date, now = Date.now()) => { if (!date) return 'sans date'; const d = Math.round((parseDay(date) - startOfDay(now)) / 864e5); return d === 0 ? 'aujourd’hui' : d === 1 ? 'demain' : d === -1 ? 'hier' : d < 0 ? `en retard de ${-d} jours` : d < 7 ? new Date(parseDay(date)).toLocaleDateString('fr-FR', { weekday: 'long' }) : new Date(parseDay(date)).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }); };

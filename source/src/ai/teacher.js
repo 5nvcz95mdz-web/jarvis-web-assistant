@@ -4,9 +4,9 @@ import { Search, strip, cap, stems } from '../core/text.js';
 import { withArticle } from '../document/analyze.js';
 import { assess, hints } from '../pedagogy/feedback.js';
 import { level, bandOf } from '../core/levels.js';
-import * as llm from './llm.js';
+import * as llm from './providers.js';
 const INTENT = [
-  ['quiz', /\b(interroge|questionne|teste)[ -]?(moi)?\b|pose[ -]moi|une question$|quiz/], ['stop', /^(stop|arrete|fini|on arrete)/], ['indice', /\b(indice|aide[ -]moi|je bloque|coup de pouce)\b/], ['solution', /\b(la reponse|la solution|donne la reponse|je donne ma langue)\b/],
+  ['gaps', /\b(lacunes?|points? faibles?|ce que je (?:ne )?sais pas|mes erreurs)\b/], ['progress', /\b(mes progres|ou j en suis|mon niveau)\b/], ['quiz', /\b(interroge|questionne|teste)[ -]?(moi)?\b|pose[ -]moi|une question$|quiz/], ['stop', /^(stop|arrete|fini|on arrete)/], ['indice', /\b(indice|aide[ -]moi|je bloque|coup de pouce)\b/], ['solution', /\b(la reponse|la solution|donne la reponse|je donne ma langue)\b/],
   ['simple', /plus simple|simplifie|pas compris|comprends? (?:pas|rien)|autrement|reformule|comme si j/], ['exemple', /\bexemples?\b/], ['resume', /\b(resume|synthese|l essentiel|fais le point)\b/], ['analogie', /\b(analogie|metaphore|image pour)\b/],
   ['compare', /\b(difference|compare|distingue|versus|vs)\b/], ['pourquoi', /^pourquoi\b|\bpourquoi\b/], ['plan', /\b(par quoi|commencer|quoi reviser|je revise quoi)\b/],
 ];
@@ -15,7 +15,7 @@ const passages = course => course.docs.flatMap(d => d.blocks.filter(b => b.type 
 export const notionIn = (course, text, all = false) => { const s = new Set(stems(text)), r = course.analysis.notions.filter(n => n.k.split(' ').every(k => s.has(k))).sort((a, b) => b.k.length - a.k.length); return all ? r : r[0] || null; };
 const plain = n => n.def?.text || n.sentences[0]?.text || '';
 
-export async function reply(course, chat, text, { info, profile, onText } = {}) {
+export async function reply(course, chat, text, { info, profile, onText, image } = {}) {
   const say = (t, o = {}) => ({ role: 'prof', text: t, origin: 'cours', sources: [], ...o }), ctx = chat.ctx ??= {}, wants = intent(text), named = notionIn(course, text);
   // Une question est en attente : tout message qui n'est pas une commande est traité comme une réponse.
   if (ctx.ask && !['stop', 'indice', 'solution', 'quiz', 'simple', 'exemple'].includes(wants) && !/\?\s*$/.test(text)) {
@@ -35,6 +35,11 @@ export async function reply(course, chat, text, { info, profile, onText } = {}) 
     ctx.ask = { notionId: n.id, expected: plain(n), src: n.def.src, hints: 0, tries: 0 }; ctx.notionId = n.id; return say(`Explique-moi avec tes mots : ${withArticle(n)}.\n\nRéponds sans relire. Si tu bloques, demande un indice.`);
   }
   if (wants === 'plan') { const l = [...course.analysis.notions].sort((a, b) => info(a).score - info(b).score).slice(0, 3); return say(`Commence par ce qui est le moins solide : ${l.map(n => n.title).join(', ')}. La séance du jour les met déjà dans le bon ordre.`); }
+  if (wants === 'gaps' || wants === 'progress') {
+    const l = course.analysis.notions.map(n => ({ n, m: info(n) })), seen = l.filter(x => x.m.n), weak = seen.filter(x => x.m.status === 'fragile' || x.m.status === 'oubliee' || x.m.recurring || x.m.falseCertainty).sort((a, b) => a.m.score - b.m.score).slice(0, 5), solid = seen.filter(x => x.m.status === 'maitrisee');
+    if (!seen.length) return say('Je n’ai encore aucune réponse de toi sur ce cours, donc je ne peux pas mesurer tes lacunes. Dis « Interroge-moi » : trois questions suffisent pour commencer.', { origin: 'absent' });
+    return say(`Mesuré sur tes réponses : ${solid.length} notion${solid.length > 1 ? 's' : ''} solide${solid.length > 1 ? 's' : ''}, ${seen.length} travaillée${seen.length > 1 ? 's' : ''} sur ${l.length}.${weak.length ? `\n\nÀ reprendre d’abord :\n${weak.map(({ n, m }) => `• ${n.title} : ${m.falseCertainty ? 'tu étais sûr, mais la réponse était fausse' : m.recurring ? 'la même erreur revient' : m.status === 'oubliee' ? 'sue, puis oubliée' : 'encore fragile'}`).join('\n')}\n\nOn commence par ${weak[0].n.title} ?` : '\n\nRien de fragile parmi ce que tu as travaillé. Attaque une notion nouvelle.'}`);
+  }
   if (wants === 'resume' && !named) { const l = course.analysis.notions.filter(n => n.def && n.main).concat(course.analysis.notions.filter(n => n.def && !n.main)).slice(0, 7); if (l.length) return say(`L’essentiel de « ${course.title} » :\n\n${l.map(n => `• ${n.title} : ${plain(n)}`).join('\n')}`, { sources: l.map(n => n.def.src) }); }
   const cur = named || (['simple', 'exemple', 'analogie', 'resume', 'pourquoi'].includes(wants) ? course.analysis.notions.find(n => n.id === ctx.notionId) : null);
   const S = new Search(passages(course)), hits = S.find(cur && !named ? cur.title + ' ' + text : text, 4), top = hits[0]; if (cur) ctx.notionId = cur.id;
@@ -42,7 +47,7 @@ export async function reply(course, chat, text, { info, profile, onText } = {}) 
   if (cur?.def) src.push(cur.def.src); for (const h of hits.slice(0, 3)) if ((h.cover >= .3 || cur) && !src.some(s => s.block === h.item.src.block)) src.push(h.item.src);
   const facts = src.slice(0, 3).map(s => passages(course).find(p => p.src.block === s.block)?.text).filter(Boolean);
   const offline = () => {
-    if (!strong) return say(`Ce point n’apparaît pas dans ton cours, donc je ne l’invente pas.${top ? `\n\nLe passage le plus proche : « ${top.item.text.slice(0, 220)} »` : ''}\n\n${llm.ready() ? '' : 'Pour des réponses au-delà du cours, ajoute un document ou active l’IA locale dans Réglages.'}`, { origin: 'absent', sources: top ? [top.item.src] : [] });
+    if (!strong) return say(`Ce point n’apparaît pas dans ton cours, donc je ne l’invente pas.${top ? `\n\nLe passage le plus proche : « ${top.item.text.slice(0, 220)} »` : ''}\n\n${llm.ready() ? '' : 'Pour des réponses au-delà du cours, ajoute un document ou active une IA dans Réglages.'}`, { origin: 'absent', sources: top ? [top.item.src] : [] });
     if (wants === 'exemple') { const e = cur?.examples[0]; return e ? say(`Exemple tiré du cours : « ${e.text} »\n\nÀ toi : trouve un deuxième exemple.`, { sources: [e.src] }) : say(`Le cours ne donne pas d’exemple${cur ? ` pour ${withArticle(cur)}` : ''}. Inventes-en un : si tu y arrives, c’est que tu as compris. Je peux ensuite t’interroger.`, { origin: 'absent' }); }
     if (wants === 'analogie') return say(`Le cours ne contient pas d’analogie, et je ne veux pas en fabriquer une fausse sans l’IA locale. Essaie : « ${cap(cur ? withArticle(cur) : 'cette notion')}, c’est comme… parce que… », puis cherche où la comparaison s’arrête.`, { origin: 'absent' });
     if (wants === 'compare') { const two = notionIn(course, text, true).slice(0, 2); if (two.length === 2) return say(`${two[0].title} : ${plain(two[0])}\n\n${two[1].title} : ${plain(two[1])}\n\nCherche d’abord ce qui est commun, puis la différence. Laquelle vois-tu ?`, { sources: two.map(n => (n.def || n.sentences[0]).src) }); }
@@ -52,11 +57,11 @@ export async function reply(course, chat, text, { info, profile, onText } = {}) 
       return say(`${cap(withArticle(cur))} : ${plain(cur)}${extra.length ? '\n\n' + extra.map(s => s.text).join(' ') : ''}\n\nÀ toi : redis-le sans regarder.`, { sources: src.slice(0, 3) }); }
     return say(`Voici ce que dit ton cours : « ${top.item.text.slice(0, 500)} »`, { sources: src.slice(0, 3) });
   };
-  if (llm.status.state !== 'ready') return offline();
+  if (!llm.free()) return offline(); const who = llm.current();
   const lv = level(course.level || profile.level), sys = `Tu es un professeur particulier patient. Élève : ${lv.name}. Réponds en français, avec un vocabulaire adapté à ce niveau, en 120 mots au plus. Appuie-toi d'abord sur les EXTRAITS du cours. Si l'information n'y est pas, dis-le clairement avant de compléter. N'invente ni chiffre ni référence. Termine par une courte question qui fait réfléchir.${lv.band === 'sante' ? ' Finalité pédagogique uniquement, jamais de conseil médical personnel.' : ''}`;
   const hist = chat.messages.slice(-5, -1).map(m => ({ role: m.role === 'prof' ? 'assistant' : 'user', content: m.text.slice(0, 500) }));
   while (hist[0]?.role === 'assistant') hist.shift();
   const user = `EXTRAITS DU COURS « ${course.title} » :\n${facts.length && strong ? facts.map((f, i) => `[${i + 1}] ${f.slice(0, 700)}`).join('\n') : '(aucun extrait pertinent)'}\n\nDEMANDE : ${text}${cur && !named ? ` (à propos de : ${cur.title})` : ''}`;
-  try { const t = await llm.chat([{ role: 'system', content: sys }, ...hist, { role: 'user', content: user }], { onText }); if (!t.trim()) return offline(); return say(t, { origin: 'ia', grounded: strong && facts.length > 0, sources: strong ? src.slice(0, 3) : [] }); }
-  catch { return offline(); }
+  try { const t = await llm.chat([{ role: 'system', content: sys }, ...hist, { role: 'user', content: image && who.vision ? [{ type: 'text', text: user }, { type: 'image_url', image_url: { url: image } }] : user }], { onText }); if (!t.trim()) return offline(); return say(t, { origin: 'ia', place: who.place, by: who.name, grounded: strong && facts.length > 0, sources: strong ? src.slice(0, 3) : [] }); }
+  catch (e) { const o = offline(); o.warn = e.message; return o; }
 }

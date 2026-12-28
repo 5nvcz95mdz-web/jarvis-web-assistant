@@ -1,0 +1,28 @@
+# État du projet
+
+Mis à jour le 28 décembre 2026. Ce fichier dit ce qui est vrai maintenant. L'historique est dans CHANGELOG.md, les défauts dans KNOWN_ISSUES.md, la suite dans NEXT_TASKS.md.
+
+## Audit de la version 1.0.0 (avant Learning OS 3.0)
+
+**Architecture.** 35 modules JavaScript sans cadriciel (240 Ko), construits par esbuild en un fichier unique et une version web installable. Données dans IndexedDB : un seul objet `state` et un magasin de fichiers. La pédagogie ne dépend pas de l'IA. Séparation claire entre documents, pédagogie, planning, exercices et écrans.
+
+**Ce qui marchait et qui est conservé.** Lecture de PDF, scans, photos, Word et texte ; analyse avec provenance ; dix méthodes et leur sélecteur ; cartes FSRS-6 ; séances ; examens ; exercices ; lecture au CP ; prof appuyé sur le cours ; IA locale ; audio ; vidéo ; planning ; progrès ; sauvegarde chiffrée ; hors ligne.
+
+| Priorité | Problème constaté | Preuve |
+|---|---|---|
+| 1 | **Deux onglets ouverts : perte de données.** Le dernier qui enregistre efface le travail de l'autre | reproduit : trois cours ajoutés dans deux onglets, deux gardés |
+| 1 | Une écriture refusée (stockage plein) n'est signalée qu'au démarrage | lecture de `core/db.js` |
+| 1 | Aucun cahier, aucune prise de notes, aucun usage du stylet | absent |
+| 1 | Aucune gestion des devoirs, des dates ni du temps de concentration | absent |
+| 2 | L'iPad reçoit l'écran d'ordinateur, sans mise en page propre ni réglage du stylet | capture en 1180 × 820 |
+| 2 | Tout l'état est recopié à chaque réponse : 26 ms de copie et 48 ms d'écriture pour 20 000 réponses. Acceptable pour les cours, impossible pour des tracés | mesuré |
+| 2 | Le prof ne connaît qu'un fournisseur d'IA, appelé directement | `ai/teacher.js` |
+| 2 | Pas de recherche globale : il faut savoir où chercher | navigation |
+| 2 | Aucune annonce de mise à jour de l'application installée | `pwa/sw.js` |
+| 3 | Navigation à onze entrées de même niveau | `ui/app.js` |
+| 3 | Lignes de code très denses, difficiles à relire | dette technique |
+| 3 | Pas de test de composants ni de fermeture brutale | `tests/` |
+
+**Risques.** Effacement du stockage par Safari si l'app n'est pas ajoutée à l'écran d'accueil ; aucun essai sur un vrai iPad ou iPhone ; dépendance à des bibliothèques d'OCR et d'IA lourdes.
+
+**Principe de la refonte.** Aucune réécriture de la pédagogie. Une couche de cahiers séparée, enregistrée page par page. Les données existantes sont migrées, jamais recréées.

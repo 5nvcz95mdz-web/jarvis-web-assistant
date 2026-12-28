@@ -1,0 +1,33 @@
+// Outils communs des tests dans un vrai Chromium : ouverture, stylet simulé, serveur local, témoin du réseau.
+import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { existsSync } from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { OUT } from './fixtures.mjs';
+export { OUT }; export const R = path.resolve(import.meta.dirname, '../..'), FILE = 'file://' + R + '/dist/LearningOS.html', DIST = R + '/dist/web';
+const { chromium } = await import('playwright').catch(() => createRequire('/opt/node-tools/node_modules/x.js')('playwright'));
+// Le Chromium de Playwright s'il est installé, sinon celui du système (variable LOS_CHROMIUM ou emplacement habituel).
+const exe = [process.env.LOS_CHROMIUM, '/opt/pw-browsers/chromium'].find(p => p && existsSync(p)), base = { ...(exe && !existsSync(chromium.executablePath()) ? { executablePath: exe } : {}), args: ['--autoplay-policy=no-user-gesture-required', '--disable-features=LocalNetworkAccessChecks,PrivateNetworkAccessForWorkers'] };
+export const launch = (o = {}) => chromium.launch({ ...base, ...o }); export const persistent = (dir, o = {}) => chromium.launchPersistentContext(dir, { ...base, ...o });
+export const traffic = []; let shared; export const browser = async () => shared ??= await launch(); export const simple = await readFile(R + '/tests/fixtures/simple.txt', 'utf8'), complexe = await readFile(R + '/tests/fixtures/complexe.txt', 'utf8');
+export const watch = p => { p.errs = []; p.on('pageerror', e => p.errs.push(e.message + (process.env.LOS_PILE ? '\n' + e.stack : ''))); p.on('console', m => m.type() === 'error' && p.errs.push(m.text())); p.on('request', r => { if (!/^(file|blob|data|about):/.test(r.url())) traffic.push(r.url()); }); return p; };
+export const IPAD = { viewport: { width: 1180, height: 820 }, hasTouch: true, deviceScaleFactor: 1 }, IPHONE = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
+export async function open({ url = FILE, offline = true, level = '3e', opt = {}, ctx = null, hash = '' } = {}) {
+  ctx ??= await (await browser()).newContext({ viewport: { width: 1200, height: 850 }, acceptDownloads: true, ...opt }); if (offline) await ctx.setOffline(true); const p = watch(await ctx.newPage());
+  await p.goto(url + hash); await p.waitForSelector('body[data-ready]'); if (level && await p.locator(`[data-id="${level}"][data-act=set-level]`).count()) await p.click(`[data-id="${level}"][data-act=set-level]`); return p;
+}
+export const nav = async (p, h) => { await p.evaluate(h => { location.hash = h; }, h); await p.waitForTimeout(80); }, st = (p, f, a) => p.evaluate(`(${f})(LOS.store.state, ${JSON.stringify(a ?? null)})`);
+export async function addText(p, text, title, subject = '', exam) { await nav(p, 'ajouter'); await p.fill('#add-text', text); await p.fill('#add-title', title); await p.fill('#add-subject', subject); if (exam) await p.fill('#add-examDate', exam); await p.click('#add-go'); await p.waitForSelector('.report'); return st(p, 's => Object.keys(s.courses).at(-1)'); }
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.woff2': 'font/woff2' };
+export async function serve(root = DIST, port = 0) { const box = { root }, s = createServer(async (q, r) => { const u = decodeURIComponent(q.url.split('?')[0]), f = u.endsWith('/') ? u + 'index.html' : u; try { const b = await readFile(box.root + f); r.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream', 'cache-control': 'no-cache' }); r.end(b); } catch { r.writeHead(404); r.end(); } }); await new Promise(ok => s.listen(port, ok)); return Object.assign(box, { url: `http://localhost:${s.address().port}/`, close: () => { s.closeAllConnections(); s.close(); } }); }
+
+// Cahiers : le stylet passe par le vrai chemin d'entrée du navigateur (type « pen », pression, gomme au dos du stylet).
+export async function newBook(p, o = {}) { const id = await p.evaluate(o => LOS.books.create(o).then(n => n.id), { title: 'Cahier', ...o }); await nav(p, 'cahier--' + id); await p.waitForSelector(o.kind === 'text' ? '#ed .ProseMirror' : '.ink-live'); await p.waitForTimeout(150); return id; }
+export async function pen(p, pts, o = {}) { const cdp = p.cdp ??= await p.context().newCDPSession(p), type = o.type || 'pen', ev = (t, [x, y, f = .5], b) => cdp.send('Input.dispatchMouseEvent', { type: t, x, y, button: b, buttons: t === 'mouseReleased' ? 0 : 1, clickCount: t === 'mouseMoved' ? 0 : 1, pointerType: type, force: f }); await ev('mousePressed', pts[0], 'left'); for (const q of pts.slice(1)) await ev('mouseMoved', q, 'left'); if (o.hold) await new Promise(r => setTimeout(r, o.hold)); await ev('mouseReleased', pts.at(-1), 'left'); }
+export async function touch(p, type, pts) { const cdp = p.cdp ??= await p.context().newCDPSession(p); await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y, id = 0]) => ({ x, y, id })) }); }
+export const line = (x1, y1, x2, y2, n = 14, w = 0) => Array.from({ length: n + 1 }, (_, i) => [x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n + w * Math.sin(i), .3 + .5 * Math.sin(i / n * 3.1)]);
+export const page = (p, f = 'p => p', a) => p.evaluate(`LOS.notes.load(location.hash.split('--')[2]).then(p => (${f})(p, ${JSON.stringify(a ?? null)}))`), saved = p => p.waitForFunction(() => document.querySelector('#nb-saved')?.className === 'ok');
+export const inked = p => page(p, 'p => p.strokes.length'); export const tool = (p, v) => p.click(`[data-act=tool][data-v=${v}]`);
+
+// Lance les scénarios demandés, un contexte neuf pour chacun.
+export async function run(T, limit = 120000) {
+  const want = process.argv.slice(2), b = await browser(); let ko = 0;
+  for (const [k, f] of Object.entries(T)) { if (want.length && !want.includes(k)) continue; const t = Date.now(); let to; try { const r = await Promise.race([f(), new Promise((_, n) => to = setTimeout(() => n(Error('délai dépassé')), limit))]); console.log(`OK   ${k} (${((Date.now() - t) / 1000).toFixed(1)} s)${r ? '\n    ' + r : ''}`); } catch (e) { ko++; console.log(`RATÉ ${k}\n    ${e.message.slice(0, 4000)}\n    ${(e.stack || '').split('\n').find(l => /e2e\/(?!kit)/.test(l)) || ''}`); } clearTimeout(to); for (const c of b.contexts()) await c.close().catch(() => {}); }
+  const ext = traffic.filter(u => !/^http:\/\/(localhost|127\.0\.0\.1)/.test(u)); if (ext.length) { ko++; console.log('RATÉ Requêtes vers l’extérieur : ' + [...new Set(ext)]); } await b.close(); process.exit(ko ? 1 : 0);
+}

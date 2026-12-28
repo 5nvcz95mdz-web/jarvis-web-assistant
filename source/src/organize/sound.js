@@ -1,0 +1,11 @@
+// Sons fabriqués sur place : carillon de fin et bruits de fond. Aucun fichier audio, aucune connexion.
+let ctx = null, noise = null; const AC = () => ctx ??= new (globalThis.AudioContext || globalThis.webkitAudioContext)();
+export const unlock = () => { try { AC().resume(); } catch {} };
+export function chime(up = true) { try { const c = AC(), t = c.currentTime + .02; c.resume(); (up ? [523.25, 659.25, 783.99] : [783.99, 587.33]).forEach((f, i) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t + i * .22); g.gain.linearRampToValueAtTime(.22, t + i * .22 + .02); g.gain.exponentialRampToValueAtTime(.0008, t + i * .22 + 1.5); o.connect(g).connect(c.destination); o.start(t + i * .22); o.stop(t + i * .22 + 1.6); }); } catch {} }
+export const AMBIENT = { aucun: 'Aucun', pluie: 'Pluie', vagues: 'Vagues', souffle: 'Souffle doux' };
+export function ambient(kind, volume = .5) {
+  if (noise) { const n = noise; noise = null; n.g.gain.linearRampToValueAtTime(0, ctx.currentTime + .4); setTimeout(() => { n.all.forEach(x => { try { x.stop?.(); x.disconnect(); } catch {} }); }, 500); } if (!kind || kind === 'aucun') return;
+  try { const c = AC(); c.resume(); const s = 6, b = c.createBuffer(2, c.sampleRate * s, c.sampleRate); for (let ch = 0; ch < 2; ch++) { const d = b.getChannelData(ch); let last = 0; for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; if (kind === 'pluie') d[i] = w * .35 + (Math.random() < .0004 ? w * .9 : 0); else { last = (last + .02 * w) / 1.02; d[i] = last * 3.2; } } const f = c.sampleRate * .05; for (let i = 0; i < f; i++) { const k = i / f; d[i] = d[i] * k + d[d.length - f + i | 0] * (1 - k); } }
+    const src = c.createBufferSource(), lp = c.createBiquadFilter(), g = c.createGain(), all = [src, lp, g]; src.buffer = b; src.loop = true; lp.type = 'lowpass'; lp.frequency.value = { pluie: 5200, vagues: 900, souffle: 520 }[kind]; g.gain.value = 0; g.gain.linearRampToValueAtTime(volume * (kind === 'pluie' ? .25 : .6), c.currentTime + 1.2); src.connect(lp).connect(g).connect(c.destination);
+    if (kind === 'vagues') { const o = c.createOscillator(), m = c.createGain(); o.frequency.value = .11; m.gain.value = volume * .4; o.connect(m).connect(g.gain); o.start(); all.push(o, m); } src.start(); noise = { all, g }; } catch {}
+}
