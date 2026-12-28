@@ -1,8 +1,9 @@
-// Lecture locale des fichiers : PDF, DOCX, PPTX, texte, sous-titres, images et scans (OCR).
+// Lecture locale des fichiers : PDF, DOCX, PPTX, ODT, RTF, page web, texte, sous-titres, images et scans (OCR).
 import { unzipSync, strFromU8 } from 'fflate';
 import { toBlocks } from './analyze.js';
 import { assetUrl, assetBytes } from '../core/assets.js';
 import { uid } from '../core/util.js';
+import { open, refuse, pdfTrouble } from './kind.js';
 import Tesseract from 'tesseract.js/dist/tesseract.esm.min.js';
 const { createWorker } = Tesseract;
 const xml = s => new DOMParser().parseFromString(s, 'application/xml');
@@ -29,8 +30,10 @@ async function readImage(source, onProgress, { sparse = false } = {}) { // spars
   try { return await Promise.race([run(), dead]); } finally { clearTimeout(timer); }
 }
 
-async function pdf(file, say) {
-  const lib = await loadPdf(), doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false, useWorkerFetch: false, disableFontFace: true }).promise, blocks = []; let scanned = 0, conf = [];
+// Une police sans table de caractères donne un texte illisible : mieux vaut alors lire l'image de la page.
+const garbled = t => { const n = t.replace(/\s/g, ''); return n.length > 40 && (n.match(/[\uE000-\uF8FF\uFFFD\u0000-\u001f\u007f-\u009f]/g) || []).length > n.length * .2; };
+async function pdf(file, bytes, say) {
+  const lib = await loadPdf(), doc = await lib.getDocument({ data: bytes, isEvalSupported: false, useWorkerFetch: false, disableFontFace: true }).promise.catch(e => { console.warn(e); throw pdfTrouble(e); }), blocks = [], missed = []; let scanned = 0, conf = [], dead = null;
   const pages = [], sizes = {};
   for (let p = 1; p <= doc.numPages; p++) {
     say(`Lecture de la page ${p} sur ${doc.numPages}`); const page = await doc.getPage(p), tc = await page.getTextContent(), lines = [];
@@ -39,7 +42,7 @@ async function pdf(file, say) {
       if (!l || Math.abs(l.y - y) > h * .5) { if (!it.str.trim()) continue; l = { y, h, parts: [] }; lines.push(l); } if (it.str) l.parts.push({ x, w: it.width, s: it.str }); l.h = Math.max(l.h, it.str.trim() ? h : 0);
     }
     const chars = lines.reduce((a, l) => a + l.parts.reduce((b, q) => b + q.s.length, 0), 0);
-    if (chars < 25) { pages.push({ p, page }); scanned++; } else { for (const l of lines) sizes[Math.round(l.h)] = (sizes[Math.round(l.h)] || 0) + l.parts.reduce((b, q) => b + q.s.length, 0); pages.push({ p, lines }); }
+    if (chars < 25 || garbled(lines.map(l => l.parts.map(q => q.s).join('')).join(''))) { pages.push({ p, page }); scanned++; } else { for (const l of lines) sizes[Math.round(l.h)] = (sizes[Math.round(l.h)] || 0) + l.parts.reduce((b, q) => b + q.s.length, 0); pages.push({ p, lines }); }
   }
   const body = +Object.entries(sizes).sort((a, b) => b[1] - a[1])[0]?.[0] || 11;
   // En-têtes et pieds de page répétés : retirés.
@@ -47,7 +50,9 @@ async function pdf(file, say) {
   for (const g of pages) {
     if (g.page) {
       say(`Reconnaissance du texte, page ${g.p}`); const vp0 = g.page.getViewport({ scale: 1 }), vp = g.page.getViewport({ scale: Math.min(3, 1800 / vp0.width) }), c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
-      await g.page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise; const r = await ocr(c, q => say(`Reconnaissance du texte, page ${g.p} : ${Math.round(q * 100)} %`)); conf.push(r.confidence); blocks.push(...cutUp(r.text, g.p)); c.width = 0; continue;
+      // Une page qui ne se lit pas (image trop lourde, lecteur arrêté) ne fait pas perdre les autres. Une page sans texte, une illustration, ne compte pas dans la confiance.
+      if (!dead) try { await g.page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise; const r = await ocr(c, q => say(`Reconnaissance du texte, page ${g.p} : ${Math.round(q * 100)} %`)); if (r.text.replace(/[^\p{L}\p{N}]/gu, '').length >= 20) { conf.push(r.confidence); blocks.push(...cutUp(r.text, g.p)); } } catch (e) { console.warn(e); dead = e; }
+      if (dead) missed.push(g.p); c.width = 0; continue;
     }
     let buf = [], prev = null; const flush = () => { if (buf.length) blocks.push(...cutUp(buf.join('\n'), g.p)); buf = []; };
     for (const l of g.lines) {
@@ -60,10 +65,11 @@ async function pdf(file, say) {
     }
     flush();
   }
-  await doc.destroy(); return mkDoc(file.name, scanned ? 'pdf scanné' : 'pdf', blocks, { pages: pages.length, confidence: conf.length ? conf.reduce((a, b) => a + b) / conf.length : null });
+  await doc.destroy(); if (!blocks.length && dead) throw refuse('Les pages de ce PDF sont des images, et leur texte n’a pas pu être lu.', 'Ferme les autres applications et réessaie, ou ajoute des captures d’écran, une page à la fois.');
+  return mkDoc(file.name, scanned ? 'pdf scanné' : 'pdf', blocks, { pages: pages.length, ...(missed.length ? { missed } : {}), confidence: conf.length ? conf.reduce((a, b) => a + b) / conf.length : null });
 }
-async function docx(file) {
-  const z = unzipSync(new Uint8Array(await file.arrayBuffer()), { filter: f => /^word\/(document|styles)\.xml$/.test(f.name) }); if (!z['word/document.xml']) throw new Error('Ce fichier Word est illisible.');
+async function docx(file, bytes) {
+  const z = unzipSync(bytes, { filter: f => /^word\/(document|styles)\.xml$/.test(f.name) });
   const styles = {}; if (z['word/styles.xml']) for (const s of all(xml(strFromU8(z['word/styles.xml'])), 'w:style')) styles[s.getAttribute('w:styleId')] = all(s, 'w:name')[0]?.getAttribute('w:val') || '';
   const body = all(xml(strFromU8(z['word/document.xml'])), 'w:body')[0], blocks = [], text = p => { let t = ''; const go = n => { for (const c of n.childNodes) { if (c.nodeName === 'w:t' || c.nodeName === 'm:t') t += c.textContent; else if (c.nodeName === 'w:tab') t += ' '; else if (c.nodeName === 'w:br') t += '\n'; else if (c.nodeName !== 'w:del' && c.nodeName !== 'w:pPr') go(c); } }; go(p); return t.trim(); };
   for (const n of body.childNodes) {
@@ -74,10 +80,28 @@ async function docx(file) {
   }
   return mkDoc(file.name, 'docx', blocks);
 }
-async function pptx(file) {
-  const z = unzipSync(new Uint8Array(await file.arrayBuffer()), { filter: f => /^ppt\/slides\/slide\d+\.xml$/.test(f.name) }), blocks = [], num = s => +s.match(/(\d+)\.xml/)[1];
+async function pptx(file, bytes) {
+  const z = unzipSync(bytes, { filter: f => /^ppt\/slides\/slide\d+\.xml$/.test(f.name) }), blocks = [], num = s => +s.match(/(\d+)\.xml/)[1];
   for (const k of Object.keys(z).sort((a, b) => num(a) - num(b))) for (const sp of all(xml(strFromU8(z[k])), 'p:sp')) { const ps = all(sp, 'a:p').map(p => all(p, 'a:t').map(t => t.textContent).join('').trim()).filter(Boolean); if (!ps.length) continue; const title = /title/i.test(all(sp, 'p:ph')[0]?.getAttribute('type') || ''); if (title) blocks.push({ id: uid('b'), type: 'h', level: 2, page: num(k), text: ps.join(' ') }); else blocks.push(...ps.flatMap(p => cutUp(p, num(k)))); }
   return mkDoc(file.name, 'pptx', blocks);
+}
+async function odt(file, bytes) { // LibreOffice et OpenOffice, textes et diaporamas
+  const body = all(xml(strFromU8(unzipSync(bytes, { filter: f => f.name === 'content.xml' })['content.xml'])), 'office:body')[0], blocks = []; if (!body) throw refuse('Ce document LibreOffice est abîmé ou incomplet.', 'Enregistre-le en PDF, puis ajoute le PDF.');
+  const text = n => { let t = ''; const go = n => { for (const c of n.childNodes) { if (c.nodeType === 3) t += c.data; else if (c.nodeName === 'text:s') t += ' '; else if (c.nodeName === 'text:tab') t += '\t'; else if (c.nodeName === 'text:line-break') t += '\n'; else if (!/^(text:note|office:annotation|text:tracked-changes)$/.test(c.nodeName)) go(c); } }; go(n); return t.trim(); };
+  const walk = (n, li) => { for (const c of n.childNodes) {
+    if (c.nodeName === 'text:h') { const t = text(c); if (t) blocks.push({ id: uid('b'), type: 'h', level: +c.getAttribute('text:outline-level') || 2, text: t }); }
+    else if (c.nodeName === 'text:p') { const t = text(c); if (t && li) blocks.push({ id: uid('b'), type: 'li', text: t }); else if (t || raw) blocks.push(...cutUp(t)); }
+    else if (c.nodeName === 'table:table') { const rows = all(c, 'table:table-row').map(r => [...r.childNodes].filter(x => x.nodeName === 'table:table-cell').map(text)).filter(r => r.some(Boolean)); if (rows.length) blocks.push({ id: uid('b'), type: 'table', rows, text: rows.map(r => r.join(' | ')).join('\n') }); }
+    else if (c.nodeType === 1 && c.nodeName !== 'text:tracked-changes') walk(c, li || c.nodeName === 'text:list-item'); } };
+  walk(body, false); return mkDoc(file.name, 'odt', blocks);
+}
+function rtf(src) { // le texte seul : polices, styles et images sont sautés
+  const skip = /^(fonttbl|colortbl|stylesheet|info|pict|object|header\w?|footer\w?|generator|themedata|datastore|latentstyles|listtable|listoverridetable|rsidtbl|xmlnstbl|mmathPr|fldinst|footnote|\*)$/, stack = []; let out = '', off = false, uc = 1, drop = 0; const w1252 = new TextDecoder('windows-1252');
+  for (const [, open, close, hex, uni, word, , sym, ch] of src.matchAll(/(\{)|(\})|\\'([0-9a-f]{2})|\\u(-?\d+) ?|\\([a-z]+)(-?\d+)? ?|\\([^a-z])|([^\\{}\r\n])/gi)) {
+    if (open) stack.push([off, uc]); else if (close) [off, uc] = stack.pop() || [false, 1]; else if (word) { if (skip.test(word)) off = true; else if (!off) out += { par: '\n', line: '\n', sect: '\n\n', page: '\n\n', tab: '\t', cell: '\t', row: '\n', emdash: '—', endash: '–', bullet: '•', lquote: '‘', rquote: '’', ldblquote: '“', rdblquote: '”' }[word] || ''; }
+    else if (sym === '*') off = true; else if (off) continue; else if (uni) { out += String.fromCharCode(uni < 0 ? +uni + 65536 : +uni); drop = uc; } else if (drop && (hex || ch)) drop--; else if (hex) out += w1252.decode(new Uint8Array([parseInt(hex, 16)])); else if (sym === '~') out += ' '; else if (sym && /[\\{}]/.test(sym)) out += sym; else if (ch) out += ch;
+  }
+  return out.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 async function image(file, say) {
   say('Préparation de l’image'); const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }), k = Math.min(3, Math.max(1, 1600 / bmp.width), 4000 / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas'); c.width = bmp.width * k; c.height = bmp.height * k; const x = c.getContext('2d'); x.filter = 'grayscale(1) contrast(1.25)'; x.drawImage(bmp, 0, 0, c.width, c.height);
@@ -85,10 +109,9 @@ async function image(file, say) {
 }
 export const fromText = (text, name = 'Texte collé') => mkDoc(name, 'texte', cutUp(text));
 export async function extract(file, say = () => {}) {
-  const n = file.name.toLowerCase(); if (file.size > 150e6) throw new Error('Fichier trop lourd (150 Mo maximum).');
-  if (/\.pdf$/.test(n) || file.type === 'application/pdf') return pdf(file, say);
-  if (/\.docx$/.test(n)) return docx(file); if (/\.pptx$/.test(n)) return pptx(file);
-  if (/\.(png|jpe?g|webp|bmp|gif|heic|avif)$/.test(n) || file.type.startsWith('image/')) { try { return await image(file, say); } catch (e) { throw /decode|source image/i.test(e.message) ? new Error('Ce format d’image n’est pas lisible par ce navigateur. Convertis-la en JPEG ou PNG.') : e; } }
-  if (/\.(txt|md|csv|tsv|srt|vtt|text)$/.test(n) || file.type.startsWith('text/')) { let t = await file.text(); if (/\.(srt|vtt)$/.test(n)) t = t.replace(/^WEBVTT.*$/m, '').replace(/^\d+\s*$/gm, '').replace(/^.*-->.*$/gm, '').replace(/\n+/g, ' ').trim(); if (/\.csv$/.test(n)) t = t.split('\n').map(l => l.split(/[;,]/).join('\t')).join('\n'); return fromText(t, file.name); }
-  throw new Error('Format non pris en charge. Formats acceptés : PDF, Word (.docx), PowerPoint (.pptx), texte, image.');
+  const { k, bytes, text } = await open(file), n = (file.name || '').toLowerCase();
+  if (k === 'pdf') return pdf(file, bytes, say); if (k === 'docx') return docx(file, bytes); if (k === 'pptx') return pptx(file, bytes); if (k === 'odt') return odt(file, bytes);
+  if (k === 'image') { try { return await image(file, say); } catch (e) { console.warn(e); if (e.name === 'InvalidStateError' || /decode|source image/i.test(e.message)) throw refuse('Cette photo est dans un format que ton navigateur ne lit pas.', 'Ouvre-la à l’écran, fais une capture d’écran, puis ajoute la capture.'); throw refuse('Le texte de cette image n’a pas pu être lu.', 'Ferme les autres applications et réessaie, ou recadre la photo pour qu’elle soit plus petite.'); } }
+  if (k === 'rtf') return fromText(rtf(new TextDecoder('latin1').decode(bytes)), file.name); if (k === 'html') return fromText(text, file.name);
+  let t = text; if (/\.(srt|vtt)$/.test(n)) t = t.replace(/^WEBVTT.*$/m, '').replace(/^\d+\s*$/gm, '').replace(/^.*-->.*$/gm, '').replace(/\n+/g, ' ').trim(); if (/\.csv$/.test(n)) t = t.split('\n').map(l => l.split(/[;,]/).join('\t')).join('\n'); return fromText(t, file.name);
 }

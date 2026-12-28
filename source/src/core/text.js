@@ -44,6 +44,8 @@ export function near(a, b) {
   }
   return prev[b.length] <= max;
 }
+// Nom d'un document sans ses extensions : « Fiche.docx.pdf » devient « Fiche ».
+export const bare = name => String(name || '').normalize('NFC').replace(/(?:\.(?:pdf|docx?|pptx?|odt|rtf|txt|md|csv|tsv|srt|vtt|html?|jpe?g|png|webp|heic|gif))+$/i, '').trim();
 export const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 export const lowerFirst = s => /^[A-ZÀ-Þ]{2}/.test(s) ? s : s ? s[0].toLowerCase() + s.slice(1) : s;
 export const cut = (s, n) => s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n - 1) > n / 2 ? s.lastIndexOf(' ', n - 1) : n - 1) + '…';

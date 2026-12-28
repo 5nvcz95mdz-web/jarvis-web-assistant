@@ -2,7 +2,7 @@
 
 Exécutés le 28 décembre 2026 sous Linux, 4 cœurs, sans carte graphique, dans Chromium (Playwright). Sauf mention, le navigateur est mis hors ligne **avant** l'ouverture.
 
-**Moteurs** (`npm test`) : 52 réussis sur 52. **Application** (`npm run test:e2e`) : 85 scénarios réussis sur 85, plus des parcours de clics au hasard. Un scénario seul : `node tests/e2e/cahiers.mjs stylet`.
+**Moteurs** (`npm test`) : 56 réussis sur 56. **Application** (`npm run test:e2e`) : 89 scénarios réussis sur 89, plus des parcours de clics au hasard. Un scénario seul : `node tests/e2e/cahiers.mjs stylet`.
 
 | Fichier | Ce qui est vérifié | Résultats notables |
 |---|---|---|
@@ -10,6 +10,7 @@ Exécutés le 28 décembre 2026 sous Linux, 4 cœurs, sans carte graphique, dans
 | `documents` (9) | éditeur, texte collé dangereux, PDF importé, annoté et exporté, accents et formules dans le PDF, lecture de l'écriture, carte depuis un dessin, prof sur une page, photo | PDF relu avec un autre logiciel (poppler). Capitales tracées au stylet lues à 95 % |
 | `son` (7) | cours enregistré, son décodé et comparé à la durée, réécoute, pages qui suivent, navigateur arrêté, deux fenêtres, sauvegarde, micro absent | 8 s gardées sur 9,3 s après un arrêt brutal. **Micro simulé** |
 | `application` (19) | hors ligne, reprise des données de la version 1, sauvegardes, deux versions d'une page, effacement, mise à jour, mode connecté, réseau, installation et état hors ligne, agenda, formulaire de l'agenda, réponse lente du prof et changement de cours, minuteur, recherche, stockage plein, fermeture immédiate, corbeille | 0 perte sur 120 fermetures dans l'instant qui suit un trait et une tâche. Stockage plein **simulé** |
+| `fichiers` (4) | page d'erreur d'un site enregistrée comme PDF, neuf refus en français, dix sortes de documents lus sans les fonctions récentes que Safari n'a pas (page et tâches de fond), PDF avec des pages en image | |
 | `ecrans` (13) | 28 écrans en six tailles sans débordement, règles WCAG 2.1 A et AA (axe-core) en clair et en sombre, clavier seul, zoom 200 %, clavier à l'écran simulé, fonctions récentes retirées comme dans un Safari plus ancien | 0 violation automatique. Cela ne remplace pas un essai avec un lecteur d'écran |
 | `schemas` (8) | légendes repérées, montrer, nommer, dessiner les zones, doigt à côté d'une petite zone, séance, sauvegarde, page de PDF, lecteur d'images partagé | 8 légendes sur 8 sur l'image nette, la photo inclinée et le PDF, tous fabriqués pour l'essai |
 | `annales` (5) | sujet collé, PDF, photo, réponses absentes, épreuve notée, dossier progressif verrouillé, schéma à pointer | 3 questions sur 3 lues depuis le PDF et la photo, corrigé en fin de sujet compris |

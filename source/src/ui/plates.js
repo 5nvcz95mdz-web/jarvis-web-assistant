@@ -1,6 +1,6 @@
 // Écran des schémas à légender : jouer (trouver, nommer, tout voir) et préparer les légendes.
 import { html, raw, plural, $, $$, icon, toast } from './dom.js'; import { views, actions, leave } from './registry.js'; import * as store from '../core/store.js'; import * as plates from '../learning/plates.js';
-import { addFile, file } from '../notebook/pages.js'; import { shrink } from '../notebook/import.js'; import { toBlob } from '../notebook/render.js'; import { ocr, stopOcr, loadPdf } from '../document/extract.js'; import { ask, busy, confirmBox } from './overlay.js'; import { render, go, hydrate } from './app.js'; import { clamp, shuffle } from '../core/util.js'; import { cap } from '../core/text.js'; import { isDue, isNew } from '../planning/memory.js';
+import { addFile, file } from '../notebook/pages.js'; import { open as openFile, refuse } from '../document/kind.js'; import { shrink } from '../notebook/import.js'; import { toBlob } from '../notebook/render.js'; import { ocr, stopOcr, loadPdf } from '../document/extract.js'; import { ask, busy, confirmBox } from './overlay.js'; import { render, go, hydrate } from './app.js'; import { clamp, shuffle } from '../core/util.js'; import { cap } from '../core/text.js'; import { isDue, isNew } from '../planning/memory.js';
 
 const place = z => `left:${(z.x * 100).toFixed(2)}%;top:${(z.y * 100).toFixed(2)}%;${z.w ? `width:${(z.w * 100).toFixed(2)}%;height:${(z.h * 100).toFixed(2)}%` : ''}`;
 const order = p => [...p.zones].sort((a, b) => a.y - b.y || a.x - b.x);
@@ -29,7 +29,7 @@ async function scan(blob, say) {
   try { const r = await ocr(c, q => say?.(`Recherche des légendes : ${Math.round(q * 100)} %`), { sparse: true }); return plates.labels(r.lines, c.width, c.height); } finally { c.width = 0; }
 }
 async function pdfShot(f) {
-  const lib = await loadPdf(), doc = await lib.getDocument({ data: new Uint8Array(await f.arrayBuffer()), isEvalSupported: false, useWorkerFetch: false }).promise;
+  const { k, bytes } = await openFile(f); if (k !== 'pdf') throw refuse('Ce fichier n’est pas un PDF.', 'Fais une capture d’écran de la page et importe l’image.'); const lib = await loadPdf(), doc = await lib.getDocument({ data: bytes, isEvalSupported: false, useWorkerFetch: false }).promise;
   try { let n = 1; if (doc.numPages > 1) { const r = await ask({ title: 'Quelle page ?', yes: 'Choisir', body: html`<label class="field">Page, de 1 à ${doc.numPages}<input type="number" name="n" min="1" max="${doc.numPages}" value="1" inputmode="numeric" required autofocus></label>` }); if (!r) return null; n = clamp(+r.n || 1, 1, doc.numPages); }
     const page = await doc.getPage(n), v0 = page.getViewport({ scale: 1 }), v = page.getViewport({ scale: 2000 / Math.max(v0.width, v0.height) }), c = document.createElement('canvas'); c.width = Math.round(v.width); c.height = Math.round(v.height); await page.render({ canvasContext: c.getContext('2d'), viewport: v }).promise; return await toBlob(c, 'image/png'); } finally { doc.destroy(); }
 }
@@ -37,7 +37,7 @@ export async function make(blob, { title = '', name = '', courseId = null } = {}
   const p = await busy('Préparation de l’image', async say => { const s = await shrink(blob, 2000); let found = { title: '', zones: [] }; say('Recherche des légendes'); try { found = await scan(s.blob, say); } catch (e) { console.warn(e); } const image = await addFile(s.blob); return plates.create({ title: title || found.title || name, image, w: s.w, h: s.h, courseId, zones: found.zones }); }); stopOcr();
   if (!p) return null; toast(p.zones.length ? `${plural(p.zones.length, 'légende trouvée', 'légendes trouvées')}. Vérifie les noms.` : 'Aucune légende lue. Place-les toi-même sur l’image.'); go(`schema--${p.id}--edit`); return p;
 }
-actions['plate-file'] = async el => { const f = el.files[0], courseId = el.dataset.course || null; el.value = ''; if (!f) return; const pdf = /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name); let blob = f; if (pdf) { try { blob = await pdfShot(f); } catch (e) { console.warn(e); return toast('Ce PDF ne s’ouvre pas. Fais une capture d’écran de la page et importe l’image.'); } if (!blob) return; } await make(blob, { courseId, name: /^(img|image|photo|scan|capture|dsc|pxl)|^[\d_ -]+\./i.test(f.name) ? '' : cap(f.name.replace(/\.\w+$/, '').replace(/[_-]+/g, ' ').slice(0, 60)) }); };
+actions['plate-file'] = async el => { const f = el.files[0], courseId = el.dataset.course || null; el.value = ''; if (!f) return; const pdf = /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name); let blob = f; if (pdf) { try { blob = await pdfShot(f); } catch (e) { console.warn(e); return toast(e.why ? e.message : 'Ce PDF ne s’ouvre pas. Fais une capture d’écran de la page et importe l’image.'); } if (!blob) return; } await make(blob, { courseId, name: /^(img|image|photo|scan|capture|dsc|pxl)|^[\d_ -]+\./i.test(f.name) ? '' : cap(f.name.replace(/\.\w+$/, '').replace(/[_-]+/g, ' ').slice(0, 60)) }); };
 
 /* Jeu */
 let G = null; const begin = (p, side, ids) => { G = { id: p.id, side, bare: G?.id === p.id && G.bare, list: shuffle(ids || plates.named(p).map(z => z.id)), i: 0, first: {}, t: Date.now(), st: {} }; };

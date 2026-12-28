@@ -4,7 +4,7 @@ Mis à jour le 28 décembre 2026. Ce fichier dit ce qui est vrai maintenant. L'h
 
 ## Où en est-on
 
-**Version 3.2.0.** 77 modules, 0,7 Mo d'application. Tous les tests décrits dans TESTING.md réussissent. Aucun essai sur un appareil réel.
+**Version 3.2.1.** 78 modules, 0,7 Mo d'application. Tous les tests décrits dans TESTING.md réussissent. Aucun essai sur un appareil réel.
 
 | Domaine | Statut | Reste à faire |
 |---|---|---|

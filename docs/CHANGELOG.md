@@ -1,5 +1,13 @@
 # Historique
 
+## 3.2.1, 28 décembre 2026
+**Corrigé** : un fichier refusé affichait son nom avec un message technique en anglais (« Invalid PDF structure »), puis « Analyser le cours » demandait d'ajouter un fichier. Constaté avec deux « PDF » téléchargés depuis un site scolaire, qui contenaient en réalité la page d'erreur du site.
+* Chaque fichier montre un état : lu, en cours de lecture, ou pas lu avec la raison et ce qu'il faut faire. « Analyser le cours » ramène au fichier refusé.
+* Le contenu décide du type, plus le nom : un document Word nommé « .pdf » ou un PDF sans extension sont lus. Une page d'erreur enregistrée à la place d'un cours est reconnue et citée.
+* Nouveaux formats : LibreOffice (.odt, .odp), .rtf, page web enregistrée. Les anciens textes Windows gardent leurs accents.
+* Une page de PDF qui n'est qu'une illustration ne fait plus douter de tout le texte ; une page qui ne se lit pas ne fait plus perdre les autres.
+* Même clarté pour les PDF importés dans un cahier, un schéma, une annale ou le prof.
+
 ## 3.2.0, 28 décembre 2026
 **Nouveau**
 * Schémas à légender : une image, une photo, une page de PDF ou de cahier devient un schéma à trous. Les légendes imprimées sont repérées et cachées ; on montre l'endroit ou on écrit le nom, et chaque légende revient au bon moment.

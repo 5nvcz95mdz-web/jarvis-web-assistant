@@ -1,5 +1,5 @@
 // Analyse d'un cours : chapitres, notions, définitions, exemples, relations. Chaque élément garde sa provenance {doc, block}.
-import { stems, key, sentences, cap, words, strip, numbers, near } from '../core/text.js';
+import { stems, key, sentences, cap, words, strip, numbers, near, bare } from '../core/text.js';
 import { uid } from '../core/util.js';
 
 const ART = `(?:l['’]|les?\\s+|la\\s+|une?\\s+|des\\s+)`;
@@ -99,7 +99,7 @@ export function analyze(docs, { subject = '', level = 'tle' } = {}) {
         if (!chap || b.level <= 2) newChap(b.text, src); else sub = { title: b.text, src };
         return;
       }
-      if (!chap) newChap(doc.name.replace(/\.\w+$/, ''), src);
+      if (!chap) newChap(bare(doc.name), src);
       chap.text += b.text.length;
       if (MISSING.test(b.text)) gaps.push({ text: b.text.slice(0, 160), src, why: 'Passage incomplet ou qui renvoie à un support absent.' });
       if (b.type === 'table') {

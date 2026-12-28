@@ -2,7 +2,8 @@
 
 | Gravité | Défaut | Contournement |
 |---|---|---|
-| Haute | Jamais lancé sur un vrai iPad ou iPhone : un problème propre à Safari peut exister | dire ce qui se passe, sauvegarder |
+| Haute | Jamais lancé par nous sur un vrai iPad ou iPhone : un problème propre à Safari peut exister | dire ce qui se passe, sauvegarder |
+| Moyenne | Les anciens fichiers Word et PowerPoint (.doc, .ppt), Pages, Keynote et Excel ne sont pas lus : l'application le dit | les enregistrer en PDF |
 | Moyenne | L'écriture attachée est mal lue (moteur prévu pour l'imprimé) | lettres détachées, page au clavier, ou Griffonnage de l'iPad dans une zone de texte |
 | Moyenne | iPhone et iPad coupent le micro si l'app passe derrière une autre | l'enregistrement se met en pause et le dit |
 | Moyenne | Aucun rappel application fermée : il faudrait un serveur | exporter vers l'agenda du téléphone |

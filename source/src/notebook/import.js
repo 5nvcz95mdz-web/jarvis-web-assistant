@@ -1,9 +1,9 @@
 // Import de PDF et d'images dans un cahier. Le fichier d'origine est gardé tel quel : on écrit par-dessus sans l'abîmer.
-import * as pages from './pages.js'; import * as books from './books.js'; import { pdfDoc } from './pdf-pages.js'; import * as store from '../core/store.js';
+import * as pages from './pages.js'; import * as books from './books.js'; import { pdfDoc } from './pdf-pages.js'; import * as store from '../core/store.js'; import { open, refuse, pdfTrouble } from '../document/kind.js';
 export const isPdf = f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name || '');
 export async function importPdf(nbId, file, { after, say = () => {} } = {}) {
-  if (file.size > 150e6) throw new Error('Ce PDF est trop lourd (150 Mo maximum).'); const id = await pages.addFile(new Blob([await file.arrayBuffer()], { type: 'application/pdf' })); let doc;
-  try { doc = await pdfDoc(id); } catch (e) { throw new Error(/password/i.test(e.message) ? 'Ce PDF est protégé par un mot de passe.' : 'Ce PDF est abîmé ou illisible.'); }
+  const f = await open(file); if (f.k !== 'pdf') throw refuse('Ce fichier n’est pas un PDF.', 'Enregistre-le en PDF, puis importe le PDF.'); const id = await pages.addFile(new Blob([f.bytes], { type: 'application/pdf' })); let doc;
+  try { doc = await pdfDoc(id); } catch (e) { throw pdfTrouble(e); }
   let last = after, first = null; const N = doc.numPages;
   for (let n = 1; n <= N; n++) { say(`Page ${n} sur ${N}`); const pg = await doc.getPage(n), v = pg.getViewport({ scale: 1 }); let text = ''; try { const t = await pg.getTextContent(); let y = null; for (const i of t.items) { if (y != null && Math.abs(i.transform[5] - y) > 3) text += '\n'; text += i.str; if (i.hasEOL) { text += '\n'; y = null; } else y = i.transform[5]; } } catch {}
     const p = await books.addPage(nbId, { after: last, page: pages.blankPage('ink', { w: 1000, h: Math.round(1000 * v.height / v.width), paper: 'blanc', pdf: { file: id, page: n }, pdfText: text.replace(/\n{3,}/g, '\n\n').trim() }) }); last = p.id; first ||= p; pg.cleanup(); }
