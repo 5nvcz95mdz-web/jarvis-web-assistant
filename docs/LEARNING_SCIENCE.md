@@ -55,6 +55,16 @@
 | **Simulations** | [Chernikova et coll., 2020](https://epub.ub.uni-muenchen.de/84298/1/0034654320933544.pdf) : g = 0,85, 145 études dans le supérieur, résultats très variables | moyenne | Les différences selon l'aide apportée ne sont pas nettes | **Ajouter** des expériences où l'élève prévoit, manipule, puis explique |
 | **Écrire à la main** | [Méta-analyse de 24 études](https://scholars.georgiasouthern.edu/en/publications/typed-versus-handwritten-lecture-notes-and-college-student-achiev/) : g = 0,25 en faveur du manuscrit ; au clavier, on note beaucoup plus (0,92) | moyenne | Étudiants seulement | Rendre l'écriture au stylet aussi facile que le clavier, et la rendre cherchable |
 
+### Tutorat, dialogue et écoute : ce qui a guidé la version 6
+
+| Question | Preuves lues | Confiance | Limites et contradictions | Dans le logiciel |
+|---|---|---|---|---|
+| **Un tuteur informatique vaut-il un humain ?** | [VanLehn, 2011](https://eric.ed.gov/?id=EJ946764) : effet de 0,79 pour un tuteur humain, 0,76 pour un logiciel qui guide étape par étape | moyenne | [Une synthèse de 2025](https://arxiv.org/pdf/2511.04997), 18 études dans les écoles américaines, trouve bien moins : 0,27. Les anciens essais étaient souvent faits par les auteurs des logiciels | Leçon guidée, étape par étape, sans promettre l'effet d'un professeur |
+| **Qu'est-ce qui compte le plus dans un tuteur ?** | Même synthèse de 2025 : les exemples résolus arrivent en tête | faible | 18 études seulement | Exemple d'abord quand la notion est nouvelle et complexe |
+| **Faut-il montrer une idée fausse ?** | [Synthèse de 33 études](https://pmc.ncbi.nlm.nih.gov/articles/PMC8784251), 3 869 participants : 0,41, et 0,28 après correction des biais de publication | forte | Il faut nommer l'erreur **et** la corriger aussitôt | Débatteur, élève qui se trompe dans les podcasts, pièges d'examen |
+| **Dialogue ou exposé ?** | [Chi et coll.](https://education.asu.edu/sites/g/files/litvpz656/files/lcl/why_students_learn_more_from_dialogue.pdf) : gain plus grand en regardant un tuteur parler avec un élève (1,08 contre 0,36) | moyenne | Vidéos, travail à deux, peu de participants. La transposition au son seul est notre hypothèse | Format « Dialogue » proposé en premier |
+| **Écouter ou lire ?** | [Clinton-Lisell, 2022](https://eric.ed.gov/?id=EJ1347325), 46 études : pas de différence nette en général (0,07), mais lire aide mieux à faire des déductions (0,36) | forte | On lit à son rythme, on n'écoute pas à son rythme | Le podcast complète la fiche, il ne la remplace pas. Il s'arrête pour faire répondre |
+
 ### Prof par IA : ce que disent les essais récents
 * [Bastani et coll., 2025](https://ideas.repec.org/a/nas/journl/v122y2025pe2422633122.html), près de mille lycéens : avec une IA ordinaire, les exercices sont mieux réussis (+48 %), mais une fois l'IA retirée, ces élèves font **17 % de moins** que ceux qui ne l'ont jamais eue. Avec une IA qui guide sans donner la réponse, les exercices montent de 127 %.
 * [Kestin et coll., 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/), 194 étudiants de physique : une IA très encadrée, dont les solutions étaient **écrites à l'avance par des enseignants**, fait mieux qu'un cours actif (0,63 écart-type ou plus). Un seul cours, une seule université.

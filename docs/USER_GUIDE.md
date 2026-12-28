@@ -22,8 +22,17 @@ Les mêmes explications, avec des images, sont dans l'application : menu **Aide*
 * **Schéma à légender** : dans Réviser, « Schémas à légender », puis « Nouveau schéma ». Choisis une image, une photo ou une page de PDF. Vérifie les légendes trouvées, ajoute celles qui manquent, puis joue : montrer l'endroit, ou écrire le nom.
 * **Frises** : dans Réviser, remets les dates d'un cours dans l'ordre.
 * **Annales** : dans Réviser, « Examens et annales », « Ajouter un sujet ». Colle le sujet, ou donne le PDF ou la photo. Si le corrigé manque, tu coches les bonnes réponses une seule fois.
-* **Prof** : choisis son rôle (professeur, tuteur, examinateur, coach de mémorisation, correcteur, créateur d'exercices), pose une question, joins une photo, un PDF ou la page ouverte. Chaque réponse dit si elle vient de ton cours, d'une IA, ou si ton cours n'en parle pas.
+* **Leçon** : chez le prof, touche « Fais-moi une leçon ». Il te demande ce que tu sais, explique, vérifie, et change d'explication si tu bloques.
+* **À l'oral** : touche « Parler ». Le prof parle, puis t'écoute. Touche l'écran pour l'interrompre. Tu peux aussi écrire.
+* **Studio** : ouvre un cours. Tout ce qu'on peut en faire est là : fiche, schéma, cartes, podcast, vidéo animée, quiz, examen.
+* **Discuter avec tes sources** : pose ta question. Touche le numéro après une phrase pour lire le passage.
+* **Podcast** : choisis le format et la durée. Réponds à voix haute pendant les silences.
+* **Cours enregistré** : dans « Ajouter un cours », donne le fichier audio. Vérifie ensuite les mots signalés.
+* **Prof** : choisis son rôle (professeur, tuteur, examinateur, coach de mémorisation, vulgarisateur, expert, débatteur, correcteur, créateur d'exercices), pose une question, joins une photo, un PDF ou la page ouverte. Chaque réponse dit si elle vient de ton cours, d'une IA, ou si ton cours n'en parle pas.
 * **Une correction te semble fausse ?** « Ma réponse disait la même chose » rétablit la note.
+
+## Installer la voix et l'écoute
+Une seule fois, avec le wifi : Réglages, Voix, puis « Installer » pour la voix (123 Mo) et pour l'écoute (54 Mo). Ensuite, tout marche sans internet.
 
 ## S'organiser
 * **Agenda** : écris « DM de maths vendredi » ou « Contrôle de SVT dans 5 jours ». Dans Semaine, ajoute tes heures de cours, ou importe le calendrier de ton école : « … », « Importer un calendrier ». « Envoyer vers mon calendrier » envoie les dates dans l'agenda de ton téléphone, qui te préviendra même application fermée.

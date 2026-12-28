@@ -4,7 +4,7 @@ import { Search, strip, cap, stems } from '../core/text.js';
 import { withArticle } from '../document/analyze.js';
 import { assess, hints } from '../pedagogy/feedback.js';
 import { level, bandOf } from '../core/levels.js';
-import * as llm from './providers.js'; import { act, PROMPT } from './roles.js';
+import * as llm from './providers.js'; import { act, PROMPT } from './roles.js'; import { verify, find } from './sources.js';
 const INTENT = [
   ['gaps', /\b(lacunes?|points? faibles?|ce que je (?:ne )?sais pas|mes erreurs)\b/], ['progress', /\b(mes progres|ou j en suis|mon niveau)\b/], ['quiz', /\b(interroge|questionne|teste)[ -]?(moi)?\b|pose[ -]moi|une question$|quiz/], ['stop', /^(stop|arrete|fini|on arrete)/], ['indice', /\b(indice|aide[ -]moi|je bloque|coup de pouce)\b/], ['solution', /\b(la reponse|la solution|donne la reponse|je donne ma langue)\b/],
   ['simple', /plus simple|simplifie|pas compris|comprends? (?:pas|rien)|autrement|reformule|comme si j/], ['exemple', /\bexemples?\b/], ['resume', /\b(resume|synthese|l essentiel|fais le point)\b/], ['analogie', /\b(analogie|metaphore|image pour)\b/],
@@ -15,8 +15,17 @@ const passages = course => course.docs.flatMap(d => d.blocks.filter(b => b.type 
 export const notionIn = (course, text, all = false) => { const s = new Set(stems(text)), r = course.analysis.notions.filter(n => n.k.split(' ').every(k => s.has(k))).sort((a, b) => b.k.length - a.k.length); return all ? r : r[0] || null; };
 const plain = n => n.def?.text || n.sentences[0]?.text || '';
 
-export async function reply(course, chat, text, { info, profile, onText, image, role = 'prof', cards, grade, rand } = {}) {
-  const done = act(role, course, chat, text, { cards, grade, rand, level: profile?.level }); if (done && !(role === 'correcteur' && llm.free())) return done;
+// Pendant une leçon, une vraie question reçoit sa réponse, puis la leçon reprend où elle en était.
+export async function reply(course, chat, text, o = {}) { const L = (chat.ctx ??= {}).lesson, r = await respond(course, chat, text, o); if (L && chat.ctx.lesson === L && !r.q) { chat.ctx.ask = null; return { ...r, q: `On reprend. ${L.q}`, ...(L.ex?.options ? { choices: L.ex.options.map(x => x.t) } : {}) }; } return r; }
+// Le déroulé vient du rôle ; l'IA, si elle est là, ne fait que mieux dire l'explication. Ce qu'elle ajoute au cours est signalé.
+async function voiced(done, course, role, profile, onText) {
+  const { brief, ...rest } = done; if (!brief || !llm.free()) return rest; const lv = level(course.level || profile?.level), who = llm.current(), facts = brief.facts.map(text => ({ text }));
+  try { const t = (await llm.chat([{ role: 'system', content: `${PROMPT[role]} Élève : ${lv.name}. Réponds en français, en 110 mots au plus. Appuie-toi sur les EXTRAITS. N'invente ni chiffre, ni date, ni référence. Ne pose pas de question : elle est déjà prévue.` }, { role: 'user', content: `EXTRAITS DU COURS :\n${facts.map(f => `- ${f.text}`).join('\n')}\n\n${brief.ask}` }], { onText, max: 420 })).trim(); if (t.length < 40) return rest; const bad = checked(t, facts); return bad.wrong ? { ...rest, warn: 'La réponse de l’IA contredisait ton cours, je l’ai écartée.' } : { ...rest, text: `${brief.head ? brief.head + '\n\n' : ''}${t}`, origin: 'ia', place: who.place, by: who.name, grounded: true, loose: bad.loose }; } catch (e) { return { ...rest, warn: e.message }; }
+}
+// Phrases d'une réponse d'IA que le cours n'appuie pas ; « wrong » si la même phrase du cours y est affirmée à l'envers.
+export function checked(t, facts) { const out = [], parts = verify(t, facts).flatMap(l => l.parts); let wrong = false; for (const p of parts) if (p.k === 'hors') { out.push(p.t); const f = facts.find(f => assess(p.t, f.text).cover >= .7); if (f && ['contresens', 'valeur'].includes(assess(p.t, f.text).cause?.id)) wrong = true; } return { loose: out.slice(0, 4), wrong }; }
+async function respond(course, chat, text, { info, profile, onText, image, role = 'prof', cards, grade, rand } = {}) {
+  const done = act(role, course, chat, text, { cards, grade, rand, info, level: profile?.level }); if (done?.brief) return voiced(done, course, role, profile, onText); if (done && !(role === 'correcteur' && llm.free())) return done;
   const say = (t, o = {}) => ({ role: 'prof', text: t, origin: 'cours', sources: [], ...o }), ctx = chat.ctx ??= {}, wants = intent(text), named = notionIn(course, text);
   // Une question est en attente : tout message qui n'est pas une commande est traité comme une réponse.
   if (ctx.ask && !['stop', 'indice', 'solution', 'quiz', 'simple', 'exemple'].includes(wants) && !/\?\s*$/.test(text)) {
@@ -56,13 +65,13 @@ export async function reply(course, chat, text, { info, profile, onText, image, 
     if (cur) { const pre = cur.prereq.map(i => course.analysis.notions.find(n => n.id === i)).filter(Boolean); const extra = cur.sentences.filter(s => !cur.def || !s.text.includes(cur.def.text.slice(1, 30))).slice(0, 2);
       if (wants === 'simple') return say(`On découpe.\n\n1. ${cap(withArticle(cur))} : ${plain(cur).split(/, | qui | que /)[0]}.\n${pre.length ? `2. Avant, il faut savoir : ${pre.map(p => `${p.title} (${plain(p)})`).join(' ; ')}\n` : ''}${extra[0] ? `${pre.length ? 3 : 2}. Ensuite : ${extra[0].text}\n` : ''}\nQuelle étape te gêne ?`, { sources: src.slice(0, 3) });
       return say(`${cap(withArticle(cur))} : ${plain(cur)}${extra.length ? '\n\n' + extra.map(s => s.text).join(' ') : ''}\n\nÀ toi : redis-le sans regarder.`, { sources: src.slice(0, 3) }); }
-    return say(`Voici ce que dit ton cours : « ${top.item.text.slice(0, 500)} »`, { sources: src.slice(0, 3) });
+    const f = find(course, text); return f.out.length ? say(`Voici ce que dit ton cours : ${f.out.slice(0, 3).map(o => `« ${o.text} »`).join(' ')}`, { sources: f.out.slice(0, 3).map(o => o.src) }) : say(`Voici le passage le plus proche : « ${top.item.text.slice(0, 500)} »`, { sources: src.slice(0, 3) });
   };
   if (!llm.free()) return offline(); const who = llm.current();
   const lv = level(course.level || profile.level), sys = `${PROMPT[role] || PROMPT.prof} Élève : ${lv.name}. Réponds en français, avec un vocabulaire adapté à ce niveau, en 120 mots au plus. Appuie-toi d'abord sur les EXTRAITS du cours. Si l'information n'y est pas, dis-le clairement avant de compléter. N'invente ni chiffre ni référence.${lv.band === 'sante' ? ' Finalité pédagogique uniquement, jamais de conseil médical personnel.' : ''}`;
   const hist = chat.messages.slice(-5, -1).map(m => ({ role: m.role === 'prof' ? 'assistant' : 'user', content: m.text.slice(0, 500) }));
   while (hist[0]?.role === 'assistant') hist.shift();
   const user = `EXTRAITS DU COURS « ${course.title} » :\n${facts.length && strong ? facts.map((f, i) => `[${i + 1}] ${f.slice(0, 700)}`).join('\n') : '(aucun extrait pertinent)'}\n\nDEMANDE : ${text}${cur && !named ? ` (à propos de : ${cur.title})` : ''}`;
-  try { const t = await llm.chat([{ role: 'system', content: sys }, ...hist, { role: 'user', content: image && who.vision ? [{ type: 'text', text: user }, { type: 'image_url', image_url: { url: image } }] : user }], { onText }); if (!t.trim()) return done || offline(); return say(t, { origin: 'ia', place: who.place, by: who.name, grounded: strong && facts.length > 0, sources: strong ? src.slice(0, 3) : [] }); }
-  catch (e) { const o = done || offline(); o.warn = e.message; return o; }
+  try { const t = await llm.chat([{ role: 'system', content: sys }, ...hist, { role: 'user', content: image && who.vision ? [{ type: 'text', text: user }, { type: 'image_url', image_url: { url: image } }] : user }], { onText }); if (!t.trim()) return done || offline(); return say(t, { origin: 'ia', place: who.place, by: who.name, grounded: strong && facts.length > 0, sources: strong ? src.slice(0, 3) : [], ...(facts.length && strong ? { loose: checked(t, facts.map(text => ({ text }))).loose } : {}) }); }
+  catch (e) { const o = done || offline(); o.warn = `L’IA n’a pas répondu : ${e.message}`; return o; }
 }

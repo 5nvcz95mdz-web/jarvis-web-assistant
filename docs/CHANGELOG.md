@@ -1,5 +1,28 @@
 # Historique
 
+## 6.0.0, 28 décembre 2026
+**L'application enseigne, parle et écoute.** Tout marche sans internet et sans rien payer. La voix et l'écoute s'installent une seule fois, si l'élève le veut.
+
+**Nouveau**
+* **Leçon guidée** : le prof situe l'élève, vérifie les bases, explique par morceaux, fait redire, comprend l'erreur, explique autrement, exerce, puis dit quand revoir.
+* **Trois rôles de plus**, neuf en tout : le Vulgarisateur traque les mots compliqués, l'Expert exige la précision, le Débatteur défend des idées fausses à démonter.
+* **Learning Studio** : douze choses à créer depuis un cours, au même endroit.
+* **Discuter avec ses sources** : un numéro après chaque phrase ouvre le passage exact. Ce qui n'est pas dans les documents est dit. On choisit les documents à utiliser.
+* **Voix naturelle** : dix voix (Supertonic 3), 123 Mo, vitesse réglable.
+* **Podcasts** : dialogue, récit, interrogation ou révision express, de 3 à 15 minutes, avec des silences pour répondre. Écoute dès les premières phrases, fichier à emporter.
+* **Oral avec le prof** : conversation en plein écran. Il parle, écoute, répond, et s'arrête quand on touche l'écran. On peut toujours écrire.
+* **Dictée et transcription** (Kroko, 54 Mo) : un enregistrement devient un cours écrit.
+* **Mots douteux** : après une transcription ou une page manuscrite, les mots peu sûrs sont montrés avec une proposition tirée du cours. Rien n'est corrigé tout seul. Chaque passage d'un cours peut être modifié.
+* **Parcours** : pour chaque étape, quoi, quand, pourquoi, avec quelle méthode et combien de temps.
+* **IA extérieure** (facultative) : limite de réponses par jour et suivi de la dépense. Une réponse qui contredit le cours est écartée.
+
+**Corrigé**
+* **Un trait de stylet pouvait être perdu** si l'application était fermée brutalement, puis rouverte et masquée pendant son démarrage. Présent depuis les premières versions du cahier. 280 fermetures brutales d'essai sans perte après correction.
+* Le bouton « Arrêter » d'un téléchargement ne répondait pas toujours.
+* Un podcast pouvait dépasser la durée demandée.
+* Un fichier audio n'est plus refusé comme cours.
+* La dictée s'arrête quand on quitte l'écran ou l'application : le micro ne reste plus ouvert.
+
 ## 5.0.0, 28 décembre 2026
 **Toute l'application passe au style d'iOS 26.** Barres et menus en verre qui flottent, contenu calme dessous, grands titres, boutons en capsule, listes groupées. Règles et sources dans DESIGN_SYSTEM.md.
 

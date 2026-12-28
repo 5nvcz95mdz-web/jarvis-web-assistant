@@ -15,6 +15,7 @@ export function sniff(b) { // premiers octets -> famille
   if (b[0] === 0xFF && b[1] === 0xD8 || sum(b, 1, 'PNG') || sum(b, 0, 'GIF8') || sum(b, 0, 'BM') && !b[6] && !b[8] || sum(b, 0, 'RIFF') && sum(b, 8, 'WEBP') || sum(b, 0, 'II*\0') || sum(b, 0, 'MM\0*') || sum(b, 4, 'ftyp') && /^(heic|heix|hevc|heim|heis|mif1|msf1|avif|avis)/.test(t.slice(8, 12))) return 'image';
   if (/^(?:\xEF\xBB\xBF)?\s*(?:<\?xml[^>]*>\s*)?(?:<!--[\s\S]*?-->\s*)?<(?:!doctype html|html|head|body)\b/i.test(t)) return 'html';
   if (sum(b, 4, 'ftyp') || sum(b, 0, 'ID3') || sum(b, 0, 'OggS') || sum(b, 0, 'RIFF') || b[0] === 0x1A && b[1] === 0x45 && b[2] === 0xDF) return 'media';
+  if (b[0] === 0xFF && (b[1] & 0xE0) === 0xE0 && b[1] < 0xFE || sum(b, 0, 'fLaC') || sum(b, 0, 'caff') || sum(b, 0, 'FORM')) return 'media'; // mp3 et aac sans étiquette, flac, caf, aiff
   if (b[0] === 0xFF && b[1] === 0xFE || b[0] === 0xFE && b[1] === 0xFF) return 'text';
   return b.subarray(0, 1024).some(x => x < 9 || x > 13 && x < 27) ? 'inconnu' : 'text';
 }
@@ -43,13 +44,12 @@ export async function open(file) {
     if (has(/^xl\//)) throw refuse('Learning OS ne lit pas les tableaux Excel.', TO_PDF); throw refuse('C’est un dossier compressé (zip).', 'Ouvre-le dans l’app Fichiers, puis ajoute les documents qu’il contient.');
   }
   if (k === 'ole') throw refuse('C’est un ancien format de Word ou PowerPoint, ou un document protégé par un mot de passe.', TO_PDF);
-  if (k === 'media') throw refuse('C’est un son ou une vidéo.', 'Learning OS lit les documents écrits et les photos.');
   if (k === 'html') {
     const { title, text } = webPage(decode(bytes)), lines = text.split('\n').map(l => l.replace(/^[#•\s]+/, '').trim()).filter(Boolean);
     if (text.length < 1500 && (LOST.test(title + '\n' + text) || !/\.html?$/i.test(name)) || text.length < 40) { const said = lines.filter(l => LOST.test(l)).join(', ').slice(0, 110); throw refuse(`Ce fichier ne contient pas le cours. Le site a donné une page web à la place${said ? ` : « ${said} »` : ''}.`, AGAIN); }
     return { k, bytes, text: (/^#/.test(text) || !title ? '' : `# ${title}\n\n`) + text };
   }
-  if (k === 'inconnu') { if (/\.pdf$/i.test(name)) throw refuse('Ce fichier porte le nom d’un PDF, mais ce n’en est pas un.', AGAIN); throw refuse('Learning OS ne sait pas lire ce type de fichier.', 'Il lit les PDF, Word, PowerPoint, LibreOffice, les textes et les photos.'); }
+  if (k === 'inconnu') { if (/\.pdf$/i.test(name)) throw refuse('Ce fichier porte le nom d’un PDF, mais ce n’en est pas un.', AGAIN); throw refuse('Learning OS ne sait pas lire ce type de fichier.', 'Il lit les PDF, Word, PowerPoint, LibreOffice, les textes, les photos et les sons.'); }
   return { k, bytes, text: k === 'text' ? decode(bytes) : undefined };
 }
 // Une erreur du lecteur de PDF, dite en français.

@@ -1,0 +1,92 @@
+{
+ "id": "supertonic-3-int8",
+ "size": 123298026,
+ "files": {
+  "duration_predictor": 3700147,
+  "text_encoder": 36416150,
+  "vector_estimator": 78400833,
+  "vocoder": 25991073,
+  "voice": 517168,
+  "unicode_indexer": 262144
+ },
+ "parts": [
+  {
+   "f": "duration_predictor",
+   "name": "voix-01.bin",
+   "size": 3224830,
+   "sha": "64e7aa2b775623defc6ec371ab62a893c239e04188bcdc346f6712f45e5b9870"
+  },
+  {
+   "f": "text_encoder",
+   "name": "voix-02.bin",
+   "size": 15297419,
+   "sha": "5d1fb50be29385308cfcd10da12ddc3b54138381829899211bd1554efbd76166"
+  },
+  {
+   "f": "text_encoder",
+   "name": "voix-03.bin",
+   "size": 15572985,
+   "sha": "9c808e0c0a8a19681d162f6ca0fb829cb6d76e814bf7bc6dcfbe4f6aac4a4640"
+  },
+  {
+   "f": "text_encoder",
+   "name": "voix-04.bin",
+   "size": 2657171,
+   "sha": "30421d37e43e38aebce239284e53286b08376c3e1ebee131b9dc16ea2cde71f5"
+  },
+  {
+   "f": "vector_estimator",
+   "name": "voix-05.bin",
+   "size": 15243661,
+   "sha": "6967ce17aca2135816c8663e530a5e133c425b427afa6c3243660caec03a5a96"
+  },
+  {
+   "f": "vector_estimator",
+   "name": "voix-06.bin",
+   "size": 13303341,
+   "sha": "1f1612cd316281a317eef7d7f5882577a02eb43cf04bff83a3f98ad9f75f5df5"
+  },
+  {
+   "f": "vector_estimator",
+   "name": "voix-07.bin",
+   "size": 14069086,
+   "sha": "34fe3895cee5e4f59013a4b3b44c8c4b034694d2d9292696dbfc699f5e3a880e"
+  },
+  {
+   "f": "vector_estimator",
+   "name": "voix-08.bin",
+   "size": 14161699,
+   "sha": "fcf857fc9a96d2de2eb5d2faae1906a6efa6bd7393563b83730dcbcd0f95dad0"
+  },
+  {
+   "f": "vector_estimator",
+   "name": "voix-09.bin",
+   "size": 9570718,
+   "sha": "da23d34bcee114a1b576b9fbd61ac2c8d67b3ebdf41e0a6387e78340432e451b"
+  },
+  {
+   "f": "vocoder",
+   "name": "voix-10.bin",
+   "size": 12157649,
+   "sha": "a1142c4657d5cdeb5081aa92261d65879986802f31d1910f74eaa4cba17ce9bf"
+  },
+  {
+   "f": "vocoder",
+   "name": "voix-11.bin",
+   "size": 7530121,
+   "sha": "d5b9a0a5a8d277c40e872f648f180be20b2108c15d10102524f1f8e95d81ceb6"
+  },
+  {
+   "f": "voice",
+   "name": "voix-12.bin",
+   "size": 485109,
+   "sha": "3d206b364d83d057b77b20d6a8129b7c11ad979c80594f4711d1a6caae4cbce0"
+  },
+  {
+   "f": "unicode_indexer",
+   "name": "voix-13.bin",
+   "size": 24237,
+   "sha": "4fb315530a18451886fe08f8c3022c45d0ceebd8371ccb69a4adbd92474bf0df"
+  }
+ ]
+}

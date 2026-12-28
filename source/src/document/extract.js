@@ -4,7 +4,7 @@ import { toBlocks } from './analyze.js';
 import { assetUrl, assetBytes } from '../core/assets.js';
 import { uid } from '../core/util.js';
 import { open, refuse, pdfTrouble } from './kind.js';
-import * as hand from './hand.js'; import { readHand } from './photo.js';
+import * as hand from './hand.js'; import { readHand } from './photo.js'; import * as ear from '../voice/ear.js'; import { suspects } from './suspect.js';
 import Tesseract from 'tesseract.js/dist/tesseract.esm.min.js';
 const { createWorker } = Tesseract;
 const xml = s => new DOMParser().parseFromString(s, 'application/xml');
@@ -112,12 +112,22 @@ function rtf(src) { // le texte seul : polices, styles et images sont sautés
 }
 async function image(file, say) {
   say('Préparation de l’image'); const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }), k = Math.min(3, Math.max(1, 1600 / bmp.width), 4000 / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas'); c.width = bmp.width * k; c.height = bmp.height * k; const x = c.getContext('2d'); x.filter = 'grayscale(1) contrast(1.25)'; x.drawImage(bmp, 0, 0, c.width, c.height);
-  const r = await readSheet(c, q => say(`Reconnaissance du texte : ${Math.round(q * 100)} %`)); return mkDoc(file.name, 'image', cutUp(r.text), { confidence: r.confidence, ...(r.hand ? { hand: true } : {}) });
+  const r = await readSheet(c, q => say(`Reconnaissance du texte : ${Math.round(q * 100)} %`)); return mkDoc(file.name, 'image', cutUp(r.text), { confidence: r.confidence, ...(r.hand ? { hand: true, check: suspects(r.text) } : {}) });
+}
+// Un cours parlé devient un texte. Sans titres ni alinéas à l'oral, on regroupe les phrases, et on change de paragraphe quand la personne passe à autre chose.
+const TURN = /^(?:d['’]abord|premièrement|deuxièmement|troisièmement|ensuite|enfin|passons|maintenant|autre (?:point|chose)|dernier point|pour finir|en conclusion|on va voir)\b/i;
+export function spokenText(t) { const out = []; let p = []; for (const s of t.replace(/\s+/g, ' ').trim().split(/(?<=[.?!…]) (?=\p{Lu})/u)) { if (p.length && (p.length >= 5 || TURN.test(s) || p.join(' ').length + s.length > 600)) { out.push(p.join(' ')); p = []; } p.push(s); } if (p.length) out.push(p.join(' ')); return out.join('\n\n'); }
+const LONG = 90; const lasts = blob => new Promise(ok => { const a = new Audio(), u = URL.createObjectURL(blob), end = v => { URL.revokeObjectURL(u); ok(v); }; a.preload = 'metadata'; a.onloadedmetadata = () => end(a.duration); a.onerror = () => end(NaN); a.src = u; });
+async function sound(file, say) {
+  if (!ear.here()) throw Object.assign(refuse('C’est un son. Pour l’écrire à ta place, l’app a besoin de l’écoute.', ear.can() ? 'Installe-la ci-dessous : ce fichier sera ensuite lu tout seul, sans quitter ton appareil.' : 'Ce navigateur ne le permet pas.'), { need: ear.can() });
+  const d = await lasts(file); if (Number.isFinite(d) && d > LONG * 60) throw refuse(`Cet enregistrement dure ${Math.round(d / 60)} minutes.`, `La limite est de ${LONG} minutes : coupe-le en deux.`);
+  say('Préparation du son'); const r = await ear.transcribe(file, { onProgress: q => say(`Écoute du cours : ${Math.round(q * 100)} %`) }).catch(e => { console.warn(e); throw /format/.test(e.message) ? refuse('Ce navigateur ne sait pas lire ce son.', 'Enregistre-le en mp3, m4a ou wav, puis ajoute-le de nouveau.') : refuse('L’écoute s’est arrêtée avant la fin.', 'Ferme les autres applications et réessaie, ou coupe l’enregistrement en deux.'); });
+  return mkDoc(file.name, 'son', cutUp(spokenText(r.text)), { heard: Math.round(r.seconds), check: suspects(r.text, r.doubt) });
 }
 export const fromText = (text, name = 'Texte collé') => mkDoc(name, 'texte', cutUp(text));
 export async function extract(file, say = () => {}) {
   const { k, bytes, text } = await open(file), n = (file.name || '').toLowerCase();
-  if (k === 'pdf') return pdf(file, bytes, say); if (k === 'docx') return docx(file, bytes); if (k === 'pptx') return pptx(file, bytes); if (k === 'odt') return odt(file, bytes);
+  if (k === 'media') return sound(file, say); if (k === 'pdf') return pdf(file, bytes, say); if (k === 'docx') return docx(file, bytes); if (k === 'pptx') return pptx(file, bytes); if (k === 'odt') return odt(file, bytes);
   if (k === 'image') { try { return await image(file, say); } catch (e) { console.warn(e); if (e.name === 'InvalidStateError' || /decode|source image/i.test(e.message)) throw refuse('Cette photo est dans un format que ton navigateur ne lit pas.', 'Ouvre-la à l’écran, fais une capture d’écran, puis ajoute la capture.'); throw refuse('Le texte de cette image n’a pas pu être lu.', 'Ferme les autres applications et réessaie, ou recadre la photo pour qu’elle soit plus petite.'); } }
   if (k === 'rtf') return fromText(rtf(new TextDecoder('latin1').decode(bytes)), file.name); if (k === 'html') return fromText(text, file.name);
   let t = text; if (/\.(srt|vtt)$/.test(n)) t = t.replace(/^WEBVTT.*$/m, '').replace(/^\d+\s*$/gm, '').replace(/^.*-->.*$/gm, '').replace(/\n+/g, ' ').trim(); if (/\.csv$/.test(n)) t = t.split('\n').map(l => l.split(/[;,]/).join('\t')).join('\n'); return fromText(t, file.name);

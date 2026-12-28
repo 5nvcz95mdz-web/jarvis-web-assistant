@@ -22,8 +22,18 @@ Dans `ai/providers.js`, même forme pour tous : nom, lieu (`appareil`, `ordinate
 * Surveiller l'absence de réponse : un travailleur tué par manque de mémoire ne répond plus jamais.
 * Téléchargement repris là où il s'est arrêté, taille annoncée avant, suppression possible.
 
+## Voix et écoute
+* Voix : `voice/natural.js` (Supertonic 3). Écoute : `voice/ear.js` (Kroko). Facultatives : chaque écran doit marcher sans elles.
+* Le texte dit n'est pas le texte affiché : nombres, sigles et formules passent par `voice/dire.js`, avec un test par cas.
+* Le micro s'éteint dès qu'on quitte l'écran ou l'application. Ce qui est dit pendant le démarrage est gardé.
+* Un mot douteux est montré à l'élève, jamais corrigé seul (`document/suspect.js`).
+* Essais réels : `LOS_VOIX=/dossier/voix node tests/e2e/voix.mjs`. Écouter ou transcrire le résultat, un test vert n'a pas d'oreilles.
+
+## Service en ligne
+Aucun sans l'accord de la propriétaire. Limite par jour et suivi des coûts dans `ai/providers.js` ; choix et règles pour les mineurs dans `docs/AI_MODEL_COMPARISON.md`.
+
 ## Réponses qui arrivent tard
 Une réponse appartient à la conversation où la question a été posée. Garder cette conversation en main avant tout `await`, et libérer le verrou dans un `finally`.
 
 ## Vérifier
-`node tests/e2e/cours.mjs prof`, `documents.mjs prof-sur-page prof-corrige`, `application.mjs mode-connecte serveur-eteint prof-change-de-cours`. Avec un vrai petit modèle : `LOS_MODEL=/chemin/modele.gguf node tests/e2e/cours.mjs ia`, et **lire la réponse** : un test vert ne dit pas qu'elle est juste.
+`node tests/e2e/cours.mjs prof`, `documents.mjs prof-sur-page prof-corrige`, `application.mjs mode-connecte limite-de-depense serveur-eteint prof-change-de-cours`, `studio.mjs`. Avec un vrai petit modèle : `LOS_MODEL=/chemin/modele.gguf node tests/e2e/cours.mjs ia`, et **lire la réponse** : un test vert ne dit pas qu'elle est juste.

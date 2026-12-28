@@ -14,6 +14,17 @@ Pages consultées le 28 décembre 2026. Les pages des éditeurs vantent leurs pr
 | [MyStudyLife](https://apps.apple.com/us/app/-/id910639339) | Emploi du temps, devoirs, notes, emploi du temps lu sur une photo | Avis : refonte plus difficile, trop de touches pour créer une tâche, blocages sur iPad | 39,99 $ par an |
 | [Mode étude de ChatGPT](https://www.edutopia.org/article/putting-chatgpts-study-mode-through-its-paces/) | Explique, repère une erreur, illustre | En dit trop d'un coup, surestime ce que l'élève sait, finit par donner une réponse à recopier | non relevé ; en ligne seulement |
 
+### Ajoutées pour la version 6
+
+| Application | Points forts | Faiblesses relevées | Prix et accès |
+|---|---|---|---|
+| [NotebookLM, devenu Gemini Notebook](https://www.notebooktools.com/blog/notebooklm-updates) | Réponses avec renvois aux documents, podcasts dans plus de 80 langues, vidéos, cartes, quiz, schémas | En ligne seulement ; vidéos les plus poussées payantes et réservées aux adultes ; [désactivé par défaut dans les écoles](https://teachercast.net/news/gemini-notebook-updates/) | gratuit limité à 100 carnets de 50 sources |
+| [Gemini, apprentissage guidé](https://tryleren.com/blog/ai-study-modes-compared) | Le plus visuel : images, schémas, vidéos, quiz | On en sort d'un geste pour obtenir la réponse ; l'image ne correspond pas toujours au cours | non relevé |
+| [Claude, mode apprentissage](https://tryleren.com/blog/ai-study-modes-compared) | Questionne avant de répondre, fait raisonner | Un [essai de 2025](https://www.tomsguide.com/uk/ai/i-tested-chatgpt-5-study-mode-vs-claude-learning-mode-with-7-prompts-heres-the-winner) lui préfère ChatGPT sur 5 demandes sur 7 : trop de questions à la fois, réponses longues | [18 ans et plus](https://www.educatorstechnology.com/2026/04/chatgpt-vs-gemini-vs-claude-for-teachers.html) |
+| [Khan Academy](https://hackr.io/blog/khan-academy-review) | Leçons gratuites, progression par la maîtrise, très bonnes en maths | Beaucoup de vidéo, répétitif pour certains ; ne part pas du cours de l'élève. Le prof Khanmigo est payant pour les élèves | cours gratuits |
+| [Duolingo](https://beginnersinai.org/duolingo-max-explained/) | Leçons très courtes, habitude quotidienne, appel avec un personnage | Langues surtout ; publicité et énergie limitée en version gratuite ; ne suffit pas pour converser | gratuit, 84 ou 168 $ par an |
+| [Brilliant](https://e-student.org/brilliant-org-review/) | On apprend en manipulant, belles leçons interactives, hors ligne | Sciences seulement ; seul le premier chapitre de chaque cours est gratuit | 161,88 $ par an |
+
 ## Ce que personne ne réunit
 1. **Tout sans internet**, sans compte et gratuitement : cahier, révision, prof et agenda.
 2. **Un prof qui dit d'où vient chaque phrase**, et qui reconnaît quand le cours n'en parle pas.
@@ -28,5 +39,10 @@ Pages consultées le 28 décembre 2026. Les pages des éditeurs vantent leurs pr
 | Trop de réglages (Anki, Obsidian) | Réglages utiles visibles, le reste replié sous « Avancé » |
 | Emploi du temps (MyStudyLife) | **Ajouter** les cours de la semaine dans l'agenda |
 | L'IA donne la réponse (ChatGPT) | Un essai d'abord, puis l'explication |
+| Trop de questions à la fois (Claude) | Une seule question par message, et une explication après deux essais |
+| Les réponses renvoient aux documents (NotebookLM) | Un numéro par phrase, qui ouvre le passage |
+| Un podcast s'écoute sans rien faire (NotebookLM) | Des silences pour répondre à voix haute, et un rappel à la fin |
+| On apprend en manipulant (Brilliant) | Formules à faire varier ; à étendre |
+| Avancer quand on maîtrise (Khan Academy) | Maîtrise mesurée un autre jour, sans bloquer l'élève |
 
 **À ne pas copier** : publicité pendant la révision, séries de jours qui culpabilisent, fonctions grisées pour pousser à payer.

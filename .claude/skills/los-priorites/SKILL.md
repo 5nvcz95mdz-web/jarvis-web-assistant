@@ -32,4 +32,4 @@ Lire `docs/PROJECT_STATUS.md`, `KNOWN_ISSUES.md` et `NEXT_TASKS.md`. Nommer les 
 Dépenser, connecter un compte, publier ailleurs, supprimer des données, changer le but de l'application. Tout le reste se décide et se raconte.
 
 ## Fin de cycle
-Mettre à jour CHANGELOG, KNOWN_ISSUES, NEXT_TASKS et ROADMAP. La première ligne de NEXT_TASKS est la tâche exacte à reprendre.
+Mettre à jour CHANGELOG, KNOWN_ISSUES, NEXT_TASKS et PRODUCT_ROADMAP. La première ligne de NEXT_TASKS est la tâche exacte à reprendre.

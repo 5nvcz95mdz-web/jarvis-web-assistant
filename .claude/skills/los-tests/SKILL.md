@@ -24,7 +24,7 @@ Il agit comme une personne (toucher, écrire), vérifie ce qu'elle voit **et** c
 * six graines au hasard ;
 * aucune donnée personnelle dans les fichiers suivis ;
 * branche `learning-os`, jamais `main` ;
-* `docs/TESTING.md` avec les vrais chiffres.
+* `docs/TEST_REPORT.md` avec les vrais chiffres.
 
 ## Dire la vérité
 Citer le navigateur et le système. Ce qui est simulé (stylet, micro, clavier à l'écran, stockage plein) est dit simulé. « Non testé » est une réponse acceptable ; « ça devrait marcher » ne l'est pas.

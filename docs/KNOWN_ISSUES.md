@@ -3,6 +3,14 @@
 | Gravité | Défaut | Contournement |
 |---|---|---|
 | Haute | Jamais lancé par nous sur un vrai iPad ou iPhone : un problème propre à Safari peut exister | dire ce qui se passe, sauvegarder |
+| Haute | La vitesse de la voix naturelle et de l'écoute n'a jamais été mesurée sur un vrai iPhone ou iPad. Sur un appareil lent, la voix peut attendre entre deux phrases | choisir la voix de l'appareil dans Réglages, Voix |
+| Moyenne | L'écoute se trompe sur les noms propres, les mots rares et les mots savants (« stomates » entendu « tomates »). Elle n'a été essayée que sur des voix de synthèse, sans bruit | vérifier les mots signalés, corriger le passage, ou écrire sa réponse |
+| Moyenne | Certains mots mal entendus ne sont pas signalés | relire le texte en entier avant d'en faire des cartes |
+| Moyenne | Pendant que le prof parle, il ne s'arrête pas au son de la voix : il faut toucher l'écran | toucher le grand bouton |
+| Moyenne | Un enregistrement de plus de 90 minutes est refusé. Le plus long essai de transcription dure 90 secondes | couper l'enregistrement en deux |
+| Moyenne | Le prof sans IA ne répond qu'avec le cours, et ses tournures se répètent | ajouter un document, ou activer une IA |
+| Moyenne | Un podcast reprend les phrases du cours : un cours mal rédigé donne un épisode maladroit | corriger le cours |
+| Moyenne | Le contrôle des phrases d'une IA compare des mots : il peut signaler une bonne reformulation, ou manquer une erreur subtile | ouvrir le passage cité |
 | Moyenne | Le verre est une imitation : Apple ne donne pas le sien aux applications web. Son aspect et sa fluidité dans Safari n'ont pas été vus par nous | Réglages, Affichage, « Réduire la transparence » |
 | Moyenne | Les anciens fichiers Word et PowerPoint (.doc, .ppt), Pages, Keynote et Excel ne sont pas lus : l'application le dit | les enregistrer en PDF |
 | Moyenne | L'écriture attachée est lue avec quelques erreurs : 3 % des lettres sur nos pages d'essai régulières, 10,5 % sur une vraie page anglaise écrite vite. Aucune vraie page d'élève français n'a été essayée | relire le texte trouvé, il est toujours modifiable |

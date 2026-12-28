@@ -28,15 +28,25 @@ export const GUIDES = [
   { id: 'notes', g: 1, s: 'cahiers', i: 'cards', t: 'Changer tes notes en révisions', d: 'Fiche, cartes et exercices depuis un cahier', steps: [
     ['Ouvre le cahier et touche « Réviser ces notes ». L’app lit les pages, y compris ton écriture, sur ton appareil.', 'notes'],
     ['Relis le texte trouvé et corrige les mots mal lus : c’est lui qui sert à faire les questions.'],
-    ['Choisis ce que tu veux : une fiche, des cartes ou des exercices. Ce qui vient de toi et ce qui est fabriqué sont toujours séparés.']], ok: 'Un cours apparaît dans l’espace Cours, relié à ton cahier.', no: [['Mon écriture est mal lue', 'Écris un peu plus grand, sur les lignes. Corrige le texte une fois : tes pages, elles, ne changent pas.']], go: ['Ouvrir Cahiers', 'cahiers'] },
+    ['Choisis ce que tu veux : une fiche, des cartes ou des exercices. Ce qui vient de toi et ce qui est fabriqué sont toujours séparés.']], ok: 'Un cours apparaît dans Studio, relié à ton cahier.', no: [['Mon écriture est mal lue', 'Écris un peu plus grand, sur les lignes. Corrige le texte une fois : tes pages, elles, ne changent pas.']], go: ['Ouvrir Cahiers', 'cahiers'] },
   { id: 'son', g: 1, s: 'cahiers', i: 'mic', t: 'Enregistrer un cours', d: 'Réécouter à l’endroit exact d’une note', steps: [
     ['Dans un cahier, touche le micro, puis autorise-le. Écris pendant que le cours est enregistré.'],
     ['Touche le micro une seconde fois pour arrêter. Ensuite, touche un mot que tu as écrit : tu entends ce qui se disait à ce moment.'],
+    ['Pour en faire un cours écrit : ouvre l’enregistrement, touche « … », puis « En faire un cours écrit ». L’app écoute et écrit, sans internet.'],
     ['Demande toujours l’accord de la personne qui parle.']], ok: 'Une barre d’écoute s’affiche en bas du cahier.', no: [['L’enregistrement s’est arrêté', 'Sur iPhone et iPad, il s’arrête quand tu passes à une autre app. Garde le cahier à l’écran.']], go: ['Ouvrir Cahiers', 'cahiers'] },
-  { id: 'cours', g: 2, s: 'cours', i: 'book', t: 'Ajouter un cours', d: 'PDF, photo, document ou texte', steps: [
-    ['Dans Cours, touche « Ajouter un cours ». Choisis un fichier, prends une photo nette, ou colle du texte.', 'ajouter'],
+  { id: 'cours', g: 2, s: 'cours', i: 'book', t: 'Ajouter un cours', d: 'PDF, photo, texte ou enregistrement', steps: [
+    ['Dans Studio, touche « Ajouter un cours ». Choisis un fichier, prends une photo nette, ou colle du texte.', 'ajouter'],
     ['Indique la date du contrôle si tu la connais : les révisions se calent dessus.'],
     ['Tu obtiens une fiche, un schéma, un glossaire et des cartes. Un lien ramène toujours au passage d’origine.', 'cours']], ok: 'La page du cours s’ouvre et annonce le nombre de notions trouvées.', no: [['« Aucun texte lisible »', 'La photo est floue ou trop sombre. Reprends-la bien à plat, avec de la lumière.'], ['Il manque des notions', 'L’app repère les phrases qui définissent quelque chose. Des notes très courtes donnent peu de questions : complète-les.']], go: ['Ajouter un cours', 'ajouter'] },
+  { id: 'studio', g: 2, s: 'cours', i: 'texte', t: 'Tout créer à partir d’un cours', d: 'Synthèse, podcast, quiz, parcours', steps: [
+    ['Ouvre un cours dans Studio. À gauche, tes documents. À droite, tout ce que l’app peut en faire.', 'studio'],
+    ['Touche « Discuter avec ma source » et pose ta question. Un numéro suit chaque phrase : touche-le pour voir le passage d’origine.', 'discuter'],
+    ['Ajoute d’autres documents au même cours. Décoche ceux que tu ne veux pas utiliser.'],
+    ['« Parcours » te dit quoi revoir, quel jour, comment et pourquoi.']], ok: 'Chaque réponse montre d’où elle vient.', no: [['« Pas dans tes sources »', 'L’app préfère le dire plutôt que d’inventer. Ajoute un document sur ce sujet.']], go: ['Ouvrir Studio', 'cours'] },
+  { id: 'podcast', g: 2, s: 'cours', i: 'ear', t: 'Écouter son cours en podcast', d: 'Un prof et un élève, ou en solo', steps: [
+    ['Dans un cours, touche « Podcast ». Choisis le format et la durée visée, puis « Créer l’épisode ».', 'podcast'],
+    ['Tu peux écouter le début pendant que la suite se fabrique. Il continue quand tu changes d’écran.'],
+    ['Quand une question est posée, réponds à voix haute avant la suite : c’est ce qui fait retenir.']], ok: 'Le bouton « Enregistrer le fichier » apparaît.', no: [['La voix est robotique', 'Installe la voix naturelle dans Réglages, puis Voix.'], ['C’est plus court que prévu', 'L’app ne remplit pas pour remplir. Un cours court donne un épisode court.']], go: ['Ouvrir Podcasts', 'ecouter'] },
   { id: 'reviser', g: 2, s: 'reviser', i: 'play', t: 'Faire sa séance du jour', d: 'L’app choisit quoi, comment et quand', steps: [
     ['Touche « Commencer » sur Aujourd’hui ou dans Réviser. La séance mélange ce que tu risques d’oublier et ce qui est nouveau.', 'reviser'],
     ['Réponds de mémoire, même si tu hésites. Chercher aide plus que relire.', 'seance'],
@@ -50,10 +60,16 @@ export const GUIDES = [
     ['Dans Réviser, ouvre « Examens et annales », puis « Ajouter un sujet ». Colle le texte ou choisis un PDF.', 'examens'],
     ['Vérifie les bonnes réponses. Une question sans réponse connue n’est jamais posée.'],
     ['Lance l’épreuve : la correction arrive à la fin, question par question.']], ok: 'Tu vois ta note et chaque erreur expliquée.', go: ['Ouvrir Examens', 'examens'] },
-  { id: 'prof', g: 3, s: 'prof', i: 'chat', t: 'Parler au prof', d: 'Six façons de t’aider', steps: [
+  { id: 'prof', g: 3, s: 'prof', i: 'chat', t: 'Travailler avec le prof', d: 'Neuf façons de t’aider', steps: [
     ['Dans Prof, choisis ton cours, puis écris ta question. Tu peux aussi lui montrer une page de cahier avec l’appareil photo.', 'prof'],
-    ['Choisis son rôle : il explique, guide, interroge, fait mémoriser, corrige ou prépare des exercices.'],
+    ['Pour une vraie leçon, touche « Fais-moi une leçon » : il te demande ce que tu sais, explique, vérifie, puis change d’explication si tu bloques.'],
+    ['Change son rôle quand tu veux : tuteur, examinateur, coach de mémorisation, vulgarisateur, expert, débatteur, correcteur ou créateur d’exercices.'],
     ['Sous chaque réponse, tu vois d’où elle vient : « ton cours », ou « IA, à vérifier ».']], ok: 'Le prof cite un passage de ton cours.', no: [['Il répond « pas dans ton cours »', 'Il préfère le dire plutôt que d’inventer. Ajoute un document sur ce sujet.']], go: ['Ouvrir le prof', 'prof'] },
+  { id: 'oral', g: 3, s: 'prof', i: 'ear', t: 'Parler avec le prof à voix haute', d: 'Il parle, il écoute, il répond', steps: [
+    ['Dans Réglages, ouvre Voix. Installe la voix naturelle, puis l’écoute. Fais-le une fois, avec le wifi.', 'voix'],
+    ['Dans Prof, choisis ton cours et touche « Parler ». Le prof commence.', 'oral'],
+    ['Réponds quand le bouton montre une coche. Il attend que tu aies fini. Touche le bouton pour couper le prof ou pour dire que tu as fini.'],
+    ['Tu peux passer à l’écrit à tout moment avec le crayon. Tout reste dans la même conversation.']], ok: 'Tes mots s’écrivent à l’écran pendant que tu parles.', no: [['Il comprend mal un mot', 'Parle près de l’appareil, dans un endroit calme. Les noms propres et les termes rares sont les plus difficiles : écris-les.'], ['Où va ma voix ?', 'Nulle part. Elle est écoutée sur ton appareil, puis oubliée. Seul le texte reste.']], go: ['Ouvrir le prof', 'prof'] },
   { id: 'ia', g: 3, s: 'prof', i: 'bulb', t: 'Ajouter une IA gratuite', d: 'Facultatif : pour une vraie conversation', steps: [
     ['L’app marche sans IA. Avec elle, le prof reformule, donne d’autres exemples et discute. Il faut un appareil récent et 1 à 3 Go de place.'],
     ['Dans Réglages, ouvre « Intelligence artificielle ». Touche « Télécharger » à côté du modèle marqué « conseillé ici ».', 'ia'],
@@ -90,7 +106,7 @@ export const TROUBLES = [
   { id: 'lecture', t: 'Une photo ou mon écriture est mal lue', what: 'L’image est floue, penchée, sombre, ou les mots sont trop serrés.', safe: 'L’image d’origine est gardée.', act: ['Reprends la photo bien à plat, avec de la lumière.', 'Écris sur une ligne à la fois, sans flèches ni dessin par-dessus les mots.', 'Corrige le texte trouvé : c’est lui qui sert aux questions.', 'Pour les formules et les tableaux, vérifie chaque ligne.'], ext: '' },
   { id: 'ia', t: 'L’IA ne démarre pas', what: 'Le modèle est trop gros pour l’appareil, ou le fichier est incomplet.', safe: 'Le prof continue de répondre avec ton cours.', act: ['Ferme les autres apps, puis réessaie.', 'Choisis le modèle « Léger ».', 'Si le fichier fait moins de 400 Mo, le téléchargement a été coupé : recommence-le.'], ext: 'Une connexion pour télécharger le modèle.' },
   { id: 'lisible', t: 'Je lis mal les barres transparentes', what: 'Les barres laissent voir la page qui passe dessous, comme sur iOS 26.', safe: '', act: ['Ouvre Réglages, Affichage et voix.', 'Active « Réduire la transparence » : les barres deviennent opaques.', 'Tu peux aussi activer « Texte plus grand » au même endroit.'], ext: '' },
-  { id: 'voix', t: 'La voix est robotique ou absente', what: 'Aucune voix française n’est installée sur l’appareil : l’app utilise la sienne, plus simple.', safe: '', act: ['Sur iPhone et iPad : Réglages, Accessibilité, Contenu énoncé, Voix, Français.', 'Télécharge une voix « améliorée ».', 'Choisis-la dans Réglages, Affichage et voix.'], ext: 'Une connexion pour télécharger la voix.' },
+  { id: 'voix', t: 'La voix est robotique ou absente', what: 'La voix naturelle n’est pas encore installée : l’app utilise une voix plus simple.', safe: '', act: ['Dans l’app, ouvre Réglages, puis Voix.', 'Touche « Installer la voix » avec le wifi, et garde l’app ouverte jusqu’à la fin.', 'Écoute les dix voix et choisis la tienne.'], ext: 'Une connexion pour télécharger la voix.' },
   { id: 'lent', t: 'L’app est lente', what: 'L’IA ou la lecture d’un gros document occupe l’appareil.', safe: '', act: ['Attends la fin de la lecture en cours.', 'Arrête l’IA dans Réglages si tu ne t’en sers pas.', 'Partage un très gros cahier en deux.'], ext: '' },
   { id: 'version', t: 'Je ne vois pas une nouveauté', what: 'L’appareil garde l’ancienne version jusqu’à ce que tu acceptes la nouvelle.', safe: 'Tout est enregistré avant la mise à jour.', act: ['Ouvre l’app avec le wifi et attends une minute.', 'Touche « Nouvelle version prête » quand le bouton apparaît.', 'S’il n’apparaît pas, ferme l’app complètement et rouvre-la.'], ext: 'Une connexion.' },
 ];

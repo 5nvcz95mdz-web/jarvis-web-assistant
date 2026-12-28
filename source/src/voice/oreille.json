@@ -1,0 +1,60 @@
+{
+ "id": "kroko-fr-2025-08-06",
+ "size": 54307507,
+ "files": {
+  "encoder": 70092599,
+  "decoder": 617488,
+  "joiner": 336817,
+  "tokens": 5415
+ },
+ "parts": [
+  {
+   "f": "encoder",
+   "name": "oreille-01.bin",
+   "size": 12759297,
+   "sha": "4fa7daee7dbbe09128b1502fe6a314d180648492680fe6ebcc22066eb8b6ba9d"
+  },
+  {
+   "f": "encoder",
+   "name": "oreille-02.bin",
+   "size": 12659421,
+   "sha": "20574c2d439f8c1850e30d5bd9b909c3ceba4925383bca8ef0449d479ab16a5b"
+  },
+  {
+   "f": "encoder",
+   "name": "oreille-03.bin",
+   "size": 13092727,
+   "sha": "fe3f9dc881c196c3618bab5a201b603223f22ada42d7ffa32cbe071e9619a7b2"
+  },
+  {
+   "f": "encoder",
+   "name": "oreille-04.bin",
+   "size": 13098700,
+   "sha": "23837aa3284d5175bf0d1cd5c127faf398a260feb976ea5882204a79fb6895c6"
+  },
+  {
+   "f": "encoder",
+   "name": "oreille-05.bin",
+   "size": 2091003,
+   "sha": "48a9afbabaffa57c5d8bae372eff6ea48249068d2e980164ad4b00274d48af5f"
+  },
+  {
+   "f": "decoder",
+   "name": "oreille-06.bin",
+   "size": 402424,
+   "sha": "256b33a9ab5dd5bdd24e1b7d460941da2781df1adcf48625d9397be2460b287d"
+  },
+  {
+   "f": "joiner",
+   "name": "oreille-07.bin",
+   "size": 200819,
+   "sha": "217b8ea9ca21b763f43504cd8b276ebde46b58e1a37866f7bfb1adcc50ec5557"
+  },
+  {
+   "f": "tokens",
+   "name": "oreille-08.bin",
+   "size": 3116,
+   "sha": "a5207a6d3258f735bf8c617138942ced5aedbe7e7fa454d3e668fe692ebbd12c"
+  }
+ ]
+}

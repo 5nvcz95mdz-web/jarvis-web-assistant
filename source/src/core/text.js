@@ -33,6 +33,8 @@ export function near(a, b) {
   if (a !== b && opposed(a, b)) return false;
   if (a === b) return true;
   if (/^\d/.test(a) || /^\d/.test(b)) return false;
+  // « fabrique » et « fabriquent », « patient » et « patients » : la racine coupée plus court d'un côté reste le même mot.
+  const [p, q] = a.length < b.length ? [a, b] : [b, a]; if (p.length >= 4 && q.startsWith(p) && /^(iqu|ic|ent)$/.test(q.slice(p.length))) return true;
   const n = Math.max(a.length, b.length);
   if (n < 5 || Math.abs(a.length - b.length) > 1) return false;
   const max = n >= 9 ? 2 : 1;

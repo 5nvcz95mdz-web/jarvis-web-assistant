@@ -4,7 +4,7 @@ const T = `La photosynthèse\n\nLa photosynthèse est le processus par lequel le
 const mk = () => { const c = { id: 'c', title: 'La photosynthèse', level: '6e', docs: [{ id: 'd', name: 'Cours', blocks: toBlocks(T) }] }; c.analysis = analyze(c.docs, c); return c; };
 const env = { info: () => ({ score: 0, last: 0, n: 0 }), profile: { level: '6e' }, rand: (() => { let i = 0; return () => (i = (i * 16807 + 11) % 2147483647) / 2147483647; })() };
 const say = (c, h, role, text, o) => reply(c, h, text, { ...env, role, ...o }), H = () => ({ messages: [], ctx: {} });
-test('chaque rôle se présente et se conduit autrement', () => { assert.equal(ROLES.length, 6); assert.equal(new Set(ROLES.map(r => hello(r.id, 'X'))).size, 6); });
+test('chaque rôle se présente et se conduit autrement', () => { assert.equal(ROLES.length, 9); assert.equal(new Set(ROLES.map(r => hello(r.id, 'X'))).size, 9); });
 test('le tuteur demande un essai et ne donne pas la réponse', async () => {
   const c = mk(), h = H(), a = await say(c, h, 'tuteur', 'C’est quoi la chlorophylle ?'); assert.match(a.text, /sais déjà/); assert.doesNotMatch(a.text, /pigment/);
   const b = await say(c, h, 'tuteur', 'je sais pas'); assert.doesNotMatch(b.text, /pigment vert/); const d = await say(c, h, 'tuteur', 'un pigment vert qui capte la lumière'); assert.match(d.text, /^Oui/); assert.equal(d.evidence.ok, 1);

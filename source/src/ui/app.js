@@ -3,12 +3,12 @@ import * as store from '../core/store.js'; import * as db from '../core/db.js'; 
 import '../privacy/monitor.js';
 import { html, raw, $, $$, icon, toast, fmtDate } from './dom.js';
 import { views, actions, leave } from './registry.js'; import { closePop, confirmBox } from './overlay.js'; export { confirmBox };
-import './home.js'; import './library.js'; import './notebook.js'; import './agenda.js'; import './focus.js'; import './palette.js'; import './course.js'; import './session.js'; import './teacher.js'; import './exam.js'; import './media.js'; import './progress.js'; import './settings.js'; import './practice.js'; import './review.js'; import { tip } from './start.js'; import './help.js'; import './plates.js'; import './annals.js'; import './notes.js';
+import './home.js'; import './library.js'; import './notebook.js'; import './agenda.js'; import './focus.js'; import './palette.js'; import './course.js'; import './session.js'; import './teacher.js'; import './oral.js'; import './exam.js'; import './podcasts.js'; import './media.js'; import './progress.js'; import './settings.js'; import './practice.js'; import './review.js'; import { tip } from './start.js'; import './voice.js'; import * as natural from '../voice/natural.js'; import * as ear from '../voice/ear.js'; import './help.js'; import './plates.js'; import './annals.js'; import './notes.js';
 // Sept espaces de couleur, trois espaces discrets. [écran, couleur, icône, nom, à quoi ça sert]
 export const SPACES = [
   ['accueil', 'jour', 'home', 'Aujourd’hui', 'Ta journée en un coup d’œil'],
   ['cahiers', 'cahiers', 'notebook', 'Cahiers', 'Écrire au stylet ou au clavier, annoter un PDF'],
-  ['cours', 'cours', 'book', 'Cours', 'Tes leçons, changées en fiches et en questions'],
+  ['cours', 'cours', 'book', 'Studio', 'Tes documents, changés en fiches, podcasts et questions'],
   ['reviser', 'reviser', 'cards', 'Réviser', 'Séance du jour, cartes, schémas, examens, exercices'],
   ['prof', 'prof', 'chat', 'Prof', 'Poser une question, te faire expliquer ou interroger'],
   ['agenda', 'agenda', 'plan', 'Agenda', 'Devoirs, contrôles et révisions prévues'],
@@ -16,9 +16,9 @@ export const SPACES = [
 ], LOW = [['progres', 'range', 'chart', 'Progrès', 'Ce que tu sais, et ce qui marche chez toi'], ['aide', 'range', 'help', 'Aide', 'Guides illustrés et problèmes courants'], ['reglages', 'range', 'gear', 'Réglages', 'Ta classe, l’affichage, la sauvegarde']];
 const KEY = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
 // Un écran sans onglet à lui appartient à un espace : on garde sa couleur et son onglet.
-const HOME = { cahier: 'cahiers', notes: 'cahiers', c: 'cours', ajouter: 'cours', notion: 'cours', cartes: 'reviser', schemas: 'reviser', frises: 'reviser', schema: 'reviser', examens: 'reviser', annales: 'reviser', epreuve: 'reviser', resultat: 'reviser', calcul: 'reviser', ecouter: 'reviser', video: 'reviser', seance: 'reviser', planning: 'agenda', depart: 'accueil', bienvenue: 'accueil' };
-const ALL = [...SPACES, ...LOW], TABS = ['accueil', 'cahiers', 'reviser', 'prof'], spaceOf = id => ALL.find(x => x[0] === id)?.[1] || 'range';
-export const destinations = [...ALL.map(x => [x[0], x[2], x[3]]), ['cartes', 'cards', 'Cartes'], ['schemas', 'image', 'Schémas à légender'], ['examens', 'exam', 'Examens et annales'], ['calcul', 'calc', 'Exercices'], ['ecouter', 'ear', 'Écouter'], ['video', 'video', 'Vidéo'], ['planning', 'steps', 'Révisions prévues']];
+const HOME = { cahier: 'cahiers', notes: 'cahiers', c: 'cours', ajouter: 'cours', notion: 'cours', cartes: 'reviser', schemas: 'reviser', frises: 'reviser', schema: 'reviser', examens: 'reviser', annales: 'reviser', epreuve: 'reviser', resultat: 'reviser', calcul: 'reviser', ecouter: 'reviser', episode: 'cours', video: 'reviser', seance: 'reviser', planning: 'agenda', depart: 'accueil', bienvenue: 'accueil' };
+const ALL = [...SPACES, ...LOW], TABS = ['accueil', 'cours', 'reviser', 'prof'], spaceOf = id => ALL.find(x => x[0] === id)?.[1] || 'range';
+export const destinations = [...ALL.map(x => [x[0], x[2], x[3]]), ['cartes', 'cards', 'Cartes'], ['schemas', 'image', 'Schémas à légender'], ['examens', 'exam', 'Examens et annales'], ['calcul', 'calc', 'Exercices'], ['ecouter', 'ear', 'Podcasts'], ['video', 'video', 'Vidéo'], ['planning', 'steps', 'Révisions prévues']];
 const dueCards = () => Object.values(store.state.cards).filter(k => isDue(k)).length;
 const decode = s => { try { return decodeURIComponent(s); } catch { return s; } };
 export const route = () => decode(location.hash.slice(1)) || 'accueil';
@@ -33,7 +33,10 @@ function fitText() { const root = document.documentElement; root.style.fontSize 
 const dark = matchMedia('(prefers-color-scheme:dark)'), hex = (e, n) => { const v = getComputedStyle(e).getPropertyValue(n).trim().slice(1), h = v.length === 3 ? [...v].map(c => c + c).join('') : v; return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
 function sky() { const t = document.documentElement.dataset.theme, night = t ? t === 'dark' : dark.matches, a = hex(document.body, '--' + (document.body.dataset.space || 'range')), b = night ? [0, 0, 0] : hex(document.body, '--page'), k = document.body.classList.contains('full') ? 0 : night ? .34 : .17; $('meta[name=theme-color]').content = '#' + a.map((v, i) => Math.round(v * k + b[i] * (1 - k)).toString(16).padStart(2, '0')).join(''); }
 dark.addEventListener('change', () => sky());
+// Rien ne s'affiche avant que les dépôts de la dernière fermeture soient repris : une page de cahier montrée trop tôt serait l'ancienne, et le trait suivant l'écraserait.
+let booted = false;
 export function render(keep = false) {
+  if (!booted) return;
   const p = store.state.profile, r = route(), [asked, ...rest] = r.split('--'), name = views[asked] ? asked : 'accueil', first = !p.level, v = first && name !== 'reglages' ? views.bienvenue : views[name], cur = v.nav || name, moved = last !== r; applyTheme(); closePop(false);
   if (last !== null && moved) leave.forEach(f => f(r));
   // Un écran qui sait se mettre à jour tout seul (le cahier) n'est pas redessiné : le trait en cours n'est jamais perdu.
@@ -88,15 +91,15 @@ const kept = new Map(), keep1 = (id, i) => { kept.set(id, i); if (kept.size > 4)
 export const hydrate = root => $$('img[data-file]:not([src])', root).forEach(async i => {
   const id = i.dataset.file; if (i.closest('.plate')) { const o = kept.get(id); if (o && !o.isConnected) { o.alt = i.alt; return i.replaceWith(o); } const b = await notes.file(id); if (!b) return i.replaceWith('Image absente'); i.src = URL.createObjectURL(b); return keep1(id, i); }
    const b = await notes.file(i.dataset.file); if (b) { i.src = URL.createObjectURL(b); i.onload = () => URL.revokeObjectURL(i.src); } else i.replaceWith('Image absente'); });
-globalThis.LOS = { store, llm, render, notes, books, db, actions };
+globalThis.LOS = { store, llm, natural, ear, render, notes, books, db, actions };
 async function worker() {
   if (!globalThis.LOS_ASSETS || !('serviceWorker' in navigator)) return;
   try { const reg = await navigator.serviceWorker.register('./sw.js'), offer = w => { if (!w || !navigator.serviceWorker.controller) return; const b = $('#update'); b.hidden = false; b.onclick = async () => { b.disabled = true; await recorder.stop(); await notes.flushAll(); await store.flush(); navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true }); w.postMessage('activer'); }; };
     offer(reg.waiting); reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => w.state === 'installed' && offer(w)); }); } catch {}
 }
 (async () => {
-  try { await store.load(); await notes.recover(); const n = await recorder.recover(); if (n) setTimeout(() => toast('Un enregistrement interrompu a été récupéré'), 600); } catch (e) { console.error(e); }
-  render(); if (!db.persistent) toast('Ce navigateur refuse le stockage local : enregistre une sauvegarde avant de fermer.'); worker(); document.body.dataset.ready = '1';
+  try { await store.load(); await natural.init(); await ear.init(); await notes.recover(); const n = await recorder.recover(); if (n) setTimeout(() => toast('Un enregistrement interrompu a été récupéré'), 600); } catch (e) { console.error(e); }
+  booted = true; render(); if (!db.persistent) toast('Ce navigateur refuse le stockage local : enregistre une sauvegarde avant de fermer.'); worker(); document.body.dataset.ready = '1';
   // Demander un stockage durable n'a de sens qu'une fois qu'il y a quelque chose à garder.
   if (store.courses().length || books.all().length) navigator.storage?.persist?.().catch(() => {}); setTimeout(() => books.purge().then(() => notes.sweep()).catch(() => {}), 8000);
 })();

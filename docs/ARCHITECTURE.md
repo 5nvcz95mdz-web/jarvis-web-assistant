@@ -5,10 +5,11 @@ Fichier → document/ (lecture, OCR, analyse, provenance)
         → core/ (état, base locale, fusion, sauvegarde)
         → pedagogy/ (maîtrise, 10 compétences, sélecteur, correction)
         → planning/ (FSRS, planning, pauses)
-        → learning/ (cartes, examens, exercices, schémas à légender, annales, fiches, voix, vidéo)
+        → learning/ (cartes, examens, exercices, schémas à légender, annales, fiches, podcasts, vidéo)
+voice/    : voix naturelle, écoute, téléchargement repris, texte à dire (nombres, sigles)
 notebook/ : encre, pages, papiers, PDF, éditeur, lecture de l'écriture, son
 organize/ : tâches, dates en français, emploi du temps, calendriers .ics, minuteur
-ai/       : fournisseurs interchangeables (appareil, ordinateur, internet), prof et ses six rôles
+ai/       : fournisseurs interchangeables, prof et ses neuf rôles, leçon guidée, recherche dans les sources
 ui/       : écrans, un registre de vues et d'actions, guides et leurs images
 pwa/      : hors ligne et mise à jour
 ```
@@ -24,7 +25,8 @@ pwa/      : hors ligne et mise à jour
 | Répétition | FSRS-6 | Prévoit mieux l'oubli que SM-2 pour 99,6 % des utilisateurs du comparatif public. Limite : SM-2 n'a pas été conçu pour donner des probabilités | SM-2 |
 | Texte imprimé en image | Tesseract, français | Local, libre, 2 Mo | Services en ligne |
 | Écriture à la main | PP-OCRv5 latin, dans ONNX Runtime Web, un seul fil | Six à sept fois moins d'erreurs que Tesseract sur l'écriture attachée, 5,7 Mo. Un seul fil : pas besoin d'en-têtes de serveur particuliers | PP-OCRv6 : plus lourd sans gain ; lecteurs à licence non commerciale |
-| Voix | Voix locales de l'appareil, sinon eSpeak | Les navigateurs ne permettent pas d'enregistrer la voix du système : les fichiers exportés utilisent donc eSpeak | Voix neuronales : dizaines de Mo, à étudier |
+| Voix | Supertonic 3, facultatif ; sinon voix de l'appareil, sinon eSpeak | Naturelle, libre de distribution, sans internet. Les navigateurs ne permettent pas d'enregistrer la voix du système : un fichier exporté utilise la voix naturelle ou eSpeak | Voix en ligne : payantes, et le texte du cours partirait |
+| Écoute | Kroko, facultatif | Transcrit pendant qu'on parle, sans internet | Whisper : plus lourd, par blocs de 30 secondes. Reconnaissance du navigateur : souvent en ligne |
 | Vidéo | Dessin image par image et WebCodecs | Aucun serveur, 92 s de vidéo en moins de 10 s sur la machine de test | FFmpeg WASM : 30 Mo |
 | Encre | Deux calques de dessin, tracés vectoriels | Net à tout zoom, une page de 4 000 traits s'affiche en 57 ms avec un processeur ralenti 4 fois | SVG : trop lent avec des milliers de traits |
 | Page au clavier | TipTap | Clavier d'iPad, collage et historique éprouvés | Éditeur maison |
@@ -32,6 +34,7 @@ pwa/      : hors ligne et mise à jour
 
 ## Écrans et aide
 * Une vue par écran (`views`) et une action par bouton (`actions`). Un test unitaire refuse un bouton sans action ou un lien sans écran.
+* L'IA, son contrôle et ses limites : [AI_ARCHITECTURE.md](AI_ARCHITECTURE.md).
 * Les rôles du prof (`ai/roles.js`) sont des règles : ce que chacun dit, demande et refuse de dire. Ils marchent sans IA ; avec une IA, chacun a sa consigne.
 * Les images de l'aide (`ui/guides.json`) sont prises par `build/captures.mjs` dans la vraie application, avec des données inventées. Les icônes viennent de `build/icones.mjs`.
 * Un message d'erreur passe par `core/errors.js`, qui remplace tout texte technique par la cause et la solution.
@@ -40,6 +43,10 @@ pwa/      : hors ligne et mise à jour
 * **État** : profil, cours, cartes, cahiers (sommaire), tâches, heures de cours et un journal de réponses `{notion, dimension, réussite, confiance, indices, durée, méthode, erreur, délai}`. Tout état de maîtrise est recalculé depuis ce journal. Cinq dimensions sont suivies séparément ; une notion n'est « maîtrisée » que si elle a été réussie un autre jour.
 * **Pages** : une entrée par page de cahier, écrite avec son texte cherchable dans la même transaction. Un trait n'oblige donc jamais à réécrire tout le cahier.
 * **Fichiers** : PDF, images, sons, modèle d'IA.
+
+**Démarrage.** Aucun écran n'est dessiné avant que les écritures laissées en attente soient relues (`booted` dans `ui/app.js`). Sans cette règle, une page de cahier dessinée trop tôt gardait une ancienne version, puis effaçait le dernier trait.
+
+**Voix et écoute.** Les fichiers sont coupés en morceaux vérifiés par empreinte, gardés dans la base locale et exclus des sauvegardes. Voix et écoute tournent chacune dans leur propre fil, fermé après quelques minutes sans usage. À l'oral, un seul micro reste ouvert pendant toute la conversation.
 
 **Ne rien perdre.** Écriture dans le quart de seconde, une seconde au plus tard si on écrit sans pause. À la fermeture, dépôt immédiat dans localStorage, car une transaction IndexedDB en cours est annulée quand la page meurt. Le son est rangé par morceaux de quatre secondes.
 

@@ -4,10 +4,16 @@ Mis à jour le 28 décembre 2026. Ce fichier dit ce qui est vrai maintenant. L'h
 
 ## Où en est-on
 
-**Version 5.0.0.** 95 modules, 0,8 Mo d'application. Tous les tests décrits dans TESTING.md réussissent. Aucun essai sur un appareil réel.
+**Version 6.0.0.** 115 modules. Les tests décrits dans TEST_REPORT.md réussissent. **Aucun essai sur un appareil réel, aucun élève.**
 
 | Domaine | Statut | Reste à faire |
 |---|---|---|
+| Leçon guidée | testée | relire vingt leçons sur de vrais cours |
+| Learning Studio, discussion avec les sources | testée | essais avec des élèves |
+| Voix naturelle, podcasts | testée hors ligne, sur ordinateur | vitesse sur un vrai iPhone et un vrai iPad |
+| Oral, dictée, transcription | testée avec des voix de synthèse | vraies voix, salle de classe, cours d'une heure |
+| Mots douteux après lecture ou écoute | testée | tous les mots faux ne sont pas repérés |
+| Limite et suivi de dépense d'une IA en ligne | testée avec un faux service | aucun service branché : décision de la propriétaire |
 | Cahiers au stylet | testée (stylet simulé) | essai avec un vrai Apple Pencil |
 | Cahiers au clavier | testée (clavier à l'écran simulé) | essai sur iPad |
 | PDF : import, annotation, export | testée | |
@@ -18,7 +24,7 @@ Mis à jour le 28 décembre 2026. Ce fichier dit ce qui est vrai maintenant. L'h
 | Mémorisation, séances, examens, exercices | testée | essais avec des élèves |
 | Schémas à légender | testée (image nette, photo inclinée, PDF) | légendes manuscrites ou très petites : à placer à la main |
 | Annales, QCM, dossiers progressifs | testée (sujets fabriqués pour l'essai) | essai avec de vraies annales |
-| Prof à six rôles, sans IA | testée | essais avec des élèves |
+| Prof à neuf rôles, sans IA | testée | essais avec des élèves |
 | Réviser ces notes (cartes, fiche, résumé, cours depuis un cahier) | testée au clavier et au stylet simulé | dépend de la lecture de l'écriture |
 | Emploi du temps, semaines A et B, import .ics | testée (calendriers fabriqués pour l'essai) | vrai export d'un site scolaire |
 | Frises, formules, deviner avant de lire | testée | essais avec des élèves |
@@ -39,6 +45,7 @@ Mis à jour le 28 décembre 2026. Ce fichier dit ce qui est vrai maintenant. L'h
 | 3 | Rien pour l'anatomie ni pour les annales, base des études de santé ; on ne sait pas si l'app est prête sans wifi ; le formulaire de l'agenda n'avait aucun test | schémas à légender, annales et dossiers progressifs, état hors ligne affiché. Les clics au hasard ont trouvé quatre défauts, dont deux graves (tâche effacée, prof muet) : corrigés, chacun avec son test, et une règle ajoutée : aucun objet rangé sous un mauvais identifiant |
 | 4 | Design jugé dépassé et trop d'entrées au même niveau ; un débutant ne savait pas par où commencer ; le prof répondait toujours de la même façon | refonte de tous les écrans, premier lancement et aide illustrée, six rôles. Relire chaque écran en images a trouvé ce que les tests ne voyaient pas : un choix illisible en sombre, un bouton étiré, un samedi manquant |
 | 5 | Style demandé : iOS 26 ; barres opaques qui mangeaient la page du cahier ; textes gris trop pâles dans l'agenda du mois | tout l'habillage refait, feuille du cahier en plein écran sous des îlots, contrastes contrôlés écran par écran |
+| 6 | Le prof répondait sans enseigner ; voix robotique ; aucun endroit où tout créer depuis un cours | leçon guidée et neuf rôles, voix naturelle et oral sans internet, Learning Studio. En route, une perte de trait présente depuis la 3.0 trouvée et corrigée |
 
 ## Audit de la version 1.0.0 (avant Learning OS 3.0)
 

@@ -1,0 +1,13 @@
+Reconnaissance vocale : fichiers oreille-01.bin et suivants
+===========================================================
+
+Œuvre : Kroko ASR, modèle communautaire français, version du 6 août 2025.
+Auteur : Banafo (https://huggingface.co/Banafo/Kroko-ASR).
+Préparé pour sherpa-onnx par le projet k2-fsa (archive sherpa-onnx-streaming-zipformer-fr-kroko-2025-08-06).
+Licence : Creative Commons Attribution - Partage dans les mêmes conditions (CC BY-SA), annoncée par l'auteur sur sa page
+« Community models : licensed under CC-BY-SA ». L'auteur ne précise pas le numéro de version ; texte de la version 4.0 :
+https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Modifications : aucune valeur du modèle n'a été changée. Les fichiers ont seulement été découpés et compressés par source/build/voix.mjs.
+Si tu redistribues ces fichiers, garde cette mention et la même licence. Ils sont fournis sans aucune garantie.
+L'auteur ne soutient pas Learning OS et n'y est pas associé.

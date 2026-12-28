@@ -1,18 +1,24 @@
-// Six façons d'être aidé. Chaque rôle a sa propre conduite, pas seulement un autre nom.
+// Neuf façons d'être aidé. Chaque rôle a sa propre conduite, pas seulement un autre nom.
 // Tout ce fichier fonctionne sans IA, à partir du cours. Renvoie null quand le prof ordinaire (teacher.js) doit répondre.
 import { Search, strip, stems, near, sentences } from '../core/text.js'; import { withArticle } from '../document/analyze.js'; import { assess, hints } from '../pedagogy/feedback.js'; import { buildExam, correct } from '../learning/exam.js'; import { makeExercise, topicsFor } from '../learning/practice.js'; import { isDue, isNew } from '../planning/memory.js';
+import { say, none, s, skip, plain, passages, inText } from './common.js'; import { lesson, LESSON } from './lesson.js'; import { vulgarisateur, expert, debatteur } from './modes.js';
 export const ROLES = [
-  { id: 'prof', name: 'Professeur', icon: 'bulb', does: 'Explique, découpe, donne un exemple, puis te demande de redire.', place: 'Pose ta question', tools: [['Résume', 'Résume le cours'], ['Plus simplement'], ['Donne un exemple'], ['Mes lacunes'], ['Notions clés', null, 'pf-notions'], ['Faire une fiche', null, 'pf-sheet']] },
+  { id: 'prof', name: 'Professeur', icon: 'bulb', does: 'Te fait une vraie leçon : il teste, explique, vérifie et s’adapte.', place: 'Pose ta question', busy: 'lesson', during: [['Un indice'], ['Explique autrement'], ['Je ne sais pas'], ['Arrêter']], tools: [['Fais-moi une leçon'], ['Résume', 'Résume le cours'], ['Plus simplement'], ['Donne un exemple'], ['Mes lacunes'], ['Notions clés', null, 'pf-notions'], ['Faire une fiche', null, 'pf-sheet']] },
   { id: 'tuteur', name: 'Tuteur', icon: 'steps', does: 'Ne donne pas la réponse : il te guide avec des indices.', place: 'Écris ce qui te bloque', busy: 'ask', during: [['Un indice'], ['Je ne sais pas'], ['La réponse']], tools: [['Interroge-moi'], ['Un exercice de calcul me bloque']] },
   { id: 'examinateur', name: 'Examinateur', icon: 'timer', does: 'Cinq questions sans aide, une note et la correction à la fin.', place: 'Ta réponse', busy: 'oral', during: [['Je passe'], ['Arrêter et corriger']], tools: [['Commencer l’oral'], ['Examen écrit', null, 'pf-exam']] },
   { id: 'memoire', name: 'Coach de mémorisation', short: 'Coach mémoire', icon: 'cards', does: 'Te fait réciter tes cartes et programme le prochain rappel.', place: 'Ta réponse', busy: 'mem', during: [['Je ne sais pas'], ['Une astuce'], ['Arrêter']], tools: [['Commencer'], ['Créer des cartes', null, 'pf-cards']] },
+  { id: 'vulgarisateur', name: 'Vulgarisateur', icon: 'child', does: 'Rend une notion toute simple, puis te la fait expliquer à un enfant.', place: 'Une notion à rendre simple', busy: 'simple', during: [['Une idée d’image'], ['Une autre notion'], ['Arrêter']], tools: [['Commencer'], ['Le mot le plus dur du cours', 'Commencer']] },
+  { id: 'expert', name: 'Expert', icon: 'search', does: 'Va au fond d’une notion, montre les manques du cours, exige le mot juste.', place: 'Une notion à approfondir', busy: 'expert', during: [['Je ne sais pas'], ['Arrêter']], tools: [['Commencer']] },
+  { id: 'debatteur', name: 'Débatteur', icon: 'swap', does: 'Défend exprès une idée fausse. À toi de le battre avec une raison.', place: 'Ton argument', busy: 'debat', during: [['Un indice'], ['La réponse'], ['Arrêter']], tools: [['Commencer le débat']] },
   { id: 'correcteur', name: 'Correcteur', icon: 'check', does: 'Compare ton texte au cours, sans le réécrire à ta place.', place: 'Écris ton texte', tools: [['Corriger une notion', null, 'pf-correct'], ['Comment tu corriges ?']] },
   { id: 'createur', name: 'Créateur d’exercices', short: 'Exercices', icon: 'edit', does: 'Fabrique des exercices sur ton cours, au niveau que tu veux.', place: '5 questions faciles', tools: [['5 questions faciles'], ['5 questions difficiles'], ['Un QCM'], ['Des calculs'], ['Créer des cartes', null, 'pf-cards']] },
 ];
 export const role = id => ROLES.find(r => r.id === id) || ROLES[0];
 const HELLO = {
-  prof: t => `On travaille sur « ${t} ». Pose-moi une question, ou demande un résumé.`, tuteur: t => `Dis-moi ce qui te bloque dans « ${t} ». Je ne donnerai pas la réponse tout de suite : je t’aiderai à la trouver.`,
+  prof: t => `On travaille sur « ${t} ». Je peux te faire une leçon, ou répondre à tes questions.`, tuteur: t => `Dis-moi ce qui te bloque dans « ${t} ». Je ne donnerai pas la réponse tout de suite : je t’aiderai à la trouver.`,
   examinateur: () => 'Je pose cinq questions, sans indice et sans commentaire. La note et la correction viennent à la fin.', memoire: () => 'Je te montre le début de tes cartes, tu réponds de mémoire. Chaque réponse règle la date du prochain rappel.',
+  vulgarisateur: t => `Je choisis une notion de « ${t} » et je la dis simplement. Ensuite, c’est toi qui l’expliques, et je repère les mots compliqués.`, expert: t => `Donne-moi une notion de « ${t} ». Je te dis tout ce que le cours en affirme, ce qu’il oublie, et je te demande la définition exacte.`,
+  debatteur: () => 'Je vais soutenir des idées fausses, exprès, tirées de ton cours. Prouve-moi que j’ai tort, avec une raison.',
   correcteur: t => `Écris un paragraphe sur « ${t} », sans regarder le cours si tu peux. Je te dirai ce qui est juste, ce qui manque et ce qui est à revoir.`, createur: t => `Quels exercices veux-tu sur « ${t} » ? Précise le nombre, le type ou la notion.`,
 };
 export const hello = (id, title) => HELLO[role(id).id](title);
@@ -20,14 +26,15 @@ export const hello = (id, title) => HELLO[role(id).id](title);
 export const PROMPT = {
   prof: 'Tu es un professeur particulier patient. Explique clairement, avec un exemple. Termine par une courte question qui fait réfléchir.',
   tuteur: 'Tu es un tuteur. Ne donne jamais la réponse ni le résultat final. Pose une seule question qui fait avancer, ou donne un seul indice, puis attends.',
+  vulgarisateur: 'Tu es un vulgarisateur. Tu expliques à un enfant de dix ans : phrases courtes, mots de tous les jours, une seule comparaison concrète. Tu restes exact.',
+  expert: 'Tu es un expert du domaine. Tu es précis, complet et rigoureux, tu emploies les termes exacts et tu distingues ce qui est établi de ce qui dépend des conditions.',
+  debatteur: 'Tu es un débatteur. Tu défends une position discutable pour faire argumenter l’élève. Tu réponds par une objection courte. Tu ne laisses jamais croire qu’une idée fausse est vraie : tu rappelles que tu joues un rôle.',
   correcteur: 'Tu es un correcteur. Ne réécris pas le texte de l’élève. Donne au plus trois remarques : ce qui est juste, ce qui manque, ce qui est faux, en citant ses mots.',
 };
-const say = (text, o = {}) => ({ role: 'prof', text, origin: 'cours', sources: [], ...o }), none = text => say(text, { origin: 'absent' }), s = (n, w = 's') => n > 1 ? w : '', skip = t => /^(je (ne )?sais pas|je passe|passe|jsp|aucune idee|pas de reponse)\b/.test(strip(t).replace(/[’']/g, ' ')), plain = n => n.def?.text || n.sentences[0]?.text || '', passages = c => c.docs.flatMap(d => d.blocks.filter(b => b.type !== 'h').map(b => ({ text: b.text, src: { doc: d.id, block: b.id, page: b.page } })));
-const inText = (c, text) => { const k = new Set(stems(text)); return c.analysis.notions.filter(n => n.k.split(' ').every(x => k.has(x))).sort((a, b) => b.k.length - a.k.length); };
 export const empty = c => !c.analysis.notions.length && !c.analysis.formulas.length;
 
-export function act(id, course, chat, text, env = {}) { const f = RUN[id]; if (!f) return null; if (id !== 'tuteur' && id !== 'createur' && empty(course)) return none('Choisis d’abord un cours en haut de l’écran : je travaille à partir de lui.'); return f(course, chat.ctx ??= {}, text, strip(text).replace(/[’']/g, ' '), env); }
-const RUN = { tuteur, examinateur, memoire, correcteur, createur };
+export function act(id, course, chat, text, env = {}) { const f = RUN[id], t0 = strip(text).replace(/[’']/g, ' ').replace(/-/g, ' '); if (id === 'prof' && !(chat.ctx ??= {}).lesson && !LESSON.test(t0)) return null; if (!f) return null; if (id !== 'tuteur' && id !== 'createur' && empty(course)) return none('Choisis d’abord un cours en haut de l’écran : je travaille à partir de lui.'); return f(course, chat.ctx ??= {}, text, strip(text).replace(/[’']/g, ' '), env); }
+const RUN = { prof: (c, ctx, text, t, env) => lesson(c, ctx, text, env), tuteur, examinateur, memoire, vulgarisateur, expert, debatteur, correcteur, createur };
 
 // Tuteur : demande un essai, guide, et ne dévoile qu'après plusieurs tentatives.
 function tuteur(c, ctx, text, t) {

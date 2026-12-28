@@ -44,6 +44,27 @@ Poids ajouté : 5,7 Mo (moteur 3,8 ; modèle 1,8 après réduction des poids à 
 **Limite** : deux phrases ne mesurent pas un taux d'erreur. Aucun essai avec du vocabulaire médical ni une vraie salle.
 **Décision** : adopter Kroko, en téléchargement facultatif depuis l'application, avec le nom de l'auteur et la licence. **Difficulté** : élevée.
 
+**Mesuré dans l'application (6.0)**, dans Chromium sous Linux, sans internet, avec des voix de synthèse :
+
+| Essai | Résultat |
+|---|---|
+| 38 phrases transcrites | 1,9 % de mots faux (12,1 % avec NeMo CTC) |
+| Enregistrement de 90 secondes | transcrit en 11 s ; quatre mots signalés comme douteux, deux avec la bonne proposition |
+| Question posée à l'oral | réponse du prof environ 1,5 s après la fin de la phrase |
+| Taille après découpe et compression | 54 Mo |
+
+### 3. Une voix naturelle, sans internet
+**Problème** : la voix intégrée (eSpeak) est robotique, et le navigateur ne donne pas les meilleures voix de l'appareil.
+**Choix** : Supertonic 3, comparé à Piper et Kokoro dans [AI_MODEL_COMPARISON.md](AI_MODEL_COMPARISON.md).
+
+| Mesure | Résultat |
+|---|---|
+| Podcast de 3 min 34 | fabriqué en 2 min 35 sur 4 cœurs, fichier de 1,2 Mo |
+| Première phrase entendue | 0,5 s après le bouton, une fois la voix chargée |
+| Niveau sonore du podcast | -23,1 LUFS |
+
+**Limite** : un téléphone est plus lent que cette machine. La phrase suivante est préparée pendant que la précédente est lue ; si l'appareil ne suit pas, un silence s'entend.
+
 ## Comparaisons
 
 | Sujet | Possibilités | Décision et raison |

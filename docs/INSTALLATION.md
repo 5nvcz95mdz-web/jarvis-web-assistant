@@ -23,6 +23,13 @@ Même méthode avec Chrome : menu, « Installer l'application ».
 ## Servir la version web soi-même
 Depuis le dossier `web/` : `npx serve` ou `python3 -m http.server`. Sur le même ordinateur, `http://localhost` suffit. Un téléphone exige HTTPS pour garder l'application hors ligne.
 
+## Ajouter la voix naturelle et l'écoute (facultatif)
+1. Avec le wifi, ouvre Réglages, « Voix ».
+2. Touche « Installer la voix » (123 Mo), puis « Installer l'écoute » (54 Mo). Tu peux arrêter : le téléchargement reprendra où il en était.
+3. C'est tout. Elles marchent ensuite sans internet, et peuvent être retirées au même endroit.
+
+Avec le fichier unique `LearningOS.html`, l'application demande un fichier à la place : `voix-naturelle.losvoix` ou `oreille.losvoix`.
+
 ## Ajouter l'IA locale (facultatif)
 1. Réglages, « Intelligence artificielle » : touche « Télécharger » à côté du modèle « conseillé ici ».
 2. Attends la fin du téléchargement. Il se fait une seule fois, avec internet.

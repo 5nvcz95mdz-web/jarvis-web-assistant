@@ -15,7 +15,7 @@ export const blank = () => ({
   profile: { level: null, minutes: 30, fatigue: 0, fatigueDay: null, theme: 'auto', big: false, spaced: false, solid: false, voice: null, rate: 1, tips: [], start: 'on', clock: null },
   courses: {}, cards: {}, evidence: [], sessions: [], stats: {}, taught: {}, exams: [], chats: {}, practice: {},
   // Learning OS 3 : cahiers, organisation, concentration
-  folders: {}, notebooks: {}, tasks: {}, lessons: {}, subjects: {}, gone: {}, plates: {}, banks: {},
+  folders: {}, notebooks: {}, tasks: {}, lessons: {}, subjects: {}, gone: {}, plates: {}, banks: {}, episodes: {},
   focus: { work: 25, short: 5, long: 15, every: 4, auto: false, sound: true, notify: false, ambient: 'aucun', goal: 50 }, focusLog: [], timer: null,
   board: null, ink: null, ai: null, device: null, lastBackup: null, startedAt: null,
 });
@@ -35,7 +35,7 @@ export const flush = () => {
 export function changed() { memo.clear(); subs.forEach(f => f()); if (timer === null) timer = setTimeout(flush, Math.max(0, last + 250 - Date.now())); }
 export function migrate(s) {
   const b = blank(), out = { ...b, ...s, profile: { ...b.profile, ...s?.profile }, focus: { ...b.focus, ...s?.focus }, v: VERSION };
-  for (const k of ['folders', 'notebooks', 'tasks', 'lessons', 'subjects', 'gone', 'plates', 'banks']) out[k] ||= {};
+  for (const k of ['folders', 'notebooks', 'tasks', 'lessons', 'subjects', 'gone', 'plates', 'banks', 'episodes']) out[k] ||= {};
   // Jusqu'à la 3.1, une tâche créée par le formulaire était rangée sans identifiant : la suivante l'écrasait et on ne pouvait pas la cocher.
   for (const [k, t] of Object.entries(out.tasks)) if (!t.id || t.id !== k) { delete out.tasks[k]; t.id = 't' + (t.createdAt || 0).toString(36) + 'r'; out.tasks[t.id] = t; const c = out.courses[t.courseId]; if (c && (t.type === 'controle' || t.type === 'examen') && c.examDate === t.date) c.examTask = t.id; }
   return out;
@@ -86,8 +86,10 @@ export function addCourse({ title, subject = '', level, examDate = null, docs, k
   const c = { id: uid('c'), title, subject, level: level || state.profile.level, examDate, docs, kind, createdAt: Date.now() };
   rebuild(c); state.courses[c.id] = c; changed(); return c;
 }
+// Le texte lu peut être corrigé : les fiches, les cartes et les questions sont refaites, l'historique reste.
+export function editText(id, change) { const c = state.courses[id]; for (const d of c.docs) for (const b of d.blocks) { const t = change(b, d); if (t != null && t !== b.text) b.text = t; } for (const d of c.docs) d.blocks = d.blocks.filter(b => b.text.trim() || b.type === 'table'); rebuild(c); memo.clear(); changed(); return c; }
 export function addDocs(id, docs) { const c = state.courses[id]; c.docs.push(...docs); rebuild(c); changed(); return c; }
-export function removeCourse(id) { forget(id); const ids = new Set([...state.courses[id].analysis.notions, ...(state.courses[id].own || [])].map(n => n.id)); delete state.courses[id]; for (const k of Object.keys(state.chats)) if (k === id || k.startsWith(id + ':')) delete state.chats[k]; for (const c of Object.values(state.cards)) if (c.courseId === id) delete state.cards[c.id]; for (const p of Object.values(state.plates)) if (p.courseId === id) { forget(p.id); delete state.plates[p.id]; } for (const n of [...Object.values(state.notebooks), ...Object.values(state.banks)]) if (n.courseId === id) n.courseId = null; for (const t of Object.values(state.tasks)) if (t.courseId === id) t.courseId = null; state.evidence = state.evidence.filter(e => !ids.has(e.notionId)); state.exams = state.exams.filter(e => e.courseId !== id); changed(); }
+export function removeCourse(id) { forget(id); const ids = new Set([...state.courses[id].analysis.notions, ...(state.courses[id].own || [])].map(n => n.id)); delete state.courses[id]; for (const k of Object.keys(state.chats)) if (k === id || k.startsWith(id + ':')) delete state.chats[k]; for (const c of Object.values(state.cards)) if (c.courseId === id) delete state.cards[c.id]; for (const p of Object.values(state.plates)) if (p.courseId === id) { forget(p.id); delete state.plates[p.id]; } for (const e of Object.values(state.episodes)) if (e.courseId === id) { forget(e.id); delete state.episodes[e.id]; } for (const n of [...Object.values(state.notebooks), ...Object.values(state.banks)]) if (n.courseId === id) n.courseId = null; for (const t of Object.values(state.tasks)) if (t.courseId === id) t.courseId = null; state.evidence = state.evidence.filter(e => !ids.has(e.notionId)); state.exams = state.exams.filter(e => e.courseId !== id); changed(); }
 
 // Toute réponse passe ici : trace, maîtrise et efficacité différée de la méthode qui avait servi à apprendre.
 export function record({ notionId, dim, ok, conf = null, hints = 0, ms = 0, skill = null, cause = null, difficulty = 2, t = Date.now(), source = '' }) {
@@ -121,7 +123,7 @@ export function mergeState(o) {
   for (const [id, t] of Object.entries(o.taught)) if (newer(state.taught[id], t, 't')) state.taught[id] = t;
   for (const [id, h] of Object.entries(o.practice)) if ((h?.length || 0) > (state.practice[id]?.length || 0)) state.practice[id] = h;
   for (const [id, h] of Object.entries(o.chats)) if ((h?.messages?.length || 0) > (state.chats[id]?.messages?.length || 0)) state.chats[id] = h;
-  for (const k of ['folders', 'tasks', 'lessons', 'plates', 'banks']) for (const [id, x] of Object.entries(o[k] || {})) if (alive(id, x.updatedAt) && newer(state[k][id], x, 'updatedAt')) state[k][id] = x;
+  for (const k of ['folders', 'tasks', 'lessons', 'plates', 'banks', 'episodes']) for (const [id, x] of Object.entries(o[k] || {})) if (alive(id, x.updatedAt) && newer(state[k][id], x, 'updatedAt')) state[k][id] = x;
   for (const [n, x] of Object.entries(o.subjects)) state.subjects[n] ??= x;
   for (const [id, x] of Object.entries(o.notebooks)) {
     if (!alive(id, x.updatedAt)) continue; const m = state.notebooks[id]; if (!m) { state.notebooks[id] = x; continue; }
@@ -129,7 +131,7 @@ export function mergeState(o) {
     const recs = union((a.recs || []), b.recs || [], r => r.id).filter(r => !gone[r.id]).map(r => { const o = (b.recs || []).find(x => x.id === r.id); const full = x => (x.file ? 1e9 : 0) + x.marks.length * 1e5 + x.dur; return o && full(o) > full(r) ? o : r; });
     state.notebooks[id] = { ...a, ...(recs.length || a.recs ? { recs } : {}), pages, bin: [...bin, ...(b.bin || []).filter(p => !have.has(p.id))].filter(p => !gone[p.id] && !kept.has(p.id)) };
   }
-  for (const id of Object.keys(gone)) for (const k of ['courses', 'cards', 'tasks', 'lessons', 'folders', 'notebooks', 'plates', 'banks']) if (state[k][id] && !alive(id, state[k][id].updatedAt)) delete state[k][id];
+  for (const id of Object.keys(gone)) for (const k of ['courses', 'cards', 'tasks', 'lessons', 'folders', 'notebooks', 'plates', 'banks', 'episodes']) if (state[k][id] && !alive(id, state[k][id].updatedAt)) delete state[k][id];
   if (!state.profile.level && o.profile.level) state.profile = { ...o.profile };
 }
 export function merge(o) { mergeState(o); changed(); }
