@@ -3,7 +3,7 @@
 import { assetUrl, assetBytes } from '../core/assets.js'; import { depot, motor, abort } from './depot.js'; import M from './voix.json' with { type: 'json' }; import { dire } from './dire.js';
 // Hauteur, débit et variations mesurés sur trois phrases (docs/TECHNOLOGY_REVIEW.md) : les descriptions disent seulement cela.
 export const VOICES = [{ n: 'Alba', hz: 198, d: 'claire et posée' }, { n: 'Lina', hz: 210, d: 'la plus claire' }, { n: 'Sofia', hz: 171, d: 'moyenne et expressive' }, { n: 'Emma', hz: 204, d: 'claire et rapide' }, { n: 'Nora', hz: 173, d: 'moyenne et posée' }, { n: 'Hugo', hz: 138, d: 'moyenne et très expressive' }, { n: 'Marc', hz: 87, d: 'très grave et régulière' }, { n: 'Yanis', hz: 101, d: 'grave et rapide' }, { n: 'Théo', hz: 118, d: 'grave' }, { n: 'Victor', hz: 89, d: 'très grave et posée' }];
-const D = depot(M, { kind: 'voix', flag: 'voix-naturelle', name: 'La voix', file: 'voix-naturelle' }); export const SIZE = M.size, { status, onChange, here, can, init, install } = D;
+const D = depot(M, { kind: 'voix', flag: 'voix-naturelle', name: 'La voix', file: 'voix-naturelle' }); export const SIZE = M.size, { status, onChange, here, can, init, install, check } = D;
 const E = motor(D, { name: 'La voix', url: () => assetUrl('naturelle'), load: async (ask, threads) => {
   const wasm = await assetBytes('handwasm'); await ask({ boot: { engine: await assetUrl('hand'), wasm, threads } }, [wasm.buffer]);
   for (const k of ['duration_predictor', 'text_encoder', 'vector_estimator', 'vocoder']) { const data = await D.raw(k); await ask({ net: k, data }, [data.buffer]); }

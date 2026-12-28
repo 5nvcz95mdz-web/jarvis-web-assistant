@@ -12,12 +12,12 @@ import { strip } from './text.js';
 export const VERSION = 2;
 export const blank = () => ({
   v: VERSION,
-  profile: { level: null, minutes: 30, fatigue: 0, fatigueDay: null, theme: 'auto', big: false, spaced: false, solid: false, voice: null, rate: 1, tips: [], start: 'on', clock: null },
+  profile: { level: null, minutes: 30, fatigue: 0, fatigueDay: null, theme: 'auto', big: false, spaced: false, solid: false, voice: null, rate: 1, tips: [], start: 'on', clock: null, mode: 'simple' },
   courses: {}, cards: {}, evidence: [], sessions: [], stats: {}, taught: {}, exams: [], chats: {}, practice: {},
   // Learning OS 3 : cahiers, organisation, concentration
-  folders: {}, notebooks: {}, tasks: {}, lessons: {}, subjects: {}, gone: {}, plates: {}, banks: {}, episodes: {},
+  folders: {}, notebooks: {}, tasks: {}, lessons: {}, subjects: {}, gone: {}, plates: {}, banks: {}, episodes: {}, marks: {},
   focus: { work: 25, short: 5, long: 15, every: 4, auto: false, sound: true, notify: false, ambient: 'aucun', goal: 50 }, focusLog: [], timer: null,
-  board: null, ink: null, ai: null, device: null, lastBackup: null, startedAt: null,
+  board: null, ink: null, ai: null, tour: null, device: null, lastBackup: null, startedAt: null,
 });
 export let state = blank();
 const subs = new Set(); export const onChange = f => { subs.add(f); return () => subs.delete(f); };
@@ -35,7 +35,9 @@ export const flush = () => {
 export function changed() { memo.clear(); subs.forEach(f => f()); if (timer === null) timer = setTimeout(flush, Math.max(0, last + 250 - Date.now())); }
 export function migrate(s) {
   const b = blank(), out = { ...b, ...s, profile: { ...b.profile, ...s?.profile }, focus: { ...b.focus, ...s?.focus }, v: VERSION };
-  for (const k of ['folders', 'notebooks', 'tasks', 'lessons', 'subjects', 'gone', 'plates', 'banks', 'episodes']) out[k] ||= {};
+  // Le menu simple est pour les nouveaux : celui qui avait déjà ses habitudes garde le menu complet.
+  if (s?.profile?.level && !s.profile.mode) out.profile.mode = 'complet';
+  for (const k of ['folders', 'notebooks', 'tasks', 'lessons', 'subjects', 'gone', 'plates', 'banks', 'episodes', 'marks']) out[k] ||= {};
   // Jusqu'à la 3.1, une tâche créée par le formulaire était rangée sans identifiant : la suivante l'écrasait et on ne pouvait pas la cocher.
   for (const [k, t] of Object.entries(out.tasks)) if (!t.id || t.id !== k) { delete out.tasks[k]; t.id = 't' + (t.createdAt || 0).toString(36) + 'r'; out.tasks[t.id] = t; const c = out.courses[t.courseId]; if (c && (t.type === 'controle' || t.type === 'examen') && c.examDate === t.date) c.examTask = t.id; }
   return out;
@@ -61,8 +63,13 @@ export function info(n, now = Date.now()) {
   if (memo.has(n.id)) return memo.get(n.id);
   const ev = state.evidence.filter(e => e.notionId === n.id), cards = Object.values(state.cards).filter(c => c.notionId === n.id && !isNew(c));
   const r = cards.length ? cards.reduce((a, c) => a + recall(c, now), 0) / cards.length : null, m = mastery(ev, now, r);
-  m.last = ev.length ? Math.max(...ev.map(e => e.t)) : 0; m.retr = r; m.cards = cards.length; memo.set(n.id, m); return m;
+  m.last = ev.length ? Math.max(...ev.map(e => e.t)) : 0; m.retr = r; m.cards = cards.length;
+  // Ce que l'élève dit de lui-même compte jusqu'à sa prochaine réponse, et ne vaut jamais « maîtrisée ».
+  const k = state.marks[n.id]; if (k && k.t >= m.last) { m.said = k.v; if (k.v === 'su' && m.status !== 'maitrisee') { m.status = 'encours'; m.score = Math.max(m.score, .75); } if (k.v === 'revoir') { m.status = 'fragile'; m.score = Math.min(m.score, .2); } } memo.set(n.id, m); return m;
 }
+export const mark = (id, v) => { if (v) state.marks[id] = { v, t: Date.now() }; else delete state.marks[id]; changed(); };
+// Oublier les réponses données sur une notion. L'heure est gardée, pour qu'une sauvegarde plus ancienne ne les ramène pas.
+export function unlearn(id) { const old = { ev: state.evidence.filter(e => e.notionId === id), taught: state.taught[id], mark: state.marks[id] }, k = 'su:' + id; state.evidence = state.evidence.filter(e => e.notionId !== id); delete state.taught[id]; delete state.marks[id]; state.gone[k] = Date.now(); changed(); return () => { delete state.gone[k]; state.evidence = [...state.evidence, ...old.ev].sort((a, b) => a.t - b.t); if (old.taught) state.taught[id] ||= old.taught; if (old.mark) state.marks[id] ||= old.mark; changed(); }; }
 export const courses = () => Object.values(state.courses).sort((a, b) => b.createdAt - a.createdAt);
 export const courseCards = id => Object.values(state.cards).filter(c => c.courseId === id);
 export const notionOf = id => { for (const c of Object.values(state.courses)) { const n = c.analysis.notions.find(n => n.id === id) || c.own?.find(n => n.id === id); if (n) return { c, n }; } return null; };
@@ -118,9 +125,10 @@ export function mergeState(o) {
   for (const [id, c] of Object.entries(o.courses)) if (alive(id) && (!state.courses[id] || c.docs.length > state.courses[id].docs.length || (c.docs.length === state.courses[id].docs.length && newer(state.courses[id], c, 'updatedAt')))) state.courses[id] = c;
   for (const [id, c] of Object.entries(o.cards)) if (alive(id) && alive(c.courseId)) { const m = state.cards[id]; if (!m || (c.fsrs?.last_review || 0) > (m.fsrs?.last_review || 0)) state.cards[id] = c; }
   const union = (list, extra, key) => { const seen = new Set(list.map(key)); return [...list, ...extra.filter(x => !seen.has(key(x)))]; };
-  state.evidence = union(state.evidence, o.evidence, e => e.t + e.notionId + e.dim).sort((a, b) => a.t - b.t);
+  state.evidence = union(state.evidence, o.evidence, e => e.t + e.notionId + e.dim).filter(e => !(gone['su:' + e.notionId] >= e.t)).sort((a, b) => a.t - b.t);
   state.exams = union(state.exams, o.exams, e => e.id); state.sessions = union(state.sessions, o.sessions, s => s.t); state.focusLog = union(state.focusLog, o.focusLog || [], f => f.t).sort((a, b) => a.t - b.t);
   for (const [id, t] of Object.entries(o.taught)) if (newer(state.taught[id], t, 't')) state.taught[id] = t;
+  for (const [id, m] of Object.entries(o.marks || {})) if (!(gone['su:' + id] >= m.t) && newer(state.marks[id], m, 't')) state.marks[id] = m;
   for (const [id, h] of Object.entries(o.practice)) if ((h?.length || 0) > (state.practice[id]?.length || 0)) state.practice[id] = h;
   for (const [id, h] of Object.entries(o.chats)) if ((h?.messages?.length || 0) > (state.chats[id]?.messages?.length || 0)) state.chats[id] = h;
   for (const k of ['folders', 'tasks', 'lessons', 'plates', 'banks', 'episodes']) for (const [id, x] of Object.entries(o[k] || {})) if (alive(id, x.updatedAt) && newer(state[k][id], x, 'updatedAt')) state[k][id] = x;
@@ -132,7 +140,7 @@ export function mergeState(o) {
     state.notebooks[id] = { ...a, ...(recs.length || a.recs ? { recs } : {}), pages, bin: [...bin, ...(b.bin || []).filter(p => !have.has(p.id))].filter(p => !gone[p.id] && !kept.has(p.id)) };
   }
   for (const id of Object.keys(gone)) for (const k of ['courses', 'cards', 'tasks', 'lessons', 'folders', 'notebooks', 'plates', 'banks', 'episodes']) if (state[k][id] && !alive(id, state[k][id].updatedAt)) delete state[k][id];
-  if (!state.profile.level && o.profile.level) state.profile = { ...o.profile };
+  state.tour ||= o.tour || null; if (!state.profile.level && o.profile.level) state.profile = { ...o.profile };
 }
 export function merge(o) { mergeState(o); changed(); }
 export async function wipeAll() { clearTimeout(timer); timer = null; await saving; await db.wipe(); state = blank(); rev = 0; state.device = uid('a'); state.startedAt = Date.now(); memo.clear(); subs.forEach(f => f()); }

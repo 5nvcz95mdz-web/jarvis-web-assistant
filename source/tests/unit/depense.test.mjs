@@ -1,9 +1,13 @@
-import { test } from 'node:test'; import assert from 'node:assert/strict'; import { usage, cost, allowed, CAP } from '../../src/ai/providers.js';
-const at = new Date(2026, 11, 28, 12), net = { url: 'https://ia.test/v1', model: 'x' };
-test('un service jamais utilisé part de zéro', () => { const u = usage(net, at); assert.deepEqual([u.today, u.n, u.inp, u.out], [0, 0, 0, 0]); assert(allowed(net)); });
+import { test, beforeEach } from 'node:test'; import assert from 'node:assert/strict'; import * as store from '../../src/core/store.js'; import * as ai from '../../src/ai/providers.js';
+const at = new Date(2026, 11, 28, 12), set = (o, use) => { store.state.ai = null; ai.book().paid = true; ai.save('autre', { url: 'https://ia.test/v1', model: 'x', on: true, ...o }); if (use) ai.book().use.autre = use; };
+beforeEach(() => set({}));
+test('un service jamais utilisé part de zéro', () => { const u = ai.usage('autre', at); assert.deepEqual([u.today, u.n, u.inp, u.out, u.cost], [0, 0, 0, 0, 0]); assert.equal(ai.limit('autre'), ''); });
 test('la limite du jour arrête les envois, et repart le lendemain', () => {
-  const now = usage(net), c = { ...net, use: { ...now, today: CAP, n: 40 } }; assert(!allowed(c)); assert(allowed({ ...c, cap: CAP + 1 }));
-  assert.equal(usage({ ...net, use: { day: '2026-12-27', month: '2026-12', today: 30, n: 30, inp: 9, out: 9 } }, at).today, 0); assert.equal(usage({ ...net, use: { day: '2026-12-27', month: '2026-12', today: 30, n: 30, inp: 9, out: 9 } }, at).n, 30);
-  assert.equal(usage({ ...net, use: { day: '2026-11-30', month: '2026-11', today: 3, n: 30, inp: 9, out: 9 } }, at).n, 0, 'nouveau mois'); });
-test('un serveur sur l’ordinateur n’a pas de limite', () => assert(allowed({ url: 'http://localhost:11434/v1', use: { ...usage(net), today: 999 } })));
-test('la dépense suit les deux prix, et reste inconnue sans prix', () => { const u = { inp: 2e6, out: 5e5 }; assert.equal(cost({ ...net, pin: 1, pout: 4 }, u), 4); assert.equal(cost(net, u), null); });
+  const d = ai.days(); set({}, { ...d, today: ai.CAP, n: 40, inp: 0, out: 0, cost: 0 }); assert.match(ai.limit('autre'), /limite de 30/); ai.save('autre', { cap: ai.CAP + 1 }); assert.equal(ai.limit('autre'), '');
+  set({}, { day: '2026-12-27', month: '2026-12', today: 30, n: 30, inp: 9, out: 9, cost: 1 }); assert.deepEqual([ai.usage('autre', at).today, ai.usage('autre', at).n], [0, 30]);
+  set({}, { day: '2026-11-30', month: '2026-11', today: 3, n: 30, inp: 9, out: 9, cost: 1 }); assert.deepEqual([ai.usage('autre', at).n, ai.usage('autre', at).cost], [0, 0], 'nouveau mois'); });
+test('le budget du mois compte aussi la question qui vient', () => { const d = ai.days(); set({ pin: 1, pout: 4, budget: 1 }, { ...d, today: 1, n: 1, inp: 1, out: 1, cost: .99 }); assert.equal(ai.limit('autre'), ''); assert.match(ai.limit('autre', .02), /budget de 1 \$/); });
+test('un serveur sur l’ordinateur n’a pas de limite', () => { set({ url: 'http://localhost:11434/v1' }, { ...ai.days(), today: 999, n: 999, cost: 99 }); assert.equal(ai.limit('autre'), ''); assert.equal(ai.paid('autre'), false); });
+test('la dépense suit les deux prix, et reste inconnue sans prix', () => { assert.equal(ai.price({ pin: 1, pout: 4 }, 2e6, 5e5), 4); assert.equal(ai.price({}, 1, 1), null); });
+test('un modèle gratuit n’est pas « payant », un prix inconnu l’est par prudence', () => { set({ pin: 0, pout: 0 }); assert.equal(ai.paid('autre'), false); set({}); assert.equal(ai.paid('autre'), true); });
+test('l’ancien réglage est repris sans laisser la clé dans les données', () => { store.state.ai = { on: true, url: 'http://localhost:11434/v1', model: 'gemma3:4b', key: 'sk-vieille', vision: true, cap: 12 }; const b = ai.book(); assert.equal(b.links.ollama.model, 'gemma3:4b'); assert.equal(b.links.ollama.cap, 12); assert(!JSON.stringify(store.state.ai).includes('sk-vieille')); assert.equal(ai.keys.get('ollama'), 'sk-vieille'); ai.drop('ollama'); assert.equal(ai.keys.get('ollama'), ''); });

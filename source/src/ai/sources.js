@@ -28,18 +28,18 @@ export function find(course, question) {
   return { out, asked, near: hits[0]?.item, mode: 'question' };
 }
 const line = (t, n) => ({ bullet: false, parts: [{ t, k: n ? 'source' : 'libre', n }] });
-export async function answer(course, chat, question, { onText, profile } = {}) {
+export async function answer(course, chat, question, { onText, profile, via } = {}) {
   const docs = active(course); if (!docs.length) return { role: 'src', kind: 'vide', lines: [line('Aucune source n’est cochée. Coche au moins un document.')], refs: [] };
   const f = find(course, question), refs = [], ref = src => { const k = refs.findIndex(r => r.block === src.block); return k >= 0 ? k + 1 : refs.push(src); };
   const local = () => { if (!f.out.length) return { role: 'src', kind: 'absent', lines: [line(`Tes sources ne répondent pas à cette question.${f.near ? ' Voici le passage le plus proche, au cas où.' : ''}`), ...(f.near ? [line(f.near.text, ref(f.near.src))] : [])], refs }; return { role: 'src', kind: 'cours', lines: f.out.map(o => line(o.text, ref(o.src))), refs }; };
-  if (!ai.free()) return local();
+  if (!ai.free('documents', via)) return local();
   const passages = [], push = x => { if (!passages.some(p => p.src.block === x.src.block)) passages.push(x); }, B = blocksOf(course), by = new Map(B.map(b => [b.src.block, b])); f.out.forEach(o => push(by.get(o.src.block))); new Search(B).find(question, 5).filter(h => h.cover >= .25).forEach(h => push(h.item)); if (!passages.length) return local();
-  const used = passages.slice(0, 5), who = ai.current(), lv = level(course.level || profile?.level), last = chat.messages.slice(-4).filter(m => m.role === 'eleve').map(m => m.text).slice(0, -1).at(-1);
+  const used = passages.slice(0, 5), who = ai.current('documents', via), lv = level(course.level || profile?.level), last = chat.messages.slice(-4).filter(m => m.role === 'eleve').map(m => m.text).slice(0, -1).at(-1);
   try {
-    const t = await ai.chat([{ role: 'system', content: `Tu réponds à un élève (${lv.name}) uniquement avec les PASSAGES numérotés. Après chaque phrase, écris le numéro du passage entre crochets, comme [1]. Si les passages ne répondent pas, dis-le en une phrase, sans rien ajouter. 90 mots au plus, en français.` }, { role: 'user', content: `PASSAGES :\n${used.map((p, i) => `[${i + 1}] ${p.text.slice(0, 700)}`).join('\n')}\n${last ? `\nQuestion précédente : ${last}` : ''}\nQUESTION : ${question}` }], { onText, max: 500, temperature: .2 }); if (!t.trim()) return local();
+    const t = await ai.chat([{ role: 'system', content: `Tu réponds à un élève (${lv.name}) uniquement avec les PASSAGES numérotés. Après chaque phrase, écris le numéro du passage entre crochets, comme [1]. Si les passages ne répondent pas, dis-le en une phrase, sans rien ajouter. 90 mots au plus, en français.` }, { role: 'user', content: `PASSAGES :\n${used.map((p, i) => `[${i + 1}] ${p.text.slice(0, 700)}`).join('\n')}\n${last ? `\nQuestion précédente : ${last}` : ''}\nQUESTION : ${question}` }], { onText, max: 500, temperature: .2, task: 'documents', via }); if (!t.trim()) return local();
     const lines = verify(t, used); for (const l of lines) for (const p of l.parts) if (p.n) p.n = ref(used[p.n - 1].src); if (!lines.some(l => l.parts.some(p => p.k === 'source')) && f.out.length) return { ...local(), warn: 'La réponse de l’IA ne s’appuyait sur aucun passage. Je l’ai remplacée par les phrases de tes sources.' };
-    return { role: 'src', kind: 'ia', by: who.name, place: who.place, lines, refs };
-  } catch (e) { return { ...local(), warn: `L’IA n’a pas répondu : ${e.message}` }; }
+    return { role: 'src', kind: 'ia', by: who.name, place: who.place, cost: ai.last.cost, lines, refs };
+  } catch (e) { return { ...local(), warn: `L’IA n’a pas répondu : ${e.message}`, others: e.stopped ? [] : [{ id: who.id, name: who.name, place: who.place, again: true }, ...ai.alternatives('documents', who.id)] }; }
 }
 // Questions proposées, tirées du contenu : une définition, une cause, une comparaison.
 export function ideas(course) { const ok = new Set(active(course).map(d => d.id)), ns = course.analysis.notions.filter(n => n.def && !n.formula && ok.has(n.def.src.doc)), m = ns.find(n => n.main) || ns[0], c = course.analysis.causes.find(c => ok.has(c.src.doc)), [x, y] = ns.filter(n => n !== m), many = n => /^les /i.test(withArticle(n)); return [ns.length > 2 && 'De quoi parlent ces documents ?', m && `${many(m) ? 'Que sont' : 'Qu’est-ce que'} ${withArticle(m)} ?`, c && c.claim.length < 80 && `Pourquoi ${c.claim[0].toLowerCase() + c.claim.slice(1).replace(/\.$/, '')} ?`, x && y && `Quelle différence entre ${withArticle(x)} et ${withArticle(y)} ?`].filter(Boolean).slice(0, 4); }

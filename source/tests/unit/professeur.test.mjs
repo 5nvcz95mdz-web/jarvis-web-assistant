@@ -1,6 +1,6 @@
 // La leçon guidée, les trois nouveaux rôles, les podcasts, la discussion avec les sources et l'oral.
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFile } from 'node:fs/promises';
-import { toBlocks, analyze } from '../../src/document/analyze.js'; import { makeCards } from '../../src/learning/cards.js'; import { reply } from '../../src/ai/teacher.js'; import { ideas } from '../../src/ai/common.js'; import * as pod from '../../src/learning/podcast.js'; import { verify, find } from '../../src/ai/sources.js'; import { pieces, tidy } from '../../src/voice/natural.js'; import { spoken, choice } from '../../src/voice/parole.js'; import { strip, stems } from '../../src/core/text.js';
+import { toBlocks, analyze } from '../../src/document/analyze.js'; import { makeCards } from '../../src/learning/cards.js'; import { reply } from '../../src/ai/teacher.js'; import { ideas, inText } from '../../src/ai/common.js'; import * as pod from '../../src/learning/podcast.js'; import { verify, find } from '../../src/ai/sources.js'; import { pieces, tidy } from '../../src/voice/natural.js'; import { spoken, choice } from '../../src/voice/parole.js'; import { strip, stems } from '../../src/core/text.js';
 const T = { simple: await readFile(new URL('../fixtures/simple.txt', import.meta.url), 'utf8'), complexe: await readFile(new URL('../fixtures/complexe.txt', import.meta.url), 'utf8') };
 const mk = (k = 'simple') => { const c = { id: 'c', title: 'Cours', level: '3e', docs: [{ id: 'd', name: 'Cours', blocks: toBlocks(T[k]) }] }; c.analysis = analyze(c.docs, c); return c; }, seq = (i = 1) => () => (i = (i * 16807 + 11) % 2147483647) / 2147483647;
 const talk = (c, role, seed) => { const h = { messages: [], ctx: {} }, env = { info: () => ({ score: 0, last: 0, n: 0, status: 'nouvelle' }), profile: { level: '3e' }, rand: seq(seed), role, cards: makeCards(c) }; return async t => { const r = await reply(c, h, t, env); return Object.assign(r, { h }); }; };
@@ -9,6 +9,14 @@ const inside = (c, t) => { const k = new Set(stems(c.docs.flatMap(d => d.blocks)
 test('la leçon demande avant d’expliquer, puis change d’explication après une erreur', async () => {
   const say = talk(mk(), 'prof'), a = await say('Fais-moi une leçon'); assert.match(a.q, /photosynthèse/i); assert.doesNotMatch(a.text, /processus par lequel/); const b = await say('je sais pas'); assert.match(b.text, /processus par lequel/); assert.ok(b.q);
   const d = await say('un pigment vert'); assert.notEqual(d.text, b.text); assert.match(d.text, /chlorophylle/i); assert.equal([].concat(d.evidence || [])[0]?.ok, 0);
+});
+test('un mot mal écrit ou mal entendu désigne quand même la bonne notion', async () => {
+  for (const w of ['chlorophyle', 'chlorophile', 'clorophylle']) { const r = await talk(mk(), 'prof')(`Fais-moi une leçon sur la ${w}.`); assert.match(r.q, /chlorophylle/i, w); assert.match(r.text, /^On apprend/, w); }
+  const c = mk(); c.docs[0].blocks.push({ id: 'z', type: 'p', text: 'La chlorophyte est une algue.' }); assert.deepEqual(inText(c, 'Parle-moi de la chlorophyte'), [], 'un mot du cours n’est jamais pris pour une faute');
+  assert.deepEqual(inText(mk(), 'la photosphère du soleil'), [], 'un autre mot n’est pas une faute'); assert.equal(inText(mk(), 'la chlorophylle et la photosynthese').length, 2);
+});
+test('demander une autre leçon pendant une leçon change de sujet', async () => {
+  const say = talk(mk(), 'prof'); await say('Fais-moi une leçon'); const r = await say('Fais-moi une leçon sur la chlorophylle'); assert.match(r.q, /chlorophylle/i); assert.match(r.text, /On apprend/); assert.equal([].concat(r.evidence || []).length, 0, 'ce n’est pas une réponse');
 });
 test('une bonne réponse fait avancer la leçon et laisse une preuve', async () => {
   const say = talk(mk(), 'prof'); await say('Fais-moi une leçon'); await say('je sais pas'); const r = await say('Les plantes vertes fabriquent leur matière organique avec la lumière, l’eau et le dioxyde de carbone'); const e = [].concat(r.evidence || [])[0]; assert.ok(e.ok >= .5, JSON.stringify(e)); assert.ok(r.q);

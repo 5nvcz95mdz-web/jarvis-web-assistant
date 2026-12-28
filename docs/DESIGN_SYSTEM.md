@@ -1,6 +1,6 @@
 # Système de design
 
-Version 5, adoptée le 28 décembre 2026 : le style d'iOS 26, demandé pour toute l'application. Remplace entièrement le « classeur à intercalaires » de la version 4.
+Adopté dans la version 5, complété dans la version 7 (états, menu simple, petits écrans) : le style d'iOS 26, demandé pour toute l'application.
 
 ## Ce que l'on reprend d'iOS 26, et ce que l'on ne peut pas reprendre
 Apple sépare l'écran en deux couches : le contenu, opaque et calme, et les commandes, en verre, qui flottent dessus. Tout le reste en découle.
@@ -32,7 +32,7 @@ Le verre d'Apple (« Liquid Glass ») est dessiné par le système et n'est pas 
 
 | Espace | Pleine, porte du blanc | Texte, clair | Texte, sombre |
 |---|---|---|---|
-| Aujourd'hui | `#1E6EF4` | `#1862DC` | `#5CB8FF` |
+| Accueil | `#1E6EF4` | `#1862DC` | `#5CB8FF` |
 | Cahiers | `#C55300` | `#B04A00` | `#FFA056` |
 | Cours | `#008198` | `#007388` | `#3BDDEC` |
 | Réviser | `#008932` | `#007A2D` | `#4AD968` |
@@ -74,6 +74,29 @@ Appuyer grossit ou enfonce légèrement ; la pastille des onglets glisse avec un
 | `.empty`, `.trouble`, `.wait`, `.tip` | pourquoi c'est vide, quoi faire, ce qui est en cours, une astuce |
 
 Icônes : trait de 1,8 px, bouts ronds, grille de 24. Pas d'émoji.
+
+## États
+| État | Ce qui s'affiche |
+|---|---|
+| Au repos, survol, appui | couleur, léger éclaircissement, léger enfoncement |
+| Clavier | anneau de 3 px autour de l'élément, ou du champ entier |
+| Choisi | pastille pleine et texte en gras, jamais la couleur seule |
+| Désactivé | pâle, avec la raison écrite à côté quand elle n'est pas évidente |
+| En cours | ce qui se passe, en mots, et « Arrêter » si c'est long |
+| Vide | pourquoi c'est vide, et une action |
+| Réussite | dite une fois constatée, jamais avant |
+| Avertissement, erreur | ce qui s'est passé, puis quoi faire ; jamais de code technique seul |
+| Hors ligne | une ligne calme : ce qui continue, ce qui attend |
+| Connexion d'une IA | un point de couleur et un mot : connecté, à vérifier, en pause, erreur, indisponible |
+
+## Montrer peu, garder tout
+* Le menu simple a neuf entrées au plus, le complet les ajoute. « Tous les outils » donne accès au reste.
+* Au-delà de six choix du même genre, les suivants vont dans un volet qui dit combien il en contient (« Six autres façons de travailler ce cours »).
+* Un réglage avancé est derrière un volet, avec sa valeur par défaut déjà bonne.
+* Le titre et le bouton retour se coupent proprement ; à l'étroit, le bouton retour devient une flèche.
+
+## Règles du code
+Une classe n'a qu'un sens dans toute l'application : un test unitaire refuse deux définitions. Tout écran doit tenir à 320 px de large ; le test mesure la largeur de l'appareil, pas celle de la page, qui grandit quand elle déborde.
 
 ## Le cahier
 La feuille occupe tout l'écran et passe sous les îlots. Outils en haut sur iPad et ordinateur, en bas au téléphone, sous le pouce. `--top` et `--low` disent au moteur de dessin où commence la zone libre, pour qu'aucun trait ne naisse sous une barre.

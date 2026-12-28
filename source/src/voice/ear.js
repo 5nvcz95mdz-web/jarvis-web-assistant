@@ -1,6 +1,6 @@
 // L'oreille : ce que dit l'élève devient du texte sur son appareil, sans internet. Sert à l'oral, à la dictée et à transcrire un cours enregistré.
 import { assetUrl, assetBytes } from '../core/assets.js'; import { depot, motor, abort } from './depot.js'; import M from './oreille.json' with { type: 'json' }; import { chiffres } from './chiffres.js';
-const D = depot(M, { kind: 'oreille', flag: 'oreille', name: 'La reconnaissance vocale', file: 'oreille' }); export const SIZE = M.size, { status, onChange, here, can, init, install } = D;
+const D = depot(M, { kind: 'oreille', flag: 'oreille', name: 'La reconnaissance vocale', file: 'oreille' }); export const SIZE = M.size, { status, onChange, here, can, init, install, check } = D;
 const E = motor(D, { name: 'La reconnaissance vocale', url: () => assetUrl('oreille'), load: async (ask, threads) => {
   const wasm = await assetBytes('handwasm'); await ask({ boot: { engine: await assetUrl('hand'), wasm, threads: Math.min(threads, 2) } }, [wasm.buffer]);
   for (const k of ['encoder', 'decoder', 'joiner']) { const data = await D.raw(k); await ask({ net: k, data }, [data.buffer]); }

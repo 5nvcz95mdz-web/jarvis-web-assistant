@@ -1,11 +1,17 @@
 // Ce que tous les rôles du prof partagent : la forme d'une réponse et la lecture du cours.
-import { strip, stems } from '../core/text.js';
+import { strip, stems, near } from '../core/text.js';
 export const say = (text, o = {}) => ({ role: 'prof', text, origin: 'cours', sources: [], ...o }), none = text => say(text, { origin: 'absent' });
 export const s = (n, w = 's') => n > 1 ? w : '', flat = t => strip(t).replace(/[’']/g, ' ');
 export const skip = t => /^(je (ne )?(sais|vois) pas|je passe|passe|jsp|aucune idee|pas de reponse|\?+$)/.test(flat(t));
 export const plain = n => n.def?.text || n.sentences[0]?.text || '';
 export const passages = c => c.docs.flatMap(d => d.blocks.filter(b => b.type !== 'h').map(b => ({ text: b.text, src: { doc: d.id, block: b.id, page: b.page } })));
-export const inText = (c, text) => { const k = new Set(stems(text)); return c.analysis.notions.filter(n => n.k.split(' ').every(x => k.has(x))).sort((a, b) => b.k.length - a.k.length); };
+// Les notions nommées dans un texte. Si aucune ne l'est exactement, un mot mal écrit ou mal entendu compte aussi, à condition d'être long et absent du cours : un vrai mot du cours n'est jamais une faute.
+const vocab = new WeakMap(), known = c => { let v = vocab.get(c.analysis); if (!v) vocab.set(c.analysis, v = new Set((c.docs || []).flatMap(d => d.blocks.flatMap(b => stems(b.text || ''))))); return v; };
+export const inText = (c, text) => {
+  const k = new Set(stems(text)), sort = l => l.sort((a, b) => b.k.length - a.k.length), hit = sort(c.analysis.notions.filter(n => n.k.split(' ').every(x => k.has(x)))); if (hit.length) return hit;
+  const odd = [...k].filter(w => w.length >= 5 && !known(c).has(w)); if (!odd.length) return hit;
+  return sort(c.analysis.notions.filter(n => n.k.split(' ').every(x => k.has(x) || x.length >= 6 && odd.some(w => near(w, x)))));
+};
 export const dot = t => t.replace(/\s*[.;:,]?\s*$/, m => /[!?…]/.test(t.trim().at(-1)) ? '' : '.');
 export const others = (c, n) => c.analysis.notions.filter(x => x.def && x !== n).map(x => ({ id: x.id, title: x.title, text: x.def.text }));
 // « Explique pourquoi : Les plantes… » devient une vraie phrase.

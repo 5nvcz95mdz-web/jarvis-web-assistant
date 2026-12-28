@@ -1,5 +1,27 @@
 # Historique
 
+## 7.0.0, 28 décembre 2026
+**Plus simple à prendre en main, et on sait toujours qui répond.** Les cours, cahiers, cartes et conversations des versions précédentes sont gardés.
+
+**Nouveau**
+* **Menu simple** pour commencer, menu complet quand on veut. « Tous les outils » réunit le reste.
+* **Accueil** allégé : une seule action principale, puis ce qui est à revoir.
+* **Dix visites guidées** sur les vrais écrans. Une étape n'est faite que si l'application l'a constaté. Pause, reprise, retour, « Ça coince ».
+* **Connexions IA** : Ollama, LM Studio, Claude, OpenAI, OpenRouter ou un autre service, avec sa propre clé. Pour chacun : où il tourne, son prix, l'âge, ce qu'il sait faire, et s'il a été vérifié. Aucune n'est nécessaire.
+* **Qui répond à quoi** : la plus privée et la moins chère des IA prêtes, avec la raison. Aucun changement de service sans un geste.
+* **Budget** par mois, limite par jour, historique, et un interrupteur qui coupe les IA payantes.
+* **Clés** oubliées à la fermeture, ou gardées chiffrées avec un code.
+* **Sans internet** : contrôle de chaque fichier, page et image, avec réparation.
+* **Prof réglable** : difficulté, longueur, forme, façon de corriger. Un **entraîneur** donne un exercice à la fois et suit le niveau.
+* **Ce que l'application a retenu de toi** : tout se lit, se corrige et s'efface.
+* **Garder et modifier** : une synthèse, une fiche, un glossaire ou une réponse devient une page de cahier.
+
+**Corrigé**
+* Écrans qui débordaient sur les petits iPhone (320 et 375 px), et bouton retour trop long avec un grand titre.
+* Un mot mal écrit ou mal entendu (« chlorophyle ») désigne la bonne notion, et demander une autre leçon change vraiment de leçon.
+* La clé d'une IA pouvait rester lisible dans le stockage du navigateur.
+* Aide et page d'un cours allégées de moitié et d'un tiers.
+
 ## 6.0.0, 28 décembre 2026
 **L'application enseigne, parle et écoute.** Tout marche sans internet et sans rien payer. La voix et l'écoute s'installent une seule fois, si l'élève le veut.
 

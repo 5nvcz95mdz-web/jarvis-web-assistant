@@ -26,6 +26,8 @@ export function depot(M, { kind, flag, name, file }) {
         for (const k of have) if (k.startsWith(kind + ':') && !k.startsWith(`${kind}:${M.id}:`)) await db.del(k, 'blobs'); await db.set(flag, M.id); set({ state: 'installee' });
       } catch (e) { set({ state: 'absente', error: e.name === 'AbortError' ? '' : e.message }); throw e; }
     },
+    // Relit chaque morceau : renvoie le nombre de morceaux manquants ou abîmés.
+    async check() { let bad = 0; for (const [i, p] of M.parts.entries()) { const b = (await db.get(key(i), 'blobs').catch(() => null))?.blob; if (!b || !await sound(b, p)) bad++; } return bad; },
     async remove() { for (const k of await db.keys('blobs')) if (String(k).startsWith(kind + ':')) await db.del(k, 'blobs'); await db.del(flag); set({ state: 'absente', done: 0, error: '' }); },
     async raw(f) { const out = new Uint8Array(M.files[f]); let o = 0; for (const [i, p] of M.parts.entries()) if (p.f === f) { const b = (await db.get(key(i), 'blobs'))?.blob; if (!b) throw new Error(`${name} : installation incomplète, recommence-la.`); const rd = b.stream().pipeThrough(new DecompressionStream('gzip')).getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; out.set(value, o); o += value.length; } } return out; },
   };

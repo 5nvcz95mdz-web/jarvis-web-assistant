@@ -3,10 +3,11 @@
 export const GROUPS = ['Démarrer', 'Écrire', 'Réviser', 'Le prof', 'S’organiser', 'Garder tes données'];
 export const GUIDES = [
   { id: 'commencer', g: 0, s: 'jour', i: 'home', t: 'Faire le tour de l’application', d: 'Où se trouve quoi, en une minute', steps: [
-    ['À gauche, ou en bas sur un téléphone, il y a les espaces. Chacun a sa couleur. Le haut de la page prend cette couleur : tu sais toujours où tu es.', 'accueil'],
-    ['Aujourd’hui te dit quoi faire maintenant : ta séance, tes devoirs, tes derniers cahiers. Pour choisir ce qui s’affiche, touche l’heure en haut à droite.'],
+    ['À gauche, ou en bas sur un téléphone, il y a l’essentiel : Accueil, Mes cours, Prof et Réviser. Le haut de la page prend la couleur de l’espace : tu sais toujours où tu es.', 'accueil'],
+    ['Accueil te dit quoi faire maintenant. Un seul bouton coloré : ta prochaine étape.'],
+    ['Les autres outils sont dans « Menu » sur un téléphone, et dans « Tous les outils » ailleurs. Tu peux y choisir un menu simple ou complet : rien n’est effacé quand tu changes.'],
     ['Tu ne trouves pas quelque chose ? Touche Rechercher (la loupe sur un téléphone) et écris un mot. Les cahiers, les cours, les devoirs et les réglages sont fouillés en même temps.', 'chercher'],
-    ['Rien à enregistrer : chaque trait et chaque mot sont gardés tout seuls.']], ok: 'Tu peux passer d’un espace à l’autre et revenir à Aujourd’hui d’un seul toucher.', go: ['Aller à Aujourd’hui', 'accueil'] },
+    ['Rien à enregistrer : chaque trait et chaque mot sont gardés tout seuls.']], ok: 'Tu peux passer d’un espace à l’autre et revenir à l’accueil d’un seul toucher.', go: ['Aller à l’accueil', 'accueil'] },
   { id: 'installer', g: 0, s: 'jour', i: 'share', t: 'Utiliser l’app sans wifi', d: 'La mettre sur l’écran d’accueil, une fois pour toutes', install: true, steps: [], ok: 'L’app affiche « Prête sans wifi ». Coupe le wifi et rouvre-la depuis son icône pour vérifier.', no: [['Je ne vois pas « Sur l’écran d’accueil »', 'Fais défiler le menu vers le bas. Sur iPhone et iPad, il faut utiliser Safari.'], ['L’app installée est vide', 'C’est normal : sur iPhone et iPad, elle a sa propre mémoire. Enregistre une sauvegarde dans Safari, puis ouvre-la dans l’app.'], ['Elle ne s’ouvre pas en avion', 'Ouvre-la une fois avec le wifi depuis son icône, et attends le message « Prête sans wifi ».']] },
   { id: 'appareil', g: 0, s: 'jour', i: 'copy', t: 'Continuer sur un autre appareil', d: 'Passer de l’iPad au téléphone', steps: [
     ['Sur le premier appareil, ouvre Réglages, puis Sauvegarde. Touche « Enregistrer une sauvegarde ».', 'sauvegarde'],
@@ -48,7 +49,7 @@ export const GUIDES = [
     ['Tu peux écouter le début pendant que la suite se fabrique. Il continue quand tu changes d’écran.'],
     ['Quand une question est posée, réponds à voix haute avant la suite : c’est ce qui fait retenir.']], ok: 'Le bouton « Enregistrer le fichier » apparaît.', no: [['La voix est robotique', 'Installe la voix naturelle dans Réglages, puis Voix.'], ['C’est plus court que prévu', 'L’app ne remplit pas pour remplir. Un cours court donne un épisode court.']], go: ['Ouvrir Podcasts', 'ecouter'] },
   { id: 'reviser', g: 2, s: 'reviser', i: 'play', t: 'Faire sa séance du jour', d: 'L’app choisit quoi, comment et quand', steps: [
-    ['Touche « Commencer » sur Aujourd’hui ou dans Réviser. La séance mélange ce que tu risques d’oublier et ce qui est nouveau.', 'reviser'],
+    ['Touche « Commencer » sur l’accueil ou dans Réviser. La séance mélange ce que tu risques d’oublier et ce qui est nouveau.', 'reviser'],
     ['Réponds de mémoire, même si tu hésites. Chercher aide plus que relire.', 'seance'],
     ['Dis si tu étais sûr de toi. Une erreur dont on était sûr est reprise en priorité.'],
     ['Tu peux arrêter quand tu veux : la séance reprend où tu l’as laissée.']], ok: 'L’écran « Séance terminée » te dit ce qui est acquis et ce qui reviendra.', no: [['Pourquoi une question revient déjà ?', 'Parce qu’elle était difficile. Quand tu la réussis plusieurs jours de suite, elle s’espace.']], go: ['Ouvrir Réviser', 'reviser'] },
@@ -63,8 +64,9 @@ export const GUIDES = [
   { id: 'prof', g: 3, s: 'prof', i: 'chat', t: 'Travailler avec le prof', d: 'Neuf façons de t’aider', steps: [
     ['Dans Prof, choisis ton cours, puis écris ta question. Tu peux aussi lui montrer une page de cahier avec l’appareil photo.', 'prof'],
     ['Pour une vraie leçon, touche « Fais-moi une leçon » : il te demande ce que tu sais, explique, vérifie, puis change d’explication si tu bloques.'],
-    ['Change son rôle quand tu veux : tuteur, examinateur, coach de mémorisation, vulgarisateur, expert, débatteur, correcteur ou créateur d’exercices.'],
-    ['Sous chaque réponse, tu vois d’où elle vient : « ton cours », ou « IA, à vérifier ».']], ok: 'Le prof cite un passage de ton cours.', no: [['Il répond « pas dans ton cours »', 'Il préfère le dire plutôt que d’inventer. Ajoute un document sur ce sujet.']], go: ['Ouvrir le prof', 'prof'] },
+    ['Pour t’entraîner, choisis « Entraîneur d’exercices » : un exercice à la fois, corrigé tout de suite, plus dur quand tu réussis. Il y a aussi un tuteur, un examinateur, un correcteur et d’autres.'],
+    ['Touche « Régler le prof » pour choisir la difficulté, la longueur des réponses, et ce qui se passe quand tu te trompes.'],
+    ['Sous chaque réponse, tu vois d’où elle vient : « ton cours », ou « IA, à vérifier ».']], ok: 'Le prof cite un passage de ton cours.', no: [['Il répond « pas dans ton cours »', 'Il préfère le dire plutôt que d’inventer. Ajoute un document sur ce sujet.'], ['Il croit que je ne sais pas une chose que je sais', 'Ouvre Progrès, puis « Ce que l’application a retenu de toi ». Touche « Corriger » à côté de la notion.']], go: ['Ouvrir le prof', 'prof'] },
   { id: 'oral', g: 3, s: 'prof', i: 'ear', t: 'Parler avec le prof à voix haute', d: 'Il parle, il écoute, il répond', steps: [
     ['Dans Réglages, ouvre Voix. Installe la voix naturelle, puis l’écoute. Fais-le une fois, avec le wifi.', 'voix'],
     ['Dans Prof, choisis ton cours et touche « Parler ». Le prof commence.', 'oral'],
@@ -72,9 +74,14 @@ export const GUIDES = [
     ['Tu peux passer à l’écrit à tout moment avec le crayon. Tout reste dans la même conversation.']], ok: 'Tes mots s’écrivent à l’écran pendant que tu parles.', no: [['Il comprend mal un mot', 'Parle près de l’appareil, dans un endroit calme. Les noms propres et les termes rares sont les plus difficiles : écris-les.'], ['Où va ma voix ?', 'Nulle part. Elle est écoutée sur ton appareil, puis oubliée. Seul le texte reste.']], go: ['Ouvrir le prof', 'prof'] },
   { id: 'ia', g: 3, s: 'prof', i: 'bulb', t: 'Ajouter une IA gratuite', d: 'Facultatif : pour une vraie conversation', steps: [
     ['L’app marche sans IA. Avec elle, le prof reformule, donne d’autres exemples et discute. Il faut un appareil récent et 1 à 3 Go de place.'],
-    ['Dans Réglages, ouvre « Intelligence artificielle ». Touche « Télécharger » à côté du modèle marqué « conseillé ici ».', 'ia'],
+    ['Ouvre Connexions IA, puis « Petite IA sur l’appareil » et « Installer ». Touche « Télécharger » à côté du modèle marqué « conseillé ici ».', 'ia'],
     ['Attends la fin du téléchargement. Il se fait une seule fois, avec le wifi.'],
     ['Reviens sur le même écran et touche « Choisir le fichier ». Ensuite, plus besoin d’internet.']], ok: 'Tu lis « Active » à côté du nom du modèle.', no: [['L’app se ferme ou reste bloquée', 'Le modèle est trop gros pour l’appareil. Choisis « Léger ».'], ['C’est lent', 'Sur un téléphone, une réponse peut prendre une minute. Les réponses tirées de ton cours, elles, sont immédiates.']], go: ['Ouvrir le réglage', 'reglages--ia'] },
+  { id: 'connecter', g: 3, s: 'range', i: 'plug', t: 'Relier une IA plus forte', d: 'Facultatif, et jamais nécessaire', steps: [
+    ['L’app marche sans rien relier. Une IA plus forte rend la conversation plus libre, et peut coûter de l’argent.'],
+    ['Ouvre Connexions IA. Les IA y sont rangées en trois groupes : sur cet appareil, sur ton ordinateur, par internet. Chaque fiche dit le prix, l’âge demandé et ce qui sort de l’appareil.', 'connexions'],
+    ['Touche une IA et suis les étapes. Une IA par internet demande une clé : une personne adulte la crée sur le site du service. L’app ne te demande jamais le mot de passe d’un compte.'],
+    ['Fixe une limite de dépense, puis touche « Faire un essai ». Tu peux mettre en pause ou déconnecter à tout moment.']], ok: 'Tu lis « Prête » à côté du nom de l’IA.', no: [['Mon abonnement ChatGPT ou Claude suffit ?', 'Non. Un abonnement sert dans l’application du service. Ici, il faut une clé, payée à part.'], ['Et sans wifi ?', 'Une IA par internet s’arrête. Le professeur intégré continue.'], ['Et Google Agenda, Notion ou Drive ?', 'Pas de liaison directe : il faudrait un compte et un serveur. Le calendrier s’échange par fichier, et tes documents s’ajoutent un par un.']], go: ['Ouvrir Connexions IA', 'connexions'] },
   { id: 'agenda', g: 4, s: 'agenda', i: 'plan', t: 'Noter devoirs et contrôles', d: 'Une phrase suffit', steps: [
     ['Dans Agenda, écris par exemple « contrôle de maths vendredi 10h ». La date, l’heure et la matière sont comprises.', 'agenda'],
     ['Dans Semaine, touche « + » sous un jour pour ajouter une heure de cours. Elle revient chaque semaine, ou une semaine sur deux.'],
@@ -83,7 +90,7 @@ export const GUIDES = [
   { id: 'pomodoro', g: 4, s: 'focus', i: 'timer', t: 'Travailler avec un Pomodoro', d: 'Blocs de travail, pauses, horloge', steps: [
     ['Dans Concentration, touche « Commencer ». Après 25 minutes, une pause est proposée. Change les durées dans « Mes durées ».', 'concentration'],
     ['Quitte la page si tu veux : le minuteur te suit dans une petite pastille que tu peux déplacer.'],
-    ['Pour garder l’heure visible partout, touche l’heure sur Aujourd’hui, puis « Garder l’heure visible partout ».']], ok: 'Le temps passé s’ajoute à « Cette semaine ».', go: ['Ouvrir Concentration', 'concentration'] },
+    ['Pour garder l’heure visible partout, touche l’heure sur l’accueil, puis « Garder l’heure visible partout ».']], ok: 'Le temps passé s’ajoute à « Cette semaine ».', go: ['Ouvrir Concentration', 'concentration'] },
   { id: 'sauvegarder', g: 5, s: 'range', i: 'archive', t: 'Sauvegarder tes données', d: 'La seule protection si l’appareil est perdu', steps: [
     ['Ouvre Réglages, puis Sauvegarde. Un mot de passe est possible : le fichier devient illisible pour les autres.', 'sauvegarde'],
     ['Range le fichier ailleurs que sur cet appareil : une clé, un ordinateur, un espace en ligne à toi.'],
@@ -92,15 +99,11 @@ export const GUIDES = [
     ['Un cahier : ouvre-le, touche « … », puis « Exporter en PDF ». Tu choisis d’imprimer ou non les lignes du papier.'],
     ['Une fiche : ouvre le cours, puis touche « Imprimer » sous la fiche. Le partage de l’appareil permet aussi d’en faire un PDF.'],
     ['L’agenda : touche « … », puis « Envoyer vers mon calendrier ».']], ok: 'Le fichier est proposé au partage ou rangé dans tes téléchargements.', go: ['Ouvrir Cahiers', 'cahiers'] },
-  { id: 'connecter', g: 5, s: 'range', i: 'link', t: 'Connecter un service', d: 'Facultatif, et jamais nécessaire', steps: [
-    ['L’app n’a besoin d’aucun service. Un seul type de connexion existe : une IA plus puissante, sur ton ordinateur ou chez un fournisseur.'],
-    ['Dans Réglages, « Intelligence artificielle », touche « Ouvrir le mode connecté ». Il s’ouvre dans une page à part : la page normale reste incapable d’envoyer quoi que ce soit.'],
-    ['Un fournisseur en ligne peut être payant et reçoit tes questions. L’app te le redemande avant.']], ok: '« Mode connecté » est écrit sous le menu.', no: [['Et Google Agenda, Notion ou Drive ?', 'Pas de connexion directe : il faudrait un compte et un serveur. Le calendrier s’échange par fichier, et tes documents s’ajoutent un par un.']], go: ['Ouvrir le réglage', 'reglages--ia'] },
 ];
 // Problèmes courants : ce qui se passe, ce qui est sauf, quoi faire, ce qui dépend d'ailleurs.
 export const TROUBLES = [
   { id: 'place', t: 'L’app dit qu’il n’y a plus de place', what: 'L’appareil, ou le navigateur, n’a plus d’espace pour écrire.', safe: 'Ce qui est déjà enregistré reste là.', act: ['Enregistre tout de suite une sauvegarde.', 'Vide la corbeille des cahiers et efface les enregistrements de cours inutiles.', 'Supprime une vidéo ou une app de l’appareil.'], ext: 'De la place libre sur l’appareil.' },
-  { id: 'wifi', t: 'L’app ne s’ouvre pas sans wifi', what: 'Le programme n’a pas fini de se copier sur l’appareil.', safe: 'Tes cahiers sont toujours là.', act: ['Ouvre l’app une fois avec le wifi, depuis son icône.', 'Attends « Prête sans wifi » sur Aujourd’hui.', 'Coupe le wifi et rouvre-la pour vérifier.'], ext: 'Une connexion, une seule fois.' },
+  { id: 'wifi', t: 'L’app ne s’ouvre pas sans wifi', what: 'Le programme n’a pas fini de se copier sur l’appareil.', safe: 'Tes cahiers sont toujours là.', act: ['Ouvre l’app une fois avec le wifi, depuis son icône.', 'Dans Menu, ouvre « Sans internet » et touche « Vérifier maintenant ».', 'Coupe le wifi et rouvre-la pour vérifier.'], ext: 'Une connexion, une seule fois.' },
   { id: 'vide', t: 'Mes cahiers ont disparu', what: 'Le plus souvent, tu es dans Safari alors que tes cahiers sont dans l’app de l’écran d’accueil, ou l’inverse. Ce sont deux mémoires séparées.', safe: 'Rien n’est effacé dans l’autre.', act: ['Ouvre l’app depuis l’autre endroit.', 'Regarde dans Cahiers, Archives et Corbeille.', 'Sinon, ouvre ta dernière sauvegarde.'], ext: 'Une sauvegarde, si l’historique du navigateur a été effacé.' },
   { id: 'micro', t: 'Le micro ne marche pas', what: 'L’appareil n’a pas donné l’autorisation, ou une autre app utilise le micro.', safe: 'Tes notes ne sont pas touchées.', act: ['Ferme les autres apps qui enregistrent ou appellent.', 'Sur iPhone et iPad : Réglages de l’appareil, Apps, Safari, Micro, puis « Demander » ou « Autoriser ».', 'Reviens dans le cahier et touche de nouveau le micro.'], ext: 'L’autorisation du micro, que toi seul peux donner.' },
   { id: 'lecture', t: 'Une photo ou mon écriture est mal lue', what: 'L’image est floue, penchée, sombre, ou les mots sont trop serrés.', safe: 'L’image d’origine est gardée.', act: ['Reprends la photo bien à plat, avec de la lumière.', 'Écris sur une ligne à la fois, sans flèches ni dessin par-dessus les mots.', 'Corrige le texte trouvé : c’est lui qui sert aux questions.', 'Pour les formules et les tableaux, vérifie chaque ligne.'], ext: '' },

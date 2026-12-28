@@ -11,7 +11,7 @@ Relevé du 28 décembre 2026. Les prix changent : les vérifier avant toute déc
 | Parler | Supertonic 3 | gratuit | oui, après un téléchargement de 123 Mo |
 | Écouter, transcrire | Kroko, français | gratuit | oui, après un téléchargement de 54 Mo |
 | Lire l'imprimé, lire l'écriture | Tesseract et PP-OCRv5 latin | gratuit | oui |
-| IA en ligne | **aucune branchée** | | non |
+| IA en ligne | au choix de l'élève, avec sa propre clé (AI_PROVIDERS.md). Aucune n'est fournie ni essayée pour de vrai | selon le service | non |
 
 ## Texte et raisonnement
 
@@ -22,7 +22,8 @@ Relevé du 28 décembre 2026. Les prix changent : les vérifier avant toute déc
 | [Claude Haiku 5.5](https://platform.claude.com/docs/en/about-claude/pricing) | 0,10 et 0,50 | [oui, avec des protections](https://support.claude.com/en/articles/9307344-responsible-use-of-anthropic-s-models-guidelines-for-organizations-serving-minors) | Premier choix si une IA en ligne est acceptée un jour |
 | [Claude Sonnet 5.6](https://platform.claude.com/docs/en/about-claude/pricing) | 2 et 10 | idem | Pour les questions difficiles |
 | [Claude Opus 5.6, Fable 5.2](https://platform.claude.com/docs/en/about-claude/pricing) | 4 et 20 ; 8 et 40 | idem | Trop chers pour un usage quotidien d'élève |
-| [GPT-6 Luna](https://lumichats.com/blog/openai-api-pricing-december-2026) (source : site spécialisé) | 0,10 et 0,50 | [avec des précautions](https://developers.openai.com/api/docs/guides/safety-checks/under-18-api-guidance) | Solution de secours |
+| [GPT-6 Luna](https://developers.openai.com/api/docs/pricing) | 0,10 et 0,50 | [avec des précautions](https://developers.openai.com/api/docs/guides/safety-checks/under-18-api-guidance) | Solution de secours |
+| [GPT-6.1 Terra et GPT-6.2 Sol](https://developers.openai.com/api/docs/pricing) | 1 et 5 ; 2 et 10 | idem | Intermédiaire, et pour les questions difficiles |
 | [Gemini 3.5 Flash](https://ai.google.dev/gemini-api/docs/pricing) | 1,50 et 9 | [**interdit**](https://ai.google.dev/gemini-api/terms) | Écarté : ses conditions réservent l'interface aux 18 ans et plus et excluent les applications destinées aux mineurs |
 
 **Ordre de grandeur** : dix questions par jour, 2 000 jetons lus et 400 écrits par question, coûteraient environ 0,12 $ par mois et par élève avec Haiku 5.5, et 2,40 $ avec Sonnet 5.6. Aucune de ces offres n'est gratuite pour une application.
@@ -66,7 +67,8 @@ Essai : 38 phrases françaises de synthèse, sans bruit, transcrites sur un seul
 | Comprendre une photo de cours | Lecture du texte dans l'appareil. Comprendre un schéma demande une IA qui voit : possible seulement avec un serveur choisi par l'élève |
 | Fabriquer une vidéo avec une IA | Écarté : payant partout, de [0,05 à 0,60 $ la seconde](https://ai.google.dev/gemini-api/docs/pricing) chez Google. L'application fabrique une **vidéo animée** dessinée par elle-même, et la présente sous ce nom |
 
-## Avant de brancher une IA en ligne
+## Avant de fournir une IA en ligne à tous
+Aujourd'hui, chacun apporte sa clé. Une clé commune demanderait :
 1. L'accord de la propriétaire du projet : c'est une dépense et un compte chez un tiers.
 2. Un petit serveur qui garde la clé : une clé placée dans l'application serait visible par tous.
 3. Un plafond de dépense chez le fournisseur, en plus de la limite par jour de l'application.

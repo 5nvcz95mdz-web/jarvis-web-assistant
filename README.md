@@ -21,13 +21,15 @@ Statuts : *non commencée*, *en développement*, *implémentée* (codée, jamais
 | | Cours enregistré, lié à ce qu'on écrit | testée avec un micro simulé |
 | | Enregistrement continu, reprise après une fermeture brutale, deux fenêtres ouvertes | testée |
 | Prof | Leçon guidée : situe l'élève, explique, vérifie, change d'explication, exerce | testée |
-| | Neuf rôles : professeur, tuteur, examinateur, coach de mémorisation, vulgarisateur, expert, débatteur, correcteur, créateur d'exercices | testée sans IA |
+| | Neuf rôles : professeur, tuteur, examinateur, coach de mémorisation, vulgarisateur, expert, débatteur, correcteur, entraîneur d'exercices | testée sans IA |
+| | Réglages du prof, et ce que l'application a retenu de l'élève, à lire et à corriger | testée |
 | | Oral : le prof parle, écoute et répond, sans internet | testée avec des voix de synthèse et un micro simulé |
 | Studio | Douze créations depuis un cours : synthèse, fiche, schéma, vidéo animée, podcast, cartes, glossaire, parcours, questions, quiz, oral, examen | testée |
 | | Discuter avec ses sources, un renvoi par phrase | testée |
+| | Garder une création dans un cahier et la modifier | testée |
 | | Expliquer, simplifier, résumer, donner des exemples, interroger, corriger, faire des cartes, une fiche, un examen, à partir d'un cours, d'une photo, d'un PDF ou d'une page de cahier | testée sans IA |
 | | IA dans l'appareil | testée avec Qwen3 0.6B seulement |
-| | IA d'un serveur choisi par l'élève (Ollama, LM Studio, service compatible OpenAI), page à part | testée avec un faux serveur |
+| | Connexions IA facultatives (Ollama, LM Studio, Claude, OpenAI, OpenRouter, autre), choix automatique expliqué, budget, clés protégées | testée avec des services imités, jamais avec un vrai compte |
 | Mémoriser | Dix méthodes et leur sélecteur, cartes FSRS-6, séances, examens, exercices, lecture au CP | testée |
 | | Schémas à légender : légendes imprimées repérées et cachées, à montrer ou à nommer | testée sur des images fabriquées pour l'essai |
 | | Frises à remettre en ordre, formules à manipuler, deviner avant de lire | testée |
@@ -36,10 +38,10 @@ Statuts : *non commencée*, *en développement*, *implémentée* (codée, jamais
 | | Emploi du temps, semaines A et B, import d'un calendrier .ics | testée sur des calendriers fabriqués |
 | | Minuteur, pauses, sons, historique | testée |
 | | Accueil personnalisable, recherche partout | testée |
-| Débuter | Premier lancement guidé, guides illustrés, vérification de l'appareil | testée |
+| Débuter | Menu simple ou complet, dix visites guidées qui constatent les vrais gestes, guides illustrés | testée, jamais observée avec un débutant |
 | Affichage | Style iOS 26 : barres en verre flottantes, clair et sombre, transparence réduite, texte agrandi | testée dans Chromium ; imitation du verre d'Apple, à voir dans Safari |
 | Écouter, voir | Dix voix naturelles (123 Mo, facultatif), sinon voix de l'appareil ou intégrée ; podcasts ; vidéo animée MP4 | testée sur ordinateur ; vitesse inconnue sur téléphone |
-| Données | Hors ligne, aucun envoi, sauvegarde chiffrée, fusion de deux appareils | testée |
+| Données | Hors ligne, contrôle et réparation de chaque fichier, aucun envoi, sauvegarde chiffrée, fusion de deux appareils | testée |
 | | Synchronisation automatique entre appareils | non commencée : elle demande un serveur ; la sauvegarde la remplace |
 | | Dictée et transcription d'un cours enregistré (54 Mo, facultatif), mots douteux à vérifier | testée avec des voix de synthèse |
 | | Rappels quand l'application est fermée | non commencée : elle demande un serveur ; l'export vers l'agenda la remplace |
@@ -47,9 +49,13 @@ Statuts : *non commencée*, *en développement*, *implémentée* (codée, jamais
 
 ## Documentation
 
-[État du projet](docs/PROJECT_STATUS.md) · [Défauts connus](docs/KNOWN_ISSUES.md) · [Prochaines tâches](docs/NEXT_TASKS.md) · [Suite](docs/PRODUCT_ROADMAP.md) · [Design](docs/DESIGN_SYSTEM.md) · [Audit des écrans](docs/UX_AUDIT.md) · [Recherche](docs/RESEARCH_DATABASE.md) · [Historique](docs/CHANGELOG.md)
+**Où en est le projet** : [État](docs/PROJECT_STATUS.md) · [Prochaines tâches](docs/NEXT_TASKS.md) · [Défauts connus](docs/KNOWN_ISSUES.md) · [Feuille de route](docs/ROADMAP.md) · [Historique](docs/CHANGELOG.md) · [Tests](docs/TEST_REPORT.md)
 
-[Installation](docs/INSTALLATION.md) · [Mode d'emploi](docs/USER_GUIDE.md) · [Confidentialité](docs/PRIVACY.md) · [Sécurité](docs/SECURITY.md) · [Tests](docs/TEST_REPORT.md) · [Architecture](docs/ARCHITECTURE.md) · [Architecture de l'IA](docs/AI_ARCHITECTURE.md) · [Comparaison des IA](docs/AI_MODEL_COMPARISON.md) · [Dépendances et modèles](docs/DEPENDENCIES.md) · [Recherche scientifique](docs/LEARNING_SCIENCE.md) · [Learning Skills](docs/LEARNING_SKILLS.md)
+**Produit** : [Vision](docs/PRODUCT_VISION.md) · [Audit de l'expérience](docs/UX_AUDIT.md) · [Premiers pas](docs/ONBOARDING.md) · [Design](docs/DESIGN_SYSTEM.md) · [Mode d'emploi](docs/USER_GUIDE.md) · [Installation](docs/INSTALLATION.md)
+
+**Technique** : [Architecture](docs/ARCHITECTURE.md) · [Sans internet](docs/OFFLINE_ARCHITECTURE.md) · [Ce que l'IA fait](docs/AI_CAPABILITIES.md) · [Services d'IA](docs/AI_PROVIDERS.md) · [Choix de l'IA](docs/AI_ROUTER.md) · [Comparaison des modèles](docs/AI_MODEL_COMPARISON.md) · [Sécurité](docs/SECURITY.md) · [Confidentialité](docs/PRIVACY.md) · [Dépendances](docs/DEPENDENCIES.md)
+
+**Recherche** : [Apprentissage](docs/LEARNING_SCIENCE.md) · [Learning Skills](docs/LEARNING_SKILLS.md) · [Fiches de recherche](docs/RESEARCH_DATABASE.md)
 
 ## Développer
 

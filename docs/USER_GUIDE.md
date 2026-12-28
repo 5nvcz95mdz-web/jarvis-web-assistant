@@ -1,6 +1,10 @@
 # Mode d'emploi
 
-Les mêmes explications, avec des images, sont dans l'application : menu **Aide**.
+Les mêmes explications, avec des images et des visites guidées, sont dans l'application : menu **Aide**.
+
+**Premier jour** : choisis ta classe, puis « On commence ensemble ? ». La visite te fait ajouter un cours, poser une question et répondre à une première carte. Tu peux t'arrêter et reprendre plus tard.
+
+**Menu simple ou complet** : le menu simple montre l'essentiel. Le reste est dans « Tous les outils ». Tu changes quand tu veux, rien n'est perdu.
 
 ## Prendre des notes
 1. **Cahiers**, puis « Nouveau cahier ». Choisis la couverture et le papier.
@@ -28,8 +32,18 @@ Les mêmes explications, avec des images, sont dans l'application : menu **Aide*
 * **Discuter avec tes sources** : pose ta question. Touche le numéro après une phrase pour lire le passage.
 * **Podcast** : choisis le format et la durée. Réponds à voix haute pendant les silences.
 * **Cours enregistré** : dans « Ajouter un cours », donne le fichier audio. Vérifie ensuite les mots signalés.
-* **Prof** : choisis son rôle (professeur, tuteur, examinateur, coach de mémorisation, vulgarisateur, expert, débatteur, correcteur, créateur d'exercices), pose une question, joins une photo, un PDF ou la page ouverte. Chaque réponse dit si elle vient de ton cours, d'une IA, ou si ton cours n'en parle pas.
+* **Prof** : choisis son rôle (professeur, tuteur, examinateur, coach de mémorisation, vulgarisateur, expert, débatteur, correcteur, entraîneur d'exercices), pose une question, joins une photo, un PDF ou la page ouverte. Chaque réponse dit si elle vient de ton cours, d'une IA, ou si ton cours n'en parle pas.
 * **Une correction te semble fausse ?** « Ma réponse disait la même chose » rétablit la note.
+
+* **Garder et modifier** : sous une synthèse, une fiche ou une réponse, ce bouton en fait une page de cahier que tu peux changer.
+* **Régler ton prof** : Réglages, Ton professeur. Plus facile ou plus exigeant, réponses courtes ou longues, un indice d'abord ou la réponse tout de suite.
+* **Ce que l'application a retenu de toi** : dans Progrès. Si une ligne est fausse, corrige-la.
+
+## Relier une IA (facultatif)
+Tu n'en as pas besoin : le professeur intégré répond toujours, gratuitement et sans internet. Si tu en veux une, ouvre **Connexions IA**. L'application explique ce que chaque service coûte, à partir de quel âge, et ce qui lui est envoyé. Pour un service payant, un adulte ouvre le compte. Règle toujours un plafond de dépense chez ce service.
+
+## Vérifier avant de couper le wifi
+Ouvre **Sans internet**, puis « Vérifier ». L'application contrôle tous ses fichiers et te dit s'il manque quelque chose.
 
 ## Installer la voix et l'écoute
 Une seule fois, avec le wifi : Réglages, Voix, puis « Installer » pour la voix (123 Mo) et pour l'écoute (54 Mo). Ensuite, tout marche sans internet.

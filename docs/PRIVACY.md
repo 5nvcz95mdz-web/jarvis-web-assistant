@@ -5,7 +5,9 @@
 * Pas de compte, de publicité, de mesure d'audience, de police ou de script chargés d'ailleurs.
 * Cahiers, cours, sons enregistrés, réponses, discussions et modèle d'IA sont dans le stockage du navigateur (IndexedDB), sur l'appareil. À la fermeture, ce qui n'est pas encore écrit est déposé dans localStorage, puis retiré au démarrage suivant.
 * Une règle de sécurité inscrite dans la page (CSP) interdit au navigateur d'envoyer ou de charger quoi que ce soit ailleurs.
-* **Exception voulue** : la page « mode connecté » peut joindre le serveur d'IA que tu choisis. Avec un service en ligne, tes questions et des passages de cours partent chez lui. La page normale n’envoie rien, même si un serveur y est réglé.
+* **Exception voulue** : si tu relies une IA, l'application s'ouvre sur une page à part qui peut la joindre. Avec un service en ligne, ta question et des passages de ton cours partent chez lui, et ses règles s'appliquent. L'application te dit avant à qui, et combien cela peut coûter. La page normale n'envoie rien, même si une IA y est réglée.
+* **Clé d'une IA** : oubliée à la fermeture, sauf si tu demandes de la garder, chiffrée avec ton code (SECURITY.md).
+* **Ce que l'application retient de toi** (niveau, réussites, erreurs, méthodes) se lit, se corrige et s'efface dans Progrès, « Ce que l'application a retenu de toi ».
 * **Voix et écoute** : une fois installées, elles tournent dans l'appareil. Ce que tu dis à l'oral ou en dictant est transcrit puis oublié : le son n'est ni gardé ni envoyé. Les deux téléchargements viennent de l'adresse de l'application.
 * Sans l'écoute installée, la dictée ne démarre que si le navigateur la traite localement. Seules les voix marquées « locales » sont proposées.
 * Le micro ne s'allume que si tu lances un enregistrement, une dictée ou une conversation à l'oral. La dictée et l'oral s'arrêtent dès que tu quittes l'écran ou l'application (testé). Le son reste sur l'appareil et peut être laissé hors de la sauvegarde.
@@ -14,9 +16,10 @@
 ## Ce qui a été vérifié ici, le 28 décembre 2026
 | Vérification | Résultat |
 |---|---|
-| Requêtes sortantes pendant tous les scénarios de test et plus de 14 000 clics au hasard depuis la 4.0 | aucune |
+| Requêtes sortantes pendant tous les scénarios sans IA et plus de 24 000 clics au hasard depuis la 4.0 | aucune |
 | Envois forcés (fetch, XHR, WebSocket, image, balise, cadre, formulaire) vers un serveur témoin | 7 sur 7 bloqués, le serveur n'a rien reçu |
-| Serveur réglé, puis retour à la page normale ; clé dans la sauvegarde | rien n’est envoyé ; la clé n’y est pas |
+| IA reliée, puis retour à la page normale | rien n’est envoyé |
+| Clé cherchée dans la base, localStorage, sessionStorage et la sauvegarde | absente ; chiffrée si l'élève l'a demandé |
 | Reste après « Tout effacer » | aucun contenu de cours |
 | Dépendances (`npm audit`) | 0 vulnérabilité connue |
 

@@ -13,7 +13,7 @@ description: Architecture de l'intelligence artificielle de Learning OS, prof, p
 5. **Rien ne sort de l'appareil** dans la page normale : la règle de sécurité du navigateur l'empêche. Un serveur choisi par l'élève vit dans `connecte.html`.
 
 ## Ajouter un fournisseur
-Dans `ai/providers.js`, même forme pour tous : nom, lieu (`appareil`, `ordinateur`, `internet`), état, `ask` avec réponse au fil de l'eau et arrêt. Une clé n'entre jamais dans une sauvegarde. Prévoir : serveur éteint, clé refusée, réponse vide, arrêt au milieu. Dans tous ces cas, revenir à la réponse tirée du cours et le dire simplement.
+Marche à suivre : `docs/AI_PROVIDERS.md`. Le registre est `ai/catalog.js`, un format de service est un adaptateur (`ai/adapters.js`), le choix est `ai/router.js`, et `ai/providers.js` est la seule porte. Une capacité vient d'une source datée, jamais du nom du modèle. Une clé n'entre jamais dans une sauvegarde ni dans l'état en clair (`ai/keys.js`). Prévoir : serveur éteint, clé refusée, réponse vide, arrêt au milieu. Dans tous ces cas, revenir à la réponse tirée du cours et le dire simplement.
 
 ## Ajouter un modèle dans l'appareil
 * Licence des poids vérifiée (voir los-recherche).
@@ -30,10 +30,10 @@ Dans `ai/providers.js`, même forme pour tous : nom, lieu (`appareil`, `ordinate
 * Essais réels : `LOS_VOIX=/dossier/voix node tests/e2e/voix.mjs`. Écouter ou transcrire le résultat, un test vert n'a pas d'oreilles.
 
 ## Service en ligne
-Aucun sans l'accord de la propriétaire. Limite par jour et suivi des coûts dans `ai/providers.js` ; choix et règles pour les mineurs dans `docs/AI_MODEL_COMPARISON.md`.
+L'élève peut relier le sien, avec sa clé. Aucun appel réel de notre part sans l'accord de la propriétaire : on imite le service dans `tests/e2e/connexions.mjs`. Ne jamais changer de service en silence, ni relancer seul une demande payante.
 
 ## Réponses qui arrivent tard
 Une réponse appartient à la conversation où la question a été posée. Garder cette conversation en main avant tout `await`, et libérer le verrou dans un `finally`.
 
 ## Vérifier
-`node tests/e2e/cours.mjs prof`, `documents.mjs prof-sur-page prof-corrige`, `application.mjs mode-connecte limite-de-depense serveur-eteint prof-change-de-cours`, `studio.mjs`. Avec un vrai petit modèle : `LOS_MODEL=/chemin/modele.gguf node tests/e2e/cours.mjs ia`, et **lire la réponse** : un test vert ne dit pas qu'elle est juste.
+`node tests/e2e/cours.mjs prof`, `documents.mjs prof-sur-page prof-corrige`, `application.mjs mode-connecte serveur-eteint prof-change-de-cours`, `connexions.mjs`, `prof.mjs`, `studio.mjs`. Avec un vrai petit modèle : `LOS_MODEL=/chemin/modele.gguf node tests/e2e/cours.mjs ia`, et **lire la réponse** : un test vert ne dit pas qu'elle est juste.

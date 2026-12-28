@@ -9,9 +9,10 @@ Fichier → document/ (lecture, OCR, analyse, provenance)
 voice/    : voix naturelle, écoute, téléchargement repris, texte à dire (nombres, sigles)
 notebook/ : encre, pages, papiers, PDF, éditeur, lecture de l'écriture, son
 organize/ : tâches, dates en français, emploi du temps, calendriers .ics, minuteur
-ai/       : fournisseurs interchangeables, prof et ses neuf rôles, leçon guidée, recherche dans les sources
-ui/       : écrans, un registre de vues et d'actions, guides et leurs images
-pwa/      : hors ligne et mise à jour
+ai/       : prof et ses neuf rôles, leçon guidée, recherche dans les sources ;
+            registre des services, adaptateurs, clés, choix de l'IA
+ui/       : écrans, un registre de vues et d'actions, visites guidées, guides et leurs images
+pwa/      : hors ligne, inventaire, mise à jour
 ```
 
 **Règle centrale : la pédagogie ne dépend pas de l'IA.** Choisir la méthode, noter, programmer et mesurer sont des calculs vérifiables. L'IA reformule, donne des analogies, et son texte est toujours étiqueté « à vérifier ».
@@ -34,7 +35,10 @@ pwa/      : hors ligne et mise à jour
 
 ## Écrans et aide
 * Une vue par écran (`views`) et une action par bouton (`actions`). Un test unitaire refuse un bouton sans action ou un lien sans écran.
-* L'IA, son contrôle et ses limites : [AI_ARCHITECTURE.md](AI_ARCHITECTURE.md).
+* L'IA : [ce qu'elle fait](AI_CAPABILITIES.md), [les services](AI_PROVIDERS.md), [le choix](AI_ROUTER.md). Tout passe par `ai/providers.js`, seule porte vers un modèle.
+* Le menu simple et le menu complet viennent de la même liste (`ui/app.js`) : seul l'affichage change, jamais les données.
+* Les visites guidées observent des faits (nombre de cours, de réponses, signaux) et ne simulent rien : [ONBOARDING.md](ONBOARDING.md).
+* Une classe de style et une action n'ont qu'une définition : deux tests unitaires le vérifient, après une collision qui avait abîmé la page d'un cours.
 * Les rôles du prof (`ai/roles.js`) sont des règles : ce que chacun dit, demande et refuse de dire. Ils marchent sans IA ; avec une IA, chacun a sa consigne.
 * Les images de l'aide (`ui/guides.json`) sont prises par `build/captures.mjs` dans la vraie application, avec des données inventées. Les icônes viennent de `build/icones.mjs`.
 * Un message d'erreur passe par `core/errors.js`, qui remplace tout texte technique par la cause et la solution.
@@ -51,6 +55,10 @@ pwa/      : hors ligne et mise à jour
 **Ne rien perdre.** Écriture dans le quart de seconde, une seconde au plus tard si on écrit sans pause. À la fermeture, dépôt immédiat dans localStorage, car une transaction IndexedDB en cours est annulée quand la page meurt. Le son est rangé par morceaux de quatre secondes.
 
 **Conflits.** Chaque écriture vérifie qu'elle part de la dernière version ; sinon les deux états sont fusionnés. Chaque page porte un compteur par appareil : si deux versions ont divergé, les deux sont gardées. Une suppression laisse une trace, pour ne pas revenir par une vieille sauvegarde.
+
+**Garder une création.** `notebook/from-dom.js` transforme ce qui est à l'écran en page de cahier modifiable, dans un cahier lié au cours. C'est une copie : le cours n'est pas touché.
+
+**Sans internet.** Niveaux, contrôle et réparation : [OFFLINE_ARCHITECTURE.md](OFFLINE_ARCHITECTURE.md).
 
 **Synchronisation.** Ces règles sont celles dont un serveur aurait besoin ; il manque seulement le transport. Aujourd'hui c'est le fichier de sauvegarde.
 
