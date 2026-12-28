@@ -23,30 +23,39 @@ const dueCards = () => Object.values(store.state.cards).filter(k => isDue(k)).le
 const decode = s => { try { return decodeURIComponent(s); } catch { return s; } };
 export const route = () => decode(location.hash.slice(1)) || 'accueil';
 let last = null, drawn = null;
-const LOGO = raw('<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="5" width="9" height="7" rx="2.5" fill="#ffd84d"/><rect x="2" y="13" width="9" height="7" rx="2.5" fill="#8ecbf3"/><rect x="2" y="21" width="9" height="7" rx="2.5" fill="#ffab8a"/><rect x="7" y="2" width="23" height="28" rx="5" fill="#fff"/><path d="M12.5 10h12M12.5 15h12M12.5 20h7" stroke="#17463c" stroke-width="2" stroke-linecap="round"/></svg>');
+const LOGO = raw('<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#45a6ff"/><stop offset="1" stop-color="#3b3fe0"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg)"/><rect x="11.4" y="5.4" width="14" height="18" rx="3.6" fill="#fff" fill-opacity=".45" transform="rotate(10 18 14)"/><rect x="7" y="7.5" width="15" height="19" rx="3.8" fill="#fff"/><path d="M10.8 17.4l3 3 5.2-6.4" fill="none" stroke="#2f5cf0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>');
 const count = { agenda: () => tasks.late().length, reviser: () => dueCards() }, NOUN = { agenda: 'en retard', reviser: 'à revoir' };
 const link = (cur, [id, sp, ic, t]) => { const n = count[id]?.() || 0; return html`<a href="#${id}" data-s="${sp}" title="${t}" ${raw(cur === id ? 'aria-current="page"' : '')}><i class="tile">${icon(ic)}</i><span>${t}</span>${n ? html`<b class="badge">${n > 99 ? '99+' : n}<span class="sr"> ${NOUN[id]}</span></b>` : ''}</a>`; };
-export function applyTheme() { const p = store.state.profile, root = document.documentElement; if (p.theme === 'auto') root.removeAttribute('data-theme'); else root.dataset.theme = p.theme; root.classList.toggle('big', !!p.big); root.classList.toggle('spaced', !!p.spaced); }
+export function applyTheme() { const p = store.state.profile, root = document.documentElement; if (p.theme === 'auto') root.removeAttribute('data-theme'); else root.dataset.theme = p.theme; root.classList.toggle('big', !!p.big); root.classList.toggle('spaced', !!p.spaced); root.classList.toggle('solid', !!p.solid); fitText(); sky(); }
+// Le texte suit la taille choisie sur l'iPhone ou l'iPad, jusqu'à la limite où les écrans tiennent encore.
+function fitText() { const root = document.documentElement; root.style.fontSize = ''; if (parseFloat(getComputedStyle(root).fontSize) > 23) root.style.fontSize = '23px'; }
+// La barre d'état prend la teinte du haut de la page.
+const dark = matchMedia('(prefers-color-scheme:dark)'), hex = (e, n) => { const v = getComputedStyle(e).getPropertyValue(n).trim().slice(1), h = v.length === 3 ? [...v].map(c => c + c).join('') : v; return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+function sky() { const t = document.documentElement.dataset.theme, night = t ? t === 'dark' : dark.matches, a = hex(document.body, '--' + (document.body.dataset.space || 'range')), b = night ? [0, 0, 0] : hex(document.body, '--page'), k = document.body.classList.contains('full') ? 0 : night ? .34 : .17; $('meta[name=theme-color]').content = '#' + a.map((v, i) => Math.round(v * k + b[i] * (1 - k)).toString(16).padStart(2, '0')).join(''); }
+dark.addEventListener('change', () => sky());
 export function render(keep = false) {
   const p = store.state.profile, r = route(), [asked, ...rest] = r.split('--'), name = views[asked] ? asked : 'accueil', first = !p.level, v = first && name !== 'reglages' ? views.bienvenue : views[name], cur = v.nav || name, moved = last !== r; applyTheme(); closePop(false);
   if (last !== null && moved) leave.forEach(f => f(r));
   // Un écran qui sait se mettre à jour tout seul (le cahier) n'est pas redessiné : le trait en cours n'est jamais perdu.
   if (drawn === v && v.update?.(...rest)) { last = r; return; }
   const tab = HOME[name] || (ALL.some(x => x[0] === cur) ? cur : name); shell(tab);
-  document.body.classList.toggle('focus', !!v.focus || first); document.body.classList.toggle('full', !!v.full); document.body.dataset.view = first ? 'bienvenue' : name; document.body.dataset.space = first ? 'jour' : spaceOf(tab);
+  document.body.classList.toggle('focus', !!v.focus || first); document.body.classList.toggle('full', !!v.full); document.body.dataset.view = first ? 'bienvenue' : name; document.body.dataset.space = first ? 'jour' : spaceOf(tab); sky();
   const top = scrollY, view = $('#view'); view.className = v.wide ? 'wide' : ''; if (moved && last !== null && !v.full) slide(view, tab); view.innerHTML = String(v.render(...rest)); drawn = v; if (name === tab) { const t = tip(tab), h = String(t) && $('.head', view); if (h) h.insertAdjacentHTML('afterend', String(t)); } v.after?.(view, ...rest);
-  if (moved) { scrollTo(0, 0); if (last !== null) $('h1', view)?.focus({ preventScroll: true }); } else if (keep) scrollTo(0, top); last = r; titleOf(view);
+  if (moved) { scrollTo(0, 0); if (last !== null) $('h1', view)?.focus({ preventScroll: true }); } else if (keep) scrollTo(0, top); last = r; titleOf(view); const on = $('.subtabs [aria-current]', view); if (on) on.parentElement.scrollLeft = on.offsetLeft - on.parentElement.offsetLeft - 60;
 }
 // Le menu n'est réécrit que si quelque chose y change : le doigt ne perd jamais son appui, et la couleur glisse d'un onglet à l'autre.
 let railWas = '', tabsWas = '', at = 0;
 function shell(cur) {
-  const rail = String(html`<div class="railin"><a class="logo" href="#accueil" title="Aujourd’hui">${LOGO}<span>Learning OS</span></a><button class="seek" data-act="palette" title="Rechercher (${KEY})">${icon('search', 20)}<span>Rechercher</span><kbd>${KEY}</kbd></button><nav aria-label="Espaces">${SPACES.map(x => link(cur, x))}</nav><nav class="low" aria-label="Progrès, aide et réglages">${LOW.map(x => link(cur, x))}</nav></div><div class="edge"></div>`), top = $('.railin')?.scrollTop || 0;
+  const rail = String(html`<div class="railin"><a class="logo" href="#accueil" title="Aujourd’hui">${LOGO}<span>Learning OS</span></a><button class="seek" data-act="palette" title="Rechercher (${KEY})">${icon('search', 20)}<span>Rechercher</span><kbd>${KEY}</kbd></button><nav aria-label="Espaces">${SPACES.map(x => link(cur, x))}</nav><nav class="low" aria-label="Progrès, aide et réglages">${LOW.map(x => link(cur, x))}</nav></div>`), top = $('.railin')?.scrollTop || 0;
   if (rail !== railWas) { $('#rail').innerHTML = railWas = rail; $('.railin').scrollTop = top; }
-  const tabs = String(html`${TABS.map(id => link(cur, ALL.find(n => n[0] === id)))}${link(TABS.includes(cur) ? '' : 'plus', ['plus', spaceOf(cur), 'menu', 'Menu'])}`); if (tabs !== tabsWas) $('#tabs').innerHTML = tabsWas = tabs;
+  const tabs = String(html`${TABS.map(id => link(cur, ALL.find(n => n[0] === id)))}${link(TABS.includes(cur) ? '' : 'plus', ['plus', spaceOf(cur), 'menu', 'Menu'])}`); if (!$('#tabs .items')) $('#tabs').innerHTML = html`<div class="cap"><i class="lens"></i><div class="items"></div></div><button class="find" data-act="palette" aria-label="Rechercher">${icon('search', 25)}</button>`; if (tabs !== tabsWas) $('#tabs .items').innerHTML = tabsWas = tabs; $('#tabs .lens').style.setProperty('--i', TABS.includes(cur) ? TABS.indexOf(cur) : TABS.length);
 }
 // La page glisse dans le sens du menu : vers le bas si l'on descend dans les intercalaires.
 function slide(view, tab) { const k = ALL.findIndex(x => x[0] === tab), d = k < at ? -12 : 12; at = k; view.style.setProperty('--dy', d + 'px'); view.classList.add('enter'); clearTimeout(slide.t); slide.t = setTimeout(() => view.classList.remove('enter'), 300); }
-export const titleOf = (view = $('#view')) => { document.title = ($('h1', view)?.textContent || 'Aujourd’hui') + ' · Learning OS'; };
+export const titleOf = (view = $('#view')) => { const t = $('h1:not(.date)', view)?.textContent || 'Aujourd’hui'; document.title = t + ' · Learning OS'; $('#mini').textContent = t; low(); };
+// Quand le grand titre est passé sous le haut de l'écran, le petit prend sa place. Le toucher ramène en haut.
+let tick = 0; const low = () => { tick = 0; const h = $('#view h1'); document.body.toggleAttribute('data-low', !!h && h.getBoundingClientRect().bottom < 12); };
+addEventListener('scroll', () => { tick ||= requestAnimationFrame(low); }, { passive: true }); $('#mini').addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
 // Change l'adresse sans empiler l'historique : tourner vingt pages ne demande pas vingt retours.
 export const setRoute = h => { history.replaceState(null, '', '#' + h); last = route(); };
 const row = ([id, sp, ic, t, d]) => html`<li><a href="#${id}" data-s="${sp}"><i class="tile lg">${icon(ic)}</i><span><b>${t}</b><small>${d}</small></span></a></li>`;

@@ -44,7 +44,8 @@ export function mount(el, { doc, label, hooks, onChange, onState }) {
   const addAll = (files, at) => { files.forEach(async f => { const id = await hooks.add(f); const c = editor.chain().focus(); (at == null ? c : c.setTextSelection(at)).insertContent({ type: 'image', attrs: { file: id, alt: f.name || '' } }).run(); }); };
   const editor = new Editor({
     element: el, extensions: extensions(hooks), content: doc || null, injectCSS: false, autofocus: false,
-    editorProps: { attributes: { 'aria-label': label || 'Page', 'aria-multiline': 'true', role: 'textbox', spellcheck: 'true', lang: 'fr' },
+    // Le curseur ne se cache ni sous les barres du haut ni sous celles du bas.
+    editorProps: { scrollMargin: { top: 140, bottom: 90, left: 0, right: 0 }, scrollThreshold: { top: 130, bottom: 70, left: 0, right: 0 }, attributes: { 'aria-label': label || 'Page', 'aria-multiline': 'true', role: 'textbox', spellcheck: 'true', lang: 'fr' },
       handlePaste: (v, e) => { const f = picks(e.clipboardData?.files); if (!f.length || e.clipboardData.types.includes('text/html') && e.clipboardData.getData('text/plain').trim()) return false; addAll(f); return true; },
       handleDrop: (v, e, s, moved) => { const f = picks(e.dataTransfer?.files); if (moved || !f.length) return false; e.stopPropagation(); e.preventDefault(); addAll(f, v.posAtCoords({ left: e.clientX, top: e.clientY })?.pos); return true; } },
     onUpdate: ({ editor: e }) => onChange(e.getJSON()), onTransaction: ({ editor: e }) => onState?.(e),

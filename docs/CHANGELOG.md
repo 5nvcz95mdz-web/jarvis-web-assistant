@@ -1,5 +1,16 @@
 # Historique
 
+## 5.0.0, 28 décembre 2026
+**Toute l'application passe au style d'iOS 26.** Barres et menus en verre qui flottent, contenu calme dessous, grands titres, boutons en capsule, listes groupées. Règles et sources dans DESIGN_SYSTEM.md.
+
+* **Téléphone** : barre d'onglets flottante dont la pastille glisse, recherche dans un rond à part, fenêtres qui montent du bas.
+* **iPad et ordinateur** : menu en verre détaché du bord, une couleur par espace.
+* **Cahier** : la feuille prend tout l'écran, les outils flottent en îlots. Au téléphone, annuler, pages et outils sont sous le pouce.
+* **Lisibilité** : réglage « Réduire la transparence », et les réglages de contraste et de taille de texte de l'appareil sont suivis. Nouvelle réponse dans l'aide : « Je lis mal les barres transparentes ».
+* **Agenda du mois** : les jours des autres mois et les tâches faites sont plus lisibles, et un lecteur d'écran annonce le nom des tâches.
+* Nouvelle icône, 36 nouvelles images dans l'aide. L'écriture d'école de la date est retirée.
+* Aucune donnée ne change : cours, cahiers et réglages restent en place.
+
 ## 4.1.0, 28 décembre 2026
 **L'écriture attachée se lit.** Un deuxième lecteur, fait pour les lignes d'écriture (PP-OCRv5, alphabet latin), est maintenant dans l'application. Rien n'est envoyé, et il marche sans internet.
 

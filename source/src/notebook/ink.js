@@ -6,7 +6,7 @@ const el = (cls) => { const c = document.createElement('canvas'); c.className = 
 export class InkView {
   constructor(host, { prefs, on = {} }) {
     this.host = host; this.prefs = prefs; this.on = on; this.base = el('ink-base'); this.live = el('ink-live'); host.append(this.base, this.live);
-    this.bctx = this.base.getContext('2d'); this.lctx = this.live.getContext('2d'); this.v = { k: 1, x: 0, y: 0 }; this.touches = new Map(); this.undoList = []; this.redoList = []; this.penAt = 0; this.off = new AbortController();
+    this.bctx = this.base.getContext('2d'); this.lctx = this.live.getContext('2d'); this.v = { k: 1, x: 0, y: 0 }; this.touches = new Map(); this.undoList = []; this.redoList = []; this.penAt = 0; this.top = this.low = 0; this.off = new AbortController();
     const o = { signal: this.off.signal, passive: false };
     host.addEventListener('pointerdown', e => this.down(e), o); host.addEventListener('pointermove', e => this.move(e), o); host.addEventListener('pointerup', e => this.up(e), o); host.addEventListener('pointercancel', e => this.cancel(e), o);
     host.addEventListener('pointerleave', () => { if (!this.act) { this.hover = null; this.drawLive(); } }, o); host.addEventListener('wheel', e => this.wheel(e), o); host.addEventListener('contextmenu', e => e.preventDefault(), o);
@@ -22,18 +22,21 @@ export class InkView {
     await prepare(page); if (this.page === page) { this.dirtyAll(); await this.sharpen(); }
   }
   resize(refit = false) {
-    const r = this.host.getBoundingClientRect(); if (!r.width || !r.height) return; const changed = r.width !== this.W || r.height !== this.H, wide = r.width !== this.W; this.W = r.width; this.H = r.height; const d = this.d = DPR();
+    const r = this.host.getBoundingClientRect(), css = getComputedStyle(this.host); if (!r.width || !r.height) return; const top = parseFloat(css.paddingTop) || 0, low = parseFloat(css.paddingBottom) || 0, changed = r.width !== this.W || r.height !== this.H || top !== this.top || low !== this.low, wide = r.width !== this.W; this.W = r.width; this.H = r.height; this.top = top; this.low = low; const d = this.d = DPR();
     if (changed || !this.base.width) for (const c of [this.base, this.live]) { c.width = Math.round(r.width * d); c.height = Math.round(r.height * d); c.style.width = r.width + 'px'; c.style.height = r.height + 'px'; }
     if (!this.page) return; if (refit || (wide && this.mode !== 'libre') || (changed && this.mode === 'page')) this.fit(this.mode || 'largeur'); else if (changed) { this.clampView(); this.changedView(); } this.dirtyAll(); // le clavier qui s'ouvre ne doit pas changer le zoom
   }
-  fit(mode = 'largeur') { this.mode = mode; const m = this.W > 700 ? 28 : 8, w = Math.min(this.W - 2 * m, mode === 'page' ? Infinity : 1080), k = mode === 'page' ? Math.min(w / this.page.w, (this.H - 2 * m) / this.page.h) : w / this.page.w; this.v = { k, x: (this.W - this.page.w * k) / 2, y: m }; this.clampView(); this.changedView(); }
-  clampView() { const { k } = this.v, w = this.page.w * k, h = this.page.h * k, m = this.W > 700 ? 28 : 8, foot = this.foot || 90; this.v.x = w + 2 * m <= this.W ? (this.W - w) / 2 : clamp(this.v.x, this.W - w - m, m); this.v.y = h + 2 * m <= this.H ? (mode => mode === 'page' ? (this.H - h) / 2 : m)(this.mode) : clamp(this.v.y, this.H - h - foot, m); }
+  // La page passe sous les barres en verre, mais commence en dessous : la marge intérieure de la zone dit combien de place elles prennent en haut et en bas.
+  get gap() { return this.W > 700 ? 28 : 8; }
+  get y0() { return this.top + (this.top && this.W > 700 ? 12 : this.gap); }
+  fit(mode = 'largeur') { this.mode = mode; const m = this.gap, w = Math.min(this.W - 2 * m, mode === 'page' ? Infinity : 1080), k = mode === 'page' ? Math.min(w / this.page.w, (this.H - this.top - this.low - 2 * m) / this.page.h) : w / this.page.w; this.v = { k, x: (this.W - this.page.w * k) / 2, y: this.y0 }; this.clampView(); this.changedView(); }
+  clampView() { const { k } = this.v, w = this.page.w * k, h = this.page.h * k, m = this.gap, room = this.H - this.top - this.low; this.v.x = w + 2 * m <= this.W ? (this.W - w) / 2 : clamp(this.v.x, this.W - w - m, m); this.v.y = h + 2 * m <= room ? this.mode === 'page' ? this.top + (room - h) / 2 : this.y0 : clamp(this.v.y, this.H - this.low - h - 90, this.y0); }
   changedView() { this.dirtyAll(); this.on.view?.(this.v); this.place(); clearTimeout(this.sharp); this.sharp = setTimeout(() => this.sharpen(), 160); }
   zoomAt(cx, cy, k) { k = clamp(k, .2, 8); const p = this.toPage(cx, cy); this.mode = 'libre'; this.v = { k, x: cx - p[0] * k, y: cy - p[1] * k }; this.clampView(); this.changedView(); }
-  zoom(f) { this.zoomAt(this.W / 2, this.H / 2, this.v.k * f); }
+  zoom(f) { this.zoomAt(this.W / 2, (this.H + this.top - this.low) / 2, this.v.k * f); }
   pan(dx, dy) { this.v.x += dx; this.v.y += dy; this.clampView(); this.changedView(); }
   // Reprend la vue de la page précédente : zoom, position, et bas de page si on revient en arrière.
-  look({ mode, k, x, y }, bottom = false) { if (mode === 'libre') { this.mode = mode; this.v = { k, x, y: y ?? (this.W > 700 ? 28 : 8) }; } else if (mode) this.fit(mode); if (y != null) this.v.y = y; if (bottom) this.v.y = -1e6; this.clampView(); this.changedView(); }
+  look({ mode, k, x, y }, bottom = false) { if (mode === 'libre') { this.mode = mode; this.v = { k, x, y: y ?? this.y0 }; } else if (mode) this.fit(mode); if (y != null) this.v.y = y; if (bottom) this.v.y = -1e6; this.clampView(); this.changedView(); }
   listen(r, t) { const n = r ? this.page?.strokes.filter(s => s.r === r && s.a > t).length + this.page?.items.filter(s => s.r === r && s.a > t).length : -1; const was = this.hear; this.hear = r ? { r, t, n } : null; if ((was?.n ?? -1) !== n || was?.r !== r) this.dirtyAll(); }
   toPage(x, y) { return [(x - this.v.x) / this.v.k, (y - this.v.y) / this.v.k]; }
   toScreen(b) { const { k, x, y } = this.v; return { x: b.x * k + x, y: b.y * k + y, w: b.w * k, h: b.h * k }; }
@@ -50,11 +53,11 @@ export class InkView {
   drawLive() {
     const c = this.lctx; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, this.live.width, this.live.height); if (!this.page) return; this.frame(c); const k = this.v.k, a = this.act;
     if (a?.type === 'trait') { c.save(); c.beginPath(); c.rect(0, 0, this.page.w, this.page.h); c.clip(); const s = a.style; if (a.shape) paint(c, { ...s, line: true }, new Path2D(polyPath(a.shape.pts, a.shape.close))); else paint(c, s, new Path2D(svgPath(outline(a.next ? [...a.pts, ...a.next] : a.pts, s, false)))); c.restore(); }
-    if (a?.type === 'lasso') { c.strokeStyle = '#1f54c9'; c.lineWidth = 1.8 / k; c.setLineDash([6 / k, 5 / k]); c.beginPath(); a.pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.stroke(); c.setLineDash([]); }
+    if (a?.type === 'lasso') { c.strokeStyle = '#1e6ef4'; c.lineWidth = 1.8 / k; c.setLineDash([6 / k, 5 / k]); c.beginPath(); a.pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.stroke(); c.setLineDash([]); }
     if (a?.type === 'cadre') { const b = a.box; if (b) { c.fillStyle = a.fill; c.globalAlpha = .6; c.fillRect(b.x, b.y, b.w, b.h); c.globalAlpha = 1; } }
     if (this.sel) {
       const m = this.sel.move; c.save(); if (m) { c.translate(m.ox + m.dx, m.oy + m.dy); c.scale(m.s, m.s); c.translate(-m.ox, -m.oy); for (const i of this.sel.items) if (i.type === 'image') drawItem(c, i); for (const s of this.sel.strokes) paint(c, s, shape(s).path); for (const i of this.sel.items) if (i.type !== 'image') drawItem(c, i); }
-      const b = this.sel.box, z = k * (m?.s || 1); c.strokeStyle = '#1f54c9'; c.lineWidth = 1.6 / z; c.setLineDash([6 / z, 5 / z]); c.strokeRect(b.x, b.y, b.w, b.h); c.setLineDash([]); c.fillStyle = '#fff'; c.beginPath(); c.arc(b.x + b.w, b.y + b.h, 8 / z, 0, 7); c.fill(); c.stroke(); c.restore();
+      const b = this.sel.box, z = k * (m?.s || 1); c.strokeStyle = '#1e6ef4'; c.lineWidth = 1.6 / z; c.setLineDash([6 / z, 5 / z]); c.strokeRect(b.x, b.y, b.w, b.h); c.setLineDash([]); c.fillStyle = '#fff'; c.beginPath(); c.arc(b.x + b.w, b.y + b.h, 8 / z, 0, 7); c.fill(); c.stroke(); c.restore();
     }
     if (this.hover && (!a || a.type === 'gomme') && this.tool === 'gomme') { const r = this.radius(); c.strokeStyle = '#6b6385'; c.lineWidth = 1.4 / k; c.fillStyle = '#ffffff80'; c.beginPath(); c.arc(...this.hover, r, 0, 7); c.fill(); c.stroke(); }
     else if (this.hover && !a && this.pens() && this.hoverPen) { c.fillStyle = this.style().c; c.beginPath(); c.arc(...this.hover, Math.max(1.2 / k, this.style().s / 2), 0, 7); c.fill(); }
@@ -176,7 +179,7 @@ export class InkView {
   recolor(c) { const s = this.sel; if (!s) return; const next = { strokes: s.strokes.map(o => ({ ...o, c })), items: s.items.map(o => o.type === 'image' ? o : { ...o, c }) }; this.commit([...s.strokes, ...s.items], [...next.strokes, ...next.items]); this.select(next); }
 
   // --- Objets
-  center() { return this.toPage(this.W / 2, this.H / 2); }
+  center() { return this.toPage(this.W / 2, (this.H + this.top - this.low) / 2); }
   textAt(p) { const hit = [...this.page.items].reverse().find(i => i.type === 'text' && G.inBox(G.grow(itemBox(i), 6), ...p)); if (hit) return this.on.text?.(hit); const s = this.prefs.text.s; this.on.text?.({ id: uid('i'), type: 'text', x: clamp(p[0], 0, this.page.w - 120), y: p[1] - s * .8, w: Math.min(460, this.page.w - p[0] - 20), text: '', s, c: this.prefs.pens.stylo.c, z: ++this.seq, ...this.on.stamp?.(), fresh: true }); }
   putText(item, text) { const { fresh, ...o } = item, t = text.replace(/\s+$/, ''); if (fresh) { if (t) this.commit([], [{ ...o, text: t }]); } else if (!t) this.commit([o], []); else if (t !== o.text || item.w !== this.page.items.find(i => i.id === o.id)?.w) this.commit([this.page.items.find(i => i.id === o.id)], [{ ...o, text: t }]); }
   hide(id) { this.lifted = id ? new Set([id]) : null; this.dirtyAll(); }

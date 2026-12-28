@@ -15,6 +15,8 @@ Chaque piste étudiée, son intérêt et la décision. Consultation : 28 décemb
 | Aide au fil de l’usage plutôt qu’un long tutoriel | [Apple](https://developer.apple.com/design/human-interface-guidelines/onboarding.md) | premier lancement confus | fort | moyenne | demande de vraies captures à jour | **Fait en 4.0** |
 | Emploi du temps | [MyStudyLife](https://apps.apple.com/us/app/-/id910639339) | agenda sans les cours de la semaine | moyen | moyenne |  | **Fait en 4.0** |
 | Import d’un agenda .ics | format iCalendar | ressaisir ses dates | moyen | faible | événements répétés à limiter | **Fait en 4.0** |
+| Style iOS 26 | [Apple, WWDC25](https://developer.apple.com/videos/play/wwdc2025/356/), [Learn UI Design](https://learnui.design/blog/ios-design-guidelines-templates.html) | habillage jugé dépassé | fort, demandé | élevée | imitation du verre, le vrai n’est pas offert au web | **Fait en 5.0** |
+| Verre avec déformation des bords (filtre SVG) | [défaut WebKit 301108](https://bugs.webkit.org/show_bug.cgi?id=301108) | ressembler encore plus à iOS | faible | moyenne | sans effet dans Safari, coûteux ailleurs | Écarté |
 | Transitions du navigateur | [Safari 26](https://webkit.org/blog/17333/webkit-features-in-safari-26-0/) | changements d’écran brusques | faible à moyen | faible | sans effet sur un vieux navigateur | **À faire** |
 | Réécriture en React | [TECHNOLOGY_REVIEW.md](TECHNOLOGY_REVIEW.md) |  | faible | très élevée | risque de régression | Écarté |
 | SQLite dans OPFS | [étude](https://smashingmagazine.com/2026/05/architecture-local-first-web-development/) |  | faible | élevée | défauts dans Safari 18 | Écarté |

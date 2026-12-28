@@ -33,6 +33,7 @@ Statuts : *non commencée*, *en développement*, *implémentée* (codée, jamais
 | | Minuteur, pauses, sons, historique | testée |
 | | Accueil personnalisable, recherche partout | testée |
 | Débuter | Premier lancement guidé, 19 guides illustrés, vérification de l'appareil | testée |
+| Affichage | Style iOS 26 : barres en verre flottantes, clair et sombre, transparence réduite, texte agrandi | testée dans Chromium ; imitation du verre d'Apple, à voir dans Safari |
 | Écouter, voir | Voix de l'appareil ou intégrée, fichier WAV, vidéo MP4 | testée avec la voix intégrée |
 | Données | Hors ligne, aucun envoi, sauvegarde chiffrée, fusion de deux appareils | testée |
 | | Synchronisation automatique entre appareils | non commencée : elle demande un serveur ; la sauvegarde la remplace |

@@ -1,10 +1,11 @@
 // Petit moteur de gabarits : toute valeur insérée est échappée, sauf ce qui est déjà un gabarit.
 class Raw { constructor(s) { this.s = s; } toString() { return this.s; } }
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const val = v => v instanceof Raw ? v.s : Array.isArray(v) ? v.map(val).join('') : v === false || v == null || v === true ? '' : esc(v);
-// En français, un signe double ne passe jamais seul à la ligne : son espace est insécable.
-const clean = new WeakMap(), typo = s => clean.get(s) || (clean.set(s, s.map(x => x.replace(/(^|[^\s>"'=]) (?=[:;?!](?:\s|<|$))/g, '$1\u00a0'))), clean.get(s));
-export const html = (s, ...v) => new Raw(typo(s).reduce((a, x, i) => a + x + (i < v.length ? val(v[i]) : ''), ''));
+// En français, un signe double ne passe jamais seul à la ligne : son espace est insécable. Vaut pour le gabarit et pour les textes affichés, jamais pour un attribut ni un champ à remplir.
+const NB = '\u00a0', fr = t => t.replace(/(\S) (?=[:;?!»](?:\s|$|<|&))/g, '$1' + NB).replace(/« /g, '«' + NB);
+const val = (v, text) => v instanceof Raw ? v.s : Array.isArray(v) ? v.map(x => val(x, text)).join('') : v === false || v == null || v === true ? '' : text ? fr(esc(v)) : esc(v);
+const seen = new WeakMap(), prep = s => { let g = seen.get(s); if (!g) { let b = ''; g = s.map(x => { b += x; return { x: x.replace(/(^|[^\s>"'=]) (?=[:;?!](?:\s|<|$))/g, '$1' + NB), text: b.lastIndexOf('>') > b.lastIndexOf('<') && !/<textarea[^>]*>[^<]*$/.test(b) }; }); seen.set(s, g); } return g; };
+export const html = (s, ...v) => new Raw(prep(s).reduce((a, g, i) => a + g.x + (i < v.length ? val(v[i], g.text) : ''), ''));
 export const raw = s => new Raw(s);
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];

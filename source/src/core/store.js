@@ -12,7 +12,7 @@ import { strip } from './text.js';
 export const VERSION = 2;
 export const blank = () => ({
   v: VERSION,
-  profile: { level: null, minutes: 30, fatigue: 0, fatigueDay: null, theme: 'auto', big: false, spaced: false, voice: null, rate: 1, tips: [], start: 'on', clock: null },
+  profile: { level: null, minutes: 30, fatigue: 0, fatigueDay: null, theme: 'auto', big: false, spaced: false, solid: false, voice: null, rate: 1, tips: [], start: 'on', clock: null },
   courses: {}, cards: {}, evidence: [], sessions: [], stats: {}, taught: {}, exams: [], chats: {}, practice: {},
   // Learning OS 3 : cahiers, organisation, concentration
   folders: {}, notebooks: {}, tasks: {}, lessons: {}, subjects: {}, gone: {}, plates: {}, banks: {},

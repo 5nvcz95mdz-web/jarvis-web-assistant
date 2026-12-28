@@ -3,6 +3,7 @@
 | Gravité | Défaut | Contournement |
 |---|---|---|
 | Haute | Jamais lancé par nous sur un vrai iPad ou iPhone : un problème propre à Safari peut exister | dire ce qui se passe, sauvegarder |
+| Moyenne | Le verre est une imitation : Apple ne donne pas le sien aux applications web. Son aspect et sa fluidité dans Safari n'ont pas été vus par nous | Réglages, Affichage, « Réduire la transparence » |
 | Moyenne | Les anciens fichiers Word et PowerPoint (.doc, .ppt), Pages, Keynote et Excel ne sont pas lus : l'application le dit | les enregistrer en PDF |
 | Moyenne | L'écriture attachée est lue avec quelques erreurs : 3 % des lettres sur nos pages d'essai régulières, 10,5 % sur une vraie page anglaise écrite vite. Aucune vraie page d'élève français n'a été essayée | relire le texte trouvé, il est toujours modifiable |
 | Moyenne | Les formules, tableaux et mots pivotés écrits à la main ne sont pas compris : seules les lignes de texte sont lues | les taper, ou garder la page en image |
@@ -14,6 +15,7 @@
 | Moyenne | Un sujet d'annales à la mise en page inhabituelle (deux colonnes, tableaux) peut être mal découpé | corriger le texte, l'épreuve se met à jour |
 | Moyenne | Les données de Safari et celles de l'app installée sont séparées sur iPhone et iPad | sauvegarde enregistrée dans Safari, ouverte dans l'app |
 | Faible | Dans le PDF exporté, une formule est une image, donc introuvable par la recherche. Sur Safari, si l'image est refusée, elle est écrite en LaTeX | exporter depuis un ordinateur |
+| Faible | L'icône d'une application déjà installée peut rester l'ancienne | la supprimer puis la réinstaller change l'icône mais efface ses données : sauvegarder d'abord, ou garder l'ancienne icône |
 | Faible | Le double toucher de l'Apple Pencil n'est pas transmis aux applications web | changer d'outil dans la barre |
 | Faible | Sur un processeur ralenti 4 fois, un blocage de 50 à 75 ms suit un trait sur une page de 4 000 traits | ajouter une page |
 | Moyenne | Les captures de l'aide sont prises dans Chromium sous Linux, avec des données inventées : un détail peut différer sur l'appareil | suivre le texte de l'étape |

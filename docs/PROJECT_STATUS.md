@@ -4,7 +4,7 @@ Mis à jour le 28 décembre 2026. Ce fichier dit ce qui est vrai maintenant. L'h
 
 ## Où en est-on
 
-**Version 4.1.0.** 95 modules, 0,8 Mo d'application. Tous les tests décrits dans TESTING.md réussissent. Aucun essai sur un appareil réel.
+**Version 5.0.0.** 95 modules, 0,8 Mo d'application. Tous les tests décrits dans TESTING.md réussissent. Aucun essai sur un appareil réel.
 
 | Domaine | Statut | Reste à faire |
 |---|---|---|
@@ -23,6 +23,7 @@ Mis à jour le 28 décembre 2026. Ce fichier dit ce qui est vrai maintenant. L'h
 | Emploi du temps, semaines A et B, import .ics | testée (calendriers fabriqués pour l'essai) | vrai export d'un site scolaire |
 | Frises, formules, deviner avant de lire | testée | essais avec des élèves |
 | Premier lancement, aide illustrée, vérification de l'appareil | testée | regarder un débutant s'en servir |
+| Style iOS 26 : barres en verre, clair et sombre, transparence réduite | testée (Chromium) | voir le flou et la fluidité dans Safari, sur un vrai iPhone et un vrai iPad |
 | Agenda, minuteur, accueil, recherche | testée | rappels application fermée : impossible sans serveur |
 | Hors ligne, mise à jour, sauvegarde, fusion | testée | |
 | Synchronisation automatique | non commencée | demande un serveur |
@@ -37,6 +38,7 @@ Mis à jour le 28 décembre 2026. Ce fichier dit ce qui est vrai maintenant. L'h
 | 2 | Barre d'outils cachée par le clavier à l'écran ; son non relié au texte tapé ; écrans bavards quand ils sont vides | corrigés, plus « Annuler » éteint sur les pages au clavier. Fonctions absentes de Safari retirées une à une : l'app marche |
 | 3 | Rien pour l'anatomie ni pour les annales, base des études de santé ; on ne sait pas si l'app est prête sans wifi ; le formulaire de l'agenda n'avait aucun test | schémas à légender, annales et dossiers progressifs, état hors ligne affiché. Les clics au hasard ont trouvé quatre défauts, dont deux graves (tâche effacée, prof muet) : corrigés, chacun avec son test, et une règle ajoutée : aucun objet rangé sous un mauvais identifiant |
 | 4 | Design jugé dépassé et trop d'entrées au même niveau ; un débutant ne savait pas par où commencer ; le prof répondait toujours de la même façon | refonte de tous les écrans, premier lancement et aide illustrée, six rôles. Relire chaque écran en images a trouvé ce que les tests ne voyaient pas : un choix illisible en sombre, un bouton étiré, un samedi manquant |
+| 5 | Style demandé : iOS 26 ; barres opaques qui mangeaient la page du cahier ; textes gris trop pâles dans l'agenda du mois | tout l'habillage refait, feuille du cahier en plein écran sous des îlots, contrastes contrôlés écran par écran |
 
 ## Audit de la version 1.0.0 (avant Learning OS 3.0)
 
