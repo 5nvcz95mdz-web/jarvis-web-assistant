@@ -1,16 +1,31 @@
 # Mode d'emploi
 
-1. **Choisis ta classe.** Elle règle la difficulté, le nombre de nouvelles cartes et les pauses. Tout se change dans Réglages.
-2. **Ajoute un cours.** Fichiers, photos, texte collé, ou quelques phrases à toi. Donne la date de l'examen si tu la connais.
-3. **Regarde l'analyse.** Elle montre les notions trouvées et ce qui manque dans le document.
-4. **Appuie sur Commencer.** Tu lis une notion courte, tu caches le texte, tu l'expliques, puis elle revient plus tard.
-5. **Dis si tu es sûr de toi** avant chaque correction. C'est ce qui repère les fausses certitudes.
-6. **Reviens le lendemain.** La réussite du jour même ne prouve pas que c'est mémorisé.
+## Prendre des notes
+1. **Cahiers**, puis « Nouveau cahier ». Choisis la couverture et le papier.
+2. Écris avec le stylet, le doigt ou la souris. Dès qu'un stylet touche l'écran, le doigt sert à déplacer la page. Deux doigts zooment et déplacent. Toucher à deux doigts annule, à trois doigts rétablit.
+3. **Changer de page** : tire la page au-delà de son bord, ou glisse sur le côté. En fin de cahier, une nouvelle page s'ajoute.
+4. **Formes droites** : dessine et garde la pointe posée une demi-seconde.
+5. **Cache** : couvre une réponse, puis touche le cache pour vérifier.
+6. **Lasso** : entoure un schéma, puis « Créer une carte ».
+7. **Micro** : enregistre le cours pendant que tu écris. En réécoutant, touche un mot pour retrouver ce qui se disait. Demande d'abord l'accord de la personne qui parle.
+8. **PDF** : importe-le, écris dessus, exporte-le.
+9. Au clavier : `#` titre, `-` liste, `[ ]` case, `$x^2$` formule.
 
-* **Prof** : pose une question ou écris « interroge-moi ». Chaque réponse indique si elle vient de ton cours, de l'IA, ou si ton cours n'en parle pas.
-* **Examens** : pas de correction avant la fin, puis l'origine de chaque erreur et une nouvelle question sur la même notion.
-* **Écouter** : quatre formats. **Vidéo** : lecture sur place ou fichier MP4.
-* **Une correction te semble fausse ?** Les réponses libres sont corrigées par idées clés. Le bouton « Ma réponse disait la même chose » rétablit la note.
-* **Autre appareil** : Réglages, enregistre une sauvegarde, ouvre-la là-bas. Les progrès sont fusionnés.
+## Apprendre
+1. **Ajoute un cours**, ou transforme un cahier : menu du cahier, « Faire des cartes et un cours ».
+2. **Commence la séance.** Tu lis une notion courte, tu caches le texte, tu l'expliques, puis elle revient plus tard.
+3. **Dis si tu es sûr de toi** avant chaque correction. C'est ce qui repère les fausses certitudes.
+4. **Reviens le lendemain.** La réussite du jour même ne prouve pas que c'est mémorisé.
+
+* **Prof** : pose une question, joins une photo, un PDF ou la page ouverte. Chaque réponse dit si elle vient de ton cours, d'une IA, ou si ton cours n'en parle pas.
+* **Une correction te semble fausse ?** « Ma réponse disait la même chose » rétablit la note.
+
+## S'organiser
+* **Agenda** : écris « DM de maths vendredi » ou « Contrôle de SVT dans 5 jours ». Le bouton d'export envoie les dates dans l'agenda de ton téléphone, qui te préviendra même application fermée.
+* **Concentration** : choisis la durée. L'écran reste allumé pendant le bloc.
+* **Rechercher** : la loupe, ou Ctrl K. Elle cherche dans les cahiers, les cours et les devoirs, et ouvre les écrans.
+
+## Garder ses données
+Réglages, « Enregistrer une sauvegarde ». Ouvre ce fichier sur un autre appareil : tout est ajouté et fusionné, rien n'est effacé. Si la même page a changé des deux côtés, les deux versions sont gardées.
 
 En médecine et en santé, le logiciel sert à réviser un cours. Il ne donne pas de conseil médical et ne remplace pas une source validée.

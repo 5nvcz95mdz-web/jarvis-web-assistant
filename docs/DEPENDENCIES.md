@@ -9,13 +9,17 @@
 | ts-fsrs | 5.4.2 | MIT | répétition espacée |
 | mespeak (eSpeak) | 2.0.2 | GPL | voix intégrée |
 | mp4-muxer | 5.2.2 | MIT | fichier vidéo |
-| fflate | 0.8.4 | MIT | Word et PowerPoint |
+| fflate | 0.8.4 | MIT | Word, PowerPoint et sauvegardes |
+| TipTap (ProseMirror) | 3.35.3 | MIT | page au clavier |
+| perfect-freehand | 1.2.3 | MIT | forme des traits selon la pression |
+| pdf-lib | 1.17.1 | MIT | export en PDF |
+| temml | 0.14.1 | MIT | formules |
 | Atkinson Hyperlegible Next | 6.0.0 | OFL-1.1 | police très lisible |
-| esbuild, playwright | voir package.json | MIT, Apache-2.0 | construction et tests seulement |
+| esbuild, playwright, axe-core | voir package.json | MIT, Apache-2.0, MPL-2.0 | construction et tests seulement |
 
 Deux corrections sont appliquées à la construction (`build/build.mjs`) : l'ouvrier de wllama est rendu compatible avec un fichier local, et un défaut de tesseract.js sur les langues fournies en mémoire est corrigé.
 
-**Tailles** : `LearningOS.html` 8,9 Mo ; `web/` 11,4 Mo.
+**Tailles** : `LearningOS.html` 9,7 Mo ; version web 12,1 Mo.
 
 **Modèles** (non inclus) : Qwen3.5 0.8B et 2B, Gemma 4 E2B, tous Apache 2.0. Phi-4-mini (MIT), Ministral 3 3B (Apache 2.0) et Llama 3.2 3B (licence communautaire) ont été comparés sur leurs fiches : plus lourds, sans gain établi en français dans les sources lues. Seul Qwen3 0.6B a réellement été lancé ici ; ses réponses contenaient des maladresses et des erreurs.
 

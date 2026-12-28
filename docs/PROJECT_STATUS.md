@@ -2,6 +2,32 @@
 
 Mis à jour le 28 décembre 2026. Ce fichier dit ce qui est vrai maintenant. L'historique est dans CHANGELOG.md, les défauts dans KNOWN_ISSUES.md, la suite dans NEXT_TASKS.md.
 
+## Où en est-on
+
+**Version 3.0.0.** 72 modules, 0,6 Mo d'application. Tous les tests décrits dans TESTING.md réussissent. Aucun essai sur un appareil réel.
+
+| Domaine | Statut | Reste à faire |
+|---|---|---|
+| Cahiers au stylet | testée (stylet simulé) | essai avec un vrai Apple Pencil |
+| Cahiers au clavier | testée | son relié aux paragraphes |
+| PDF : import, annotation, export | testée | |
+| Lecture de l'écriture | testée en capitales détachées, faible en écriture attachée | meilleur modèle |
+| Cours enregistré | testée (micro simulé, 10 s) | long enregistrement sur iPad |
+| Prof sans IA, avec cours, photo, PDF ou page | testée | |
+| IA locale, IA d'un serveur choisi | testée (Qwen3 0.6B, faux serveur) | modèles conseillés |
+| Mémorisation, séances, examens, exercices | testée | essais avec des élèves |
+| Agenda, minuteur, accueil, recherche | testée | rappels application fermée : impossible sans serveur |
+| Hors ligne, mise à jour, sauvegarde, fusion | testée | |
+| Synchronisation automatique | non commencée | demande un serveur |
+| Accessibilité | testée automatiquement, clavier compris | essai avec VoiceOver |
+
+## Cycles d'amélioration
+
+| Cycle | Trois faiblesses choisies | Résultat |
+|---|---|---|
+| 0 | Perte de données à deux fenêtres ; pas de cahier ; pas d'organisation | corrigé, écrit, testé |
+| 1 | Boutons et plantages jamais cherchés au hasard ; pas de lien entre la voix du professeur et les notes ; passage de page et zoom peu fluides | 2 plantages corrigés, enregistrement lié à l'écriture, page tirée. En route, 4 pertes de données trouvées et corrigées |
+
 ## Audit de la version 1.0.0 (avant Learning OS 3.0)
 
 **Architecture.** 35 modules JavaScript sans cadriciel (240 Ko), construits par esbuild en un fichier unique et une version web installable. Données dans IndexedDB : un seul objet `state` et un magasin de fichiers. La pédagogie ne dépend pas de l'IA. Séparation claire entre documents, pédagogie, planning, exercices et écrans.

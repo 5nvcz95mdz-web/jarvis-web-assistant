@@ -2,13 +2,15 @@
 
 ```
 Fichier → document/ (lecture, OCR, analyse, provenance)
-        → core/store (données locales, IndexedDB)
+        → core/ (état, base locale, fusion, sauvegarde)
         → pedagogy/ (maîtrise, 10 compétences, sélecteur, correction)
         → planning/ (FSRS, planning, pauses)
         → learning/ (cartes, examens, exercices, fiches, voix, schéma, vidéo)
-        → ui/ (écrans)
-ai/ : IA locale facultative, appelée seulement par le prof
-privacy/ : compteur des requêtes
+notebook/ : encre, pages, papiers, PDF, éditeur, lecture de l'écriture, son
+organize/ : tâches, dates en français, minuteur
+ai/       : fournisseurs interchangeables (appareil, ordinateur, internet)
+ui/       : écrans, un registre de vues et d'actions
+pwa/      : hors ligne et mise à jour
 ```
 
 **Règle centrale : la pédagogie ne dépend pas de l'IA.** Choisir la méthode, noter, programmer et mesurer sont des calculs vérifiables. L'IA reformule, donne des analogies, et son texte est toujours étiqueté « à vérifier ».
@@ -23,12 +25,20 @@ privacy/ : compteur des requêtes
 | OCR | Tesseract, français | Local, libre, 2 Mo | Services en ligne |
 | Voix | Voix locales de l'appareil, sinon eSpeak | Les navigateurs ne permettent pas d'enregistrer la voix du système : les fichiers exportés utilisent donc eSpeak | Voix neuronales : dizaines de Mo, à étudier |
 | Vidéo | Dessin image par image et WebCodecs | Aucun serveur, 92 s de vidéo en moins de 10 s sur la machine de test | FFmpeg WASM : 30 Mo |
-| Interface | Modules JavaScript sans cadriciel | 0,4 Mo, peu de dépendances à surveiller | React |
+| Encre | Deux calques de dessin, tracés vectoriels | Net à tout zoom, une page de 4 000 traits s'affiche en 57 ms avec un processeur ralenti 4 fois | SVG : trop lent avec des milliers de traits |
+| Page au clavier | TipTap | Clavier d'iPad, collage et historique éprouvés | Éditeur maison |
+| Interface | Modules JavaScript sans cadriciel | 0,6 Mo, peu de dépendances à surveiller | React |
 
 ## Données
-Un profil, des cours (texte et analyse), des cartes, et un journal de réponses `{notion, dimension, réussite, confiance, indices, durée, méthode, erreur, délai}`. Tout état de maîtrise est recalculé depuis ce journal.
+* **État** : profil, cours, cartes, cahiers (sommaire), tâches et un journal de réponses `{notion, dimension, réussite, confiance, indices, durée, méthode, erreur, délai}`. Tout état de maîtrise est recalculé depuis ce journal. Cinq dimensions sont suivies séparément ; une notion n'est « maîtrisée » que si elle a été réussie un autre jour.
+* **Pages** : une entrée par page de cahier, écrite avec son texte cherchable dans la même transaction. Un trait n'oblige donc jamais à réécrire tout le cahier.
+* **Fichiers** : PDF, images, sons, modèle d'IA.
 
-Cinq dimensions sont suivies séparément : reconnaissance, rappel, compréhension, application, raisonnement. Une notion n'est « maîtrisée » que si elle a été réussie un autre jour.
+**Ne rien perdre.** Écriture dans le quart de seconde, une seconde au plus tard si on écrit sans pause. À la fermeture, dépôt immédiat dans localStorage, car une transaction IndexedDB en cours est annulée quand la page meurt. Le son est rangé par morceaux de quatre secondes.
+
+**Conflits.** Chaque écriture vérifie qu'elle part de la dernière version ; sinon les deux états sont fusionnés. Chaque page porte un compteur par appareil : si deux versions ont divergé, les deux sont gardées. Une suppression laisse une trace, pour ne pas revenir par une vieille sauvegarde.
+
+**Synchronisation.** Ces règles sont celles dont un serveur aurait besoin ; il manque seulement le transport. Aujourd'hui c'est le fichier de sauvegarde.
 
 ## Limites connues
 * L'analyse suit des règles de langue française. Un texte sans phrases de définition donne peu de notions.

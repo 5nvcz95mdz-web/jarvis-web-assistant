@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src blob: data:; font-src 'self' data:; manifest-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#17102b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f2f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#130d24" media="(prefers-color-scheme: dark)">
 <title>Learning OS</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="app.css">
 </head>
@@ -16,6 +16,9 @@
 <main id="view"><p>Ouverture…</p></main>
 <nav id="tabs" aria-label="Navigation principale"></nav>
 <dialog id="dialog"></dialog>
+<div id="float" hidden></div>
+<div id="rec" role="group" aria-label="Enregistrement du cours" hidden></div>
+<button id="update" class="btn main" hidden>Nouvelle version prête. Mettre à jour</button>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>Learning OS a besoin de JavaScript. Sur iPhone, l’aperçu de Fichiers ne suffit pas : ouvre la version web dans Safari.</noscript>
 <script>globalThis.LOS_ASSETS="./assets/"</script><script src="app.js"></script>
