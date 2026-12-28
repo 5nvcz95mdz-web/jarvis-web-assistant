@@ -1,0 +1,25 @@
+ITEM 234 : INSUFFISANCE CARDIAQUE
+
+I. Définitions
+L'insuffisance cardiaque est l'incapacité du cœur à assurer un débit sanguin suffisant pour les besoins de l'organisme. 
+Le débit cardiaque est le volume de sang éjecté par chaque ventricule en une minute.
+La fraction d'éjection est le rapport entre le volume d'éjection systolique et le volume télédiastolique.
+La précharge correspond à la tension des parois ventriculaires en fin de diastole.
+La postcharge désigne la résistance que le ventricule doit vaincre pour éjecter le sang.
+
+II. Formules
+Dc = Fc × VES
+FE = VES / VTD
+
+III. Physiopathologie
+La baisse du débit cardiaque stimule le système rénine-angiotensine. Le système rénine-angiotensine est une cascade hormonale qui augmente la pression artérielle et la volémie.
+La volémie est le volume total de sang circulant. L'augmentation de la volémie provoque une surcharge parce que le cœur ne parvient plus à éjecter tout le sang.
+La fraction d'éjection normale est supérieure à 50 %.
+
+IV. Tableau comparatif
+Type | Fraction d'éjection | Mécanisme
+Altérée | 40 % ou moins | défaut de contraction
+Préservée | 50 % ou plus | défaut de remplissage
+
+V. Traitement
+voir schéma du livre

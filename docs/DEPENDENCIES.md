@@ -1,0 +1,32 @@
+# Dépendances, licences et modèles
+
+| Élément | Version | Licence | Rôle |
+|---|---|---|---|
+| @wllama/wllama et -compat | 4.1.0 | MIT | IA locale |
+| pdfjs-dist | 4.10.38 | Apache-2.0 | PDF |
+| tesseract.js et -core | 7.0.0 | Apache-2.0 | OCR |
+| @tesseract.js-data/fra | 1.0.0 | MIT | OCR français |
+| ts-fsrs | 5.4.2 | MIT | répétition espacée |
+| mespeak (eSpeak) | 2.0.2 | GPL | voix intégrée |
+| mp4-muxer | 5.2.2 | MIT | fichier vidéo |
+| fflate | 0.8.4 | MIT | Word et PowerPoint |
+| Atkinson Hyperlegible Next | 6.0.0 | OFL-1.1 | police très lisible |
+| esbuild, playwright | voir package.json | MIT, Apache-2.0 | construction et tests seulement |
+
+Deux corrections sont appliquées à la construction (`build/build.mjs`) : l'ouvrier de wllama est rendu compatible avec un fichier local, et un défaut de tesseract.js sur les langues fournies en mémoire est corrigé.
+
+**Tailles** : `LearningOS.html` 8,9 Mo ; `web/` 11,4 Mo.
+
+**Modèles** (non inclus) : Qwen3.5 0.8B et 2B, Gemma 4 E2B, tous Apache 2.0. Phi-4-mini (MIT), Ministral 3 3B (Apache 2.0) et Llama 3.2 3B (licence communautaire) ont été comparés sur leurs fiches : plus lourds, sans gain établi en français dans les sources lues. Seul Qwen3 0.6B a réellement été lancé ici ; ses réponses contenaient des maladresses et des erreurs.
+
+**Minimum** : navigateur de 2023 ou plus récent (Chrome 111, Safari 16.4), 2 Go de mémoire sans IA.
+
+## Limites par plateforme
+| | Fichier unique | Version web | IA | Vidéo MP4 | Testé |
+|---|---|---|---|---|---|
+| Chromium sur Linux | oui | oui | oui | oui | **oui** |
+| Windows, macOS, Linux (Chrome, Edge) | oui | oui | oui | attendu | non |
+| macOS (Safari) | attendu | attendu | version compatible, web seulement | selon version | non |
+| Firefox | attendu | attendu | attendu | selon version | non |
+| iPhone, iPad | non depuis Fichiers | attendu, iOS 16.4 | petit modèle, mémoire limitée | selon version | non |
+| Android (Chrome) | selon l'app de fichiers | attendu | petit modèle | attendu | non |

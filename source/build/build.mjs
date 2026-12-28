@@ -1,0 +1,27 @@
+// Construit dist/LearningOS.html (un seul fichier) et dist/web/ (application installable).
+import { build } from 'esbuild'; import { readFile, writeFile, mkdir, rm, stat } from 'node:fs/promises'; import { gzipSync } from 'node:zlib'; import { createHash } from 'node:crypto'; import path from 'node:path';
+const R = path.resolve(import.meta.dirname, '..'), nm = p => path.join(R, 'node_modules', p), P = JSON.parse(await readFile(path.join(R, 'package.json')));
+await rm(R + '/dist', { recursive: true, force: true }); await mkdir(R + '/dist/web/assets', { recursive: true });
+const patch = { name: 'worker-classique', setup(b) { b.onLoad({ filter: /wllama[^/]*[\\/]esm[\\/]index\.js$/ }, async a => { const s = await readFile(a.path, 'utf8'), o = s.replaceAll('new Worker(workerURL, { type: "module" })', 'new Worker(workerURL)'); if (o === s) throw Error('Correctif wllama introuvable'); return { contents: o, loader: 'js' }; }); } };
+const js = async (entry, format) => (await build({ entryPoints: [path.join(R, entry)], bundle: true, write: false, minify: true, format, target: ['es2022', 'safari16.4'], charset: 'utf8', legalComments: 'none', plugins: [patch], loader: { '.json': 'json' }, external: ['fs', 'path', 'url', 'module', 'node:*'], define: { 'import.meta.url': '""' }, logLevel: 'warning' })).outputFiles[0].text;
+const A = { llm: nm('@wllama/wllama/esm/wasm/wllama.wasm'), pdf: nm('pdfjs-dist/legacy/build/pdf.min.mjs'), pdfworker: nm('pdfjs-dist/legacy/build/pdf.worker.min.mjs'), ocrfra: nm('@tesseract.js-data/fra/4.0.0_best_int/fra.traineddata.gz') }, bin = {};
+for (const [k, f] of Object.entries(A)) bin[k] = gzipSync(await readFile(f), { level: 9 });
+// Moteur et ouvrier OCR réunis : depuis un fichier local, un ouvrier ne peut pas en charger un second.
+// Défaut de tesseract.js 7 : une langue fournie en mémoire est nommée d’après son contenu au lieu de son code.
+const fix = t => { const o = t.replace('t.data})).join("+")', 't.code})).join("+")'); if (o === t) throw Error('Correctif tesseract introuvable'); return o; };
+bin.ocr = gzipSync(Buffer.concat([await readFile(nm('tesseract.js-core/tesseract-core-simd-lstm.wasm.js')), Buffer.from('\n;self.TesseractCore = TesseractCore;\n'), Buffer.from(fix(await readFile(nm('tesseract.js/dist/worker.min.js'), 'utf8')))]), { level: 9 });
+bin.voice = gzipSync(await js('src/learning/voice.worker.js', 'iife'), { level: 9 });
+const compat = gzipSync(await readFile(nm('@wllama/wllama-compat/wasm/wllama.wasm')), { level: 9 });
+const app = (await js('src/main.js', 'iife')).replaceAll('</script', '<\\/script').replaceAll('<!--', '<\\!--'), font = await readFile(nm('@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2'));
+const face = u => `@font-face{font-family:"Atkinson Hyperlegible Next";src:url(${u}) format("woff2");font-weight:200 800;font-display:swap}`, css = await readFile(R + '/src/ui/styles.css', 'utf8'), tpl = await readFile(R + '/src/index.html', 'utf8');
+const csp = s => `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src ${s} 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src ${s} blob:; connect-src ${s} blob: data:; style-src ${s} 'unsafe-inline'; img-src ${s} blob: data:; media-src blob: data:; font-src ${s} data:; manifest-src ${s || "'none'"}; form-action 'none'; base-uri 'none'">`.replace(/ {2,}/g, ' ');
+const fill = o => tpl.replace(/<!--(CSP|HEAD|BODY)-->/g, (_, k) => o[k]);
+await writeFile(R + '/dist/LearningOS.html', fill({ CSP: csp(''), HEAD: `<style>${face('data:font/woff2;base64,' + font.toString('base64'))}${css}</style>`, BODY: Object.entries(bin).map(([k, b]) => `<script type="text/plain" id="asset-${k}">${b.toString('base64')}</script>`).join('\n') + `\n<script>${app}</script>` }));
+const W = R + '/dist/web/', files = { 'app.js': app, 'app.css': face('atkinson.woff2') + css, 'atkinson.woff2': font }; for (const [k, b] of Object.entries({ ...bin, llmcompat: compat })) files[`assets/${k}.gz.bin`] = b;
+for (const s of [180, 192, 512]) files[`icon-${s}.png`] = await readFile(R + `/src/pwa/icon-${s}.png`);
+files['manifest.webmanifest'] = JSON.stringify({ name: 'Learning OS', short_name: 'Learning OS', description: 'Ton prof particulier, sans internet', lang: 'fr', start_url: './', scope: './', display: 'standalone', background_color: '#ffffff', theme_color: '#35206b', icons: [192, 512].map(s => ({ src: `icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png', purpose: 'any maskable' })) });
+files['index.html'] = fill({ CSP: csp("'self'"), HEAD: '<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="app.css">', BODY: '<script>globalThis.LOS_ASSETS="./assets/"</script><script src="app.js"></script>' });
+const h = createHash('sha256'); for (const k of Object.keys(files).sort()) h.update(k).update(files[k]);
+files['sw.js'] = (await readFile(R + '/src/pwa/sw.js', 'utf8')).replace('__V__', h.digest('hex').slice(0, 12)).replace('__FILES__', JSON.stringify(Object.keys(files).filter(f => f !== 'index.html').concat('./')));
+for (const [k, b] of Object.entries(files)) await writeFile(W + k, b);
+const mo = n => (n / 1e6).toFixed(2) + ' Mo'; console.log(P.version, 'fichier unique', mo((await stat(R + '/dist/LearningOS.html')).size), '| app', mo(app.length), '| web', mo(Object.values(files).reduce((a, b) => a + b.length, 0))); for (const k in bin) console.log(' ', k, mo(bin[k].length));

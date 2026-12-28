@@ -1,0 +1,82 @@
+// Lecture locale des fichiers : PDF, DOCX, PPTX, texte, sous-titres, images et scans (OCR).
+import { unzipSync, strFromU8 } from 'fflate';
+import { toBlocks } from './analyze.js';
+import { assetUrl, assetBytes } from '../core/assets.js';
+import { uid } from '../core/util.js';
+import Tesseract from 'tesseract.js/dist/tesseract.esm.min.js';
+const { createWorker } = Tesseract;
+const xml = s => new DOMParser().parseFromString(s, 'application/xml');
+const all = (n, t) => [...n.getElementsByTagName(t)];
+const mkDoc = (name, kind, blocks, extra = {}) => ({ id: uid('d'), name, kind, addedAt: Date.now(), blocks, ...extra });
+
+let pdfjs; const loadPdf = async () => pdfjs ??= (async () => { globalThis.pdfjsWorker = await import(await assetUrl('pdfworker')); return import(await assetUrl('pdf')); })();
+let ocrW, listen, failOcr; async function ocr(source, onProgress) {
+  ocrW ??= new Promise((ok, no) => { failOcr = () => { ocrW = null; no(new Error('La reconnaissance de texte n’a pas pu démarrer.')); }; (async () => createWorker([{ code: 'fra', data: await assetBytes('ocrfra') }], 1, { workerPath: await assetUrl('ocr'), workerBlobURL: false, corePath: 'integre.js', cacheMethod: 'none', logger: m => listen?.(m), errorHandler: e => failOcr?.(e) }))().then(ok, failOcr); });
+  const w = await ocrW; listen = m => m.status === 'recognizing text' && onProgress?.(m.progress);
+  const { data } = await w.recognize(source); return { text: data.text, confidence: data.confidence };
+}
+export const stopOcr = async () => { if (ocrW) { const w = await ocrW.catch(() => null); ocrW = null; await w?.terminate(); } };
+
+async function pdf(file, say) {
+  const lib = await loadPdf(), doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false, useWorkerFetch: false, disableFontFace: true }).promise, blocks = []; let scanned = 0, conf = [];
+  const pages = [], sizes = {};
+  for (let p = 1; p <= doc.numPages; p++) {
+    say(`Lecture de la page ${p} sur ${doc.numPages}`); const page = await doc.getPage(p), tc = await page.getTextContent(), lines = [];
+    for (const it of tc.items) {
+      if (!it.str && !it.hasEOL) continue; const x = it.transform[4], y = it.transform[5], h = Math.abs(it.transform[3]) || it.height || 10; let l = lines.at(-1);
+      if (!l || Math.abs(l.y - y) > h * .5) { if (!it.str.trim()) continue; l = { y, h, parts: [] }; lines.push(l); } if (it.str) l.parts.push({ x, w: it.width, s: it.str }); l.h = Math.max(l.h, it.str.trim() ? h : 0);
+    }
+    const chars = lines.reduce((a, l) => a + l.parts.reduce((b, q) => b + q.s.length, 0), 0);
+    if (chars < 25) { pages.push({ p, page }); scanned++; } else { for (const l of lines) sizes[Math.round(l.h)] = (sizes[Math.round(l.h)] || 0) + l.parts.reduce((b, q) => b + q.s.length, 0); pages.push({ p, lines }); }
+  }
+  const body = +Object.entries(sizes).sort((a, b) => b[1] - a[1])[0]?.[0] || 11;
+  // En-têtes et pieds de page répétés : retirés.
+  const seen = {}; for (const g of pages) for (const l of new Set((g.lines || []).map(l => l.parts.map(q => q.s).join('').trim().replace(/\d+/g, '#')))) seen[l] = (seen[l] || 0) + 1;
+  for (const g of pages) {
+    if (g.page) {
+      say(`Reconnaissance du texte, page ${g.p}`); const vp0 = g.page.getViewport({ scale: 1 }), vp = g.page.getViewport({ scale: Math.min(3, 1800 / vp0.width) }), c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+      await g.page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise; const r = await ocr(c, q => say(`Reconnaissance du texte, page ${g.p} : ${Math.round(q * 100)} %`)); conf.push(r.confidence); blocks.push(...toBlocks(r.text, g.p)); c.width = 0; continue;
+    }
+    let buf = [], prev = null; const flush = () => { if (buf.length) blocks.push(...toBlocks(buf.join('\n'), g.p)); buf = []; };
+    for (const l of g.lines) {
+      l.parts = l.parts.filter(q => q.s.trim()).sort((a, b) => a.x - b.x); // les blancs sont recalculés d'après l'écart réel, sinon les colonnes d'un tableau se collent
+      let t = '', end = null;
+      for (const q of l.parts) { if (end != null) { const gap = q.x - end; if (gap > l.h * 1.8) t += '\t'; else if (gap > l.h * .18 && !/\s$/.test(t) && !/^\s/.test(q.s)) t += ' '; } t += q.s; end = q.x + q.w; }
+      const plain = t.trim(); if (!plain || pages.length > 2 && seen[plain.replace(/\d+/g, '#')] > pages.length * .6 || /^\d{1,4}$/.test(plain)) continue;
+      if (Math.round(l.h) >= body * 1.15 && plain.length < 120 && !/\t/.test(plain)) { flush(); blocks.push({ id: uid('b'), page: g.p, type: 'h', level: l.h >= body * 1.5 ? 1 : 2, text: plain.replace(/^#+\s*/, '') }); prev = l; continue; }
+      if (prev && prev.y - l.y > l.h * 2.1) buf.push(''); buf.push(t); prev = l;
+    }
+    flush();
+  }
+  await doc.destroy(); return mkDoc(file.name, scanned ? 'pdf scanné' : 'pdf', blocks, { pages: pages.length, confidence: conf.length ? conf.reduce((a, b) => a + b) / conf.length : null });
+}
+async function docx(file) {
+  const z = unzipSync(new Uint8Array(await file.arrayBuffer()), { filter: f => /^word\/(document|styles)\.xml$/.test(f.name) }); if (!z['word/document.xml']) throw new Error('Ce fichier Word est illisible.');
+  const styles = {}; if (z['word/styles.xml']) for (const s of all(xml(strFromU8(z['word/styles.xml'])), 'w:style')) styles[s.getAttribute('w:styleId')] = all(s, 'w:name')[0]?.getAttribute('w:val') || '';
+  const body = all(xml(strFromU8(z['word/document.xml'])), 'w:body')[0], blocks = [], text = p => { let t = ''; const go = n => { for (const c of n.childNodes) { if (c.nodeName === 'w:t' || c.nodeName === 'm:t') t += c.textContent; else if (c.nodeName === 'w:tab') t += ' '; else if (c.nodeName === 'w:br') t += '\n'; else if (c.nodeName !== 'w:del' && c.nodeName !== 'w:pPr') go(c); } }; go(p); return t.trim(); };
+  for (const n of body.childNodes) {
+    if (n.nodeName === 'w:tbl') { const rows = [...n.childNodes].filter(r => r.nodeName === 'w:tr').map(r => [...r.childNodes].filter(c => c.nodeName === 'w:tc').map(text)); if (rows.length) blocks.push({ id: uid('b'), type: 'table', rows, text: rows.map(r => r.join(' | ')).join('\n') }); continue; }
+    if (n.nodeName !== 'w:p') continue; const t = text(n); if (!t) continue;
+    const st = styles[all(n, 'w:pStyle')[0]?.getAttribute('w:val')] || '', h = st.match(/^(?:heading|titre) (\d)/i);
+    if (h || /^(title|titre)$/i.test(st)) blocks.push({ id: uid('b'), type: 'h', level: h ? +h[1] : 1, text: t }); else if (all(n, 'w:numPr').length) blocks.push({ id: uid('b'), type: 'li', text: t }); else blocks.push(...toBlocks(t));
+  }
+  return mkDoc(file.name, 'docx', blocks);
+}
+async function pptx(file) {
+  const z = unzipSync(new Uint8Array(await file.arrayBuffer()), { filter: f => /^ppt\/slides\/slide\d+\.xml$/.test(f.name) }), blocks = [], num = s => +s.match(/(\d+)\.xml/)[1];
+  for (const k of Object.keys(z).sort((a, b) => num(a) - num(b))) for (const sp of all(xml(strFromU8(z[k])), 'p:sp')) { const ps = all(sp, 'a:p').map(p => all(p, 'a:t').map(t => t.textContent).join('').trim()).filter(Boolean); if (!ps.length) continue; const title = /title/i.test(all(sp, 'p:ph')[0]?.getAttribute('type') || ''); if (title) blocks.push({ id: uid('b'), type: 'h', level: 2, page: num(k), text: ps.join(' ') }); else blocks.push(...ps.flatMap(p => toBlocks(p, num(k)))); }
+  return mkDoc(file.name, 'pptx', blocks);
+}
+async function image(file, say) {
+  say('Préparation de l’image'); const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }), k = Math.min(3, Math.max(1, 1600 / bmp.width), 4000 / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas'); c.width = bmp.width * k; c.height = bmp.height * k; const x = c.getContext('2d'); x.filter = 'grayscale(1) contrast(1.25)'; x.drawImage(bmp, 0, 0, c.width, c.height);
+  const r = await ocr(c, q => say(`Reconnaissance du texte : ${Math.round(q * 100)} %`)); return mkDoc(file.name, 'image', toBlocks(r.text), { confidence: r.confidence });
+}
+export const fromText = (text, name = 'Texte collé') => mkDoc(name, 'texte', toBlocks(text));
+export async function extract(file, say = () => {}) {
+  const n = file.name.toLowerCase(); if (file.size > 150e6) throw new Error('Fichier trop lourd (150 Mo maximum).');
+  if (/\.pdf$/.test(n) || file.type === 'application/pdf') return pdf(file, say);
+  if (/\.docx$/.test(n)) return docx(file); if (/\.pptx$/.test(n)) return pptx(file);
+  if (/\.(png|jpe?g|webp|bmp|gif|heic|avif)$/.test(n) || file.type.startsWith('image/')) { try { return await image(file, say); } catch (e) { throw /decode|source image/i.test(e.message) ? new Error('Ce format d’image n’est pas lisible par ce navigateur. Convertis-la en JPEG ou PNG.') : e; } }
+  if (/\.(txt|md|csv|tsv|srt|vtt|text)$/.test(n) || file.type.startsWith('text/')) { let t = await file.text(); if (/\.(srt|vtt)$/.test(n)) t = t.replace(/^WEBVTT.*$/m, '').replace(/^\d+\s*$/gm, '').replace(/^.*-->.*$/gm, '').replace(/\n+/g, ' ').trim(); if (/\.csv$/.test(n)) t = t.split('\n').map(l => l.split(/[;,]/).join('\t')).join('\n'); return fromText(t, file.name); }
+  throw new Error('Format non pris en charge. Formats acceptés : PDF, Word (.docx), PowerPoint (.pptx), texte, image.');
+}
