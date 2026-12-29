@@ -14,3 +14,7 @@
 | D10 | Aucun code envoyé au projet `pokeemerald-expansion`. | Il refuse les contributions assistées par IA. Crédits obligatoires conservés. |
 | D11 | Meshy (3D) non utilisé. | Consomme les crédits de l'utilisateur, sans utilité pour du pixel art GBA. |
 | D12 | Les sauvegardes de l'Émeraude d'origine ne sont pas compatibles. | Structure de sauvegarde étendue par le moteur ; à signaler à la livraison. |
+| D13 | **Le fichier fourni fait foi pour le français** : textes, images et glyphes viennent de la ROM ; je ne modernise que les accents, la casse et les noms officiels changés depuis. | Demande directe de l'utilisateur ; plus de traduction manuelle de masse. |
+| D14 | Temps du jeu propre à la partie : 24 h en 72 min de jeu. | Aube, nuit, horaires des PNJ et espèces nocturnes visibles à chaque séance, sans dépendre de l'horloge du support. |
+| D15 | Plafond de niveau souple lié au **nombre** de badges (16, 21, 26, 31, 36, 41, 46, 51, 62) et léger bonus d'expérience aux Pokémon en retard. | Arènes dans n'importe quel ordre sans difficulté artificielle ni répétition. |
+| D16 | Pokédex d'origine conservé ; la version « HGSS » du moteur attend des libellés français. | Aucun texte anglais visible. |

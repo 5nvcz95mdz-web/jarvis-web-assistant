@@ -1,9 +1,9 @@
 # Tâches restantes, par priorité
 
-## 1. Localisation (en cours)
-- [ ] `fr_inject.py` + `construire.py` ; traduire les 288 textes de scripts et les textes C du moteur
-- [ ] Descriptions des attaques, talents et objets récents ; Pokédex Gén. 4 à 9
-- [ ] Vérification en jeu : largeur des boîtes, accents, aucun texte anglais visible
+## 1. Localisation (terminée, restes)
+- [ ] 267 objets récents à texte neutre (`align/objets_neutres.json`) : donner un vrai texte à ceux qui sont placés dans le jeu
+- [ ] Pokédex « HGSS » du moteur (statistiques, évolutions) : libellés anglais dessinés dans l'image, à redessiner avant de l'activer
+- [ ] `amorcer.sh` : ajouter l'extraction des images (`graphismes_fr.py`, `images_vers_png.py`) et l'essayer dans un conteneur neuf
 
 ## 2. Phase 2 — Monde ouvert (priorité du cahier des charges)
 - [ ] Introduction très courte puis liberté complète

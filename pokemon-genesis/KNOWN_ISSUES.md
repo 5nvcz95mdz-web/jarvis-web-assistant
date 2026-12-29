@@ -10,3 +10,6 @@
 | Dépôt `kleeenexfeu/pokeemerald-french` | Accès refusé | Rejeté : les textes viennent de la ROM fournie |
 | Journaux « Bad memory Store16 0x2E–0x36 » | Produits par le jeu d'origine lui-même | Sans gravité |
 | Outils de compilation | `make` lent (2 min 20 s à froid) | Copie de compilation incrémentale |
+| Palette de l'écran d'équipe fausse | Image réécrite en 4 bits : palette de plus de 16 couleurs tronquée | Palette complète conservée dans `images_vers_png.py` |
+| « Bad memory Load8 0x2201… » à l'ouverture du Pokédex | Numéro 0 passé à `GetSetPokedexFlag` | Contrôle ajouté |
+| Bandeau de lieu transparent | Couleurs fausses la nuit selon la documentation du moteur | Transparence laissée désactivée |

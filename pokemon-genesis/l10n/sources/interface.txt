@@ -1,0 +1,919 @@
+## src/battle_controller_player.c
+0|CAT: 
+1|PUI: 
+2|PRÉ: 
+## src/battle_info.c
+0|Esquive
+1|Soleil Intense
+2|Augmente de 50% les dégâts des capacités Feu et réduit de moitié ceux des capacités Eau.
+3|Augmente de 50% les dégâts des capacités Eau et réduit de moitié ceux des capacités Feu.
+4|Les Pokémon qui ne sont ni Roche, ni Sol, ni Acier perdent 1/16 de leurs PV max à chaque fin de tour. Augmente de 50% la Défense Spéciale des Pokémon Roche.
+5|Augmente de 50% la Défense des Pokémon Glace.
+6|Champ Électrifié
+7|Les capacités Électrik des Pokémon au sol sont 30% plus puissantes et ils ne peuvent pas s’endormir.
+8|Champ Herbu
+9|Les capacités Plante des Pokémon au sol sont 30% plus puissantes et ils récupèrent 1/16 de leurs PV max à chaque fin de tour.
+10|Champ Brumeux
+11|Réduit de moitié les dégâts des capacités Dragon contre les Pokémon au sol. Ils sont aussi immunisés contre les altérations de statut et la confusion.
+12|Distorsion
+13|Les Pokémon les plus lents agissent en premier.
+14|Zone Magique
+15|La plupart des objets tenus n’ont plus d’effet.
+16|Zone Étrange
+17|La Défense et la Défense Spéciale des Pokémon sont échangées.
+18|Critiques facilités
+19|Les attaques du Pokémon ont plus de chances d’être critiques.
+20|Pendant 1 à 4 tours, le Pokémon a une chance sur trois de se blesser.
+21|Amoureux
+22|Le Pokémon a 50% de chances de ne pas pouvoir attaquer tant que celui qui l’a charmé est au combat.
+23|Cauchemar
+24|Le Pokémon perd des PV à chaque tour tant qu’il dort.
+25|Somnolence
+26|Le Pokémon s’endormira à la fin du tour suivant.
+27|Encore
+28|Le Pokémon ne peut utiliser que {STR_VAR_1}.
+29|Talent annulé
+30|Le talent du Pokémon n’a plus d’effet.
+31|Tourmente
+32|Le Pokémon ne peut pas utiliser deux fois de suite la même capacité.
+33|Vent Arrière
+34|Double la Vitesse du Pokémon.
+35|Air Veinard
+36|Les capacités adverses ne peuvent pas être critiques.
+37|Rancune
+38|Si le Pokémon est mis K.O. par une capacité, celle-ci perd tous ses PP.
+39|Anti-Soin
+40|Le Pokémon ne peut pas récupérer de PV grâce à une capacité, un talent ou un objet.
+41|Le Pokémon peut être touché par des capacités qui ne l’affectent pas d’habitude. Ses bonus d’esquive sont ignorés.
+42|Entrave
+43|{STR_VAR_1} est inutilisable.
+44|Fuite impossible
+45|Le Pokémon ne peut pas quitter le combat.
+46|Au prochain tour, la capacité du Pokémon touchera à coup sûr la cible qu’il a verrouillée.
+47|Embargo
+48|Le Pokémon ne peut pas utiliser son objet et aucun objet ne peut être utilisé sur lui.
+49|Chargeur
+50|La prochaine capacité Électrik du Pokémon sera deux fois plus puissante.
+51|Gravité
+52|Augmente la précision de 67%. Les Pokémon Vol ou dotés de Lévitation sont ramenés au sol. Les capacités de vol ou de saut sont inutilisables.
+53|Brume
+54|Les stats du Pokémon ne peuvent pas baisser.
+55|Rune Protect
+56|Le Pokémon est immunisé contre les altérations de statut et la confusion.
+57|Piège de Roc
+58|Les Pokémon qui entrent au combat perdent 1/8 de leurs PV max, plus ou moins selon leur affinité avec le type Roche.
+59|Stockage
+60|La Défense et la Défense Spéciale augmentent d’un cran à chaque utilisation de Stockage.
+61|Provocation
+62|Le Pokémon ne peut utiliser que des attaques.
+63|Lévikinésie
+64|Les capacités touchent le Pokémon à coup sûr, sauf celles qui mettent K.O. en un coup. Les capacités Sol ne le touchent pas.
+65|Vol Magnétik
+66|Le Pokémon flotte: il est immunisé contre les capacités Sol, les Picots, les Pics Toxik et la Toile Gluante.
+67|Pics Toxik
+68|Les Pokémon qui entrent au combat sont empoisonnés, gravement s’il y a 2 couches. Les Pokémon Vol ou dotés de Lévitation ne sont pas affectés.
+69|Lance-Boue
+70|La puissance des capacités Électrik est réduite de moitié.
+71|Vœu
+72|À la fin du prochain tour, le Pokémon placé ici récupérera la moitié des PV max de celui qui a fait le vœu.
+73|Toile Gluante
+74|La Vitesse des Pokémon qui entrent au combat baisse d’un cran. Les Pokémon Vol ou dotés de Lévitation ne sont pas affectés.
+75|Racines
+76|Le Pokémon récupère 1/16 de ses PV max à chaque fin de tour. Il est ancré au sol et ne peut pas quitter le combat.
+77|Malédiction
+78|Le Pokémon perd 1/4 de ses PV max à chaque fin de tour.
+79|Halloween
+80|Le Pokémon gagne le type Spectre.
+81|Mur Lumière
+82|Réduit de moitié les dégâts des capacités spéciales. En Combat Duo, réduit ces dégâts d’un tiers.
+83|Protection
+84|Réduit de moitié les dégâts des capacités physiques. En Combat Duo, réduit ces dégâts d’un tiers.
+85|Possessif
+86|L’adversaire ne peut pas utiliser les capacités que connaît aussi le lanceur.
+87|Requiem
+88|Le Pokémon sera K.O. dans 3 tours.
+89|Picots
+90|Les Pokémon qui entrent au combat perdent 1/8 de leurs PV max, davantage avec 2 ou 3 couches. Les Pokémon Vol ou dotés de Lévitation ne sont pas affectés.
+91|Tourniquet
+92|La puissance des capacités Feu est réduite de moitié.
+93|Lien du Destin
+94|Si le Pokémon est mis K.O. par un adversaire, celui-ci est mis K.O. avec lui.
+95|Maléfice Sylvain
+96|Le Pokémon gagne le type Plante.
+97|Vampigraine
+98|Le Pokémon perd 1/8 de ses PV max à chaque fin de tour. Le Pokémon placé face à lui récupère la même quantité.
+99|Pris au piège
+100|Pendant 4 à 5 tours, le Pokémon perd 1/8 de ses PV max à chaque fin de tour et ne peut pas quitter le combat.
+101|Patience
+102|Le Pokémon encaisse pendant deux tours, puis inflige le double des dégâts reçus.
+103|Déchaîné
+104|Pendant 2 à 3 tours, le Pokémon attaque sans pouvoir faire autre chose. Ensuite, il devient confus.
+105|Gravement empoisonné
+106|Le Pokémon subit chaque tour des dégâts croissants: 1/16 de ses PV max, puis 2/16, puis 3/16, etc. S’il quitte le combat puis revient, le compte repart à 1/16.
+107|Attaque à retardement
+108|Le Pokémon placé ici subira des dégâts dans 2 tours.
+109|Brouhaha
+110|Pendant 3 tours, le Pokémon attaque sans pouvoir faire autre chose. Personne ne peut s’endormir.
+111|Anneau Hydro
+112|Le Pokémon récupère 1/16 de ses PV max à chaque fin de tour.
+113|Allègement
+114|Le poids du Pokémon diminue et sa Vitesse augmente beaucoup.
+115|Au sol
+116|Le Pokémon est au sol: les capacités Sol peuvent le toucher.
+117|Verrou Enchanté
+118|Aucun Pokémon ne peut quitter le combat jusqu’à la fin du prochain tour.
+119|Arc-en-ciel
+120|Les effets secondaires des capacités se déclenchent plus souvent.
+121|Marécage
+122|La Vitesse est réduite de 75%.
+123|Mer de feu
+124|Les Pokémon qui ne sont pas de type Feu subissent des dégâts à chaque tour.
+125|Soleil écrasant
+126|Renforce les capacités Feu et protège les Pokémon des capacités Eau.
+127|Renforce les capacités Eau et protège les Pokémon des capacités Feu.
+128|Vent mystérieux
+129|Les capacités super efficaces contre les Pokémon Vol perdent de la puissance.
+130|Champ Psychique
+131|Les capacités Psy des Pokémon au sol sont 30% plus puissantes et ils sont immunisés contre les capacités prioritaires.
+132|Exécu-Son
+133|Le Pokémon ne peut pas utiliser de capacités sonores pendant 2 tours.
+134|Voile Aurore
+135|Réduit de moitié les dégâts des capacités physiques et spéciales. En Combat Duo, réduit ces dégâts d’un tiers.
+136|Affilage
+137|La prochaine capacité utilisée sera critique à coup sûr.
+138|Goudronnage
+139|Le Pokémon est plus vulnérable aux capacités Feu.
+140|Octoprise
+141|La Défense et la Défense Spéciale du Pokémon baissent à chaque tour.
+142|Sans défense
+143|Les capacités adverses touchent le Pokémon à coup sûr et infligent le double de dégâts.
+144|Fournaise G-Max
+145|Les Pokémon qui ne sont pas de type Feu subissent des dégâts pendant quatre tours.
+146|Téphra G-Max
+147|Les Pokémon qui ne sont pas de type Roche subissent des dégâts pendant quatre tours.
+148|Percée G-Max
+149|Les Pokémon qui entrent au combat subissent des dégâts.
+150|Fouet G-Max
+151|Les Pokémon qui ne sont pas de type Plante subissent des dégâts pendant quatre tours.
+152|Canonnade G-Max
+153|Les Pokémon qui ne sont pas de type Eau subissent des dégâts pendant quatre tours.
+154|Toutes les capacités sont moins précises, sauf celles qui touchent à coup sûr.
+155|Salaison
+156|Le Pokémon perd 1/16 de ses PV max à chaque fin de tour, ou 1/8 s’il est de type Acier ou Eau.
+157|Sirop
+158|La Vitesse du Pokémon baisse d’un cran à chaque fin de tour.
+159|À fond!
+160|L’Attaque et l’Attaque Spéciale augmentent grâce aux encouragements du Dresseur.
+161|Tiens bon!
+162|La Défense et la Défense Spéciale augmentent grâce aux encouragements du Dresseur.
+163|Aucune description.
+164|Contrecoup
+165|Le Pokémon ne peut rien faire pendant 1 tour.
+166|En charge
+167|Le Pokémon se charge pendant 1 tour avant d’attaquer.
+168|Dans les airs
+169|La plupart des capacités ne touchent pas le Pokémon, sauf Fatal-Foudre, Vent Violent ou Anti-Air par exemple. Le terrain ne l’affecte pas.
+170|Sous l’eau
+171|La plupart des capacités ne touchent pas le Pokémon, mais Surf et Siphon infligent le double de dégâts. Le terrain ne l’affecte pas.
+172|Sous terre
+173|La plupart des capacités ne touchent pas le Pokémon, mais Séisme inflige le double de dégâts. Le terrain ne l’affecte pas.
+174|Disparu
+175|Aucune capacité ne touche le Pokémon et le terrain ne l’affecte pas.
+176|Lilliput
+177|Plaquage, Draco-Charge, Flying Press, Tacle Feu ou Tacle Lourd, par exemple, touchent à coup sûr et infligent le double de dégâts.
+178|Attaque/Défense échangées
+179|L’Attaque et la Défense du Pokémon sont échangées.
+180|Augmente de 50% la puissance des capacités Feu du Pokémon.
+181|Baie Micle
+182|Augmente de 20% la précision de la prochaine capacité du Pokémon.
+183|Talent
+184|Type\nTéra:
+185| tours
+186|États et effets actifs
+187|sa dernière capacité
+188|Une capacité
+## src/battle_main.c
+0|Gamin
+1|Scout
+2|Fillette
+3|Marin
+4|Campeur
+5|Pique-Nique
+6|PokéManiac
+7|Intello
+8|Montagnard
+9|Motard
+10|Pillard
+11|Mécano
+12|Pêcheur
+13|Nageur♂
+14|Loubard
+15|Croupier
+16|Nageuse♀
+17|Rocker
+18|Jongleur
+19|Dompteur
+20|Ornithologue
+21|Karatéka
+22|Scientifique
+23|Boss
+24|Team Rocket
+25|Topdresseur
+26|Gentleman
+27|Exorciste
+28|Jumelles
+29|Duo de Choc
+30|Jeune Couple
+31|Duo Karaté
+32|Frère et Sœur
+33|Karatégirl
+34|Bambin
+35|Éleveur
+36|Ranger
+37|Dame Parfum
+38|Ruinomaniac
+39|Artiste
+## src/battle_z_move.c
+0|Annule les baisses
+1|+ Toutes stats
+2|++ Toutes stats
+3|+ Taux de critique
+4|Par Ici
+5|Rend des PV
+6|Soigne le remplaçant
+7|Puissance: 
+8|Aucun effet
+## src/berry.c
+0|Chocco
+1|On dit qu’elle poussait jadis sous les
+2|tropiques. Son piquant est redoutable.
+3|Pocpoc
+4|Sa chair est criblée de petites bulles
+5|qui lui permettent de flotter sur l’eau.
+6|Parma
+7|L’énergie de la foudre la fait grossir
+8|et lui donne un goût très riche.
+9|Ratam
+10|Elle a un goût de légume et regorge de
+11|fibres excellentes pour la santé.
+12|Nanone
+13|Elle a un goût frais, sec et acide.
+14|Elle est encore meilleure glacée.
+15|Pomroz
+16|Elle dégage de la chaleur, de quoi
+17|réchauffer même un cœur de glace.
+18|Kébia
+19|D’un vert éclatant à l’extérieur, elle
+20|cache une chair toute noire.
+21|Jouca
+22|Sa pulpe sucrée a une pointe de mordant
+23|et un parfum très agréable.
+24|Cobaba
+25|On dit qu’elle est née du croisement de
+26|deux Baies venues de très loin.
+27|Yapap
+28|Sensible aux émotions, elle gonfle
+29|quand quelqu’un s’approche.
+30|Panga
+31|Une fleur pousse à son bout et attire
+32|les Pokémon Insecte par ses pétales.
+33|Charti
+34|Souvent marinée pour son goût sec.
+35|On la mange parfois crue.
+36|Sédra
+37|On lui prête d’étranges pouvoirs. C’est
+38|un porte-bonheur très apprécié.
+39|Fraigo
+40|Elle perd son amertume à la cuisson et
+41|donne une excellente confiture.
+42|Lampou
+43|Ses minuscules crochets s’agrippent aux
+44|Pokémon pour voyager au loin.
+45|Babiri
+46|Très dure et corsée, elle servait
+47|autrefois à fabriquer des remèdes.
+48|Zalis
+49|On en fait un sifflet qui produit un
+50|son impossible à décrire.
+51|Micle
+52|Elle donne un goût sucré à tout ce
+53|que l’on mange en même temps.
+54|Chérim
+55|Sous sa peau, la chair de la Baie
+56|Chérim est douce et onctueuse.
+57|Jaboca
+58|Ses grains éclatent en rythme quand
+59|on la manipule sans précaution.
+60|Pommo
+61|On sculptait autrefois des toupies
+62|dans cette Baie pour les enfants.
+63|Selro
+64|Dans la nature, elle pousse en grands
+65|cercles, sans que l’on sache pourquoi.
+66|Éka
+67|Une Baie incroyablement épicée, puis
+68|terriblement amère.
+69|Rangma
+70|Très amère à l’extérieur, elle a le
+71|goût d’une boisson sucrée à l’intérieur.
+## src/bxpy_interface.c
+0|{START_BUTTON} Combattre
+1|Choisissez {STR_VAR_1} Pokémon.
+2| {A_BUTTON} Choisir
+3| {A_BUTTON} Résumé
+4| {SELECT_BUTTON} Voir équipiers
+5| {SELECT_BUTTON} Voir {PLAYER}
+6|Retirer\nRésumé\nRetour
+7|Ajouter\nRésumé\nRetour
+8|Résumé\nRetour
+## src/data/battle_environment.h
+0|Hautes herbes
+1|Sable
+2|Étang
+3|Montagne
+4|Bâtiment
+5|Plaine
+6|Arène
+7|Damien
+8|Aragon
+9|Rayquaza
+10|Plein ciel
+11|Cimetière
+12|Flaque
+13|Marais
+14|Marécage
+15|Monde Distorsion
+16|Espace
+17|Ultra-Espace
+## src/data/contest_moves.h
+0|Une capacité plutôt attrayante.
+1|Effraie le dernier Pokémon\nà être passé avant.
+2|Effraie tous les Pokémon\npassés avant.
+3|Le public n’attend plus\ngrand-chose des autres.
+4|Rend nerveux les Pokémon\nqui restent à passer.
+5|L’effet dépend du moment\noù la capacité est utilisée.
+6|Dépend du succès de la\ncapacité précédente.
+7|Permet de passer plus tôt\nau prochain tour.
+8|Fait passer plus tard\nau prochain tour.
+## src/data/party_menu.h
+0|Vous n’avez pas de Pokémon.
+1|Ampoule
+2|Micro-ondes
+3|Machine à laver
+4|Réfrigérateur
+5|Ventilateur
+6|Tondeuse
+7|Changer de forme
+8|Changer de talent
+## src/data/region_map/region_map_sections.json
+0|Zone Spéciale
+## src/data/script_menu.h
+0|Fertiliser
+1|Planter une Baie
+2|Bicyclette{CLEAR_TO 73}{FONT_SMALL}1.000.000¥
+3|Non merci
+4|Évoli
+5|Pyroli
+6|Voltali
+7|Aquali
+8|Arrêter de regarder
+9|Îles Sevii
+10|Carmin sur Mer
+11|Non merci
+34|Jeu en Link
+35|Direct Corner
+36|Salle Union
+37|Eau Fraîche{CLEAR_TO 87}{FONT_SMALL}200¥
+38|Soda Cool{CLEAR_TO 87}{FONT_SMALL}300¥
+39|Limonade{CLEAR_TO 87}{FONT_SMALL}350¥
+40|Eau Fraîche
+41|Soda Cool
+42|Limonade
+43|Nautile
+44|Fossile Dôme
+45|Vieil Ambre
+46|2 Petits Champis
+47|1 Gros Champi
+48|Sépia
+49|Œufs
+50|Victoires
+51|Jetons
+## src/data/text/follower_messages.h
+0|{STR_VAR_1} vous donne de petits\ncoups dans le ventre.
+1|{STR_VAR_1} est content, mais timide.
+2|{STR_VAR_1} vous suit joyeusement.
+3|{STR_VAR_1} est très calme.
+4|{STR_VAR_1} adore se promener\navec vous!
+5|{STR_VAR_1} respire la santé.
+6|{STR_VAR_1} a l’air ravi.
+7|{STR_VAR_1} redouble d’efforts.
+8|{STR_VAR_1} hume les parfums\nalentour.
+9|{STR_VAR_1} saute de joie!
+10|{STR_VAR_1} est toujours en pleine\nforme!
+11|Votre Pokémon a senti une odeur\nde fumée.
+12|{STR_VAR_1} vous chatouille le ventre.
+13|Votre Pokémon s’étire et se détend.
+14|{STR_VAR_1} semble vouloir\nouvrir la marche!
+15|{STR_VAR_1} fait de son mieux pour\nvous suivre.
+16|{STR_VAR_1} se blottit joyeusement\ncontre vous!
+17|{STR_VAR_1} déborde de vie!
+18|{STR_VAR_1} a l’air très heureux!
+19|{STR_VAR_1} est si content qu’il\nne tient plus en place!
+20|{STR_VAR_1} hoche lentement la tête.
+21|{STR_VAR_1} est très motivé!
+22|{STR_VAR_1} se balade en écoutant\ntous les bruits.
+23|{STR_VAR_1} a l’air très intéressé.
+24|{STR_VAR_1} se force à continuer.
+25|{STR_VAR_1} vous lance un regard\nradieux!
+26|{STR_VAR_1} vous regarde avec\nun grand sourire.
+27|Votre Pokémon sent le parfum\ndes fleurs.
+28|{STR_VAR_1} est très heureux de\nvous voir!
+29|{STR_VAR_1} se tourne vers vous\net sourit.
+30|{STR_VAR_1} se serre joyeusement\ncontre vous!
+31|Votre Pokémon semble ravi de ce\nbeau temps.
+32|{STR_VAR_1} est très calme et\nsûr de lui!
+33|{STR_VAR_1} tapote le sol avec\nobstination.
+34|{STR_VAR_1} monte la garde.
+35|{STR_VAR_1} fixe patiemment le vide.
+36|{STR_VAR_1} se balade.
+37|Votre Pokémon bâille bruyamment!
+38|Votre Pokémon regarde partout,\nagité.
+39|{STR_VAR_1} vous regarde en souriant.
+40|{STR_VAR_1} observe les alentours,\nagité.
+41|{STR_VAR_1} pousse un cri de guerre.
+42|{STR_VAR_1} exécute une danse\nmagnifique!
+43|{STR_VAR_1} est plein d’entrain.
+44|{STR_VAR_1} fixe l’horizon.
+45|{STR_VAR_1} est aux aguets!
+46|{STR_VAR_1} regarde au loin\net pousse un cri!
+47|{STR_VAR_1} a la tête qui tourne.
+48|{STR_VAR_1} vous marche sur les pieds!
+49|{STR_VAR_1} semble un peu fatigué.
+50|{STR_VAR_1} n’est pas content.
+51|{STR_VAR_1} va tomber!\n
+52|{STR_VAR_1} semble sur le point\nde s’écrouler!
+53|{STR_VAR_1} fait de gros efforts\npour vous suivre…
+54|{STR_VAR_1} est nerveux.
+55|{STR_VAR_1} a l’air un peu triste…
+56|{STR_VAR_1} fait la moue.
+57|…Votre Pokémon semble avoir\nun peu froid.
+58|{STR_VAR_1} s’abrite de la pluie\ndans les herbes.
+59|{STR_VAR_1} pousse un rugissement!
+60|{STR_VAR_1} fait une tête\nde Pokémon fâché!
+61|{STR_VAR_1} semble en colère,\nmais pourquoi?
+62|Votre Pokémon se détourne avec\nun air de défi.
+63|{STR_VAR_1} pousse un cri.
+64|{STR_VAR_1} regarde fixement le sol.
+65|{STR_VAR_1} surveille les environs.
+66|{STR_VAR_1} scrute le sol.
+67|{STR_VAR_1} lutte contre le sommeil…
+68|{STR_VAR_1} semble errer sans but.
+69|{STR_VAR_1} regarde autour de lui,\nl’air absent.
+70|{STR_VAR_1} bâille à s’en décrocher\nla mâchoire!
+71|{STR_VAR_1} se détend tranquillement.
+72|{STR_VAR_1} vous regarde sans\nciller.
+73|{STR_VAR_1} fixe votre visage.
+74|{STR_VAR_1} vous accorde toute\nson attention.
+75|{STR_VAR_1} scrute les profondeurs.
+76|{STR_VAR_1} renifle le sol.
+77|Votre Pokémon fixe le vide\navec intensité.
+78|{STR_VAR_1} se concentre, le regard\nperçant!
+79|{STR_VAR_1} se concentre.
+80|{STR_VAR_1} se tourne vers vous\net hoche la tête.
+81|{STR_VAR_1} semble un peu nerveux…
+82|{STR_VAR_1} regarde vos empreintes.
+83|{STR_VAR_1} vous regarde droit\ndans les yeux.
+84|{STR_VAR_1} se rapproche soudain!
+85|{STR_VAR_1} a les joues toutes roses!
+86|Oh! {STR_VAR_1} vous fait soudain\nun câlin!
+87|Oh! {STR_VAR_1} a soudain envie\nde jouer!
+88|{STR_VAR_1} se frotte contre\nvos jambes!
+89|{STR_VAR_1} rougit.
+90|Ah! {STR_VAR_1} vous câline!
+91|{STR_VAR_1} vous regarde avec\nadoration!
+92|{STR_VAR_1} se rapproche de vous.
+93|{STR_VAR_1} reste collé à vos pieds.
+94|{STR_VAR_1} manque de tomber!
+95|{STR_VAR_1} vous bouscule!
+96|{STR_VAR_1} n’a pas encore l’habitude\nde son nom.
+97|{STR_VAR_1} regarde vers le bas.
+98|Votre Pokémon trébuche et manque\nde tomber!
+99|{STR_VAR_1} sent quelque chose\net hurle!
+100|{STR_VAR_1} a l’air revigoré!
+101|{STR_VAR_1} se retourne soudain\net se met à crier!
+102|{STR_VAR_1} se retourne soudain!
+103|Votre Pokémon est surpris que vous\nlui parliez!
+104|Snif, snif… Quelque chose sent\nrudement bon!
+105|{STR_VAR_1} se sent revigoré.
+106|{STR_VAR_1} chancelle et semble\nprêt à tomber.
+107|{STR_VAR_1} risque de tomber.
+108|{STR_VAR_1} avance prudemment.
+109|{STR_VAR_1} est tendu et nerveux.
+110|{STR_VAR_1} a senti quelque chose\nd’étrange et sursaute!
+111|{STR_VAR_1} a peur et se blottit\ncontre vous!
+112|{STR_VAR_1} perçoit une présence\ninhabituelle…
+113|{STR_VAR_1} est tendu et nerveux.
+114|{STR_VAR_1} semble très surpris\nqu’il pleuve!
+115|Votre Pokémon cherche quelque chose\navec agitation.
+116|Votre Pokémon ne regardait pas\ndevant lui et vous percute!
+117|Snif, snif! Y a-t-il quelque chose\npar ici?
+118|{STR_VAR_1} fait rouler un caillou\npour s’amuser.
+119|{STR_VAR_1} va et vient à la\nrecherche de quelque chose.
+120|{STR_VAR_1} vous renifle.
+121|{STR_VAR_1} semble un peu hésitant…
+122|{STR_VAR_1} vous montre son agilité!
+123|{STR_VAR_1} gambade joyeusement!
+124|Oh! {STR_VAR_1} se met soudain à\ndanser de joie!
+125|{STR_VAR_1} vous suit sans faiblir!
+126|{STR_VAR_1} semble vouloir jouer\navec vous.
+127|{STR_VAR_1} sautille gaiement.
+128|{STR_VAR_1} chantonne.
+129|{STR_VAR_1} vous mordille les pieds!
+130|{STR_VAR_1} se retourne et vous\nregarde.
+131|{STR_VAR_1} s’applique à montrer\nsa grande force!
+132|Oh! {STR_VAR_1} danse soudain\nde joie!
+133|{STR_VAR_1} est de bonne humeur!
+134|{STR_VAR_1} sautille avec\ninsouciance!
+135|Votre Pokémon semble reconnaître\nune odeur familière…
+136|{STR_VAR_1} adore la pluie.
+137|{STR_VAR_1} frissonne à cause\ndu poison.
+## src/data/trade.h
+0|{BACKGROUND WHITE}{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE}Communication en attente…\nVeuillez patienter.
+1|{BACKGROUND WHITE}{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE}L’échange est\nannulé.
+2|{BACKGROUND WHITE}{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE}En attente de votre\nami…
+7|M. Nido
+9|Mme Nido
+## src/data/types_info.h
+0|une capacité
+1|une capacité Combat
+2|une capacité Vol
+3|une capacité Poison
+4|une capacité Sol
+5|une capacité Roche
+6|une capacité Insecte
+7|une capacité Spectre
+8|une capacité Acier
+9|une capacité ???
+10|une capacité Feu
+11|une capacité Eau
+12|une capacité Plante
+13|une capacité Électrik
+14|une capacité Psy
+15|une capacité Glace
+16|une capacité Dragon
+17|une capacité Ténèbres
+18|Fée
+19|une capacité Fée
+20|Stellaire
+21|une capacité Stellaire
+## src/data/union_room.h
+0|{B_BUTTON}RETOUR
+1|Voulez-vous le mode\n{STR_VAR_2}?
+2|Voulez-vous le mode\n{STR_VAR_2}?
+3|Communication…\nVeuillez patienter.
+4|Tu veux faire quelque chose?
+5|Tu as envie de faire quelque chose?
+6|{STR_VAR_1}: Que veux-tu faire\nmaintenant?
+7|{STR_VAR_1}: Tu veux faire autre chose?
+8|On vous propose d’échanger votre\n{DYNAMIC 1} N. {DYNAMIC 0} enregistré\pcontre un\n{DYNAMIC 3} N. {DYNAMIC 2}.\pAcceptez-vous cette offre?
+9|{DPAD_UPDOWN}CHOISIR  {A_BUTTON}REJOINDRE  {B_BUTTON}RETOUR
+10|Voici la Carte de Dresseur de\n{DYNAMIC 0} {DYNAMIC 1}…\l{DYNAMIC 2}\pPOKéDEX: {DYNAMIC 3}\nDURÉE: {DYNAMIC 4}:{DYNAMIC 5}\p
+11|COMBATS: VICTOIRES: {DYNAMIC 0}  DÉFAITES: {DYNAMIC 2}\nÉCHANGES: {DYNAMIC 3}\p“{DYNAMIC 4} {DYNAMIC 5}\n{DYNAMIC 6} {DYNAMIC 7}”\p
+12|{DYNAMIC 1}: Ravi de t’avoir connu!{PAUSE 60}
+13|{DYNAMIC 1}: Enchanté!{PAUSE 60}
+14|Lecture de la Carte de Dresseur de\n{DYNAMIC 1} terminée.{PAUSE 60}
+## src/dexnav.c
+0|Capturez-le d’abord!
+1|R: ENREGISTRER
+2|Chercher {STR_VAR_1}
+3|Ce Pokémon ne vit pas ici!
+4|CHERCHER {LV}. {STR_VAR_1}
+5|CAPACITÉ: {STR_VAR_1}
+6|{START_BUTTON} QUITTER
+## src/field_region_map.c
+0|{R_BUTTON} VOL
+## src/field_screen_effect.c
+0|{PLAYER} s’enfuit à toutes jambes\npour protéger ses Pokémon épuisés…\p
+1|{PLAYER} file au Centre Pokémon pour\nprotéger ses Pokémon épuisés…\p
+2|{PLAYER} rentre vite à la maison pour\nprotéger ses Pokémon épuisés…\p
+3|{PLAYER} file au Centre Pokémon pour\nse ressaisir et revoir sa stratégie…\p
+4|{PLAYER} rentre vite à la maison pour\nse ressaisir et revoir sa stratégie…\p
+5|Prof. Chen
+## src/field_specials.c
+0|Mon grand
+1|Ma grande
+2| fois
+## src/follower_helper.c
+0|{STR_VAR_1} danse joyeusement.
+1|{STR_VAR_1} danse à merveille.
+2|{STR_VAR_1} crache du feu en criant.
+3|{STR_VAR_1} produit de grandes\nflammes!
+4|{STR_VAR_1} crache du feu!
+5|{STR_VAR_1} souffle des flammes\navec vigueur!
+6|{STR_VAR_1} regarde fixement\nla Ligue Pokémon.
+7|Votre Pokémon fixe le sommet\nde la montagne.
+8|Snif, snif… Quelque chose sent bon!
+9|Votre Pokémon inspecte les rayons,\nagité.
+10|{STR_VAR_1} fixe les rayons\navec attention.
+11|{STR_VAR_1} se concentre, le regard\nperçant!
+12|{STR_VAR_1} s’intéresse beaucoup\naux vélos.
+13|{STR_VAR_1} semble vouloir toucher\nles machines!
+14|{STR_VAR_1} se balance au rythme\ndu bateau!
+15|{STR_VAR_1} danse au gré du roulis.
+16|{STR_VAR_1} n’a pas envie de quitter\nle bateau!
+17|{STR_VAR_1} écoute le bruit\ndes machines.
+18|Hé! Votre Pokémon vous éclabousse!
+19|Votre Pokémon projette du sable\nen l’air!
+20|{STR_VAR_1} s’amuse à arracher\ndes brins d’herbe.
+21|Votre Pokémon regarde vos empreintes\navec joie!
+22|{STR_VAR_1} est nerveux et se sent\nun peu à l’étroit.
+23|{STR_VAR_1} se méfie de cet endroit\nexigu!
+24|Un vent glacial se met à souffler!
+25|Votre Pokémon glisse et manque\nde tomber!
+26|Votre Pokémon semble surpris\npar la glace.
+27|Votre Pokémon a un pétale de fleur\nsur le nez!
+28|{STR_VAR_1} grogne doucement.
+29|{STR_VAR_1} tremble de peur.
+30|{STR_VAR_1} a l’air un peu triste…
+31|{STR_VAR_1} s’abrite de la pluie\ndans les herbes.
+32|{STR_VAR_1} semble avoir très froid.
+33|{STR_VAR_1} contemple la mer.
+34|Votre Pokémon fixe la mer\navec intensité!
+35|{STR_VAR_1} regarde les vagues\ndéferler.
+36|{STR_VAR_1} écoute le bruit\nde la cascade.
+37|{STR_VAR_1} a l’air ravi qu’il pleuve!
+38|{STR_VAR_1} contemple son reflet\ndans l’eau.
+39|{STR_VAR_1} se détend au bruit\ndes feuilles…
+40|{STR_VAR_1} grignote la glace.
+41|{STR_VAR_1} touche la glace.
+42|La brûlure de {STR_VAR_1} semble\ndouloureuse!
+43|{STR_VAR_1} est heureux d’être\ndehors!
+44|{STR_VAR_1} regarde le ciel.
+45|Votre Pokémon est fasciné par\nle ciel nocturne!
+46|Votre Pokémon admire le beau ciel\nétoilé!
+47|{STR_VAR_1} est perturbé par ce\ntemps anormal!
+## src/item_menu.c
+0|Déposer combien de\n{STR_VAR_1}?
+1|{STR_VAR_2} {STR_VAR_1}\ndéposé(s).
+2|Il n’y a rien à trier!
+3|Quantité
+4|Numéro
+5|Il n’y a rien à trier!
+6|Trier les objets par?
+7|Objets triés par {STR_VAR_1}!
+8|quantité
+9|numéro
+## src/item_use.c
+0|Vous jouez de la Poké Flûte.\pQuelle mélodie entraînante!{PAUSE_UNTIL_PRESS}
+1|Vous jouez de la Poké Flûte.
+2|La Poké Flûte réveille les Pokémon\nendormis.{PAUSE_UNTIL_PRESS}
+3|Impossible de lancer une Ball!\nIl y a deux Pokémon!\p
+4|Impossible de lancer une Ball!\nIl n’y a aucun Pokémon en vue!\p
+5|Les Poké Balls sont inutilisables\npour le moment!\p
+## src/mining_minigame.c
+0|Quelque chose résonne dans le mur!\n{STR_VAR_1} objet(s) détecté(s)!
+1|Dommage!\nVotre Sac est plein!
+2|Le mur s’est écroulé!
+3|Tout a été déterré!
+4|{STR_VAR_1}\nobtenu!
+## src/naming_screen.c
+0|Nom du rival?
+1|{DPAD_NONE}DÉPLACER  {A_BUTTON}OK  {B_BUTTON}RETOUR
+2|Entrez le code:
+## src/party_menu.c
+0|Changer le talent de {STR_VAR_1}\nen {STR_VAR_2}?
+1|Le talent de {STR_VAR_1} devient\n{STR_VAR_2}!{PAUSE_UNTIL_PRESS}
+2|Les points de base de {STR_VAR_1}\nsont remis à zéro!{PAUSE_UNTIL_PRESS}
+3|Impossible d’envoyer ce Pokémon dans la\nboîte: il connaît une capacité CS.{PAUSE_UNTIL_PRESS}
+4|Impossible d’envoyer dans la boîte\nun Pokémon qui n’est pas à vous.{PAUSE_UNTIL_PRESS}
+5|Cela peut modifier les stats de\n{STR_VAR_1}. Voulez-vous l’utiliser?
+6|Les stats de {STR_VAR_1} ont pu changer\ngrâce à {STR_VAR_2}!{PAUSE_UNTIL_PRESS}
+7|Le niveau Dynamax de {STR_VAR_1}\naugmente de 1!{PAUSE_UNTIL_PRESS}
+8|{STR_VAR_2} de {STR_VAR_1}\lont été échangés!{PAUSE_UNTIL_PRESS}
+## src/player_pc.c
+0|Retirer combien de\n{STR_VAR_1}?
+1|{STR_VAR_2} {STR_VAR_1}\nretiré(s).
+## src/pokedex.c
+0|???,? kg.
+## src/pokedex_area_screen.c
+0|{DPAD_UPDOWN} MATIN
+1|{DPAD_UPDOWN} JOUR
+2|{DPAD_UPDOWN} SOIR
+3|{DPAD_UPDOWN} NUIT
+4|ZONE INCONNUE
+## src/pokedex_plus_hgss.c
+0|{A_BUTTON}CHANGER   {DPAD_UPDOWN}CAPACITÉS
+1|{A_BUTTON}Changer   {DPAD_UPDOWN}Capacités
+2|ATQ
+3|VIT
+4|A.SP
+5|D.SP
+6|NIV
+7|CAPTURE{0x5B}: 
+8|LÉGENDAIRE
+9|DIFFICILE
+10|MOYEN
+11|GAIN D’EXP: 
+12|PAS ÉCLOSION:
+13|CROIS.: 
+14|BONHEUR:
+15|MOYEN +
+16|ERRATIQUE
+17|FLUCTUANT
+18|MOYEN -
+19|LENT
+20|ŒUF G1:
+21|MONSTRE
+22|EAU {CIRCLE_1}
+23|TERRESTRE
+24|FÉE
+25|HUMANOÏDE
+26|EAU {CIRCLE_3}
+27|MINÉRAL
+28|AMORPHE
+29|EAU {CIRCLE_2}
+30|MÉTAMORPH
+31|VUS
+32|{DPAD_UPDOWN}ÉVO.  {A_BUTTON}VOIR
+33|{DPAD_UPDOWN}Évo.  {A_BUTTON}Voir
+34|{DPAD_UPDOWN}ÉVO.  {A_BUTTON}VOIR  {START_BUTTON}FORMES
+35|{DPAD_UPDOWN}Évo.  {A_BUTTON}Voir  {START_BUTTON}Formes
+36|{STR_VAR_1} évolue de {STR_VAR_2}
+37|{STR_VAR_1} méga-évolue avec {STR_VAR_2}
+38|{LV}{UP_ARROW} au {STR_VAR_2}, vers Armulys
+39|{LV}{UP_ARROW} au {STR_VAR_2}, vers Blindalys
+40|{LV}{UP_ARROW}, connaît {STR_VAR_2}
+41|{LV}{UP_ARROW} au {STR_VAR_2} sous la pluie
+42|Échange contre {STR_VAR_2}
+43|{STR_VAR_2} coups critiques en\nun seul combat
+44|Subir au moins {STR_VAR_2} PV de dégâts
+45|Rouleau des Ténèbres
+46|Rouleau de l’Eau
+47|{LV}{UP_ARROW} après 20x {STR_VAR_2}
+48|{LV}{UP_ARROW} avec {STR_VAR_2} de recul, mâle
+49|{LV}{UP_ARROW} avec {STR_VAR_2} de recul, femelle
+50|{LV}{UP_ARROW} après 3 {STR_VAR_3} tenant {STR_VAR_2}
+51|{STR_VAR_1} n’évolue pas.
+52|{A_BUTTON}FORMES  {START_BUTTON}ÉVO.
+53|{A_BUTTON}Formes  {START_BUTTON}Évo.
+54|{DPAD_NONE}FORMES {A_BUTTON}VOIR {START_BUTTON}ÉVO.
+55|{DPAD_NONE}Formes {A_BUTTON}Voir {START_BUTTON}Évo.
+56|{STR_VAR_1} n’a pas d’autre forme.
+57|, en combat
+58|Échange
+59|Utiliser {STR_VAR_2}
+60|Issu de 
+61|Fin du combat
+62|Tourner 
+63|Horaire <5s
+64|Horaire >5s
+65|Antihor. <5s
+66|Antihor. >5s
+67|Tourner >10s
+68|{UP_ARROW_2}bonheur
+69|Atq > Déf
+70|Atq = Déf
+71|Atq < Déf
+72|Soir
+73|SAUF le matin
+74|SAUF le jour
+75|SAUF le soir
+76|tient 
+77|% au hasard
+78|{UP_ARROW_2}beauté
+79|{UP_ARROW_2}sang-froid
+80|{UP_ARROW_2}intelligence
+81|{UP_ARROW_2}robustesse
+82|{UP_ARROW_2}grâce
+83|échangé contre 
+84| dans l’équipe
+85|météo: 
+86|sur 
+87|Kanto
+88|Johto
+89|Sinnoh
+90|Unys
+91|Kalos
+92|Alola
+93|Galar
+94|Hisui
+95|Paldea
+96|natures vives
+97|natures calmes
+98|subit >= 
+99| dégâts de recul
+100| dégâts actuels
+101| coups critiques
+102|utilise 
+103|vaincre 
+104| qui tient 
+105| pas
+106| dans le Sac
+## src/pokemon_storage_system.c
+0|{DYNAMIC 0} est choisi.
+1|{DYNAMIC 0} est déposé.
+2|{DYNAMIC 0} est relâché.
+3|Au revoir, {DYNAMIC 0}!
+4|Impossible: Pokémon fusionné.
+5|{DYNAMIC 0} est revenu!
+6|{DYNAMIC 0} est tenu.
+7|Remplacé par {DYNAMIC 0}.
+## src/pokemon_summary_screen.c
+0|{START_BUTTON} RAPPEL
+1|IV
+2|EV
+3|STATS
+4|RENOMMER
+## src/pokenav_conditions_search_results.c
+0|Nº {DYNAMIC 0}
+## src/pokenav_main_menu.c
+0|{A_BUTTON}ZOOM {B_BUTTON}RETOUR
+1|{A_BUTTON}ENTIER {B_BUTTON}RETOUR
+2|{A_BUTTON}ZOOM {B_BUTTON}RETOUR {R_BUTTON}VOL
+3|{A_BUTTON}ENTIER {B_BUTTON}RETOUR {R_BUTTON}VOL
+4|{A_BUTTON}CONDITION {B_BUTTON}RETOUR
+5|{A_BUTTON}MARQUES {B_BUTTON}RETOUR
+6|{A_BUTTON}CHOISIR {B_BUTTON}RETOUR
+7|{A_BUTTON}MENU {B_BUTTON}RETOUR
+8|{A_BUTTON}OK {B_BUTTON}RETOUR
+9|{B_BUTTON}RETOUR
+10|{A_BUTTON}RUBANS {B_BUTTON}RETOUR
+11|{A_BUTTON}VOIR {B_BUTTON}RETOUR
+12|{B_BUTTON}RETOUR
+## src/pokenav_menu_handler_gfx.c
+0|Voir la carte de la région de Hoenn
+## src/pokenav_ribbons_summary.c
+0|RUBANS {DYNAMIC 0}
+## src/save_failed_screen.c
+0|{COLOR RED}ERREUR! {COLOR DARK_GRAY}Mémoire Flash introuvable!\n\nSur émulateur, réglez le type de\nsauvegarde sur Flash 1Mb/128K puis\nrechargez la ROM.\n\nSur console, votre cartouche n’a pas\nde puce Flash en état de marche.
+## src/strings.c
+0|{DPAD_UPDOWN}CHOISIR {A_BUTTON}OK
+1|{A_BUTTON}SUIVANT
+2|{A_BUTTON}SUIVANT {B_BUTTON}RETOUR
+3|{DPAD_UPDOWN}CHOISIR {A_BUTTON}SUITE {B_BUTTON}RETOUR
+4|{DPAD_UPDOWN}CHOISIR {A_BUTTON}{B_BUTTON}RETOUR
+5|{A_BUTTON}QUITTER
+6|Jeter combien de\n{STR_VAR_1}?
+7|{STR_VAR_2} {STR_VAR_1}\njeté(s).
+8|Jeter vraiment\n{STR_VAR_2}\n{STR_VAR_1}?
+9|Mais les effets du Parfum utilisé plus\ntôt durent encore.{PAUSE_UNTIL_PRESS}
+10|Désolé, cet objet est épuisé.{PAUSE_UNTIL_PRESS}
+11|ÉPUISÉ
+12|Je vous offre aussi {STR_VAR_1} Honor Balls.{PAUSE_UNTIL_PRESS}
+13|Fusionner avec quel {PKMN}?
+14|{STR_VAR_1} apprend\n{STR_VAR_2}!{PAUSE_UNTIL_PRESS}
+15|1, {PAUSE 15}2, et{PAUSE 15}… {PAUSE 15}… {PAUSE 15}… {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}Tadaaa!\p{STR_VAR_1} oublie\n{STR_VAR_2}.\pEt…{PAUSE_UNTIL_PRESS}
+16|{STR_VAR_1} n’a plus de gelures.{PAUSE_UNTIL_PRESS}
+17|{STR_VAR_1} gagne {STR_VAR_2} points Exp.!{PAUSE_UNTIL_PRESS}
+18|{STR_VAR_1} gagne {STR_VAR_2} points Exp.\net passe au N. {STR_VAR_3}!
+19|{STR_VAR_1} se transforme!{PAUSE_UNTIL_PRESS}
+20|Envoyer quel Pokémon au PC?
+21|Déplacer l’objet où?
+22|{STR_VAR_2} de {STR_VAR_1} et\n
+23|{STR_VAR_2} de {STR_VAR_1} échangé!{PAUSE_UNTIL_PRESS}
+24|Quel appareil\ncommander?
+25|CINQUIÈME
+26|Ce Pokémon ne peut pas être échangé.
+27|De nature {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5},\nrencontré au {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1},\n{DYNAMIC 0}{DYNAMIC 4}{DYNAMIC 1}.
+28|De nature {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5},\néclos au {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1},\n{DYNAMIC 0}{DYNAMIC 4}{DYNAMIC 1}.
+29|De nature {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5},\nobtenu lors d’un échange.
+30|De nature {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5},\nobtenu lors d’une rencontre\nmarquante au {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1}.
+31|De nature {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5},\nsans doute rencontré au {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1},\n{DYNAMIC 0}{DYNAMIC 4}{DYNAMIC 1}.
+32|De nature {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5}
+33|De nature {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5},\nrencontré quelque part au {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1}.
+34|De nature {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5},\néclos quelque part au {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1}.
+35|PC de Léo
+36|Votre équipe est complète!{PAUSE_UNTIL_PRESS}
+37|Quiz de {DYNAMIC 0}
+38|MÉLANGÉ
+39|{STR_VAR_1} a survécu au poison.\nLe poison s’est dissipé!\p
+40|{DYNAMIC 0} rejoint le chat!
+41|{DYNAMIC 0} quitte le chat.
+42|Le meneur, {DYNAMIC 0}, est\nparti. Le chat est terminé.
+43|{DYNAMIC 0} sauvegarde la partie.
+44|{PAUSE_MUSIC}{PLAY_BGM MUS_LEVEL_UP}Vous obtenez {STR_VAR_1} doses de\nPoudre de Baies toute fine.{RESUME_MUSIC}\pVous avez maintenant {STR_VAR_2} doses\nde Poudre de Baies.\p
+45| fois
+46|Le premier gagne\nl’objet {DYNAMIC 0}!
+47| fois
+48|Quel score! Vous gagnez\n{DYNAMIC 1} {DYNAMIC 0}!
+49| et {STR_VAR_2} des Pokémon\ncapturés ne sont pas admis
+50|.\pIl s’agit entre autres de 
+51| ne sont pas admis
+52|Navidex
+53|{STR_VAR_1}/{STR_VAR_2}\nBALLS  {STR_VAR_3}
+54|KANTO
+55|{DYNAMIC 0} joueurs
+56|{DYNAMIC 1} joueurs
+57|{DYNAMIC 2} joueurs
+58|{DYNAMIC 3} joueurs
+59|{DPAD_UPDOWN}CHOISIR {A_BUTTON}OK {B_BUTTON}QUITTER
+60|{DPAD_UPDOWN}CHOISIR {A_BUTTON}OK {B_BUTTON}RETOUR
+61|Apprendre quelle {STR_VAR_3}\nà {STR_VAR_1}?
+62|Apprendre {STR_VAR_2}?\nCela consomme un objet {STR_VAR_3}.
+63|{PAUSE 32}1, {PAUSE 15}2, et {PAUSE 15}… {PAUSE 15}… {PAUSE 15}… {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}Tadaaa!\p
+64|{STR_VAR_1} doit-il renoncer à\napprendre de nouvelles capacités?
+65|Le Multi Exp est activé.{PAUSE_UNTIL_PRESS}
+66|Le Multi Exp est désactivé.{PAUSE_UNTIL_PRESS}
+75|Chen: Il est important de bien\nconnaître ses Pokémon.\p
+76|Voici la liste de vos Pokémon,\n{PLAYER}.\pOuvrez-la pour consulter leurs\ntalents et leurs capacités.\pC’est aussi ici que l’on choisit un\nPokémon sur qui utiliser un objet.{PAUSE_UNTIL_PRESS}
+## src/field_specials.c

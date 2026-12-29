@@ -6,3 +6,7 @@
 - **Banc d'essai** : `banc/runner.c`, `banc/emu.py` ; ROM française et moteur démarrent.
 - **Localisation** : `align_fr.py`, `gen3text.py`, `fr_dict.py` (99,4 % des textes) ; `typo_fr.py` (15/15) ; `l10n/messages_combat.fr.txt` (658 messages, variables contrôlées).
 - **Continuité** : fichiers de mémoire, `amorcer.sh`, `sauver.sh`, `controle_publication.py`.
+- **Version française compilée** : textes, 121 images et 11 glyphes (« N. », guillemets…) repris de la ROM fournie (`fr_inject.py`, `graphismes_fr.py`, `images_vers_png.py`), icônes Fée et Stellaire composées dans le même style, boutons de combat redessinés (`boutons_combat.py`).
+- **Réglages** (`reglages.py`) : Pokémon visibles, suiveurs, temps accéléré, rencontres selon l'heure, Navidex, noms des Dresseurs, CT réutilisables, Multi Exp commutable, plafond de niveau par badges (`src/caps.c`).
+- **Banc** : `src/genesis_banc.c` + `banc/jeu.py` (téléporter, donner, combattre, régler l'heure).
+- **Correction** : `GetSetPokedexFlag` lisait hors de la sauvegarde pour une ligne vide du Pokédex.

@@ -1,0 +1,263 @@
+0|Aucun talent.
+1|Les attaques peuvent apeurer.
+2|La Vitesse monte chaque tour.
+3|Peut paralyser au contact.
+4|Soigné par l’électricité.
+5|Soigné par l’eau.
+6|Augmente la précision.
+7|Le Feu reçu renforce le sien.
+8|Bloque les effets secondaires.
+9|Ne peut pas être éjecté.
+10|Baisse l’Atq en entrant.
+11|Empêche l’ennemi de fuir.
+12|Blesse l’ennemi au contact.
+13|Seul le super efficace touche.
+14|Contact: psn/dodo/para.
+15|Transmet brûl/para/psn.
+16|Les stats ne baissent pas.
+17|Soigne son statut en sortant.
+18|Vitesse doublée sous la pluie.
+19|Vitesse doublée au soleil.
+20|La précision ne baisse pas.
+21|Copie le talent ennemi.
+22|Double l’Attaque.
+23|Peut empoisonner au contact.
+24|Piège les Pokémon Acier.
+25|Résiste au Feu et à la Glace.
+26|Se réveille deux fois plus vite.
+27|Peut brûler au contact.
+28|Fuite toujours réussie.
+29|L’Attaque ne baisse pas.
+30|Peut charmer au contact.
+31|A.Sp. en hausse avec Minus.
+32|A.Sp. monte avec Plus/Minus.
+33|A.Sp. en hausse avec Plus.
+34|Garde toujours son objet.
+35|Peut guérir de son statut.
+36|Un statut augmente l’Attaque.
+37|Un statut augmente la Défense.
+38|Blesse qui vole ses PV.
+39|Plante renforcé si peu de PV.
+40|Feu renforcé si peu de PV.
+41|Eau renforcé si peu de PV.
+42|Insecte renforcé si peu de PV.
+43|Empêche l’ennemi de fuir.
+44|Esquive mieux si confus.
+45|L’électricité monte la Vitesse.
+46|Fort contre le même sexe.
+47|Apeuré, il gagne en Vitesse.
+48|Mange ses Baies à mi-PV.
+49|Un critique maximise l’Atq.
+50|Vitesse x2 s’il perd son objet.
+51|Réduit de moitié le Feu.
+52|Double les effets sur les stats.
+53|Craint le Feu, aime l’Eau.
+54|S’adapte à la défense ennemie.
+55|Renforce les coups de poing.
+56|Le poison le soigne.
+57|Renforce son propre type.
+58|Coups multiples au maximum.
+59|Guéri par la pluie.
+60|Le soleil renforce, mais blesse.
+61|Un statut monte la Vitesse.
+62|Ses capacités sont Normal.
+63|Renforce les critiques.
+64|Ne craint que les attaques.
+65|Tous les coups touchent.
+66|Agit toujours en dernier.
+67|Renforce les attaques faibles.
+68|Pas de statut au soleil.
+69|Ne peut pas utiliser d’objet.
+70|Ignore les talents ennemis.
+71|Critiques plus fréquents.
+72|K.O., il blesse l’ennemi.
+73|Sent les attaques dangereuses.
+74|Devine une capacité ennemie.
+75|Ignore les bonus ennemis.
+76|Renforce le “pas très efficace”.
+77|Affaiblit le super efficace.
+78|Lent pendant 5 tours.
+79|Normal/Combat touche Spectre.
+80|Fait tomber la neige.
+81|Fait tomber la grêle.
+82|Peut ramasser du Miel.
+83|Voit l’objet de l’ennemi.
+84|Renforce les attaques à recul.
+85|Suit la Plaque ou le Cristal Z.
+86|Soleil: Atq/D.Sp. alliées.
+87|Blesse les ennemis endormis.
+88|Vole l’objet s’il est touché.
+89|Plus fort, sans effet bonus.
+90|Inverse les effets de stats.
+91|Empêche de manger des Baies.
+92|Baisser ses stats monte l’Atq.
+93|Atq et A.Sp. /2 à mi-PV.
+94|Le contact entrave la capacité.
+95|Peut soigner ses alliés.
+96|Protège un peu ses alliés.
+97|Coup reçu: Déf - et Vit +.
+98|Double son poids.
+99|Divise son poids par deux.
+100|Dégâts réduits à PV max.
+101|Empoisonné, son Atq monte.
+102|Brûlé, son A.Sp. monte.
+103|Peut récupérer sa Baie.
+104|Évite les coups des alliés.
+105|Stats changeantes chaque tour.
+106|Son contact peut empoisonner.
+107|Récupère des PV en sortant.
+108|La Défense ne baisse pas.
+109|Vitesse x2 sous le sable.
+110|Peut éviter les statuts.
+111|Plus fort s’il agit en dernier.
+112|Se déguise en un allié.
+113|Se transforme en l’ennemi.
+114|Traverse les protections.
+115|Le contact transmet son talent.
+116|Un K.O. monte son Attaque.
+117|Ténèbres monte son Attaque.
+118|La peur monte sa Vitesse.
+119|Renvoie les capacités de statut.
+120|Plante monte son Attaque.
+121|Statuts en priorité.
+122|Renforcé sous le sable.
+123|Change de forme à mi-PV.
+124|Alliés plus précis.
+125|Protège l’esprit des alliés.
+126|Protège les alliés Plante.
+127|Une Baie rend plus de PV.
+128|Prend le type de sa capacité.
+129|Dégâts physiques divisés par 2.
+130|Vole l’objet qu’il touche.
+131|Pare balles et bombes.
+132|Baisser ses stats monte l’A.Sp.
+133|Renforce les morsures.
+134|Normal devient Glace.
+135|Personne ne s’endort.
+136|Change de forme en combat.
+137|Vol en priorité à PV max.
+138|Renforce les ondes et auras.
+139|Champ Herbu: Défense +.
+140|Passe son objet à un allié.
+141|Renforce les coups au contact.
+142|Normal devient Fée.
+143|Le contact ralentit l’ennemi.
+144|Normal devient Vol.
+145|Mère et petit attaquent.
+146|Renforce tout le type Ténèbres.
+147|Renforce tout le type Fée.
+148|Inverse les talents Aura.
+149|Fait tomber le déluge.
+150|Fait brûler le soleil.
+151|Lève des vents puissants.
+152|Coup reçu: Défense +.
+153|Se replie à mi-PV.
+154|L’eau monte beaucoup la Déf.
+155|Critique sur les empoisonnés.
+156|Sa carapace cède à mi-PV.
+157|Double sur les nouveaux venus.
+158|Feu réduit, jamais brûlé.
+159|Renforce le type Acier.
+160|A.Sp. en hausse à mi-PV.
+161|Frappe sans contact.
+162|Les sons deviennent Eau.
+163|Soins en priorité.
+164|Normal devient Électrik.
+165|Champ Électrifié: Vitesse x2.
+166|Se regroupe s’il a assez de PV.
+167|Son costume le protège une fois.
+168|Change de forme après un K.O.
+169|Change de forme à mi-PV.
+170|Empoisonne même l’Acier.
+171|Toujours somnolent.
+172|Bloque les priorités ennemies.
+173|K.O., il rend les dégâts reçus.
+174|Danse avec les autres.
+175|Monte l’A.Sp. de l’allié.
+176|Contact réduit, craint le Feu.
+177|Un K.O. monte l’A.Sp.
+178|Reprend le talent d’un allié K.O.
+179|Un K.O. monte sa meilleure stat.
+180|Suit la ROM tenue.
+181|Crée un Champ Électrifié.
+182|Crée un Champ Psychique.
+183|Crée un Champ Brumeux.
+184|Crée un Champ Herbu.
+185|Renforce le super efficace.
+186|Rapporte la 1re Ball ratée.
+187|Coup reçu: ralentit tous.
+188|Attaque la cible choisie.
+189|Renvoie les baisses de stats.
+190|Recrache sa proie s’il est touché.
+191|Eau ou Feu: Vitesse ++.
+192|Renforce et réduit les sons.
+193|Coup reçu: tempête de sable.
+194|Dégâts spéciaux réduits.
+195|Double l’effet des Baies.
+196|Renforce les alliés.
+197|Son type suit le champ actif.
+198|Détruit tous les murs.
+199|Renforce l’Acier des alliés.
+200|Contact: K.O. dans 3 tours.
+201|Le contact échange les talents.
+202|Atq +, une seule capacité.
+203|Annule tous les talents.
+204|Alliés jamais empoisonnés.
+205|Change de forme chaque tour.
+206|Agit parfois en premier.
+207|Le contact perce les gardes.
+208|Annule les stats des alliés.
+209|Renforce le type Électrik.
+210|Renforce le type Dragon.
+211|Un K.O. monte l’A.Sp.
+212|Tension et Blanche Ruade.
+213|Tension et Sombre Ruade.
+214|Coup reçu: Champ Herbu.
+215|Le Feu monte l’Attaque.
+216|Change de stats à mi-PV.
+217|Pas de statut, Spectre réduit.
+218|Le Feu monte la Défense.
+219|Le vent monte l’Attaque.
+220|Intimidé, son Attaque monte.
+221|Renforce le type Roche.
+222|Le vent le charge.
+223|Change de forme en sortant.
+224|Donne des ordres à Oyacata.
+225|Se charge quand il est touché.
+226|Soleil: meilleure stat +.
+227|Électricité: meilleure stat +.
+228|Pas de capacité de statut.
+229|Baisse l’A.Sp. des autres.
+230|Baisse la Défense des autres.
+231|Baisse l’Attaque des autres.
+232|Baisse la D.Sp. des autres.
+233|Appelle le soleil: Attaque +.
+234|Champ Électrifié et A.Sp. +.
+235|Copie les bonus ennemis.
+236|Remange sa Baie au tour suivant.
+237|Renforce les lames.
+238|Plus fort si des alliés sont K.O.
+239|Copie les stats d’un allié.
+240|Coup reçu: Pics Toxik.
+241|Soigné par les capacités Sol.
+242|Statuts lents mais infaillibles.
+243|Soigne l’allié en entrant.
+244|Touche les Spectres.
+245|Téracristal: Vitesse +.
+246|Téracristal: Attaque +.
+247|Téracristal: D.Sp. +.
+248|Téracristal: Défense +.
+249|Peut empoisonner gravement.
+250|Baisse l’esquive une fois.
+251|Change de forme en entrant.
+252|Résiste à tout à PV max.
+253|Annule climat et champ.
+254|Le poison rend aussi confus.
+255|Normal devient Dragon.
+256|Lévitation et Boost Chimère.
+257|Agit comme en plein soleil.
+258|Renforce le type Feu.
+259|Blessé, il brûle l’ennemi.
+260|Réduit les dégâts de contact.
+261|Plat du Jour
+262|Pas encore disponible.
