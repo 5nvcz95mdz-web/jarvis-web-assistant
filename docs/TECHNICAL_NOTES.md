@@ -62,3 +62,6 @@ Aucun cadriciel. Construction : esbuild. À l'exécution : wllama (IA locale), T
 
 ## Limites techniques
 Pas de serveur, donc pas de synchronisation automatique ni de rappel application fermée. Le verre est imité par le navigateur. Rien n'a été essayé dans Safari ni sur un appareil Apple.
+
+## Vérifier une mise en ligne
+Deux envois rapprochés peuvent donner deux déploiements portant le **même numéro de commit** : le second prend le bon contenu, mais s'enregistre sous l'ancien numéro. Un « success » ne suffit donc pas. Comparer `head_sha` du dernier déploiement avec le commit envoyé ; s'ils diffèrent, lire dans le journal du travail « build » le commit réellement extrait, puis envoyer la modification suivante seulement après la fin du déploiement en cours.
