@@ -19,5 +19,6 @@ export class Geographie {
     for (const [cle, l] of [...this.la]) { const v = V.get(cle), c = v && COIN[v.k]; if (!v || v.q.x - (c ? c[1] : 0) !== l.dx || v.q.z - (c ? c[2] : 0) !== l.dz) { this.m.retirerScene(cle); this.la.delete(cle); } }
     for (const [cle, v] of [...V].sort((a, b) => a[1].ordre - b[1].ordre || a[1].d - b[1].d)) { if (this.la.has(cle) || v.d > rayon) continue; const m = this.morceau(v.q.e); if (!m) continue; const dx = v.q.x - m.ox, dz = v.q.z - m.oz; this.m.ajouterScene(m.s, dx, dz); this.la.set(cle, { dx, dz }); if (!tout) return true; } return false;
   }
+  interieur(e) { return e.type === 8 || e.type === 9; }
   peut(g, n) { const e = this.j.entete(g, n); return this.exterieur(e) && !!this.morceau(e); }
 }

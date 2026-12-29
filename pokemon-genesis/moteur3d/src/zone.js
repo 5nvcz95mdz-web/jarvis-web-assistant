@@ -11,7 +11,7 @@ import { materiau, U } from './rendu.js';
 const SOLS = { '.': HERBE, c: CHEMIN, s: SABLE, d: DALLES, l: LAC, r: LAC, h: LAC, e: MER, H: HAUTES };
 export class Monde {
   constructor(ombres, res) {
-    this.scene = new T.Scene(); this.ombres = ombres; this.champ = new Champ(-200, -340, 1100, 520); this.tr = new Map(); this.par = new Map(); this.rayon = 3; this.lampes = []; this.emetteurs = []; this.portes = new Map(); this.mobiles = [];
+    this.scene = new T.Scene(); this.ombres = ombres; this.dehors = new T.Group(); this.dehorsO = new T.Group(); this.scene.add(this.dehors); ombres.scene.add(this.dehorsO); this.champ = new Champ(-200, -340, 1100, 520); this.tr = new Map(); this.par = new Map(); this.rayon = 3; this.lampes = []; this.emetteurs = []; this.portes = new Map(); this.mobiles = [];
     this.m = { sol: matSol(), roche: matRoche(), eau: matEau(), chute: matCascade(), plante: matPlante(), solide: matSolide(), oS: matOmbre(), oP: matPlanteOmbre(), faisceau: matFaisceau(), frange: matFrange(), voile: matVoile(), oV: matVoileOmbre() }; const R = res.reliefs; this.hr = (u, v) => { const x = ((Math.floor(u * 32) % 128) + 128) % 128, y = ((Math.floor(v * 32) % 128) + 128) % 128; return R.data[((5 * 128 + y) * 128 + x) * 4 + 2] / 255; }; this.version = 0;
   }
   ranger(x, z, e) { const k = Math.floor(x / TR) + ',' + Math.floor(z / TR); e.src = this._src; (this.par.get(k) ?? this.par.set(k, []).get(k)).push(e); }
@@ -45,7 +45,7 @@ export class Monde {
     }; return k;
   }
   construire(tx, tz) {
-    const c = this.champ, x0 = tx * TR, z0 = tz * TR, t = { m: [], o: [], lampes: [], emetteurs: [], portes: [], mobiles: [], poser: (m, ombre = true) => { this.scene.add(m); t.m.push(m); if (ombre) { const o = new T.Mesh(m.geometry, m.material === this.m.plante ? this.m.oP : m.material === this.m.voile ? this.m.oV : this.m.oS); o.matrixAutoUpdate = false; o.matrix = m.matrixWorld; o.matrixWorldAutoUpdate = false; o.matrixWorld = m.matrixWorld; this.ombres.scene.add(o); t.o.push(o); } } };
+    const c = this.champ, x0 = tx * TR, z0 = tz * TR, t = { m: [], o: [], lampes: [], emetteurs: [], portes: [], mobiles: [], poser: (m, ombre = true) => { this.dehors.add(m); t.m.push(m); if (ombre) { const o = new T.Mesh(m.geometry, m.material === this.m.plante ? this.m.oP : m.material === this.m.voile ? this.m.oV : this.m.oS); o.matrixAutoUpdate = false; o.matrix = m.matrixWorld; o.matrixWorldAutoUpdate = false; o.matrixWorld = m.matrixWorld; this.dehorsO.add(o); t.o.push(o); } } };
     this._t = t;
     const mesh = (g, m, o, ordre = 0) => { if (!g) return; const q = new T.Mesh(g, m); q.renderOrder = ordre; t.poser(q, o); return q; };
     let terre = false; for (let z = z0; z < z0 + TR && !terre; z++) for (let x = x0; x < x0 + TR; x++) { const i = c.i(x, z); if (i >= 0 && c.sd[i] < 5.5) { terre = true; break; } } const G = terre ? tronconTerrain(c, tx, tz, this.hr) : {}; mesh(G.sol, this.m.sol, true); mesh(G.roche, this.m.roche, true);
@@ -67,7 +67,7 @@ export class Monde {
       if (s === HAUTES) { for (let q = 0; q < 9; q++) { const X = x + (q % 3 + .5 + (alea(x, z, q) - .5) * .7) / 3, Z = z + ((q / 3 | 0) + .5 + (alea(x, z, q + 20) - .5) * .7) / 3; sem.carte(X, c.hauteur(X, Z) - .05, Z, .98 + .25 * alea(x, z, q + 40), 16 + (q + x) % 4, ESP.haute, 2, { phase: alea(x, z, q + 60), souple: .10, large: .82, teinte: (bruit(X * .5, Z * .5, 2) - .5) * 1.4 }); } continue; }
       if (s !== HERBE) { if (s === SABLE && alea(x, z, 5) > .93) sem.carte(x + .5, c.hauteur(x + .5, z + .5) - .03, z + .5, .7, 12, ESP.seche, 2, { souple: .07 }); continue; }
       const f = c.feuillee[i], den = bruit(x * .16, z * .16, 4), n = c.mur[i] && f < .4 ? 0 : Math.floor(1.2 + den * 4.2); for (let q = 0; q < n; q++) { const X = x + alea(x, z, q * 3 + 1), Z = z + alea(x, z, q * 3 + 2); if (c.part(CHEMIN, X, Z) + c.part(DALLES, X, Z) + c.part(SABLE, X, Z) > .34 || c.rive(X, Z) > -.55 || Math.abs(c.auNiveau(c.niv[i], X, Z) - .5) < .2 && c.niv[i] || c.auNiveau(c.niv[i] + 1, X, Z) > .3) continue; const w = alea(x, z, q * 3 + 3), y = c.hauteur(X, Z) - .03; if (w > .955 && den > .5) sem.carte(X, y, Z, .78, [0, 1, 4, 9][Math.floor(alea(x >> 2, z >> 2, 9) * 4)], 0, 3, { phase: w, souple: .05 }); else sem.carte(X, y, Z, .34 + .34 * w * (.6 + den), 12 + Math.floor(w * 97) % 4, f > .75 && w > .8 ? ESP.chene : ESP.herbe, 2, { phase: w, souple: .055, teinte: (bruit(X * .21, Z * .21, 6) - .5) * 1.2 - f * .35 }); } } }
-  liberer(k) { const t = this.tr.get(k); for (const m of t.m) { this.scene.remove(m); m.geometry.dispose(); } for (const o of t.o) this.ombres.scene.remove(o); t.portes.forEach(q => { if (this.portes.get(q)?.t === t) this.portes.delete(q); }); this.tr.delete(k); this.version++; }
+  liberer(k) { const t = this.tr.get(k); for (const m of t.m) { this.dehors.remove(m); m.geometry.dispose(); } for (const o of t.o) this.dehorsO.remove(o); t.portes.forEach(q => { if (this.portes.get(q)?.t === t) this.portes.delete(q); }); this.tr.delete(k); this.version++; }
   suivre(p, tout = false) { // un tronçon au plus par image, du plus proche au plus lointain
     const cx = Math.floor(p.x / TR), cz = Math.floor(p.z / TR), L = [], r = this.rayon; for (let a = -r; a <= r; a++) for (let b = -r; b <= r - 1; b++) { const k = (cx + a) + ',' + (cz + b), t = this.tr.get(k); if (!t || t.sale) L.push([Math.hypot((cx + a + .5) * TR - p.x, (cz + b + .5) * TR - p.z + 6), cx + a, cz + b, k]); } L.sort((a, b) => a[0] - b[0]);
     for (const [d, a, b, k] of L) { const neuf = this.construire(a, b); if (this.tr.has(k)) this.liberer(k); this.tr.set(k, neuf); this.version++; if (!tout) break; }
@@ -77,6 +77,7 @@ export class Monde {
   eauProche(p) { // niveau de la nappe d'eau la plus proche du regard
     const c = this.champ; let m = 1e9, y = null; for (let r = 0; r <= 14 && r * r <= m; r += 2) for (let a = -r; a <= r; a += 2) for (let b = -r; b <= r; b += 2) { if (Math.max(Math.abs(a), Math.abs(b)) !== r) continue; const i = c.i(Math.floor(p.x) + a, Math.floor(p.z) + b); if (i >= 0 && (c.sol[i] === MER || c.sol[i] === LAC)) { const d = a * a + b * b; if (d < m) { m = d; y = c.niv[i] * NIV + EAU; } } } return y;
   }
+  montrer(oui) { this.dehors.visible = this.dehorsO.visible = oui; }
   animer(dt, centre) {
     for (const f of this.mobiles) f(dt); for (const p of this.portes.values()) { p.v += (p.but - p.v) * Math.min(1, dt * 9); for (const m of p.f) m.rotation.y = m.userData.sens * p.v * 1.75; }
     const L = this.lampes.map(l => [l, l.p.distanceToSquared(centre)]).sort((a, b) => a[1] - b[1]).slice(0, U.uLampe.value.length), n = U.uNuit.value; L.forEach(([l], i) => { U.uLampe.value[i].set(l.p.x, l.p.y, l.p.z, l.r); U.uLampeC.value[i].copy(l.c).multiplyScalar(n * 3.1 * (1 + .04 * Math.sin(U.uTemps.value * 7 + l.p.x * 3))); }); U.uNL.value = n > .02 ? L.length : 0;
