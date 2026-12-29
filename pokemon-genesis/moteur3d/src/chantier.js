@@ -4,7 +4,7 @@ import { C, teinte as t } from './modele.js';
 import { fenetre } from './batiments.js';
 export const BOIS = t('E8D2C0'), SOMBRE = t('A58C86'), PIERRE = t('F2ECE6'), VERRE = t('9CC7E0'), NUIT = [.13, .11, .14], CREME = t('FFF3DC');
 export const bois = { c: C.BOIS, t: BOIS }, sombre = { c: C.BOIS, t: SOMBRE }, pierre = { c: C.PIERRE, t: PIERRE }, fer = { t: t('4C556E'), e: .5 }, or = { t: t('E9B25A'), e: .6 }, lueur = { t: t('FFE6AE'), g: 2 }, verre = { t: VERRE, g: 1 }, clair = { c: C.LISSE, t: [.98, .97, .94] };
-const MOY = { 9: .213, 10: .75, 11: .279, 12: .348, 13: .095, 18: .269, 21: .64, 22: .678, 23: .433, 24: .329, 25: .631, 26: .222, 27: .347, 30: .8 };
+const MOY = { 0: .241, 2: .328, 3: .584, 4: .379, 5: .177, 7: .215, 8: .112, 14: .131, 15: .099, 16: .912, 17: .375, 19: .4, 20: .27, 9: .213, 10: .75, 11: .279, 12: .348, 13: .095, 18: .269, 21: .64, 22: .678, 23: .433, 24: .329, 25: .631, 26: .222, 27: .347, 30: .8 };
 export const vers = (c, m = 30, k = 1) => ({ c: m, t: c.map(v => Math.sqrt(Math.min(1, v * k) ** 2.2 / (MOY[m] * 1.25))) }); // matière teintée pour obtenir une couleur d'écran
 export const vif = (c, s = 1.25, k = 1.1) => { const g = (c[0] + c[1] + c[2]) / 3; return c.map(v => Math.max(.05, Math.min(1, (g + (v - g) * s) * k))); };
 export const mel = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k), fonce = (m, k = .84) => ({ ...m, t: m.t.map(v => v * k) });

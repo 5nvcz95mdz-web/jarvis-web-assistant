@@ -8,6 +8,7 @@ import { Modele, matSolide, C, teinte } from './modele.js';
 import * as B from './batiments.js';
 import { batir } from './gabarits.js';
 import { O, escalier, pontBois, grandPont } from './objets.js';
+import { decor, lisse, bloc } from './decors.js';
 import { materiau, U } from './rendu.js';
 const SOLS = { '.': HERBE, c: CHEMIN, s: SABLE, d: DALLES, l: LAC, r: LAC, h: LAC, e: MER, H: HAUTES };
 export class Monde {
@@ -36,7 +37,7 @@ export class Monde {
     for (const q of ['rampes', 'ponts', 'chutes']) c[q] = (c[q] ?? []).filter(o => o.src !== cle); for (const [k, L] of this.par) { const M = L.filter(e => e.src !== cle); if (M.length) this.par.set(k, M); else this.par.delete(k); } c.distances(r.x0, r.z0, r.l, r.h); this.salir(r.x0, r.z0, r.l, r.h);
   }
   contexte(sem, t) {
-    const c = this.champ, moi = this, k = { sem, sol: (x, z) => c.hauteur(x, z), eau: (x, z) => c.niveau(x, z) * NIV + EAU, lampe(x, y, z, coul, r) { t.lampes.push({ p: new T.Vector3(x, y, z), c: new T.Vector3(...coul), r }); }, fumee(x, y, z) { t.emetteurs.push({ g: 'fumee', x, y, z, a: 0 }); },
+    const c = this.champ, moi = this, k = { sem, sol: (x, z) => c.hauteur(x, z), appui(x, z) { const i = c.i(Math.floor(x), Math.floor(z)); return i >= 0 && (c.sol[i] === MER || c.sol[i] === LAC) ? c.niveau(x, z) * NIV + EAU : c.hauteur(x, z); }, mobile(x, y, z, faire, anime) { const M = new Modele(); faire(M); const m = new T.Mesh(M.geometrie(), moi.m.solide); m.position.set(x, y, z); t.poser(m); t.mobiles.push(() => anime(m, U.uTemps.value, y)); }, eau: (x, z) => c.niveau(x, z) * NIV + EAU, lampe(x, y, z, coul, r) { t.lampes.push({ p: new T.Vector3(x, y, z), c: new T.Vector3(...coul), r }); }, fumee(x, y, z) { t.emetteurs.push({ g: 'fumee', x, y, z, a: 0 }); },
       arbre(M, esp, x, y, z, ec, g) { arbre(sem, M, esp, x, y, z, g, ec); },
       lanterne(M, x, y, z) { M.boite(x - .03, y + .22, z + .03, .06, .05, .2, { t: teinte('4C556E') }); M.tour(x, y - .05, z, [[.05, 0], [.075, .04], [.08, .2], [.03, .27]], { t: teinte('FFE0A0'), g: 2 }, 6); k.lampe(x, y + .05, z + .25, [1.0, .68, .33], 3.6); },
       jardiniere(x, y, z, l) { for (let i = 0; i < 3; i++) sem.carte(x + (i - 1) * l * .3, y - .02, z, .52, [2, 1, 5, 8][Math.floor(alea(Math.floor(x), i, 3) * 4)], 0, 3, { souple: .02 }); },
@@ -57,9 +58,9 @@ export class Monde {
   }
   entite(e, M, k, sem) {
     const c = this.champ, y = c.hauteur(e.x, e.z); if (e.t === 'arbre') return c.src[c.i(Math.floor(e.x), Math.floor(e.z))] === e.num ? arbre(sem, M, e.e, e.x, y, e.z, e.g, e.k) : 0; if (e.t === 'grandpont') { const q = c.i(Math.floor((e.a + e.b) / 2), e.z); if (c.zone[q] === 1 && c.src[q] !== e.num) return; grandPont(M, k, e.x0, e.x1, e.z, 2, 0, e.a, e.b); return; }
-    { const q = e.o[0] === 'batiment' ? c.i(Math.floor(e.x + e.o[3].l / 2), Math.floor(e.z) - 1) : c.i(Math.floor(e.x), Math.floor(e.z)); if (e.num && q >= 0 && c.zone[q] === 1 && c.src[q] !== e.num) return; }
+    { const n = e.o[0], q = n === 'batiment' ? c.i(Math.floor(e.x + e.o[3].l / 2), Math.floor(e.z) - 1) : n === 'deco' ? c.i(Math.floor(e.x), Math.floor(e.z - .3)) : n === 'lisse' ? c.i(Math.floor(e.x + (e.o[4] ? .3 : 0)), Math.floor(e.z - (e.o[4] ? .3 : -.3))) : n === 'bloc' ? c.i(Math.floor(e.x + .2), Math.floor(e.z + .2)) : c.i(Math.floor(e.x), Math.floor(e.z)); if (e.num && q >= 0 && c.zone[q] === 1 && c.src[q] !== e.num) return; }
     const [n, a, b, p1, p2, p3] = e.o, { x, z, g } = e, zs = z + 1, sol = (X, Z) => c.niveau(X, Z) * NIV;
-    switch (n) { case 'maison': return B.maison(M, k, x, zs, sol(x + 2, z), B.TOITS[p1] ?? B.TOITS.maison, { porte: p2.porte_x, fen: p2.fen, g }); case 'centre': return B.pavillon(M, k, x, z + 4, sol(x + 1, z + 4)); case 'boutique': return B.comptoir(M, k, x, z + 4, sol(x + 1, z + 4)); case 'labo': return B.observatoire(M, k, x, zs, sol(x + 2, z), {}); case 'moulin': return B.moulin(M, k, x, z, sol(x, z)); case 'phare': return B.phare(M, k, x, z, sol(x, z)); case 'batiment': return batir(M, k, { ...p1, zp: z - p1.dp }, x, z, sol(x + (p1.P[0] ?? p1.l >> 1) + .5, z + .5), Math.floor(alea(x, z, 7) * 997));
+    switch (n) { case 'deco': return decor(M, k, x, z, c.hauteur(x, z - .5), p1, p2, e.o.slice(5), g); case 'lisse': return lisse(M, k, x, z, p1, p2, p3); case 'bloc': return bloc(M, k, x, z, p1, p2, p3); case 'maison': return B.maison(M, k, x, zs, sol(x + 2, z), B.TOITS[p1] ?? B.TOITS.maison, { porte: p2.porte_x, fen: p2.fen, g }); case 'centre': return B.pavillon(M, k, x, z + 4, sol(x + 1, z + 4)); case 'boutique': return B.comptoir(M, k, x, z + 4, sol(x + 1, z + 4)); case 'labo': return B.observatoire(M, k, x, zs, sol(x + 2, z), {}); case 'moulin': return B.moulin(M, k, x, z, sol(x, z)); case 'phare': return B.phare(M, k, x, z, sol(x, z)); case 'batiment': return batir(M, k, { ...p1, zp: z - p1.dp }, x, z, sol(x + (p1.P[0] ?? p1.l >> 1) + .5, z + .5), Math.floor(alea(x, z, 7) * 997));
       case 'escalier': { const r = c.rampes.find(r => r.x === x && r.z === z); return escalier(M, k, x, z, r.l, r.p, r.haut, r.bas); } case 'cascade': { const h = c.niveau(x + 1.5, z - .5) * NIV + EAU, bas = c.niveau(x + 1.5, z + p2 + .5) * NIV + EAU, m = new T.Mesh(cascade(x, z, p1, h, bas), this.m.chute); m.renderOrder = 6; return this._chute(m, x, z, p1, bas); }
       case 'pont_bois': return pontBois(M, k, x, z, p1, 2, sol(x - 1, z)); case 'coiffe': case 'porte': case 'PUITS': case 'pave': return; }
     const [f, coul] = n.split(':'); O[f]?.(M, k, x, z, c.hauteur(x, z - .5), p1, p2, g, coul);

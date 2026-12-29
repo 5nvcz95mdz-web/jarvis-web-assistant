@@ -2,7 +2,8 @@
 import { HERBE, CHEMIN, SABLE, DALLES, MER, LAC, HAUTES, ROCHER, CENDRE, GRES, NEIGE, PLANCHER, borne, alea } from './champ.js';
 import { Tuiles, cases } from './tuiles.js';
 import { relief } from './relief.js';
-import { TRONCS, MOTIFS } from './hoenn_tuiles.js';
+import { TRONCS, TRONCS2, MOTIFS } from './hoenn_tuiles.js';
+import { decorer } from './decorer.js';
 import { BATIMENTS } from './hoenn_batiments.js';
 import { PORTES } from './batir.js';
 const EAUX = new Map([[0x10, LAC], [0x11, MER], [0x12, MER], [0x13, LAC], [0x14, LAC], [0x15, MER], [0x18, LAC], [0x19, MER], [0x1A, LAC], [0x22, MER], [0x2A, MER], [0x2C, LAC], [0x2D, MER], [0x50, MER], [0x51, MER], [0x52, MER], [0x53, MER]]);
@@ -31,14 +32,15 @@ export function convertir(j, e) {
   const file = []; for (let i = 0; i < n; i++) if (nv[i] >= 0) file.push(i); for (let q = 0; q < file.length; q++) { const i = file[q], x = i % L; for (const k of [x > 0 ? i - 1 : -1, x < L - 1 ? i + 1 : -1, i - L, i + L]) if (k >= 0 && k < n && nv[k] < 0) { nv[k] = nv[i]; file.push(k); } } for (let i = 0; i < n; i++) niv[i] = Math.max(0, nv[i]);
   // bâtiments : emprise, portes, couleurs dominantes du toit et des murs
   const bati = new Uint8Array(n), B_ = batiments(e, T, c, t, L, H); for (const b of B_) { const k = borne(b.x + (b.P[0] ?? b.l >> 1), 0, L - 1), q = niv[Math.min(H - 1, b.y) * L + k]; for (let y = Math.max(0, b.y - b.H); y < b.y; y++) for (let x = Math.max(0, b.x); x < Math.min(L, b.x + b.l); x++) { bati[y * L + x] = 1; niv[y * L + x] = q; } const { x, y, ...o } = b; objets.push(['batiment', x, y, { ...o, loc: [x, y - b.H], lieu: e.g + ',' + e.n }]); }
+  const deco = decorer(e, T, c, R.nom, L, H, bati, couleur), lignes = deco.lignes, tronc = { ...TRONCS, ...TRONCS2[R.nom] }; objets.push(...deco.objets); for (const [x, z] of R.pitons) { const m = T.meta(c.id((Math.round(z) - 1) * L + Math.floor(x))); objets.push(['deco', x, z, 'piton', '', moyen(T, m, u => t[u] === 'F')]); }
   // sols, teintes, arbres et objets reconnus
   for (let y = 0; y < H; y++) for (let x = 0; x < L; x++) {
     const i = y * L + x, m = T.meta(c.id(i)), mb = m.mb, V = new Map(), som = [0, 0, 0, 0], roc = [0, 0, 0, 0]; let boisee = 0; if (bati[i]) { mur[i] ||= y > 0 && !bati[i - L] ? 0 : 1; continue; }
-    for (let q = 0; q < 4; q++) { let pris = false; for (let z = m.e.length - 4 + q; z >= 0; z -= 4) { const u = m.e[z], k = t[u & 1023]; if (!(u & 1023)) continue; if (FORT[k]) { const w = couleur(T, u); for (let a = 0; a < 3; a++) roc[a] += w[a] * w[3]; roc[3] += w[3]; continue; } if (k === 'a') { boisee++; continue; } if (pris) continue; if (z >= 4 && !GENRE[k] && !(k === 'w')) continue; const w = couleur(T, u); if (w[3] < .4) continue; const g = k === 'w' ? LAC : GENRE[k] ?? devine(w, ville); V.set(g, (V.get(g) ?? 0) + 1); som[0] += w[0]; som[1] += w[1]; som[2] += w[2]; som[3]++; pris = true; } }
+    for (let q = 0; q < 4; q++) { let pris = false; for (let z = m.e.length - 4 + q; z >= 0; z -= 4) { const u = m.e[z], k = t[u & 1023]; if (!(u & 1023) || lignes.has(u & 1023)) continue; if (FORT[k]) { const w = couleur(T, u); for (let a = 0; a < 3; a++) roc[a] += w[a] * w[3]; roc[3] += w[3]; continue; } if (k === 'a') { boisee++; continue; } if (pris) continue; if (z >= 4 && !GENRE[k] && !(k === 'w')) continue; const w = couleur(T, u); if (w[3] < .4) continue; const g = k === 'w' ? LAC : GENRE[k] ?? devine(w, ville); V.set(g, (V.get(g) ?? 0) + 1); som[0] += w[0]; som[1] += w[1]; som[2] += w[2]; som[3]++; pris = true; } }
     let s = 255; if (EAUX.has(mb)) s = EAUX.get(mb); else if (mb === 2 || mb === 3 || mb === 9) s = HAUTES; else if (mb === 0x24) s = CENDRE; else if (mb === 0x21 || mb === 6 || mb === 0x25 || mb === 0x17) s = SABLE; else if (V.size) { let k = 0; for (const [g, q] of V) if (q > k) { k = q; s = g; } if (mur[i] && !boisee && som[3] && s !== LAC && m.e.slice(0, 4).every(u => !t[u & 1023])) s = 255; }
-    if (PONTS.has(mb)) pont[i] = 1; if (mb === 0x17) gue[i] = 1; if (mb >= 0x38 && mb <= 0x3F) saut[i] = mb - 0x37; if (boisee && s === 255) s = HERBE; sol[i] = s;
+    if (PONTS.has(mb)) pont[i] = 1; if (mb === 0x17 || mb === 0x16) gue[i] = 1; if (mb >= 0x38 && mb <= 0x3F) saut[i] = mb - 0x37; if (boisee && s === 255) s = HERBE; sol[i] = s;
     if (som[3] && BASE[s] && s !== HAUTES) { const q = teinte([som[0] / som[3], som[1] / som[3], som[2] / som[3]], s === HERBE ? [115, 205, 164] : BASE[s], s === HERBE ? .8 : .6); tn.set(q, i * 4); } if (roc[3]) tr.set(teinte([roc[0] / roc[3], roc[1] / roc[3], roc[2] / roc[3]], [150, 112, 104], .85), i * 4);
-    for (let q = 0; q < 4; q++) for (let z = m.e.length - 4 + q; z >= 0; z -= 4) { const u = m.e[z] & 1023, r = m.e[z] & 1024; if (!u) continue; const X = x + (q & 1) / 2, Y = y + (q >> 1) / 2; if (TRONCS[u] !== undefined && !r) arbres.push([TRONCS[u] ? 'grand' : 'petit', X + .5, y + (q >> 1 ? 1 : .5)]); else if (MOTIFS[u] && !r) objets.push([MOTIFS[u], X + .5, Y + 1, 16, 16]); }
+    for (let q = 0; q < 4; q++) for (let z = m.e.length - 4 + q; z >= 0; z -= 4) { const u = m.e[z] & 1023, r = m.e[z] & 1024; if (!u) continue; const X = x + (q & 1) / 2, Y = y + (q >> 1) / 2; if (tronc[u] !== undefined && !r) { const w = couleur(T, m.e[z]); arbres.push([['petit', 'grand', 'geant'][tronc[u]], X + .5, y + (q >> 1 ? 1 : .5), 0, R.nom === 'Lavaridge' && w[0] > w[1]]); } else if (MOTIFS[u] === 'rocher' && !r) objets.push(['deco', X + .5, Y + 1, 'roc', '', moyen(T, m, u => u === 0x58 || u === 0x59 || u === 0x68 || u === 0x69)]); else if (MOTIFS[u] && !r) objets.push([MOTIFS[u], X + .5, Y + 1, 16, 16]); }
   }
   // cases cachées (bâtiments, objets) : le sol voisin se prolonge
   const F2 = []; for (let i = 0; i < n; i++) if (sol[i] !== 255 && sol[i] !== HAUTES && sol[i] !== MER && sol[i] !== LAC) F2.push(i); for (let q = 0; q < F2.length; q++) { const i = F2[q], x = i % L; for (const k of [i + L, x > 0 ? i - 1 : -1, x < L - 1 ? i + 1 : -1, i - L]) if (k >= 0 && k < n && sol[k] === 255) { sol[k] = sol[i]; tn.copyWithin(k * 4, i * 4, i * 4 + 4); F2.push(k); } } for (let i = 0; i < n; i++) if (sol[i] === 255) sol[i] = HERBE;
@@ -47,9 +49,11 @@ export function convertir(j, e) {
   for (let y = 0; y < H; y++) for (let x = 0; x < L; x++) { if (!esc[y * L + x]) continue; let p = 1; while (y + p < H && esc[(y + p) * L + x]) p++; let w = 1; for (; x + w < L; w++) { let ok = !(y > 0 && esc[(y - 1) * L + x + w]); for (let b = 0; b < p; b++) if (!esc[(y + b) * L + x + w]) ok = false; if (y + p < H && esc[(y + p) * L + x + w]) ok = false; if (!ok) break; } for (let b = 0; b < p; b++) for (let a = 0; a < w; a++) esc[(y + b) * L + x + a] = 0; const hi = y > 0 ? niv[(y - 1) * L + x] : 0, bi = y + p < H ? niv[(y + p) * L + x] : 0; if (hi === bi) continue; for (let b = 0; b < p; b++) for (let a = 0; a < w; a++) { const i = (y + b) * L + x + a; niv[i] = Math.min(hi, bi); sol[i] = CHEMIN; } objets.push(['escalier', x, y, w, p]); }
   // cascades : rectangles de comportement 0x13
   const cas = new Uint8Array(n); for (let i = 0; i < n; i++) if (T.meta(c.id(i)).mb === 0x13) cas[i] = 1; for (let y = 0; y < H; y++) for (let x = 0; x < L; x++) { if (!cas[y * L + x]) continue; let p = 1, w = 1; while (y + p < H && cas[(y + p) * L + x]) p++; while (x + w < L && cas[y * L + x + w]) w++; for (let b = 0; b < p; b++) for (let a = 0; a < w; a++) cas[(y + b) * L + x + a] = 0; objets.push(['cascade', x, y, w, p]); }
-  const S = ESSENCES[R.nom] ?? ESSENCES.defaut; for (const a of arbres) { const p = a[0] === 'petit', L_ = S[p ? 1 : 0]; a[3] = p ? .52 : .86; a[0] = L_[Math.floor(alea(a[1] * 2, a[2] * 2, 5) * L_.length)]; }
+  const S = ESSENCES[R.nom] ?? ESSENCES.defaut; for (const a of arbres) { const p = a[0] === 'petit', L_ = S[p ? 1 : 0]; a[3] = p ? .52 : a[0] === 'geant' ? 1.32 : .86; a[0] = a[4] ? 'cendre' : L_[Math.floor(alea(a[1] * 2, a[2] * 2, 5) * L_.length)]; a.length = 4; } arbres.push(...deco.arbres);
   return elargir(j, e, T, { cle: e.cle, x0: 0, y0: 0, L, H, sol, niv, mur, tn, tr, saut, gue, pont, arbres, objets, auto: true, R }, S);
 }
+// couleur moyenne de certaines tuiles d'une métatuile (0 à 1)
+const moyen = (T, m, f) => { const o = [0, 0, 0, 0]; for (const u of m.e) if (f(u & 1023)) { const w = couleur(T, u); for (let a = 0; a < 3; a++) o[a] += w[a] * w[3]; o[3] += w[3]; } return o[3] ? o.slice(0, 3).map(v => v / o[3] / 255) : [.55, .45, .42]; };
 // bâtiments reconnus de la carte : { type, x, y rangée sous la façade, l, H, P colonnes des portes, dp rangées entre la porte et la façade, q couleurs }
 function batiments(e, T, c, t, L, H) {
   return (BATIMENTS[e.g + ',' + e.n] ?? '').split(', ').filter(Boolean).map(s => { const [type, ...v] = s.split(' '), [x, y, l, h] = v.map(Number), P = [], R = []; for (let a = 0; a < l; a++) for (let b = Math.min(H - 1, y); b >= Math.max(0, y - h); b--) if (x + a < L && PORTES.has(T.meta(c.id(b * L + x + a)).mb)) { P.push(a); R.push(b); break; }
@@ -57,7 +61,7 @@ function batiments(e, T, c, t, L, H) {
     return { type, x, y, l, H: h, P, dp: R.length ? Math.max(0, y - 1 - R[0]) : 0, q: { toit: moy(y - h, y - 2, x + 1, x + l - 1), mur: moy(y - 2, y, x, x + l) } }; });
 }
 // essences par région : [grands arbres, petits arbres]
-const C = 'chene', P = 'sapin', E = 'erable', K = 'cerisier', ESSENCES = { defaut: [[C, C, C, P], [C, C, P]], Lavaridge: [[P, P, E, C], [P, E]], Fallarbor: [[E, C, P], [E, P]], Mauville: [[C, C, C, K], [C, C, E]], Fortree: [[C, C, P], [C]], Lilycove: [[C, C, K, C], [C, P]] };
+const C = 'chene', P = 'sapin', E = 'erable', K = 'cerisier', ESSENCES = { defaut: [[C, C, C, P], [C, C, P]], Lavaridge: [[P, P, E, C], [P, E]], Fallarbor: [[E, C, P], [E, P]], Mauville: [[C, C, C, K], [C, C, E]], Fortree: [[C, C, P], [C]], Lilycove: [[C, C, K, C], [C, P]], Mossdeep: [['buisson', C, 'buisson'], [C]] };
 // marge autour de la carte : le motif de bordure d'origine, prolongé, cède la place aux cartes voisines
 const M_ = 20;
 function elargir(j, e, T, s, S) {
