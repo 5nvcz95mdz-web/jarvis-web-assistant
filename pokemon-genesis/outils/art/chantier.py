@@ -13,11 +13,17 @@ class Chantier:
     def __init__(s, G, L, H, palettes, primaire='gTileset_General', sol=1):
         s.G, s.L, s.H, s.prim = G, L, H, primaire; s.R = G+'/work/genesis'; s.J = Jeu(s.R); t = s.J.tileset(primaire); s.gt = [np.array(x, np.uint8).reshape(8, 8) for x in t[0]]; s.gm = struct.unpack(f'<{len(t[2])//2}H', t[2]); s.ga = struct.unpack(f'<{len(t[3])//2}H', t[3])
         s.pals = [np.array(p, np.int32).reshape(16, 3) for p in t[1][:6]]+[np.array(P.palette(p), np.int32) for p in palettes]; s.np = {p: 6+i for i, p in enumerate(palettes)}
-        s.sol = np.full((H, L), sol, int); s.frag = defaultdict(list); s.mb = np.full((H, L), -1); s.mur = np.zeros((H, L), bool); s.alt = np.full((H, L), 3); s.MB = comportements(s.R); s.libre = np.zeros((H, L), bool)
+        s.sol = np.full((H, L), sol, int); s.frag = defaultdict(list); s.mb = np.full((H, L), -1); s.mur = np.zeros((H, L), bool); s.alt = np.full((H, L), 3); s.MB = comportements(s.R); s.libre = np.zeros((H, L), bool); s.portes = []
         s.herbe = np.zeros((16, 16), np.uint8); g = s.gm[8:12] # motif de l'herbe commune : 0 clair, 1 base, 2 sombre (d'après la clarté)
         for k, e in enumerate(g):
             q = s.gt[e & 1023]; q = q[:, ::-1] if e & 1024 else q; q = q[::-1] if e & 2048 else q; s.herbe[k//2*8:k//2*8+8, k % 2*8:k % 2*8+8] = q
         c = s.pals[g[0] >> 12]; u = sorted(set(s.herbe.ravel()), key=lambda i: -c[i].sum()); s.herbe_rgb = [tuple(c[i]) for i in u]; s.herbe = np.searchsorted(np.arange(len(u)), np.vectorize({i: n for n, i in enumerate(u)}.get)(s.herbe)).astype(np.uint8)
+    @classmethod
+    def origine(cls, G, nom, palettes):
+        """une carte du jeu telle quelle (numéros ≥ 512 compris) : sert à partager ses métatuiles avec les cartes voisines"""
+        J = Jeu(G+'/work/genesis'); l = J.lay[J.carte(nom)['layout']]; s = cls(G, l['width'], l['height'], palettes); b = np.array(J.blocs(l)).reshape(s.H, s.L); t = J.tileset('gTileset_Petalburg'); plein = lambda v, n: tuple(v)+(0,)*(n-len(v))
+        s.gm = plein(s.gm, 4096)+struct.unpack(f'<{len(t[2])//2}H', t[2]); s.ga = plein(s.ga, 512)+struct.unpack(f'<{len(t[3])//2}H', t[3]); s.gt = (s.gt+[np.zeros((8, 8), np.uint8)]*512)[:512]+[np.array(x, np.uint8).reshape(8, 8) for x in t[0]]
+        s.sol = b & 1023; s.mur = (b >> 10 & 3) > 0; s.alt = b >> 12; s.brut = b; return s
     # --- peinture ---
     def poser(s, img, pal, px, py, base=None):
         """img : indices (H×L) ou images animées (N×H×L) ; base : 1re rangée de cases où l'objet passe SOUS le joueur (rien : tout dessous)"""
@@ -82,19 +88,24 @@ def cle(f):
     q = f[2]; q = q[:1] if (q == q[:1]).all() else q; v = [(q[:, ::-1 if b else 1, ::-1 if a else 1].tobytes(), a, b) for a in (0, 1) for b in (0, 1)]; k = min(v); return (len(q), k[0]), k[1], k[2], q
 class Carte:
     """une carte du jeu, découpée dans un monde (x0, y0, x1, y1) ; gx, gy : position globale (Bourg-en-Vol = 0, 0)"""
-    def __init__(s, nom, monde, x0, y0, x1, y1, gx, gy): s.nom, s.m, s.x0, s.y0, s.x1, s.y1, s.gx, s.gy = nom, monde, x0, y0, x1, y1, gx, gy; s.L, s.H = x1-x0, y1-y0; s.tuiles = {}; s.metas = {}
+    def __init__(s, nom, monde, x0, y0, x1, y1, gx, gy): s.nom, s.m, s.x0, s.y0, s.x1, s.y1, s.gx, s.gy = nom, monde, x0, y0, x1, y1, gx, gy; s.L, s.H = x1-x0, y1-y0; s.tuiles = {}; s.metas = {}; s.bord = None
 class Atlas:
     """numérotation commune : une tuile ou une métatuile visible depuis plusieurs cartes a le même numéro dans leurs jeux de tuiles"""
-    MARGE = 8
+    MARGE_X, MARGE_Y = 8, 6     # ce que l'écran montre d'une carte voisine (le moteur retraduit le reste au passage)
     def __init__(s, cartes, reserves=None):
         s.cartes = cartes; V = {}; s.voisins = {c.nom: [] for c in cartes}
         for a in cartes:
             for b in cartes:
                 bord = (a.gx < b.gx+b.L and b.gx < a.gx+a.L and (a.gy+a.H == b.gy or b.gy+b.H == a.gy)) or (a.gy < b.gy+b.H and b.gy < a.gy+a.H and (a.gx+a.L == b.gx or b.gx+b.L == a.gx))
                 if a is not b and not bord: continue
-                k = s.MARGE if a is not b else 0; a is not b and s.voisins[a.nom].append(b.nom)
-                for y in range(max(b.gy, a.gy-k), min(b.gy+b.H, a.gy+a.H+k)):
+                k, ky = (s.MARGE_X, s.MARGE_Y) if a is not b else (0, 0); a is not b and s.voisins[a.nom].append(b.nom)
+                for y in range(max(b.gy, a.gy-ky), min(b.gy+b.H, a.gy+a.H+ky)):
                     for x in range(max(b.gx, a.gx-k), min(b.gx+b.L, a.gx+a.L+k)): V.setdefault((id(b.m), b.x0+x-b.gx, b.y0+y-b.gy), (b.m, set()))[1].add(a.nom)
+        for a in cartes: # motif de bordure : un petit monde à part, visible de cette carte seulement
+            if a.bord:
+                bm, bx, by, bl, bh = a.bord
+                for y in range(by, by+bh):
+                    for x in range(bx, bx+bl): V.setdefault((id(bm), x, y), (bm, set()))[1].add(a.nom)
         T = {}; C = {}
         for (_, x, y), (m, q) in V.items():
             E = [e if isinstance(e, (int, np.integer)) else (cle(e), e[1]) for e in m.entrees(x, y)]; C[id(m), x, y] = (E, m, q)
@@ -117,17 +128,17 @@ class Atlas:
         M = {}
         for (mid, x, y), (E, m, q) in C.items():
             sol = m.sol[y, x]; mb = m.mb[y, x]; g = m.ga[sol]
-            if not any(isinstance(e, tuple) for e in E) and (mb < 0 or mb == (g & 255)) and not any((2*y+j, 2*x+i) in m.F for j in (0, 1) for i in (0, 1)): M.setdefault(('G', int(sol)), [set(), []])[1].append((m, x, y)); continue
+            if sol < 512 and not any(isinstance(e, tuple) for e in E) and (mb < 0 or mb == (g & 255)) and not any((2*y+j, 2*x+i) in m.F for j in (0, 1) for i in (0, 1)): M.setdefault(('G', int(sol)), [set(), []])[1].append((m, x, y)); continue
             t = tuple(int(e) if not isinstance(e, tuple) else 512+num[e[0][0]] | e[0][1] << 10 | e[0][2] << 11 | e[1] << 12 for e in E); z = M.setdefault((t, int(mb if mb >= 0 else g & 255)), [set(), []]); z[0].update(q); z[1].append((m, x, y))
         pm = {c.nom: set() for c in cartes}
-        for m in {id(c.m): c.m for c in cartes}.values(): m.carte = np.zeros((m.H, m.L), np.uint16)
+        for m in {id(m): m for m, _ in V.values()}.values(): m.carte = np.zeros((m.H, m.L), np.uint16)
         for k, (q, cs) in sorted(M.items(), key=lambda t: -len(t[1][0])):
             if k[0] == 'G': v = k[1]
             else:
                 i = next(i for i in range(4096) if not any(i in pm[n] for n in q)); v = 512+i
                 for n in q: pm[n].add(i); nom[n].metas[i] = k
             for m, x, y in cs: m.carte[y, x] = min(v, 1023)
-        for c in cartes: c.m.blocs = (c.m.carte & 1023) | np.where(c.m.mur, 1, 0).astype(np.uint16) << 10 | c.m.alt.astype(np.uint16) << 12; print(f'{c.nom:12} {len(c.tuiles):4} tuiles (max {max(c.tuiles, default=0)}, {sum(b-a for a, b in s.plages[c.nom])} animées), {len(c.metas):4} métatuiles (max {max(c.metas, default=0)})', '*** DÉPASSEMENT ***' if max(c.tuiles, default=0) > 511 or max(c.metas, default=0) > 511 else '')
+        for c in cartes: c.m.blocs = (c.m.carte & 1023) | np.where(c.m.mur, 1, 0).astype(np.uint16) << 10 | c.m.alt.astype(np.uint16) << 12; print(f'{c.nom:12} {len(c.tuiles):4} tuiles (max {max(c.tuiles, default=0)}, {sum(b-a for a, b in s.plages[c.nom])} animées), {len(c.metas):4} métatuiles (max {max(c.metas, default=0)})', '*** DÉPASSEMENT ***' if max(c.tuiles, default=0) > 503 or max(c.metas, default=0) > 511 else '')
         s.C = C
     def rendu(s, c, ech=1, t=0, x0=0, y0=0, x1=None, y1=None):
         """image d'une carte avec ses propres tuiles"""

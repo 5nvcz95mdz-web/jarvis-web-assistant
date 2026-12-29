@@ -156,3 +156,22 @@ def pont_bois(c, x, y, l, h=2):
     for q in range(0, W, 16): 
         for a in (0, H-8): s[a:a+8, q+1:q+4] = np.array([5, 4, 2]); s[a, q+1:q+4] = 5; s[a+7, q+1:q+4] = 1
     s[H-1] = 1; s[H-2] = 2; c.poser(s, 'terre', x*16, y*16-4); c.mur[y:y+h, x:x+l] = False; c.alt[y:y+h, x:x+l] = 3; c.mb[y:y+h, x:x+l] = 0
+def pont_pierre(c, x0, x1, y, pave):
+    """grand pont de pierre au-dessus de la mer (rangées y et y+1) : tablier au premier plan, arches en dessous ; on peut passer dessous en Surf"""
+    W = (x1-x0)*16; H = 74; s = vide(H, W); xs = np.arange(W); s[8:42] = np.tile(pave, (3, W//16+1))[:34, :W]; s[8] = 3
+    def parapet(y0):
+        for k, v in enumerate((1, 7, 6, 6, 5, 4, 3, 2, 1)): s[y0+k] = v
+        for q in range(0, W, 32):
+            for k, v in enumerate((1, 7, 6, 5, 5, 4, 3, 1)): s[y0:y0+9, q+k] = v
+            s[y0, q:q+8] = 1; s[y0+1, q+1:q+7] = 7; s[y0+8, q:q+8] = 1
+        z = (xs % 32 > 8) & (xs % 8 == 4); s[y0+3:y0+6, z] = 3
+    parapet(0); parapet(39); a = np.abs((xs % 32)-3.5); a = np.minimum(a, 32-a); fond = np.where(a < 4.5, 26, 4+np.clip(9-np.sqrt(np.clip(12.5**2-(16-a)**2, 0, None))*.75, 0, 20)).astype(int)
+    for x in range(W):
+        h = min(26, fond[x]); t = 5 if a[x] < 2 else 4; u = xs[x] % 32
+        for k in range(h): s[48+k, x] = 3 if (k//4+u//5) % 3 == 0 else t
+        s[48:50, x] = 2
+        if h < 26: s[48+h, x] = 1
+        elif u in (0, 7): s[48:74, x] = 1
+        else: s[73, x] = 13; s[72, x] = 13 if u % 2 else 2
+        if u == 6 and h == 26: s[50:72, x] = 2
+    c.poser(s, 'roche', x0*16, y*16-8, base=c.H); c.mur[y:y+2, x0:x1] = False; c.alt[y:y+2, x0:x1] = 15; c.mb[y:y+2, x0:x1] = c.MB['MB_BRIDGE_OVER_OCEAN']

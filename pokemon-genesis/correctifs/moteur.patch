@@ -10,6 +10,99 @@ index 08f571c8..87a108c5 100644
  	.include "data/scripts/wild_encounter.inc"
 +	.include "data/scripts/genesis.inc"
  	.include "data/scripts/bxpy.inc" 
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+index 2b25587a..1bb43ff0 100644
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -9,3 +9,3 @@
+       "primary_tileset": "gTileset_General",
+-      "secondary_tileset": "gTileset_Petalburg",
++      "secondary_tileset": "gTileset_Genesis_Clementi",
+       "border_filepath": "data/layouts/PetalburgCity/border.bin",
+@@ -106,7 +106,7 @@
+       "width": 20,
+-      "height": 20,
++      "height": 28,
+       "primary_tileset": "gTileset_General",
+-      "secondary_tileset": "gTileset_Petalburg",
+-      "border_filepath": "data/layouts/LittlerootTown/border.bin",
+-      "blockdata_filepath": "data/layouts/LittlerootTown/map.bin",
++      "secondary_tileset": "gTileset_Genesis_BourgEnVol",
++      "border_filepath": "data/layouts/Genesis_BourgEnVol/border.bin",
++      "blockdata_filepath": "data/layouts/Genesis_BourgEnVol/map.bin",
+       "layout_version": "emerald"
+@@ -119,6 +119,8 @@
+       "primary_tileset": "gTileset_General",
+-      "secondary_tileset": "gTileset_Petalburg",
+-      "border_filepath": "data/layouts/OldaleTown/border.bin",
+-      "blockdata_filepath": "data/layouts/OldaleTown/map.bin",
+-      "layout_version": "emerald"
++      "secondary_tileset": "gTileset_Genesis_Rosyeres",
++      "border_filepath": "data/layouts/Genesis_Rosyeres/border.bin",
++      "blockdata_filepath": "data/layouts/Genesis_Rosyeres/map.bin",
++      "layout_version": "emerald",
++      "border_width": 3,
++      "border_height": 4
+     },
+@@ -185,6 +187,8 @@
+       "primary_tileset": "gTileset_General",
+-      "secondary_tileset": "gTileset_Petalburg",
+-      "border_filepath": "data/layouts/Route101/border.bin",
+-      "blockdata_filepath": "data/layouts/Route101/map.bin",
+-      "layout_version": "emerald"
++      "secondary_tileset": "gTileset_Genesis_Route101",
++      "border_filepath": "data/layouts/Genesis_Route101/border.bin",
++      "blockdata_filepath": "data/layouts/Genesis_Route101/map.bin",
++      "layout_version": "emerald",
++      "border_width": 3,
++      "border_height": 4
+     },
+@@ -196,3 +200,3 @@
+       "primary_tileset": "gTileset_General",
+-      "secondary_tileset": "gTileset_Petalburg",
++      "secondary_tileset": "gTileset_Genesis_Route102",
+       "border_filepath": "data/layouts/Route102/border.bin",
+@@ -207,3 +211,3 @@
+       "primary_tileset": "gTileset_General",
+-      "secondary_tileset": "gTileset_Petalburg",
++      "secondary_tileset": "gTileset_Genesis_Route103",
+       "border_filepath": "data/layouts/Route103/border.bin",
+@@ -9325,2 +9329,35 @@
+       "layout_version": "frlg"
++    },
++    {
++      "id": "LAYOUT_CRETES_EOLE",
++      "name": "CretesEole_Layout",
++      "width": 68,
++      "height": 42,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Genesis_Hauteurs",
++      "border_filepath": "data/layouts/Genesis_CretesEole/border.bin",
++      "blockdata_filepath": "data/layouts/Genesis_CretesEole/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_VALAURORE",
++      "name": "Valaurore_Layout",
++      "width": 68,
++      "height": 36,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Genesis_Valaurore",
++      "border_filepath": "data/layouts/Genesis_Valaurore/border.bin",
++      "blockdata_filepath": "data/layouts/Genesis_Valaurore/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_COTE_EMBRUNS",
++      "name": "CoteEmbruns_Layout",
++      "width": 60,
++      "height": 40,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Genesis_Cote",
++      "border_filepath": "data/layouts/Genesis_CoteEmbruns/border.bin",
++      "blockdata_filepath": "data/layouts/Genesis_CoteEmbruns/map.bin",
++      "layout_version": "emerald"
+     }
 diff --git a/data/maps/AquaHideout_B2F/scripts.inc b/data/maps/AquaHideout_B2F/scripts.inc
 index dab7a4d5..759f67b0 100644
 --- a/data/maps/AquaHideout_B2F/scripts.inc
@@ -915,6 +1008,48 @@ index d73867ce..5305e29f 100644
 +u32 GetFieldMoveUser(enum FieldMove fieldMove);
 +
  static inline bool32 SetUpFieldMove(enum FieldMove fieldMove)
+diff --git a/include/global.fieldmap.h b/include/global.fieldmap.h
+index bc803956..ac7745e1 100644
+--- a/include/global.fieldmap.h
++++ b/include/global.fieldmap.h
+@@ -56,2 +56,3 @@ enum {
+     METATILE_LAYER_TYPE_SPLIT,   // Metatile uses bottom and top bg layers
++    METATILE_LAYER_TYPE_TRIPLE,  // Genesis : trois couches ; la plus haute est dans tileset->coucheHaute
+ };
+@@ -96,2 +97,11 @@ typedef void (*TilesetCB)(void);
+ 
++// Genesis : plage de tuiles animées (quatre images successives, séparées de « pas » demi-mots)
++struct AnimationTuiles
++{
++    const u16 *images;
++    u16 pas;
++    u16 tuile;
++    u16 nombre;
++};
++
+ struct Tileset
+@@ -108,2 +118,4 @@ struct Tileset
+     /*0x14*/ TilesetCB callback;
++    /*0x18*/ const u16 *coucheHaute; // Genesis : quatre entrées par métatuile de type TRIPLE
++    /*0x1C*/ const struct AnimationTuiles *animations; // Genesis : liste terminée par nombre = 0
+ };
+diff --git a/include/tileset_anims.h b/include/tileset_anims.h
+index f826c2e4..7765c1b5 100755
+--- a/include/tileset_anims.h
++++ b/include/tileset_anims.h
+@@ -9,2 +9,3 @@ void TransferTilesetAnimsBuffer(void);
+ void InitTilesetAnim_General(void);
++void InitTilesetAnim_Genesis(void);
+ void InitTilesetAnim_Petalburg(void);
+diff --git a/include/tilesets.h b/include/tilesets.h
+index a13a19cb..be018445 100644
+--- a/include/tilesets.h
++++ b/include/tilesets.h
+@@ -63,2 +63,4 @@ extern const struct Tileset gTileset_TrainerTower;
+ 
++#include "genesis_tilesets.h"
++
+ #endif //GUARD_tilesets_H
 diff --git a/src/battle_interface.c b/src/battle_interface.c
 index 1b12ad4a..dbe12510 100644
 --- a/src/battle_interface.c
@@ -4093,6 +4228,103 @@ index 72691940..aa3ae4c3 100644
 -- Rest
 +- Focus Energy
  
+diff --git a/src/field_camera.c b/src/field_camera.c
+index 0e54b506..ba49a0d1 100644
+--- a/src/field_camera.c
++++ b/src/field_camera.c
+@@ -122,2 +122,18 @@ static void DrawWholeMapViewInternal(int x, int y, const struct MapLayout *mapLa
+ 
++// Genesis : en entrant sur une carte dont le jeu de tuiles secondaire est différent, les cases dessinées d'avance hors de
++// l'écran ont été traduites avec l'ancien jeu : on les retraduit toutes. La colonne qui sort de l'écran est gardée telle quelle.
++static void RedessinerApresPassage(int deltaX)
++{
++    u32 colonnes = (deltaX > 0) ? 15 : 16;
++
++    for (u32 i = 0; i < 16; i++)
++    {
++        u32 ligne = ((sFieldCameraOffset.yTileOffset + i * 2) % 32) * 32;
++
++        for (u32 j = 0; j < colonnes; j++)
++            DrawMetatileAt(gMapHeader.mapLayout, ligne + (sFieldCameraOffset.xTileOffset + j * 2) % 32, gSaveBlock1Ptr->pos.x + j, gSaveBlock1Ptr->pos.y + i);
++    }
++    sFieldCameraOffset.copyBGToVRAM = TRUE;
++}
++
+ static void RedrawMapSlicesForCameraUpdate(struct FieldCameraOffset *cameraOffset, int x, int y)
+@@ -228,3 +244,4 @@ static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x,
+     u16 metatileId = MapGridGetMetatileIdAt(x, y);
+-    const u16 *metatiles;
++    const struct Tileset *tileset;
++    u32 layerType;
+ 
+@@ -234,3 +251,3 @@ static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x,
+     {
+-        metatiles = mapLayout->primaryTileset->metatiles;
++        tileset = mapLayout->primaryTileset;
+     }
+@@ -238,6 +255,22 @@ static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x,
+     {
+-        metatiles = mapLayout->secondaryTileset->metatiles;
++        tileset = mapLayout->secondaryTileset;
+         metatileId -= GetNumMetatilesInPrimary(mapLayout);
+     }
+-    DrawMetatile(MapGridGetMetatileLayerTypeAt(x, y), metatiles + metatileId * NUM_TILES_PER_METATILE, offset);
++    layerType = MapGridGetMetatileLayerTypeAt(x, y);
++    if (layerType == METATILE_LAYER_TYPE_TRIPLE)
++    {
++        // Sol et objet comme une métatuile COVERED, puis feuillage au-dessus des personnages.
++        DrawMetatile(METATILE_LAYER_TYPE_COVERED, tileset->metatiles + metatileId * NUM_TILES_PER_METATILE, offset);
++        if (tileset->coucheHaute != NULL)
++        {
++            const u16 *haut = tileset->coucheHaute + metatileId * 4;
++
++            gOverworldTilemapBuffer_Bg1[offset] = haut[0];
++            gOverworldTilemapBuffer_Bg1[offset + 1] = haut[1];
++            gOverworldTilemapBuffer_Bg1[offset + 0x20] = haut[2];
++            gOverworldTilemapBuffer_Bg1[offset + 0x21] = haut[3];
++        }
++        return;
++    }
++    DrawMetatile(layerType, tileset->metatiles + metatileId * NUM_TILES_PER_METATILE, offset);
+ }
+@@ -414,5 +447,10 @@ void CameraUpdateNoObjectRefresh(void)
+     {
++        const struct Tileset *avant = gMapHeader.mapLayout->secondaryTileset;
++
+         CameraMove(deltaX, deltaY);
+         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+-        RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
++        if (avant != gMapHeader.mapLayout->secondaryTileset)
++            RedessinerApresPassage(deltaX);
++        else
++            RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+     }
+@@ -477,3 +515,5 @@ void CameraUpdate(void)
+     {
++        const struct Tileset *avant = gMapHeader.mapLayout->secondaryTileset;
+         bool8 crossedConnection = CameraMove(deltaX, deltaY);
++
+         UpdateObjectEventsForCameraUpdate(deltaX, deltaY);
+@@ -482,3 +522,6 @@ void CameraUpdate(void)
+         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+-        RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
++        if (avant != gMapHeader.mapLayout->secondaryTileset)
++            RedessinerApresPassage(deltaX);
++        else
++            RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+         if (crossedConnection)
+diff --git a/src/field_door.c b/src/field_door.c
+index 1358374a..108a92f2 100644
+--- a/src/field_door.c
++++ b/src/field_door.c
+@@ -351,4 +351,7 @@ static const u8 sDoorAnimPalettes_TrainerTowerRoofElevator[] = {11, 11, 2, 2, 2,
+ 
++#include "data/genesis_portes.h"
++
+ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
+ {
++    PORTES_GENESIS
+ #if !IS_FRLG
 diff --git a/src/field_move.c b/src/field_move.c
 index a8faf4d9..241a9a87 100644
 --- a/src/field_move.c
@@ -4163,14 +4395,30 @@ index a8faf4d9..241a9a87 100644
 +        .isUnlockedFunc = HasToolForFieldMove,
          .lockedMessage = gText_CantUseUntilNewBadge,
 diff --git a/src/field_player_avatar.c b/src/field_player_avatar.c
-index 215eba1e..5a4d8123 100644
+index 215eba1e..dc867a5c 100644
 --- a/src/field_player_avatar.c
 +++ b/src/field_player_avatar.c
 @@ -10,2 +10,3 @@
  #include "field_screen_effect.h"
 +#include "field_move.h"
  #include "field_player_avatar.h"
-@@ -1618,15 +1619,5 @@ bool8 PartyHasMonWithSurf(void)
+@@ -106,2 +107,3 @@ static enum Collision CheckForPlayerAvatarStaticCollision(enum Direction);
+ static enum Collision CheckForObjectEventStaticCollision(struct ObjectEvent *, s16, s16, enum Direction, u8);
++static bool32 EstAltitudeDeRive(u32 altitude);
+ static bool8 CanStopSurfing(s16, s16, enum Direction);
+@@ -1004,6 +1006,8 @@ static bool8 CanStopSurfing(s16 x, s16 y, enum Direction direction)
+ {
++    u32 altitude = MapGridGetElevationAt(x, y);
++
+     if ((gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING)
+-     && MapGridGetElevationAt(x, y) == ELEVATION_DEFAULT
+-     && (GetObjectEventIdByPosition(x, y, ELEVATION_DEFAULT) == OBJECT_EVENTS_COUNT
+-     || GetObjectEventIdByPosition(x, y, ELEVATION_DEFAULT) == GetFollowerNPCObjectId()
++     && EstAltitudeDeRive(altitude)
++     && (GetObjectEventIdByPosition(x, y, altitude) == OBJECT_EVENTS_COUNT
++     || GetObjectEventIdByPosition(x, y, altitude) == GetFollowerNPCObjectId()
+      ))
+@@ -1618,15 +1622,5 @@ bool8 PartyHasMonWithSurf(void)
  {
 -    u8 i;
 -
@@ -4189,6 +4437,38 @@ index 215eba1e..5a4d8123 100644
 +        return FALSE;
 +    return GetFieldMoveUser(FIELD_MOVE_SURF) != PARTY_SIZE;
  }
+@@ -1641,2 +1635,10 @@ bool8 IsPlayerSurfingNorth(void)
+ 
++// Genesis : les cartes à trois couches ont des lacs d'altitude ; leurs rives sont aux altitudes impaires (3, 5, 7…).
++static bool32 EstAltitudeDeRive(u32 altitude)
++{
++    if (altitude == ELEVATION_DEFAULT)
++        return TRUE;
++    return gMapHeader.mapLayout->secondaryTileset->coucheHaute != NULL && (altitude & 1) && altitude > ELEVATION_DEFAULT && altitude < 15;
++}
++
+ bool8 IsPlayerFacingSurfableFishableWater(void)
+@@ -1649,3 +1651,3 @@ bool8 IsPlayerFacingSurfableFishableWater(void)
+     if (GetCollisionAtCoords(playerObjEvent, x, y, playerObjEvent->facingDirection) == COLLISION_ELEVATION_MISMATCH
+-     && PlayerGetElevation() == ELEVATION_DEFAULT
++     && EstAltitudeDeRive(PlayerGetElevation())
+      && MetatileBehavior_IsSurfableFishableWater(MapGridGetMetatileBehaviorAt(x, y)))
+diff --git a/src/fieldmap.c b/src/fieldmap.c
+index b3451193..9ada225a 100644
+--- a/src/fieldmap.c
++++ b/src/fieldmap.c
+@@ -72,2 +72,11 @@ static inline u16 GetBorderBlockAt(int x, int y)
+ 
++    // Genesis : bordure de dimensions libres (motif de forêt de 3 × 4 cases, par exemple)
++    if (mapLayout->borderWidth != 0)
++    {
++        s32 bx = (x - MAP_OFFSET + 16 * mapLayout->borderWidth) % mapLayout->borderWidth;
++        s32 by = (y - MAP_OFFSET + 16 * mapLayout->borderHeight) % mapLayout->borderHeight;
++
++        return mapLayout->border[bx + by * mapLayout->borderWidth] | MAPGRID_IMPASSABLE;
++    }
++
+     int i = (x + 1) & 1;
 diff --git a/src/fonts.c b/src/fonts.c
 index cc8fdedd..13a703de 100644
 --- a/src/fonts.c
@@ -4474,6 +4754,52 @@ index 2227354a..9daffbcf 100644
 +    if (gSpecialVar_Result != PARTY_SIZE)
 +        gSpecialVar_0x8004 = GetMonData(&gParties[B_TRAINER_PLAYER][gSpecialVar_Result], MON_DATA_SPECIES);
  
+diff --git a/src/shop.c b/src/shop.c
+index 8b9818bc..a2a22823 100644
+--- a/src/shop.c
++++ b/src/shop.c
+@@ -851,2 +851,3 @@ static void BuyMenuDrawMapMetatile(s16 x, s16 y, const u16 *src, u8 metatileLaye
+         break;
++    case METATILE_LAYER_TYPE_TRIPLE:
+     case METATILE_LAYER_TYPE_COVERED:
+@@ -960,3 +961,3 @@ static bool8 BuyMenuCheckIfObjectEventOverlapsMenuBg(s16 *object)
+ {
+-    if (!BuyMenuCheckForOverlapWithMenuBg(object[X_COORD], object[Y_COORD] + 2) && object[LAYER_TYPE] != METATILE_LAYER_TYPE_COVERED)
++    if (!BuyMenuCheckForOverlapWithMenuBg(object[X_COORD], object[Y_COORD] + 2) && object[LAYER_TYPE] != METATILE_LAYER_TYPE_COVERED && object[LAYER_TYPE] != METATILE_LAYER_TYPE_TRIPLE)
+         return TRUE;
+diff --git a/src/tileset_anims.c b/src/tileset_anims.c
+index bee91512..2e360d71 100644
+--- a/src/tileset_anims.c
++++ b/src/tileset_anims.c
+@@ -675,2 +675,21 @@ static void QueueAnimTiles_General_Waterfall(u16 timer)
+ 
++// Genesis : les tuiles animées de chaque jeu (fleurs, vagues, cascades) sont décrites par tileset->animations.
++static void TilesetAnim_Genesis(u16 timer)
++{
++    if (timer % 16 == 8)
++    {
++        const struct AnimationTuiles *anim = gMapHeader.mapLayout->secondaryTileset->animations;
++
++        for (; anim != NULL && anim->nombre != 0; anim++)
++            AppendTilesetAnimToBuffer(anim->images + (timer / 16) % 4 * anim->pas, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(anim->tuile)), anim->nombre * TILE_SIZE_4BPP);
++    }
++}
++
++void InitTilesetAnim_Genesis(void)
++{
++    sSecondaryTilesetAnimCounter = 0;
++    sSecondaryTilesetAnimCounterMax = 256;
++    sSecondaryTilesetAnimCallback = TilesetAnim_Genesis;
++}
++
+ void InitTilesetAnim_Petalburg(void)
+diff --git a/src/tilesets.c b/src/tilesets.c
+index 2cc1da81..9e491dfb 100644
+--- a/src/tilesets.c
++++ b/src/tilesets.c
+@@ -7 +7,2 @@
+ #include "data/tilesets/headers.h"
++#include "data/tilesets/genesis.h"
 diff --git a/src/wild_encounter.c b/src/wild_encounter.c
 index ca6a6555..3a9e00b7 100644
 --- a/src/wild_encounter.c
@@ -4502,3 +4828,13 @@ index ca6a6555..3a9e00b7 100644
 +    CreateWildMon(Genesis_EspecePourNiveau(wildMonInfo->wildPokemon[wildMonIndex].species, level,
 +                                           level > wildMonInfo->wildPokemon[wildMonIndex].maxLevel ? 40 : 0), level);
      return TRUE;
+diff --git a/tools/mapjson/mapjson.cpp b/tools/mapjson/mapjson.cpp
+index ce4b1f5c..d7e159c0 100644
+--- a/tools/mapjson/mapjson.cpp
++++ b/tools/mapjson/mapjson.cpp
+@@ -826,3 +826,4 @@ string generate_layout_headers_text(Json layouts_data) {
+ 
+-        if (layout_version == "frlg")
++        // Genesis : une carte peut avoir une bordure de dimensions libres.
++        if (layout_version == "frlg" || layout.object_items().count("border_width") != 0)
+         {

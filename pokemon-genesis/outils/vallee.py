@@ -1,9 +1,9 @@
 """Vallée Genesis : 60 × 118 cases entre Bourg-en-Vol, Rosyères, Poivressel et la mer. python3 vallee.py <G> [--apercu]"""
 import sys, os
-G = sys.argv[1]; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'art'))
+G = sys.argv[1]; ICI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(ICI, 'art'))
 from chantier import *; import terrain as T, pinceau as P, objets as O, batiments as B
 from geographie import *
-L, H = 68, 118; m = Monde(L, H, 7); c = Chantier(G, L, H, ['chene', 'sapin', 'cerisier', 'roche', 'terre', 'fleurs', 'maison'])
+L, H = 68, 118; m = Monde(L, H, 7); PALETTES = ['chene', 'sapin', 'cerisier', 'roche', 'terre', 'fleurs', 'maison']; c = Chantier(G, L, H, PALETTES)
 # --- eaux ------------------------------------------------------------------------------------
 fjord = m.polygone([(5.5, -1), (23.5, -1), (22.5, 5), (20, 8), (18.5, 12.6), (11.5, 12.6), (10, 8), (7, 5)], 1, 1.2); fjord[0, :] = False; fjord[0:2, 6:24] = True
 detroit = (m.x > 51.2+m.b(6, 2)*3+np.clip((26-m.y)*1.2, 0, 9)); detroit[:21] = False
@@ -37,27 +37,35 @@ T.falaise(c, n1, eau=eaux); T.chemin(c, haut1 & n1 & ~n2 & ~parois(n2) & ~eaux);
 T.cascade(c, 26, 28, 3, 2); T.cascade(c, 26, 34, 3, 2)
 for x, y in ((18, 34), (36, 28), (34, 17), (43, 34), (38, 94)): T.escalier(c, x, y)
 T.pont_bois(c, 25, 50, 5)
+T.pont_pierre(c, 51, 68, 45, O.pave()); c.alt[45:47, 50] = 0; c.alt[45:47, 51] = 4; c.mb[45:47, 65] = c.MB['MB_EAST_ARROW_WARP'] # Grand Pont vers Poivressel
 # --- occupation, arbres ------------------------------------------------------------------------
 pris = eaux | ch | (haut1 & n1) | (haut2 & n2) | c.mur | (c.alt == 0); 
 for z in (n1, n2, n3, cap): # le bord des plateaux reste dégagé
     for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)): pris |= z & ~T.voisin_plein(z, a, b)
-CH, CE, SA = P.feuillu(11), P.feuillu(11), P.sapin(3); OG, OP = P.ombre_sol(24, 56, 28, 12, 22, 7), P.ombre_sol(16, 40, 20, 8, 15, 5); plantes = []
-def arbre(e, x, y, bloc=1):
-    large = e != 'sapin'; s = {'chene': CH, 'cerisier': CE, 'sapin': SA}[e]; plantes.append((y, x, e, s)); w = 3 if large else 2; x0 = x-1 if large else x
-    if bloc == 1 and large: c.mur[y, x] = True
-    else: c.mur[y, x0:x0+w] = True
-    pris[y, max(0, x0):x0+w] = True
-def foret(z, e, py=2):
-    w = 3 if e != 'sapin' else 2; o = 1 if w == 3 else 0
-    for k, y in enumerate(range(0, H, py)):
-        for x in range(-2+(k % 2)*(1 if w == 2 else 1), L+2, w):
-            zx = [q for q in range(x-o, x-o+w) if 0 <= q < L]
-            if zx and all(z[y, q] and not pris[y, q] for q in zx) and not any(c.alt[max(0, y-2):y+1, zx].ravel() == 0): arbre(e, x, y, 2)
-exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vallee_decor.py')).read())
-for y, x, e, s in sorted(plantes): h, w = s.shape; g = w > 40; c.poser(OG if g else OP, e, x*16+(8-w//2 if g else 0)-4, y*16+(1 if g else 4))
-for y, x, e, s in sorted(plantes): h, w = s.shape; g = w > 40; c.poser(s, e, x*16+(8-w//2 if g else 0), y*16+16-h, base=y)
+exec(open(os.path.join(ICI, 'decor_commun.py')).read())
+exec(open(os.path.join(ICI, 'vallee_decor.py')).read()); planter()
 c.resoudre()
-CARTES = [Carte('hauteurs', c, 0, 0, 68, 44, 20, -40), Carte('valaurore', c, 0, 44, 68, 78, 20, 4), Carte('cote', c, 0, 78, 60, 118, 20, 38)]
+CARTES = [Carte('hauteurs', c, 0, 0, 68, 42, 20, -40), Carte('valaurore', c, 0, 42, 68, 78, 20, 2), Carte('cote', c, 0, 78, 60, 118, 20, 38)]
+N = {k: v for k, v in globals().items() if not k.startswith('__')}; N['rive_est'] = salee[:, 0]; exec(open(os.path.join(ICI, 'bourg.py')).read(), N); cb = N['c']
+CARTES += [Carte('rosyeres', cb, 0, 0, 20, 20, 0, -40), Carte('route_101', cb, 0, 20, 20, 40, 0, -20), Carte('bourg_en_vol', cb, 0, 40, 20, 68, 0, 0)]
+def monde_foret(e, L_=18, H_=16):
+    """petit monde couvert de forêt, dont le centre sert de bordure répétée"""
+    n = {k: v for k, v in globals().items() if not k.startswith('__')}; n.update(L=L_, H=H_, m=Monde(L_, H_, 1), c=Chantier(G, L_, H_, PALETTES), pris=np.zeros((H_, L_), bool), sab=np.zeros((H_, L_), bool), r=RNG(1)); exec(open(os.path.join(ICI, 'decor_commun.py')).read(), n); n['foret'](n['m'].rien() | True, e); n['planter'](); n['c'].resoudre(); return n['c']
+chenes = monde_foret('chene')
+for k in CARTES[3:5]: k.bord = (chenes, 6, 8, 3, 4)
+def origine(nom, haies=()):
+    """carte d'origine gardée : ses métatuiles rejoignent l'atlas ; les haies sont redessinées"""
+    o = Chantier.origine(G, nom, PALETTES); z = np.isin(o.sol, haies); gm = list(o.gm)
+    for i in haies: gm[i*8+4:i*8+8] = [0]*4
+    o.gm = tuple(gm); z.any() and o.poser(O.haie(z), 'chene', 0, 0); return o.resoudre()
+HAIES = [0x23C, 0x23D, 0x23E, 0x23F, 0x244, 0x246, 0x24C, 0x24D, 0x24E, 0x254, 0x255, 0x256, 0x264, 0x265, 0x266]
+r102, r103, clem = origine('Route102'), origine('Route103'), origine('PetalburgCity', HAIES)
+clem.sol[21, 23:25] = 1; clem.poser(O.potager(), 'terre', 23*16, 21*16); clem.sol[20, 10] = 1; clem.resoudre()
+CARTES += [Carte('route_102', r102, 0, 0, 50, 20, -50, -40), Carte('route_103', r103, 0, 0, 80, 22, 0, -62), Carte('clementi', clem, 0, 0, 30, 30, -80, -50)]
+A = Atlas(CARTES)
 if '--apercu' in sys.argv:
-    A = Atlas(CARTES)
     for n, k in enumerate(CARTES): A.rendu(k).save(G+f'/work/vues/vallee{n}.png')
+if '--exporter' in sys.argv:
+    from export import exporter
+    F = lambda nom, dossier, layout, bordure: (nom, dict(dossier=dossier, layout=layout, bordure=bordure))
+    mer_b = [0x170 | 1 << 12]*4; exporter(G, A, dict([F('hauteurs', 'CretesEole', 'LAYOUT_CRETES_EOLE', mer_b), F('valaurore', 'Valaurore', 'LAYOUT_VALAURORE', mer_b), F('cote', 'CoteEmbruns', 'LAYOUT_COTE_EMBRUNS', mer_b), F('rosyeres', 'Rosyeres', 'LAYOUT_OLDALE_TOWN', mer_b), F('route_101', 'Route101', 'LAYOUT_ROUTE101', mer_b), F('bourg_en_vol', 'BourgEnVol', 'LAYOUT_LITTLEROOT_TOWN', mer_b)]) | {n: dict(layout=l, origine=True) for n, l in (('route_102', 'LAYOUT_ROUTE102'), ('route_103', 'LAYOUT_ROUTE103'), ('clementi', 'LAYOUT_PETALBURG_CITY'))}, PALETTES)

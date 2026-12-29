@@ -216,3 +216,64 @@ def coquillage():
 ..........2552..
 ..........2442..
 ...........22...''')
+
+# --- village
+PANNEAU = d('''
+................
+..111111111111..
+.15555555555541.
+.15444444444431.
+.15422242224331.
+.15444444444331.
+.15422422242331.
+.15444444444331.
+.14333333333321.
+..111111111111..
+......1541......
+......1431......
+......1431......
+.....114211.....
+....1..11..1....
+................''')
+BOITE_LETTRES = d('''
+................
+................
+....11111111....
+...1555554431...
+..155555544331..
+..154444433321..
+..154111433321..
+..154444433321..
+..143333333221..
+..111111111111..
+......1541......
+......1431......
+......1431......
+......1421......
+.....111111.....
+................''')
+def ponton(l=3, h=5):
+    """ponton de bois vertical sur pilotis : l cases de large, h cases de long"""
+    W, H = l*16, h*16+8; s = vide(H, W); ys = np.arange(H) % 8; s[:h*16, 2:W-2] = np.where(ys == 0, 2, np.where(ys == 1, 5, np.where(ys == 7, 3, 4)))[:h*16, None]; r = RNG(6)
+    for k in range(0, h*16, 8): a = int(r.integers(6, W-8)); s[k+1:k+7, a] = 3; s[k+3, a-3:a] = 3
+    for a, v in ((2, 1), (3, 5), (W-3, 1), (W-4, 2)): s[:h*16, a] = v
+    s[h*16, 2:W-2] = 1; s[h*16+1:h*16+4, 2:W-2] = 2
+    for q in range(1, h*16+1, 16):
+        for a in (0, W-5): s[q:q+7, a:a+5] = 4; s[q, a:a+5] = 5; s[q:q+7, a] = 1; s[q:q+7, a+4] = 1; s[q+7, a:a+5] = 1
+    for a in (4, W//2-2, W-8): s[h*16+4:H, a:a+4] = 2; s[h*16+4:H, a] = 1; s[h*16+4:H, a+3] = 1
+    return s
+def barque():
+    s = vide(16, 32); y, x = np.mgrid[0:16, 0:32]; m = ((x-15.5)/15)**2+((y-7)/7.)**2 < 1; s[m] = 4; i = ((x-15.5)/12.5)**2+((y-6)/4.4)**2 < 1; s[i] = 2; s[i & (y > 6)] = 3; s[5:8, 9:12] = 5; s[5:8, 20:23] = 5; s[m & ~i & (y > 9)] = 3; return contour(s, 1)
+def potager():
+    """carré de légumes, 2 × 1 cases"""
+    s = vide(16, 32); s[1:15, 1:31] = 2; s[2:14:4, 1:31] = 3
+    for x in range(3, 30, 6):
+        for y in (3, 9): s[y:y+3, x:x+3] = 11; s[y, x+1] = 10; s[y+1, x] = 12; s[y+3, x+1] = 12
+    s[0, 1:31] = 1; s[15, 1:31] = 1; s[1:15, 0] = 1; s[1:15, 31] = 1; return s
+
+def haie(cases):
+    """haies taillées sur un masque de cases (motif de 16 pixels, dessus clair, face sombre)"""
+    H, L = cases.shape; M = T.agrandir(cases, 16); vg, vd = P.voisin(M, 2, 0) & M, P.voisin(M, -2, 0) & M; m = M & (vg | P.voisin(M, 2, 0)) & (vd | P.voisin(M, -2, 0)); haut = m & P.voisin(M, 0, 1); m = haut; bas = m & ~P.voisin(m, 0, -1)
+    t = np.tile(bruit(16, 16, 4, 5, True), (H, L)); q = np.digitize(t, [.32, .47, .60, .74])+3; face = np.zeros_like(m); k = bas.copy()
+    for _ in range(6): face |= k & m; k = P.voisin(k, 0, -1)
+    s = np.where(m, q, 0); s = np.where(face, np.maximum(2, s-2), s); b = m & ~(P.voisin(m, 1, 0) & P.voisin(m, -1, 0) & P.voisin(m, 0, 1) & P.voisin(m, 0, -1)); s[b] = 1; l = m & ~b & ~P.voisin(m & ~b, 0, 1); s[l] = 7; return s.astype(np.uint8)
