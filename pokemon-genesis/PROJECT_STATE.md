@@ -3,7 +3,7 @@
 **Mise à jour :** 29/12/2026 · **Phase :** 2, monde ouvert
 
 ## Prochaine étape précise
-Phase 2 : tester les outils (Surf, Vol…) et les Arènes dans le désordre, écrire les équipes de Champions par palier, puis construire la Vallée Genesis à l'est de Bourg-en-Vol (tileset original, 4 cartes reliées et plus, chemin vers Poivressel).
+Phase 2 : construire la Vallée Genesis à l'est de Bourg-en-Vol (tileset original dessiné par code, 4 cartes reliées et plus, chemin vers Poivressel), avec l'outil de cartes par autotuilage.
 
 ## Reprise
 - Conteneur vivant : dossier de travail `G=/tmp/claude-0/s/968150303267/scratchpad/genesis`.

@@ -2,7 +2,7 @@
    from jeu import Jeu ; j = Jeu(G) ; j.nouvelle() ; j.aller('MAP_ROUTE101', 10, 9)"""
 import json, re, os, sys
 from emu import Emu, sheet
-CMD = dict(aller=1, drapeau=2, variable=3, pokemon=4, sauvage=5, heure=6, objet=7, script=8, vider=9, soigner=10, attaque=11)
+CMD = dict(aller=1, drapeau=2, variable=3, pokemon=4, sauvage=5, heure=6, objet=7, script=8, vider=9, soigner=10, attaque=11, equipe=12)
 class Jeu(Emu):
     def __init__(self, G, rom=None, etat=None, **k):
         self.G = G; B = G+'/work/build'; rom = rom or B+'/pokeemerald.gba'
@@ -21,6 +21,7 @@ class Jeu(Emu):
         src = '#include "global.h"\n#include "constants/species.h"\n#include "constants/items.h"\n#include "constants/flags.h"\n#include "constants/vars.h"\n#include "constants/moves.h"\n#include "constants/opponents.h"\nconst int x = %s;\n' % nom
         r = subprocess.run(['arm-none-eabi-gcc', '-S', '-x', 'c', '-', '-o', '-', '-iquote', 'include', '-I', 'tools/agbcc/include', '-DMODERN=1', '-std=gnu17', '-w', '-mthumb', '-O1', '-mabi=apcs-gnu', '-fno-toplevel-reorder'], cwd=self.B, input=src, capture_output=True, text=True)
         m = re.search(r'^x:\n\s*\.word\s+(-?\d+)', r.stdout, re.M)
+        if not m and re.search(r'^x:\n\s*\.(space|zero)', r.stdout, re.M): self._c[nom] = 0; return 0
         if not m: raise KeyError(nom+' '+r.stderr[:300])
         self._c[nom] = int(m.group(1)); return self._c[nom]
     def ordre(self, cmd, *a, attendre=600):
@@ -207,6 +208,27 @@ class Jeu(Emu):
             if self.est_libre(): continue
             return self.scene(**k)
         return -2
+    def texte(self, a, n=20):
+        """chaîne du jeu à l'adresse a, en clair"""
+        if not hasattr(self, '_cm'):
+            self._cm = {}
+            for l in open(self.G+'/work/genesis/charmap.txt', encoding='utf-8'):
+                m = re.match(r"'(.|\\')'\s*=\s*([0-9A-F]{2})\s*$", l)
+                if m: self._cm.setdefault(int(m.group(2), 16), m.group(1).replace("\\'", "'"))
+        r = ''
+        for c in self.rb(a, n):
+            if c == 0xFF: break
+            r += self._cm.get(c, '·')
+        return r
+    def nom_espece(self, e): return self.texte(self.addr('gSpeciesInfo')+e*self.const('sizeof(struct SpeciesInfo)')+self.const('offsetof(struct SpeciesInfo, speciesName)'), 13)
+    def equipe_dresseur(self, dresseur):
+        """équipe réellement affrontée, compte tenu des Badges : [(nom, niveau, [attaques])]"""
+        import struct
+        self.ordre('equipe', dresseur); b = struct.unpack('<48H', self.rb('gBancListe', 96)); r = []
+        for i in range(6):
+            q = b[8*i:8*i+8]
+            if q[0]: r.append((self.nom_espece(q[0]), q[1], q[4:]))
+        return r
     def combats_rapides(self, anims=True):
         """style « Défini » (pas de question entre deux Pokémon) ; anims=False coupe les animations d'attaque"""
         a = self.r32('gSaveBlock2Ptr')+21; v = self.r8(a) | 2; self.w8(a, v | 4 if not anims else v)

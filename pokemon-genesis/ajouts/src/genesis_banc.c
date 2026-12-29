@@ -33,10 +33,12 @@ enum {
     BANC_VIDER_EQUIPE,
     BANC_SOIGNER,
     BANC_ATTAQUE,        // emplacement (0 à 3), attaque : premier Pokémon de l'équipe
+    BANC_EQUIPE,         // Dresseur : son équipe adaptée est écrite dans gBancListe
 };
 
 EWRAM_DATA u32 gBancCommande[8] = {0};
 EWRAM_DATA u32 gBancResultat = 0;
+EWRAM_DATA u16 gBancListe[PARTY_SIZE][8] = {0};
 
 void GenesisBanc_Executer(void)
 {
@@ -87,6 +89,19 @@ void GenesisBanc_Executer(void)
         break;
     case BANC_SOIGNER:
         HealPlayerParty();
+        break;
+    case BANC_EQUIPE:
+        CreateNPCTrainerParty(gParties[B_TRAINER_OPPONENT_A], c[1]);
+        for (u32 i = 0; i < PARTY_SIZE; i++)
+        {
+            struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][i];
+            gBancListe[i][0] = GetMonData(mon, MON_DATA_SPECIES);
+            gBancListe[i][1] = GetMonData(mon, MON_DATA_LEVEL);
+            gBancListe[i][2] = GetMonData(mon, MON_DATA_HELD_ITEM);
+            gBancListe[i][3] = GetMonAbility(mon);
+            for (u32 k = 0; k < MAX_MON_MOVES; k++)
+                gBancListe[i][4 + k] = GetMonData(mon, MON_DATA_MOVE1 + k);
+        }
         break;
     case BANC_ATTAQUE:
         SetMonMoveSlot(&gParties[B_TRAINER_PLAYER][0], c[2], c[1]);

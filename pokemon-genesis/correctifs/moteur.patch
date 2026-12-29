@@ -672,6 +672,14 @@ z+>LAABFr4Xy-Ii^(?<UT@A=prmW#wN&W|e)F8&`R-%!Y5CFA!%njy(PyRe~H!{5AF
 z@<Uw8BLTgHn!KtV%QOVD`krlO@aMX}{KeVn^PeBMy3lOWmjd5Hh8fo)8I#qF@2Pnw
 geLJ`LXZ>ErKN0HQ9Y#HBK$kLjy85}Sb4q9e0CrPm%K!iX
 
+diff --git a/include/battle_setup.h b/include/battle_setup.h
+index 52d758ad..fa5d4c68 100644
+--- a/include/battle_setup.h
++++ b/include/battle_setup.h
+@@ -146,2 +146,3 @@ void BattleSetup_StartBXPYBattle(u32 battleType);
+ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer *trainer);
++void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum);
+ 
 diff --git a/include/config/caps.h b/include/config/caps.h
 index 2debe442..be4d5da1 100644
 --- a/include/config/caps.h
@@ -1045,15 +1053,32 @@ index d8822f3f..21477cd3 100644
 +            if (!IsOnPlayerSide(src[srcID + 1]))
 +                StringAppend(dst, GetNickSuffix());
              srcID += 3;
+diff --git a/src/battle_script_commands.c b/src/battle_script_commands.c
+index b6b1461f..7e4cda74 100644
+--- a/src/battle_script_commands.c
++++ b/src/battle_script_commands.c
+@@ -40,2 +40,3 @@
+ #include "event_data.h"
++#include "genesis_monde.h"
+ #include "pokemon_storage_system.h"
+@@ -3578,3 +3579,3 @@ static u32 GetTrainerMoneyToGive(u16 trainerId)
+             return 20;
+-        lastMonLevel = party[GetTrainerPartySizeFromId(trainerId) - 1].lvl;
++        lastMonLevel = Genesis_NiveauPourArgent(trainerId);
+         trainerMoney = gTrainerClasses[GetTrainerClassFromId(trainerId)].money ?: 5;
 diff --git a/src/battle_setup.c b/src/battle_setup.c
-index 3dc7de1f..110e8b3e 100644
+index 3dc7de1f..ee3bbdbd 100644
 --- a/src/battle_setup.c
 +++ b/src/battle_setup.c
 @@ -19,2 +19,3 @@
  #include "field_message_box.h"
 +#include "genesis_monde.h"
  #include "field_player_avatar.h"
-@@ -2255,4 +2256,8 @@ void BattleSetup_StartBXPYBattle(u32 battleFlags)
+@@ -98,3 +99,2 @@ static const u8 *GetIntroSpeechOfApproachingTrainer(void);
+ static const u8 *GetTrainerCantBattleSpeech(void);
+-static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum);
+ static void DoTrainerBattle(void);
+@@ -2255,4 +2255,8 @@ void BattleSetup_StartBXPYBattle(u32 battleFlags)
  
 +// Numéro du Dresseur dont l'équipe est adaptée aux Badges ; 0 = équipe telle qu'elle est écrite.
 +static EWRAM_DATA u16 sDresseurAdapte = 0;
@@ -1062,7 +1087,7 @@ index 3dc7de1f..110e8b3e 100644
  {
 +    s32 decalage = sDresseurAdapte ? Genesis_DecalageNiveauDresseur(sDresseurAdapte, trainer) : 0;
      s32 i;
-@@ -2277,3 +2282,6 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
+@@ -2277,3 +2281,6 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
          u32 monIndex = monIndices[i];
 -        GenerateMonFromTrainerMon(&party[i], &trainer->party[monIndex], trainerGen);
 +        struct TrainerMon mon = trainer->party[monIndex];
@@ -1070,7 +1095,12 @@ index 3dc7de1f..110e8b3e 100644
 +            Genesis_AdapterPokemonDresseur(&mon, decalage, Genesis_EstChampion(sDresseurAdapte));
 +        GenerateMonFromTrainerMon(&party[i], &mon, trainerGen);
      }
-@@ -2286,3 +2294,5 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
+@@ -2282,3 +2289,3 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
+ 
+-static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
++void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
+ {
+@@ -2286,3 +2293,5 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
      {
 -        CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum));
 +        sDresseurAdapte = trainerNum;
@@ -2326,6 +2356,1743 @@ index 9968c9d7..b82d3da9 100644
 +            "Attaque Dynamax Glace. Fait\n"
 +            "tomber la grêle."),
          .effect = EFFECT_MAX_MOVE,
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index 72691940..aa3ae4c3 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -4800,3 +4800,3 @@ Items: Potion / Potion
+ Double Battle: No
+-AI: Basic Trainer
++AI: Basic Trainer / Ace Pokemon
+ 
+@@ -4804,15 +4804,15 @@ Geodude
+ Level: 12
+-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+-- Tackle
+-- Defense Curl
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ - Rock Throw
+-- Rock Tomb
+-
+-Geodude
+-Level: 12
+-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+ - Tackle
+ - Defense Curl
+-- Rock Throw
+-- Rock Tomb
++- Bulldoze
++
++Roggenrola
++Level: 13
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Smack Down
++- Headbutt
++- Sand Attack
++- Harden
+ 
+@@ -4820,7 +4820,7 @@ Nosepass @ Oran Berry
+ Level: 15
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+-- Block
+-- Harden
+-- Tackle
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ - Rock Tomb
++- Tackle
++- Thunder Wave
++- Harden
+ 
+@@ -4832,28 +4832,28 @@ Gender: Male
+ Music: Male
+-Items: Super Potion / Super Potion
++Items: Potion / Potion
+ Double Battle: No
+-AI: Basic Trainer
++AI: Basic Trainer / Ace Pokemon
+ 
+ Machop
+-Level: 16
+-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+-- Karate Chop
++Level: 12
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ - Low Kick
+-- Seismic Toss
+-- Bulk Up
++- Rock Smash
++- Leer
++- Focus Energy
+ 
+ Meditite
+-Level: 16
+-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+-- Focus Punch
+-- Light Screen
+-- Reflect
+-- Bulk Up
++Level: 13
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Confusion
++- Force Palm
++- Detect
++- Swift
+ 
+-Makuhita @ Sitrus Berry
+-Level: 19
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
++Makuhita @ Oran Berry
++Level: 15
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ - Arm Thrust
+-- Vital Throw
+-- Reversal
++- Fake Out
++- Sand Attack
+ - Bulk Up
+@@ -4866,37 +4866,29 @@ Gender: Male
+ Music: Male
+-Items: Super Potion / Super Potion
++Items: Potion / Potion
+ Double Battle: No
+-AI: Basic Trainer
++AI: Basic Trainer / Ace Pokemon
+ 
+ Voltorb
+-Level: 20
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+-- Rollout
++Level: 12
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ - Spark
+-- Self Destruct
+-- Shock Wave
++- Swift
++- Screech
++- Tackle
+ 
+ Electrike
+-Level: 20
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
++Level: 13
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ - Shock Wave
+-- Leer
+ - Quick Attack
+ - Howl
++- Leer
+ 
+-Magneton
+-Level: 22
+-IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+-- Supersonic
++Magnemite @ Oran Berry
++Level: 15
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ - Shock Wave
++- Tackle
++- Supersonic
+ - Thunder Wave
+-- Sonic Boom
+-
+-Manectric @ Sitrus Berry
+-Level: 24
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Quick Attack
+-- Thunder Wave
+-- Shock Wave
+-- Howl
+ 
+@@ -4908,37 +4900,29 @@ Gender: Female
+ Music: Female
+-Items: Hyper Potion / Hyper Potion
++Items: Potion / Potion
+ Double Battle: No
+-AI: Basic Trainer
++AI: Basic Trainer / Ace Pokemon
+ 
+ Numel
+-Level: 24
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+-- Overheat
+-- Take Down
+-- Magnitude
+-- Sunny Day
++Level: 12
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Ember
++- Mud-Slap
++- Focus Energy
++- Tackle
+ 
+ Slugma
+-Level: 24
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+-- Overheat
+-- Smog
+-- Light Screen
+-- Sunny Day
+-
+-Camerupt
+-Level: 26
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Overheat
+-- Tackle
+-- Sunny Day
+-- Attract
++Level: 13
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Ember
++- Rock Throw
++- Yawn
++- Harden
+ 
+-Torkoal @ White Herb
+-Level: 29
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Overheat
+-- Sunny Day
+-- Body Slam
+-- Attract
++Torkoal @ Oran Berry
++Level: 15
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Ember
++- Smog
++- Rapid Spin
++- Curse
+ 
+@@ -4950,37 +4934,29 @@ Gender: Male
+ Music: Male
+-Items: Hyper Potion / Hyper Potion
++Items: Potion / Potion
+ Double Battle: No
+-AI: Basic Trainer
++AI: Basic Trainer / Ace Pokemon
+ 
+ Spinda
+-Level: 27
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+-- Teeter Dance
++Level: 12
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ - Psybeam
+-- Facade
+-- Encore
++- Tackle
++- Copycat
++- Teeter Dance
+ 
+-Vigoroth
+-Level: 27
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+-- Slash
+-- Facade
++Slakoth
++Level: 13
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Yawn
+ - Encore
+-- Feint Attack
+-
+-Linoone
+-Level: 29
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+-- Slash
+-- Belly Drum
+-- Facade
+-- Headbutt
++- Scratch
++- Slack Off
+ 
+-Slaking @ Sitrus Berry
+-Level: 31
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Counter
+-- Yawn
+-- Facade
+-- Feint Attack
++Zangoose @ Oran Berry
++Level: 15
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Quick Attack
++- Fury Cutter
++- Swords Dance
++- Scratch
+ 
+@@ -4992,45 +4968,29 @@ Gender: Female
+ Music: Female
+-Items: Hyper Potion / Hyper Potion
++Items: Potion / Potion
+ Double Battle: No
+-AI: Basic Trainer / Risky
++AI: Basic Trainer / Ace Pokemon
+ 
+ Swablu
+-Level: 29
+-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+-- Perish Song
+-- Mirror Move
+-- Safeguard
+-- Aerial Ace
+-
+-Tropius
+-Level: 29
+-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+-- Sunny Day
+-- Aerial Ace
+-- Solar Beam
+-- Synthesis
++Level: 12
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Peck
++- Disarming Voice
++- Sing
++- Fury Attack
+ 
+-Pelipper
+-Level: 30
+-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++Wingull
++Level: 13
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ - Water Gun
++- Wing Attack
+ - Supersonic
+-- Protect
+-- Aerial Ace
+-
+-Skarmory
+-Level: 31
+-IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+-- Sand Attack
+-- Fury Attack
+-- Steel Wing
+-- Aerial Ace
++- Quick Attack
+ 
+-Altaria @ Oran Berry
+-Level: 33
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Earthquake
+-- Dragon Breath
+-- Dragon Dance
++Tropius @ Oran Berry
++Level: 15
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ - Aerial Ace
++- Razor Leaf
++- Growth
++- Gust
+ 
+@@ -5042,3 +5002,3 @@ Gender: Male
+ Music: Female
+-Items: Hyper Potion / Hyper Potion / Hyper Potion / Hyper Potion
++Items: Potion / Potion
+ Double Battle: Yes
+@@ -5046,33 +5006,25 @@ AI: Basic Trainer
+ 
+-Claydol
+-Level: 41
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Earthquake
+-- Ancient Power
+-- Psychic
+-- Light Screen
+-
+-Xatu
+-Level: 41
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Psychic
+-- Sunny Day
+-- Confuse Ray
+-- Calm Mind
++Baltoy
++Level: 13
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Psybeam
++- Mud-Slap
++- Rapid Spin
++- Rock Tomb
+ 
+-Lunatone @ Sitrus Berry
+-Level: 42
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Light Screen
+-- Psychic
++Lunatone
++Level: 15
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Confusion
++- Rock Throw
+ - Hypnosis
+-- Calm Mind
++- Harden
+ 
+-Solrock @ Sitrus Berry
+-Level: 42
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
++Solrock @ Oran Berry
++Level: 15
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Confusion
++- Rock Throw
+ - Sunny Day
+-- Solar Beam
+-- Psychic
+-- Flamethrower
++- Harden
+ 
+@@ -5084,46 +5036,30 @@ Gender: Male
+ Music: Male
+-Items: Hyper Potion / Hyper Potion
++Items: Potion / Potion
+ Double Battle: No
+-AI: Basic Trainer
++AI: Basic Trainer / Ace Pokemon
+ 
+ Luvdisc
+-Level: 41
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+-- Water Pulse
+-- Attract
+-- Sweet Kiss
+-- Flail
+-
+-Whiscash
+-Level: 41
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+-- Rain Dance
+-- Water Pulse
+-- Amnesia
+-- Earthquake
++Level: 12
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Water Gun
++- Charm
++- Agility
++- Tackle
+ 
+-Sealeo
+-Level: 43
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
++Spheal
++Level: 13
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Powder Snow
+ - Encore
+-- Body Slam
+-- Aurora Beam
+-- Water Pulse
++- Water Gun
++- Defense Curl
+ 
+-Crawdaunt
+-Level: 43
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
++Horsea @ Oran Berry
++Level: 15
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ - Water Pulse
+-- Crabhammer
+-- Taunt
++- Twister
++- Smokescreen
+ - Leer
+ 
+-Kingdra @ Chesto Berry
+-Level: 46
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Water Pulse
+-- Double Team
+-- Ice Beam
+-- Rest
+-
+ === TRAINER_JERRY_1 ===
+@@ -14167,37 +14103,45 @@ Gender: Female
+ Music: Female
+-Items: Full Restore / Full Restore / Full Restore
++Items: Super Potion / Super Potion
+ Double Battle: Yes
+-AI: Basic Trainer
++AI: Basic Trainer / Smart Mon Choices / Ace Pokemon
+ 
+-Golem
+-Level: 32
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Protect
++Graveler
++Level: 27
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Stealth Rock
++- Rock Blast
++- Bulldoze
+ - Rollout
+-- Magnitude
+-- Explosion
+ 
+-Kabuto @ Sitrus Berry
+-Level: 35
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Swords Dance
+-- Ice Beam
+-- Surf
+-- Rock Slide
++Relicanth
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Ancient Power
++- Water Pulse
++- Yawn
++- Take Down
+ 
+-Onix
+-Level: 35
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Iron Tail
+-- Explosion
+-- Roar
+-- Rock Slide
++Lileep
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Giga Drain
++- Ancient Power
++- Confuse Ray
++- Ingrain
+ 
+-Nosepass @ Sitrus Berry
+-Level: 37
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Double Team
+-- Explosion
+-- Protect
+-- Rock Slide
++Boldore
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Power Gem
++- Iron Defense
++- Mud-Slap
++- Headbutt
++
++Probopass @ Sitrus Berry
++Level: 30
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Rock Tomb
++- Spark
++- Body Slam
++- Thunder Wave
+ 
+@@ -14209,45 +14153,54 @@ Gender: Female
+ Music: Female
+-Items: Full Restore / Full Restore / Full Restore
++Items: Hyper Potion / Hyper Potion
+ Double Battle: Yes
+-AI: Basic Trainer
+-
+-Omanyte
+-Level: 37
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Protect
+-- Ice Beam
+-- Rock Slide
+-- Surf
++AI: Basic Trainer / Smart Switching / Ace Pokemon
+ 
+ Golem
+-Level: 37
++Ability: Sturdy
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Protect
+-- Rollout
+-- Magnitude
++- Stealth Rock
++- Earthquake
++- Rock Blast
+ - Explosion
+ 
+-Kabutops @ Sitrus Berry
+-Level: 40
++Aerodactyl
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Swords Dance
+-- Ice Beam
+-- Surf
+ - Rock Slide
++- Crunch
++- Wing Attack
++- Tailwind
+ 
+-Onix
+-Level: 40
++Cradily @ Leftovers
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Iron Tail
+-- Explosion
+-- Roar
++- Giga Drain
++- Ancient Power
++- Recover
++- Confuse Ray
++
++Armaldo
++Level: 44
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- X Scissor
+ - Rock Slide
++- Aqua Jet
++- Swords Dance
+ 
+-Nosepass @ Sitrus Berry
+-Level: 42
++Tyrantrum
++Level: 44
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Double Team
+-- Explosion
+-- Protect
++- Dragon Claw
+ - Rock Slide
++- Crunch
++- Dragon Dance
++
++Probopass @ Sitrus Berry
++Level: 45
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Power Gem
++- Earth Power
++- Discharge
++- Thunder Wave
+ 
+@@ -14367,37 +14320,45 @@ Gender: Male
+ Music: Male
+-Items: Full Restore / Full Restore / Full Restore
++Items: Super Potion / Super Potion
+ Double Battle: Yes
+-AI: Basic Trainer
++AI: Basic Trainer / Smart Mon Choices / Ace Pokemon
+ 
+-Machamp @ Sitrus Berry
+-Level: 33
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Karate Chop
+-- Rock Slide
+-- Focus Punch
++Machoke
++Level: 27
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Vital Throw
++- Low Sweep
++- Rock Tomb
+ - Bulk Up
+ 
+-Meditite
+-Level: 33
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Psychic
+-- Light Screen
+-- Reflect
+-- Focus Punch
+-
+ Hitmontop
+-Level: 35
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Pursuit
+-- Counter
+-- Protect
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+ - Triple Kick
++- Quick Attack
++- Rapid Spin
++- Counter
++
++Medicham
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Force Palm
++- Psychic
++- Fire Punch
++- Detect
++
++Breloom
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Mach Punch
++- Mega Drain
++- Stun Spore
++- Headbutt
+ 
+ Hariyama @ Sitrus Berry
+-Level: 37
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++Level: 30
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Force Palm
++- Knock Off
+ - Fake Out
+-- Focus Punch
+-- Belly Drum
+-- Earthquake
++- Bulk Up
+ 
+@@ -14409,37 +14370,54 @@ Gender: Male
+ Music: Male
+-Items: Full Restore / Full Restore / Full Restore
++Items: Hyper Potion / Hyper Potion
+ Double Battle: Yes
+-AI: Basic Trainer
++AI: Basic Trainer / Smart Switching / Ace Pokemon
+ 
+-Machamp @ Sitrus Berry
+-Level: 38
++Heracross
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Karate Chop
++- Megahorn
++- Close Combat
+ - Rock Slide
+-- Focus Punch
+-- Bulk Up
++- Earthquake
+ 
+ Medicham
+-Level: 38
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- High Jump Kick
+ - Psychic
+-- Light Screen
+-- Reflect
+-- Focus Punch
++- Fake Out
++- Thunder Punch
+ 
+-Hitmontop
+-Level: 40
++Toxicroak
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Pursuit
+-- Counter
+-- Protect
+-- Triple Kick
++- Poison Jab
++- Drain Punch
++- Sucker Punch
++- Swords Dance
++
++Breloom
++Level: 44
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Spore
++- Mach Punch
++- Seed Bomb
++- Swords Dance
++
++Lucario
++Level: 44
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Close Combat
++- Meteor Mash
++- Extreme Speed
++- Swords Dance
+ 
+ Hariyama @ Sitrus Berry
+-Level: 42
++Ability: Thick Fat
++Level: 45
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Fake Out
+-- Focus Punch
+-- Belly Drum
+-- Earthquake
++- Close Combat
++- Knock Off
++- Bullet Punch
++- Bulk Up
+ 
+@@ -14559,37 +14537,45 @@ Gender: Male
+ Music: Male
+-Items: Full Restore / Full Restore / Full Restore
++Items: Super Potion / Super Potion
+ Double Battle: Yes
+-AI: Basic Trainer
++AI: Basic Trainer / Smart Mon Choices / Ace Pokemon
+ 
+-Mareep
+-Level: 36
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Thunder
+-- Protect
+-- Thunder Wave
++Electrode
++Level: 27
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Shock Wave
+ - Light Screen
++- Swift
++- Self Destruct
+ 
+-Electrode
+-Level: 36
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Rollout
+-- Thunder
+-- Explosion
+-- Rain Dance
++Flaaffy
++Level: 27
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Shock Wave
++- Cotton Spore
++- Power Gem
++- Confuse Ray
+ 
+-Magneton @ Sitrus Berry
+-Level: 38
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Supersonic
+-- Protect
+-- Thunder
+-- Rain Dance
++Lanturn
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Bubble Beam
++- Shock Wave
++- Confuse Ray
++- Take Down
+ 
+-Manectric @ Sitrus Berry
+-Level: 40
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++Manectric
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Shock Wave
+ - Bite
++- Quick Attack
++- Howl
++
++Magneton @ Sitrus Berry
++Level: 30
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Shock Wave
++- Tri Attack
++- Flash Cannon
+ - Thunder Wave
+-- Thunder
+-- Protect
+ 
+@@ -14601,45 +14587,57 @@ Gender: Male
+ Music: Male
+-Items: Full Restore / Full Restore / Full Restore
++Items: Hyper Potion / Hyper Potion
+ Double Battle: Yes
+-AI: Basic Trainer
++AI: Basic Trainer / Smart Switching / Ace Pokemon
+ 
+-Pikachu
+-Level: 39
++Electrode
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Thunder
+-- Slam
+-- Rain Dance
+-- Shock Wave
++- Thunderbolt
++- Light Screen
++- Thunder Wave
++- Explosion
+ 
+-Flaaffy
+-Level: 41
++Lanturn
++Ability: Volt Absorb
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Thunder
+-- Protect
+-- Thunder Wave
+-- Light Screen
++- Surf
++- Thunderbolt
++- Ice Beam
++- Confuse Ray
+ 
+-Electrode
+-Level: 41
++Ampharos
++Level: 44
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Rollout
+-- Thunder
+-- Explosion
+-- Rain Dance
++- Thunderbolt
++- Power Gem
++- Cotton Guard
++- Confuse Ray
+ 
+-Magneton @ Sitrus Berry
+-Level: 43
++Electivire
++Ability: Motor Drive
++Level: 44
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Supersonic
+-- Protect
+-- Thunder
+-- Rain Dance
++- Thunder Punch
++- Ice Punch
++- Low Kick
++- Quick Attack
+ 
+-Manectric @ Sitrus Berry
++Manectric
++Ability: Lightning Rod
++Level: 44
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Thunderbolt
++- Overheat
++- Crunch
++- Quick Attack
++
++Magnezone @ Air Balloon
++Ability: Sturdy
+ Level: 45
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Bite
++- Thunderbolt
++- Flash Cannon
++- Tri Attack
+ - Thunder Wave
+-- Thunder
+-- Protect
+ 
+@@ -14759,37 +14757,45 @@ Gender: Female
+ Music: Female
+-Items: Full Restore / Full Restore / Full Restore
++Items: Super Potion / Super Potion
+ Double Battle: Yes
+-AI: Basic Trainer
++AI: Basic Trainer / Smart Mon Choices / Ace Pokemon
+ 
+-Magcargo @ White Herb
+-Level: 38
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Overheat
+-- Attract
+-- Light Screen
+-- Rock Slide
++Slugma
++Level: 27
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Lava Plume
++- Ancient Power
++- Yawn
++- Recover
+ 
+-Ponyta
+-Level: 36
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Flamethrower
+-- Attract
+-- Solar Beam
+-- Bounce
++Ninetales
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Will O Wisp
++- Fire Spin
++- Confuse Ray
++- Extrasensory
+ 
+-Camerupt @ White Herb
+-Level: 38
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Overheat
+-- Sunny Day
+-- Earthquake
+-- Attract
++Houndoom
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Fire Fang
++- Bite
++- Smog
++- Howl
++
++Camerupt
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Lava Plume
++- Rock Slide
++- Take Down
++- Amnesia
+ 
+ Torkoal @ White Herb
+-Level: 40
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++Level: 30
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+ - Overheat
+-- Sunny Day
+-- Explosion
+-- Attract
++- Body Slam
++- Yawn
++- Protect
+ 
+@@ -14801,37 +14807,48 @@ Gender: Female
+ Music: Female
+-Items: Full Restore / Full Restore / Full Restore
++Items: Hyper Potion / Hyper Potion
+ Double Battle: Yes
+-AI: Basic Trainer
++AI: Basic Trainer / Smart Switching / Ace Pokemon
+ 
+-Growlithe
+-Level: 41
++Ninetales @ Heat Rock
++Ability: Drought
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Helping Hand
+ - Flamethrower
+-- Roar
+-- Sunny Day
++- Solar Beam
++- Will O Wisp
++- Confuse Ray
+ 
+-Magcargo @ White Herb
++Camerupt
++Ability: Solid Rock
+ Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Overheat
+-- Attract
+-- Light Screen
++- Earth Power
++- Lava Plume
+ - Rock Slide
++- Yawn
+ 
+-Ponyta
+-Level: 41
++Arcanine
++Ability: Intimidate
++Level: 44
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Flare Blitz
++- Extreme Speed
++- Crunch
++- Close Combat
++
++Houndoom
++Level: 44
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+ - Flamethrower
+-- Attract
++- Foul Play
+ - Solar Beam
+-- Bounce
++- Nasty Plot
+ 
+-Camerupt @ White Herb
+-Level: 43
++Chandelure
++Level: 44
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Overheat
+-- Sunny Day
+-- Earthquake
+-- Attract
++- Shadow Ball
++- Flamethrower
++- Solar Beam
++- Confuse Ray
+ 
+@@ -14841,5 +14858,5 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+ - Overheat
+-- Sunny Day
+-- Explosion
+-- Attract
++- Shell Smash
++- Solar Beam
++- Body Slam
+ 
+@@ -14967,37 +14984,45 @@ Gender: Male
+ Music: Male
+-Items: Full Restore / Full Restore / Full Restore
++Items: Super Potion / Super Potion
+ Double Battle: Yes
+-AI: Basic Trainer
++AI: Basic Trainer / Smart Mon Choices / Ace Pokemon
+ 
+-Chansey
+-Level: 42
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Light Screen
+-- Sing
+-- Skill Swap
+-- Focus Punch
++Vigoroth
++Level: 27
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Slash
++- Encore
++- Facade
++- Focus Energy
+ 
+-Slaking @ Sitrus Berry
+-Level: 42
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Blizzard
+-- Shadow Ball
+-- Double Edge
+-- Fire Blast
++Linoone
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Headbutt
++- Belly Drum
++- Facade
++- Sand Attack
+ 
+-Spinda
+-Level: 43
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Teeter Dance
+-- Skill Swap
++Kecleon
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Psybeam
++- Shadow Claw
++- Fury Swipes
++- Thief
++
++Zangoose
++Level: 29
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Crush Claw
+ - Facade
+-- Hypnosis
++- X Scissor
++- Swords Dance
+ 
+ Slaking @ Sitrus Berry
+-Level: 45
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Hyper Beam
+-- Flamethrower
+-- Thunderbolt
+-- Shadow Ball
++Level: 30
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Facade
++- Yawn
++- Counter
++- Slash
+ 
+@@ -15009,45 +15034,56 @@ Gender: Male
+ Music: Male
+-Items: Full Restore / Full Restore / Full Restore
++Items: Hyper Potion / Hyper Potion
+ Double Battle: Yes
+-AI: Basic Trainer
++AI: Basic Trainer / Smart Switching / Ace Pokemon
+ 
+-Slaking @ Sitrus Berry
+-Level: 47
++Swellow @ Flame Orb
++Ability: Guts
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Blizzard
+-- Shadow Ball
+-- Double Edge
+-- Fire Blast
++- Facade
++- Brave Bird
++- Quick Attack
++- Steel Wing
+ 
+-Chansey
+-Level: 47
++Exploud
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Light Screen
+-- Sing
+-- Skill Swap
+-- Focus Punch
++- Hyper Voice
++- Flamethrower
++- Ice Beam
++- Crunch
+ 
+-Kangaskhan
+-Level: 45
++Porygon2 @ Eviolite
++Level: 44
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Fake Out
+-- Dizzy Punch
+-- Endure
+-- Reversal
++- Tri Attack
++- Thunderbolt
++- Ice Beam
++- Recover
+ 
+-Spinda
+-Level: 48
++Zangoose @ Toxic Orb
++Ability: Toxic Boost
++Level: 44
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Teeter Dance
+-- Skill Swap
+ - Facade
+-- Hypnosis
++- Close Combat
++- Night Slash
++- Swords Dance
++
++Snorlax @ Leftovers
++Ability: Thick Fat
++Level: 44
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Body Slam
++- Crunch
++- Curse
++- Rest
+ 
+ Slaking @ Sitrus Berry
+-Level: 50
++Level: 45
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Hyper Beam
+-- Flamethrower
+-- Thunderbolt
+-- Shadow Ball
++- Facade
++- Earthquake
++- Night Slash
++- Slack Off
+ 
+@@ -15167,45 +15203,45 @@ Gender: Female
+ Music: Female
+-Items: Full Restore / Full Restore / Full Restore
++Items: Super Potion / Super Potion
+ Double Battle: Yes
+-AI: Basic Trainer / Risky
+-
+-Dratini @ Sitrus Berry
+-Level: 40
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Thunder Wave
+-- Thunderbolt
+-- Protect
+-- Ice Beam
++AI: Basic Trainer / Smart Mon Choices / Ace Pokemon
+ 
+-Tropius
+-Level: 38
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Sunny Day
++Swellow
++Level: 27
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+ - Aerial Ace
+-- Solar Beam
+-- Earthquake
++- Quick Attack
++- Double Team
++- Endeavor
+ 
+ Pelipper
+-Level: 41
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Surf
+-- Supersonic
+-- Protect
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Water Pulse
+ - Aerial Ace
++- Protect
++- Supersonic
+ 
+ Skarmory
+-Level: 43
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Whirlwind
+-- Spikes
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+ - Steel Wing
+ - Aerial Ace
++- Spikes
++- Sand Attack
+ 
+-Altaria @ Chesto Berry
+-Level: 45
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++Tropius
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Magical Leaf
+ - Aerial Ace
+-- Rest
+-- Dragon Dance
+-- Earthquake
++- Sunny Day
++- Synthesis
++
++Altaria @ Sitrus Berry
++Level: 30
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Dragon Breath
++- Aerial Ace
++- Cotton Guard
++- Sing
+ 
+@@ -15216,54 +15252,58 @@ Pic: Leader Winona
+ Gender: Female
+-Music: Female
+-Items: Full Restore / Full Restore / Full Restore
+-Double Battle: Yes
+-AI: Basic Trainer / Risky
+-
+-Hoothoot
+-Level: 43
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Hypnosis
+-- Psychic
+-- Reflect
+-- Dream Eater
+-
+-Tropius
+-Level: 43
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Sunny Day
+-- Aerial Ace
+-- Solar Beam
+-- Earthquake
+-
+-Dragonair @ Sitrus Berry
+-Level: 45
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Thunder Wave
+-- Thunderbolt
+-- Protect
+-- Ice Beam
++Music: Female
++Items: Hyper Potion / Hyper Potion
++Double Battle: Yes
++AI: Basic Trainer / Smart Switching / Ace Pokemon
+ 
+-Pelipper
+-Level: 46
++Pelipper @ Damp Rock
++Ability: Drizzle
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Hurricane
+ - Surf
+-- Supersonic
+-- Protect
+-- Aerial Ace
++- Roost
++- Tailwind
+ 
+ Skarmory
+-Level: 48
++Ability: Sturdy
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Whirlwind
+ - Spikes
++- Drill Peck
+ - Steel Wing
+-- Aerial Ace
++- Whirlwind
+ 
+-Altaria @ Chesto Berry
+-Level: 50
++Crobat
++Level: 44
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Aerial Ace
+-- Rest
+-- Dragon Dance
+-- Earthquake
++- Cross Poison
++- Brave Bird
++- Confuse Ray
++- Giga Drain
++
++Noivern
++Level: 44
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Hurricane
++- Dragon Pulse
++- Super Fang
++- Roost
++
++Swellow @ Life Orb
++Ability: Scrappy
++Level: 44
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Boomburst
++- Air Slash
++- Hurricane
++- Quick Attack
++
++Altaria @ Sitrus Berry
++Ability: Natural Cure
++Level: 45
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Dragon Pulse
++- Moonblast
++- Ice Beam
++- Cotton Guard
+ 
+@@ -15391,36 +15431,28 @@ Gender: Male
+ Music: Female
+-Items: Full Restore / Full Restore / Full Restore
++Items: Super Potion / Super Potion
+ Double Battle: Yes
+-AI: Basic Trainer
+-
+-Slowpoke
+-Level: 48
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Yawn
+-- Psychic
+-- Calm Mind
+-- Protect
+-
+-Claydol
+-Level: 49
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Earthquake
+-- Ancient Power
+-- Psychic
+-- Light Screen
++AI: Basic Trainer / Smart Mon Choices / Double Ace Pokemon
+ 
+-Xatu @ Chesto Berry
+-Level: 49
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++Xatu
++Level: 27
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Tailwind
+ - Psychic
+-- Rest
++- Night Shade
+ - Confuse Ray
++
++Girafarig
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Psybeam
++- Stomp
++- Agility
+ - Calm Mind
+ 
+-Lunatone @ Chesto Berry
+-Level: 50
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Earthquake
++Lunatone @ Sitrus Berry
++Level: 30
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+ - Psychic
+-- Rest
++- Rock Tomb
++- Hypnosis
+ - Calm Mind
+@@ -15428,8 +15460,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+ Solrock @ Sitrus Berry
+-Level: 50
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Sunny Day
+-- Solar Beam
++Level: 30
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+ - Psychic
+-- Flamethrower
++- Rock Slide
++- Reflect
++- Sunny Day
+ 
+@@ -15441,53 +15473,59 @@ Gender: Male
+ Music: Female
+-Items: Full Restore / Full Restore / Full Restore
++Items: Hyper Potion / Hyper Potion
+ Double Battle: Yes
+-AI: Basic Trainer
+-
+-Drowzee
+-Level: 53
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Hypnosis
+-- Dream Eater
+-- Headbutt
+-- Protect
+-
+-Slowpoke
+-Level: 53
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Yawn
+-- Psychic
+-- Calm Mind
+-- Protect
++AI: Basic Trainer / Smart Switching / Double Ace Pokemon
+ 
+-Claydol
+-Level: 54
++Claydol @ Light Clay
++Ability: Levitate
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+ - Earthquake
+-- Explosion
+ - Psychic
++- Reflect
+ - Light Screen
+ 
+-Xatu @ Chesto Berry
+-Level: 54
++Xatu
++Ability: Magic Bounce
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Tailwind
+ - Psychic
+-- Rest
++- Drill Peck
+ - Confuse Ray
+-- Calm Mind
+ 
+-Lunatone @ Chesto Berry
+-Level: 55
++Chimecho @ Leftovers
++Ability: Levitate
++Level: 43
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Extrasensory
++- Yawn
++- Heal Pulse
++- Safeguard
++
++Bronzong
++Ability: Levitate
++Level: 44
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+ - Earthquake
++- Gyro Ball
++- Hypnosis
++- Extrasensory
++
++Lunatone @ Sitrus Berry
++Ability: Levitate
++Level: 45
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+ - Psychic
+-- Rest
++- Ice Beam
+ - Calm Mind
++- Hypnosis
+ 
+ Solrock @ Sitrus Berry
+-Level: 55
++Ability: Levitate
++Level: 45
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Sunny Day
+-- Solar Beam
++- Rock Slide
+ - Psychic
+ - Flamethrower
++- Earthquake
+ 
+@@ -15615,44 +15653,44 @@ Gender: Male
+ Music: Male
+-Items: Full Restore / Full Restore / Full Restore
++Items: Super Potion / Super Potion
+ Double Battle: Yes
+-AI: Basic Trainer
++AI: Basic Trainer / Smart Mon Choices / Ace Pokemon
+ 
+-Poliwag
+-Level: 46
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Hypnosis
+-- Rain Dance
+-- Protect
+-- Hydro Pump
++Luvdisc
++Level: 27
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Water Pulse
++- Sweet Kiss
++- Take Down
++- Agility
+ 
+-Whiscash
+-Level: 46
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Rain Dance
++Quagsire
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+ - Water Pulse
+-- Double Team
+-- Fissure
++- Mud Shot
++- Yawn
++- Amnesia
+ 
+-Walrein
+-Level: 48
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++Lombre
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+ - Water Pulse
+-- Body Slam
+-- Protect
+-- Ice Beam
++- Mega Drain
++- Fake Out
++- Fury Swipes
+ 
+-Crawdaunt @ Chesto Berry
+-Level: 48
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Rest
+-- Crabhammer
+-- Taunt
+-- Double Team
++Starmie
++Level: 29
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Water Pulse
++- Psychic
++- Recover
++- Swift
+ 
+ Kingdra @ Chesto Berry
+-Level: 51
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++Level: 30
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+ - Water Pulse
+-- Double Team
+-- Ice Beam
++- Dragon Breath
++- Smokescreen
+ - Rest
+@@ -15665,45 +15703,57 @@ Gender: Male
+ Music: Male
+-Items: Full Restore / Full Restore / Full Restore
++Items: Hyper Potion / Hyper Potion
+ Double Battle: Yes
+-AI: Basic Trainer
++AI: Basic Trainer / Smart Switching / Ace Pokemon
+ 
+-Poliwhirl
+-Level: 50
++Politoed @ Damp Rock
++Ability: Drizzle
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Surf
+ - Hypnosis
+-- Rain Dance
+-- Protect
+-- Hydro Pump
++- Ice Beam
++- Body Slam
++
++Ludicolo
++Ability: Swift Swim
++Level: 43
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Giga Drain
++- Surf
++- Fake Out
++- Ice Beam
+ 
+ Whiscash
+-Level: 51
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Rain Dance
+-- Water Pulse
+-- Double Team
+-- Fissure
++- Earthquake
++- Waterfall
++- Dragon Dance
++- Zen Headbutt
+ 
+ Walrein
+-Level: 53
++Ability: Thick Fat
++Level: 44
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Water Pulse
+-- Body Slam
+-- Protect
+ - Ice Beam
++- Surf
++- Encore
++- Body Slam
+ 
+-Crawdaunt @ Chesto Berry
+-Level: 53
++Milotic @ Leftovers
++Level: 44
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Rest
+-- Guillotine
+-- Taunt
+-- Double Team
++- Surf
++- Ice Beam
++- Recover
++- Dragon Pulse
+ 
+-Kingdra @ Chesto Berry
+-Level: 56
++Kingdra @ Mystic Water
++Ability: Swift Swim
++Level: 45
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Water Pulse
+-- Double Team
++- Surf
++- Dragon Pulse
+ - Ice Beam
+-- Rest
++- Focus Energy
+ 
 diff --git a/src/field_move.c b/src/field_move.c
 index a8faf4d9..241a9a87 100644
 --- a/src/field_move.c

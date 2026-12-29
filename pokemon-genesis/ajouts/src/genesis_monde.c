@@ -2,9 +2,11 @@
 #include "caps.h"
 #include "data.h"
 #include "event_data.h"
+#include "fieldmap.h"
 #include "genesis_monde.h"
 #include "pokemon.h"
 #include "random.h"
+#include "constants/map_types.h"
 #include "constants/moves.h"
 #include "constants/opponents.h"
 
@@ -117,6 +119,7 @@ static const u16 sChampions[NUM_BADGES][3] =
     {TRAINER_JUAN_1,          TRAINER_JUAN_2,          TRAINER_JUAN_3},
 };
 
+// Vrai si l'équipe est écrite à la main pour ce niveau : ses attaques ne sont jamais remplacées.
 bool32 Genesis_EstChampion(u32 trainerNum)
 {
     for (u32 i = 0; i < NUM_BADGES; i++)
@@ -127,9 +130,18 @@ bool32 Genesis_EstChampion(u32 trainerNum)
     return FALSE;
 }
 
+// Revanches des Champions (Match Call) : numéros consécutifs, quatre par Champion.
+static bool32 EstRevanche(u32 trainerNum)
+{
+    return trainerNum >= TRAINER_ROXANNE_2 && trainerNum <= TRAINER_JUAN_5;
+}
+
 u32 Genesis_EquipeSelonPalier(u32 trainerNum)
 {
     u32 badges = Genesis_NombreBadges();
+
+    if (EstRevanche(trainerNum)) // l'équipe complète du Champion
+        return sChampions[(trainerNum - TRAINER_ROXANNE_2) / 4][2];
 
     for (u32 i = 0; i < NUM_BADGES; i++)
     {
@@ -172,6 +184,10 @@ s32 Genesis_DecalageNiveauDresseur(u32 trainerNum, const struct Trainer *trainer
 
     if (Genesis_EstChampion(trainerNum))
         return (s32)sAsChampion[min(palier, NUM_BADGES)] - (s32)as;
+    if (EstRevanche(trainerNum)) // 64, 68, 72 puis 76
+        return 64 + 4 * ((trainerNum - TRAINER_ROXANNE_2) % 4) - (s32)as;
+    if (gMapHeader.battleType == MAP_BATTLE_SCENE_GYM) // Dresseurs d'Arène : toujours juste en dessous du Champion
+        return (s32)sAsChampion[min(palier, NUM_BADGES)] - 4 + (s32)(trainerNum % 3) - (s32)as;
 
     return (s32)Resserrer(as, sBas[palier], sHaut[palier]) - (s32)as;
 }
@@ -197,4 +213,13 @@ void Genesis_AdapterPokemonDresseur(struct TrainerMon *mon, s32 decalage, bool32
         for (u32 i = 0; i < MAX_MON_MOVES; i++)
             mon->moves[i] = MOVE_NONE;
     }
+}
+
+// Niveau du dernier Pokémon de l'équipe réellement affrontée : sert au calcul de l'argent gagné.
+u32 Genesis_NiveauPourArgent(u32 trainerNum)
+{
+    const struct Trainer *trainer = GetTrainerStructFromId(Genesis_EquipeSelonPalier(trainerNum));
+    s32 niveau = (s32)trainer->party[trainer->partySize - 1].lvl + Genesis_DecalageNiveauDresseur(trainerNum, trainer);
+
+    return min(max(niveau, MIN_LEVEL), MAX_LEVEL);
 }

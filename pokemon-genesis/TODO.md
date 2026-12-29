@@ -9,7 +9,7 @@
 - [x] Introduction très courte puis liberté complète
 - [x] Retirer les verrous (histoire, CS, badges) de Hoenn ; barrières douces et chemins alternatifs
 - [x] Capacités de terrain en outils, sans badge
-- [ ] Arènes dans l'ordre voulu : équipes par palier (0 à 7 badges)
+- [x] Arènes dans l'ordre voulu : équipes par palier (0 à 7 badges)
 - [x] Niveaux sauvages selon danger de zone et badges
 - [ ] Première région inédite (4 cartes reliées et plus) + tileset original + carte du monde
 

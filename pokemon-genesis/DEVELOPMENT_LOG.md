@@ -16,3 +16,5 @@
 - **Banc** : `banc/campagne.py` joue les 14 épisodes de l'histoire puis la Ligue (14/14, 0 erreur mémoire) ; pile d'appels affichée pour chaque faute.
 - **Corrections du moteur** : écran de surnom, coupure automatique des lignes, possessif anglais des talents.
 - **Outils** : `rendu_carte.py` (cartes en image), `textes_genesis.py` (textes nouveaux).
+- **Champions** : 24 équipes écrites par `outils/champions.py` (attaques contrôlées contre les listes du jeu), trois paliers par Champion ; Dresseurs d'arène toujours juste sous le Champion ; revanches aux niveaux 64 à 76 ; argent gagné selon le niveau réel.
+- **Contrôles** : `banc/outils.py` (Surf, Coupe, Éclate-Roc, Force, Cascade, Plongée, Flash sans badge) et `banc/dresseurs.py` (équipes à 0, 2, 4, 7 et 8 badges) réussis.
