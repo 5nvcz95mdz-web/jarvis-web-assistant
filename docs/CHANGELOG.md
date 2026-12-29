@@ -1,5 +1,12 @@
 # Historique
 
+## 8.0.1, 29 décembre 2026
+**Corrigé**
+* Sur téléphone, le petit chemin dessiné dans l'encart « Séance du jour » passait sur le titre et sur une phrase. Même défaut sur iPad dans « Préparer un contrôle », en arabe. Le texte passe maintenant à côté, et un test le vérifie sur quatre tailles d'écran, en français et en arabe.
+* « Préparer un contrôle » : ce que disent les assistants et le résumé du plan étaient restés en français dans les autres langues.
+* Rapport de tests : un chiffre publié avec la 8.0.0 (travail du processeur au repos) ne venait d'aucune mesure. Il est remplacé par une vraie mesure.
+* Test « changer d'écran » : il lisait parfois la page avant qu'elle ait changé. L'application n'était pas en cause.
+
 ## 8.0.0, 29 décembre 2026
 **Un nouveau visage, « Aube », et quatre langues.** Les cours, cahiers, cartes et réponses des versions précédentes sont gardés.
 

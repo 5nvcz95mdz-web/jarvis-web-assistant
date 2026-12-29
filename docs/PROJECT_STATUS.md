@@ -3,7 +3,7 @@
 Mis à jour le 29 décembre 2026. Ce fichier dit ce qui est vrai maintenant et comment reprendre. Il ne répète pas les autres : l'historique est dans CHANGELOG.md, les défauts dans KNOWN_ISSUES.md, la suite dans NEXT_TASKS.md, les pièges du code dans TECHNICAL_NOTES.md.
 
 ## Phase actuelle
-**Version 8.0.0, cycle 8, « Genesis ∞ » et « Visual Identity Genesis ».** Terminé : audit, identité, code, tests automatiques. **Pas commencé : l'essai par de vrais élèves et sur de vrais appareils.** Rien n'est donc « validé ».
+**Version 8.0.1, cycle 8, « Genesis ∞ » et « Visual Identity Genesis ».** Terminé : audit, identité, code, tests automatiques. **Pas commencé : l'essai par de vrais élèves et sur de vrais appareils.** Rien n'est donc « validé ».
 
 ## Objectif du cycle
 Une identité que l'on reconnaît, calme et vivante ; des outils qui relient les notions entre elles et préparent un vrai contrôle ; une application lisible en quatre langues.

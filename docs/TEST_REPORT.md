@@ -1,15 +1,15 @@
-# Rapport de tests, version 8.0.0
+# Rapport de tests, version 8.0.1
 
 Exécutés le 29 décembre 2026 sous Linux, 4 cœurs, sans carte graphique, dans Chromium (Playwright). Sauf mention, le navigateur est mis hors ligne **avant** l'ouverture.
 
 ## Résultat par niveau
-La batterie complète a tourné sur la 8.0 avant les derniers textes traduits et une retouche de l'écran « Explorer ». Sur le code publié ont été relancés : tous les tests unitaires, `langues`, `mouvement`, `nouveautes`, `ecrans`, la dictée et un parcours au hasard. Les autres suites n'ont pas été relancées.
+La batterie complète a tourné sur la 8.0.0, avant les derniers textes traduits. Après les retouches de la 8.0.1 ont été relancés : tous les tests unitaires, `langues`, `mouvement`, `preparer`, `nouveautes`, `ecrans` (sauf `titres-longs`, passé juste avant), un parcours au hasard et la mise à jour depuis la 7.0.0. Les autres suites n'ont pas été relancées.
 
 | Niveau | Réussis | Échoués | Non exécutés |
 |---|---|---|---|
 | Unitaires et intégration des moteurs (`npm test`) | 181 | 0 | 0 |
-| Navigateur, scénarios de bout en bout (`npm run test:e2e`) | 174 | 0 au dernier essai : la dictée avait échoué dans la batterie complète, elle passe depuis que le test est moins strict (détail plus bas) | 1 : l'IA locale, son modèle n'est pas sur la machine de test |
-| Clics au hasard sur tous les écrans | 3 327 actions sur la 8.0, quatre parcours | 0 erreur | moins que pour la 7.0 (10 859 actions) |
+| Navigateur, scénarios de bout en bout (`npm run test:e2e`) | 175 | 0 au dernier essai : la dictée avait échoué dans la batterie complète, elle passe depuis que le test est moins strict (détail plus bas) | 1 : l'IA locale, son modèle n'est pas sur la machine de test |
+| Clics au hasard sur tous les écrans | 4 253 actions sur la 8.0, cinq parcours | 0 erreur | moins que pour la 7.0 (10 859 actions) |
 | Hors ligne : installé, réseau coupé, relancé | réussi | 0 | mode avion d'un vrai appareil |
 | Mise à jour depuis la 7.0.0 publiée | réussi | 0 | |
 | Sécurité : envois forcés, clés, texte piégé | réussi | 0 | audit indépendant |
@@ -65,13 +65,13 @@ La version 8 montre plus de choses et reste un peu plus lente au démarrage. **U
 | `visite` (14) | les dix visites, en faisant vraiment chaque geste, sur téléphone et tablette ; pause, fermeture, reprise ; étape passée jamais comptée comme faite ; menu simple ou complet | |
 | `horsligne` (5) | fichier du programme retiré, image et page effacées, morceau d'écoute abîmé, réseau coupé, fichier unique | chaque manque est nommé, puis réparé |
 | `prof` (4) | rôles du menu simple, réglages qui changent la réponse, entraîneur, mémoire corrigée et effacée | |
-| `mouvement` (8) | fond qui suit le doigt puis s'arrête, clics et défilement jamais gênés, réglages des effets, changement d'écran, carte des connaissances au doigt et au clavier, passage ouvert, menu dans l'écran | aucune image dessinée au repos |
+| `mouvement` (9) | dessins jamais posés sur un texte ; fond qui suit le doigt puis s'arrête, clics et défilement jamais gênés, réglages des effets, changement d'écran, carte des connaissances au doigt et au clavier, passage ouvert, menu dans l'écran | aucune image dessinée au repos |
 | `langues` (6) | choisir l'anglais et revenir, espagnol dès le premier écran, arabe sur iPhone et iPad, cours gardé en français, langue sans réseau | 664 textes traduits sur 707 affichés en arabe ; le reste : titres de cours, références, noms propres |
 | `preparer` (4) | plan complet, refaire et arrêter, contrôle aujourd'hui ou sans date, plan qui suit les réponses | sept étapes dans l'ordre, un examen blanc prévu, agenda et accueil au courant ; un test unitaire retrouve chaque phrase citée dans le cours |
 | `creations` (2) | historique du Studio, annuler ; corbeille des cours, tout revient | |
 | `partage` (3) | cours envoyé d'un navigateur à un autre ; fichier abîmé refusé ; cahier envoyé seul | aucun nom, note ni réglage dans le fichier |
 | `parcours` (5) | les cinq parcours ci-dessus | |
-| `hasard` | clics au hasard sur tous les écrans, graine fixe ; aucun objet rangé sous un mauvais identifiant | 3 327 actions sur la 8.0, 7 700 sur la 4.0, 2 200 sur la 4.1, 2 183 sur la 5.0, 4 559 sur la 6.0 et 10 859 sur la 7.0, sans erreur ; six défauts trouvés depuis la 3.0, tous corrigés |
+| `hasard` | clics au hasard sur tous les écrans, graine fixe ; aucun objet rangé sous un mauvais identifiant | 4 253 actions sur la 8.0, 7 700 sur la 4.0, 2 200 sur la 4.1, 2 183 sur la 5.0, 4 559 sur la 6.0 et 10 859 sur la 7.0, sans erreur ; six défauts trouvés depuis la 3.0, tous corrigés |
 | `boutons` (unitaire) | chaque bouton écrit dans le code mène à une action, chaque lien à un écran | aucun bouton sans effet |
 | `styles` (unitaire) | une classe de style et une action n'ont qu'une définition | ajouté après une collision qui avait abîmé la page d'un cours |
 

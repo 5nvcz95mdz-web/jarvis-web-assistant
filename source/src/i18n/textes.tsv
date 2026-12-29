@@ -104,12 +104,13 @@ Aucune date à venir à envoyer.	No upcoming date to send.	Ninguna fecha futura 
 Aucune donnée envoyée	No data sent	Ningún dato enviado	لم تُرسل أي بيانات
 Aucune durée ne convient à tout le monde : la recherche ne donne pas de chiffre universel. Garde ce qui marche pour toi.	No duration suits everyone: research gives no universal figure. Keep what works for you.	Ninguna duración sirve para todos: la investigación no da una cifra universal. Quédate con lo que te funcione.	لا توجد مدة تناسب الجميع: لا تقدم الأبحاث رقمًا عامًا. احتفظ بما ينفعك.
 Aucune erreur	No mistakes	Ningún error	لا أخطاء
-Aucune notion expliquée dans ces chapitres.	No explained idea in these chapters.	Ninguna noción explicada en estos capítulos.	لا مفهوم مشروح في هذه الفصول.
+Aucune notion expliquée dans ces chapitres.	No idea is explained in these chapters.	Ninguna noción explicada en estos capítulos.	لا يوجد مفهوم مشروح في هذه الفصول.
 Aucune page trouvée	No page found	Ninguna página encontrada	لا صفحات
 Aucune pour le moment	None for now	Ninguna por ahora	لا شيء حاليًا
 Aucune sauvegarde pour le moment.	No backup for now.	Ninguna copia de seguridad por ahora.	لا نسخة احتياطية حاليًا.
 Aucune.	None.	Ninguna.	لا شيء.
 Aujourd’hui	Today	Hoy	اليوم
+Aujourd’hui : {#} minutes.	Today: {} minutes.	Hoy: {} minutos.	اليوم: {} دقيقة.
 Aussi dans	Also in	También en	أيضًا في
 Aussi dans tes autres cours	Also in your other courses	También en tus otros cursos	أيضًا في دروسك الأخرى
 Autour de ce cours	Around this course	En torno a este curso	حول هذا الدرس
@@ -175,7 +176,7 @@ Ce cours est trop court pour en tirer des questions.	This course is too short to
 Ce cours est trop court pour un examen.	This course is too short for an exam.	Este curso es demasiado corto para un examen.	هذا الدرس قصير جدًا لامتحان.
 Ce cours est trop court pour un examen. Ajoute un document.	This course is too short for an exam. Add a document.	Este curso es demasiado corto para un examen. Añade un documento.	هذا الدرس قصير جدًا لامتحان. أضف مستندًا.
 Ce cours est trop gros pour être ouvert.	This course is too big to open.	Este curso es demasiado grande para abrirlo.	هذا الدرس أكبر من أن يُفتح.
-Ce cours est très court. Il manque peut-être une page : le contrôle peut porter sur plus que ce que je vois.	This course is very short. A page may be missing: the test may cover more than what I see.	Este curso es muy corto. Quizá falte una página: el control puede tratar más de lo que veo.	هذا الدرس قصير جدًا. قد تنقص صفحة: قد يشمل الفرض أكثر مما أراه.
+Ce cours est très court. Il manque peut-être une page : le contrôle peut porter sur plus que ce que je vois.	This course is very short. A page may be missing: the test may cover more than what I can see.	Este curso es muy corto. Quizá falte una página: el examen puede abarcar más de lo que veo.	هذا الدرس قصير جدًا. ربما تنقص صفحة: قد يشمل الفرض أكثر مما أراه.
 Ce cours est vide.	This course is empty.	Este curso está vacío.	هذا الدرس فارغ.
 Ce cours n’a pas encore de définition à mettre en images.	This course has no definition to illustrate yet.	Este curso aún no tiene definiciones que ilustrar.	لا يوجد في هذا الدرس تعريف لتصويره بعد.
 Ce cours n’a plus assez de notions pour un épisode.	This course no longer has enough ideas for an episode.	Este curso ya no tiene suficientes nociones para un episodio.	لم يعد في هذا الدرس ما يكفي من المفاهيم لحلقة.
@@ -328,7 +329,7 @@ Créer l’épisode	Create the episode	Crear el episodio	إنشاء الحلقة
 Créer un cahier et écrire	Create a notebook and write	Crear un cuaderno y escribir	إنشاء دفتر والكتابة
 Créer une carte	Create a card	Crear una tarjeta	إنشاء بطاقة
 C’est aujourd’hui	It’s today	Es hoy	إنه اليوم
-C’est aujourd’hui : relis l’essentiel, puis fais quelques questions.	It’s today: reread the essentials, then do a few questions.	Es hoy: relee lo esencial y luego haz algunas preguntas.	إنه اليوم: راجع الأساسيات ثم أجب عن بعض الأسئلة.
+C’est aujourd’hui : relis l’essentiel, puis fais quelques questions.	It is today: reread the essentials, then do a few questions.	Es hoy: relee lo esencial y luego haz algunas preguntas.	إنه اليوم: راجع الأساسيات ثم أجب عن بعض الأسئلة.
 C’est demain	It’s tomorrow	Es mañana	إنه غدًا
 C’est juste	It’s right	Está bien	صحيح
 C’est noté	Noted	Anotado	تم التسجيل
@@ -963,7 +964,7 @@ Parler avec le prof	Talk with the tutor	Hablar con el profesor	التحدث مع
 Parler avec le prof à voix haute	Talk with the tutor aloud	Hablar con el profesor en voz alta	التحدث مع الأستاذ بصوت عالٍ
 Partie du cours	Part of the course	Parte del curso	جزء الدرس
 Pas assez de contenu pour une fiche.	Not enough content for a sheet.	No hay contenido suficiente para una ficha.	لا محتوى كافٍ لملخص.
-Pas assez de matière pour écrire une question.	Not enough material to write a question.	No hay materia suficiente para escribir una pregunta.	لا مادة كافية لكتابة سؤال.
+Pas assez de matière pour écrire une question.	Not enough material to write a question.	No hay material suficiente para escribir una pregunta.	المادة غير كافية لكتابة سؤال.
 Pas dans le texte	Not in the text	No está en el texto	غير موجود في النص
 Pas dans tes sources	Not in your sources	No está en tus fuentes	غير موجود في مصادرك
 Pas dans ton cours, à vérifier : {}	Not in your course, to be checked: {}	No está en tu curso, por verificar: {}	غير موجود في درسك، يجب التحقق: {}
@@ -1088,6 +1089,8 @@ Ranger l’accueil	Arrange home	Ordenar el inicio	ترتيب الرئيسية
 Ranger tes cours et les compléter	Sort and complete your courses	Ordenar tus cursos y completarlos	ترتيب دروسك وإكمالها
 Rangé dans ton cahier de fiches	Filed in your sheets notebook	Guardado en tu cuaderno de fichas	حُفظ في دفتر ملخصاتك
 Rappel	Reminder	Recordatorio	تذكير
+Rappel : {}	Recall: {}	Repaso: {}	استذكار: {}
+Rappel de {#} notions	Recall of {} ideas	Repaso de {} nociones	استذكار {} مفاهيم
 Rappel espacé, liens entre notions et entraînement au format du partiel.	Spaced recall, links between ideas and practice in the exam format.	Recuerdo espaciado, relaciones entre nociones y práctica en el formato del parcial.	استرجاع متباعد، روابط بين المفاهيم، وتدرب على شكل الامتحان.
 Rappel libre, explication avec tes mots et mélange des chapitres.	Free recall, explaining in your own words and mixing chapters.	Recuerdo libre, explicación con tus palabras y mezcla de capítulos.	استرجاع حر، شرح بكلماتك، وخلط الفصول.
 Raté	Missed	Fallado	أخفقت
@@ -1157,7 +1160,7 @@ Rien pour l’instant. Les prochains rappels dépendent de tes réponses d’auj
 Rien trouvé pour « {} ». Essaie un seul mot.	Nothing found for “{}”. Try a single word.	Nada encontrado para «{}». Prueba con una sola palabra.	لا نتائج لـ«{}». جرّب كلمة واحدة.
 Rien à faire pour le moment	Nothing to do for now	Nada que hacer por ahora	لا شيء للإنجاز الآن
 Rien à mesurer pour l’instant	Nothing to measure yet	Nada que medir por ahora	لا شيء للقياس الآن
-Rien à prévoir : tout est déjà solide.	Nothing to plan: everything is already solid.	Nada que prever: todo está ya sólido.	لا شيء للبرمجة: كل شيء راسخ بالفعل.
+Rien à prévoir : tout est déjà solide.	Nothing to plan: everything is already solid.	Nada que planificar: todo está ya bien asentado.	لا شيء للتخطيط: كل شيء راسخ.
 Rien à travailler ici pour le moment.	Nothing to work on here for now.	Nada que trabajar aquí por ahora.	لا شيء للعمل عليه هنا الآن.
 Réactiver	Reactivate	Reactivar	إعادة التنشيط
 Récemment supprimés	Recently deleted	Eliminados recientemente	المحذوفة حديثًا
@@ -1672,6 +1675,7 @@ vise ton point le plus faible	targets your weakest point	apunta a tu punto más 
 {#} à découvrir	{} to discover	{} por descubrir	{} للاكتشاف
 {#} à reprendre	{} to revisit	{} por retomar	{} للاستدراك
 {#} à réactiver	{} to reactivate	{} por reactivar	{} للتنشيط
+{} : le cours en parle sans donner de définition. Vérifie dans ton manuel ou demande à ton professeur.	{}: the course mentions it without a definition. Check your textbook or ask your teacher.	{}: el curso lo menciona sin definirlo. Compruébalo en tu manual o pregunta a tu profesor.	{}: يذكره الدرس دون تعريف. تحقق في كتابك أو اسأل أستاذك.
 {} Ajoute une capture d’écran si elles comptent.	{} Add a screenshot if they matter.	{} Añade una captura de pantalla si son importantes.	{} أضف لقطة شاشة إن كانت مهمة.
 {} Calcul sur {} réponses.	{} Calculated over {} answers.	{} Calculado con {} respuestas.	{} محسوب على {} إجابة.
 {} Changer n’efface rien.	{} Switching deletes nothing.	{} Cambiar no borra nada.	{} التغيير لا يحذف شيئًا.
@@ -1688,7 +1692,13 @@ vise ton point le plus faible	targets your weakest point	apunta a tu punto más 
 {} cahier ajouté	+notebook added+notebooks added	+cuaderno añadido+cuadernos añadidos	~أضيف دفتر واحد~أضيف دفتران~دفاتر مضافة~دفترًا مضافًا
 {} cahiers ajoutés	+notebook added+notebooks added	+cuaderno añadido+cuadernos añadidos	~أضيف دفتر واحد~أضيف دفتران~دفاتر مضافة~دفترًا مضافًا
 {} carte	+card+cards	+tarjeta+tarjetas	~بطاقة واحدة~بطاقتان~بطاقات~بطاقة
+{} carte prête, dont {} nouvelle.	{} card ready, {} of them new.	{} tarjeta lista, {} de ellas nueva.	البطاقات الجاهزة: {}، منها {} جديدة.
+{} carte prête, dont {} nouvelles.	{} card ready, {} of them new.	{} tarjeta lista, {} de ellas nuevas.	البطاقات الجاهزة: {}، منها {} جديدة.
+{} carte prête.	{} card ready.	{} tarjeta lista.	البطاقات الجاهزة: {}.
 {} cartes	+card+cards	+tarjeta+tarjetas	~بطاقة واحدة~بطاقتان~بطاقات~بطاقة
+{} cartes prêtes, dont {} nouvelle.	{} cards ready, {} of them new.	{} tarjetas listas, {} de ellas nueva.	البطاقات الجاهزة: {}، منها {} جديدة.
+{} cartes prêtes, dont {} nouvelles.	{} cards ready, {} of them new.	{} tarjetas listas, {} de ellas nuevas.	البطاقات الجاهزة: {}، منها {} جديدة.
+{} cartes prêtes.	{} cards ready.	{} tarjetas listas.	البطاقات الجاهزة: {}.
 {} ce qui est fait ({})	{} what’s done ({})	{} lo que está hecho ({})	{} ما أُنجز ({})
 {} chapitre	+chapter+chapters	+capítulo+capítulos	~فصل واحد~فصلان~فصول~فصلًا
 {} chapitres	+chapter+chapters	+capítulo+capítulos	~فصل واحد~فصلان~فصول~فصلًا
@@ -1699,6 +1709,9 @@ vise ton point le plus faible	targets your weakest point	apunta a tu punto más 
 {} date	+date+dates	+fecha+fechas	~تاريخ واحد~تاريخان~تواريخ~تاريخًا
 {} dates	+date+dates	+fecha+fechas	~تاريخ واحد~تاريخان~تواريخ~تاريخًا
 {} de « {} ».	{} of “{}”.	{} de «{}».	{} من «{}».
+{} en bonne voie.	{} on track.	{} bien encaminadas.	{} في الطريق الصحيح.
+{} en bonne voie. {} d’abord : {} autre en dépend.	{} on track. {} first: {} other depends on it.	{} bien encaminadas. Primero {}: {} más depende de esta noción.	{} في الطريق الصحيح. {} أولًا: {} مفهوم آخر يعتمد عليه.
+{} en bonne voie. {} d’abord : {} autres en dépendent.	{} on track. {} first: {} others depend on it.	{} bien encaminadas. Primero {}: {} más dependen de esta noción.	{} في الطريق الصحيح. {} أولًا: {} مفاهيم أخرى تعتمد عليه.
 {} en retard	{} overdue	{} con retraso	{} متأخرة
 {} erreur	+mistake+mistakes	+error+errores	~خطأ واحد~خطآن~أخطاء~خطأً
 {} erreurs	+mistake+mistakes	+error+errores	~خطأ واحد~خطآن~أخطاء~خطأً
@@ -1707,7 +1720,9 @@ vise ton point le plus faible	targets your weakest point	apunta a tu punto más 
 {} information personnelle trouvée dans le texte : les cacher	{} piece of personal information found in the text: hide it	{} dato personal encontrado en el texto: ocultarlo	{} معلومة شخصية وُجدت في النص: إخفاؤها
 {} informations personnelles trouvées dans le texte : les cacher	{} pieces of personal information found in the text: hide them	{} datos personales encontrados en el texto: ocultarlos	{} معلومات شخصية وُجدت في النص: إخفاؤها
 {} jour	+day+days	+día+días	~يوم واحد~يومان~أيام~يومًا
+{} jour de travail, {} minutes au plus.	{} day of work, {} minutes at most.	{} día de trabajo, {} minutos como máximo.	أيام العمل: {}، {} دقيقة على الأكثر.
 {} jours	+day+days	+día+días	~يوم واحد~يومان~أيام~يومًا
+{} jours de travail, {} minutes au plus.	{} days of work, {} minutes at most.	{} días de trabajo, {} minutos como máximo.	أيام العمل: {}، {} دقيقة على الأكثر.
 {} lien	+link+links	+relación+relaciones	~رابط واحد~رابطان~روابط~رابطًا
 {} liens	+link+links	+relación+relaciones	~رابط واحد~رابطان~روابط~رابطًا
 {} légende	+label+labels	+rótulo+rótulos	~تسمية واحدة~تسميتان~تسميات~تسمية
@@ -1721,10 +1736,12 @@ vise ton point le plus faible	targets your weakest point	apunta a tu punto más 
 {} notion	+idea+ideas	+noción+nociones	~مفهوم واحد~مفهومان~مفاهيم~مفهومًا
 {} notion maîtrisée	+idea mastered+ideas mastered	+noción dominada+nociones dominadas	~مفهوم واحد متقن~مفهومان متقنان~مفاهيم متقنة~مفهومًا متقنًا
 {} notion repérée	+idea found+ideas found	+noción detectada+nociones detectadas	~مفهوم واحد مرصود~مفهومان مرصودان~مفاهيم مرصودة~مفهومًا مرصودًا
+{} notion sans carte : le cours n’en dit pas assez pour poser une question.	{} idea without a card: the course does not say enough to ask a question.	{} noción sin tarjeta: el curso no dice lo suficiente para hacer una pregunta.	مفاهيم دون بطاقة: {}. الدرس لا يقول ما يكفي لطرح سؤال.
 {} notion travaillée	+idea studied+ideas studied	+noción trabajada+nociones trabajadas	~مفهوم واحد مدروس~مفهومان مدروسان~مفاهيم مدروسة~مفهومًا مدروسًا
 {} notions	+idea+ideas	+noción+nociones	~مفهوم واحد~مفهومان~مفاهيم~مفهومًا
 {} notions maîtrisées	+idea mastered+ideas mastered	+noción dominada+nociones dominadas	~مفهوم واحد متقن~مفهومان متقنان~مفاهيم متقنة~مفهومًا متقنًا
 {} notions repérées	+idea found+ideas found	+noción detectada+nociones detectadas	~مفهوم واحد مرصود~مفهومان مرصودان~مفاهيم مرصودة~مفهومًا مرصودًا
+{} notions sans carte : le cours n’en dit pas assez pour poser une question.	{} ideas without a card: the course does not say enough to ask a question.	{} nociones sin tarjeta: el curso no dice lo suficiente para hacer una pregunta.	مفاهيم دون بطاقة: {}. الدرس لا يقول ما يكفي لطرح سؤال.
 {} notions travaillées	+idea studied+ideas studied	+noción trabajada+nociones trabajadas	~مفهوم واحد مدروس~مفهومان مدروسان~مفاهيم مدروسة~مفهومًا مدروسًا
 {} ou {} ?	{} or {}?	¿{} o {}?	{} أم {}؟
 {} page	+page+pages	+página+páginas	~صفحة واحدة~صفحتان~صفحات~صفحة
@@ -1735,23 +1752,63 @@ vise ton point le plus faible	targets your weakest point	apunta a tu punto más 
 {} pages trouvées	+page found+pages found	+página encontrada+páginas encontradas	~صفحة واحدة~صفحتان~صفحات~صفحة
 {} passage	+passage+passages	+pasaje+pasajes	~مقطع واحد~مقطعان~مقاطع~مقطعًا
 {} passages	+passage+passages	+pasaje+pasajes	~مقطع واحد~مقطعان~مقاطع~مقطعًا
+{} phrase clé et {} définition à connaître.	{} key sentence and {} definition to know.	{} frase clave y {} definición que hay que saber.	ما يجب معرفته: {} جمل أساسية و{} تعريفات.
+{} phrase clé et {} définitions à connaître.	{} key sentence and {} definitions to know.	{} frase clave y {} definiciones que hay que saber.	ما يجب معرفته: {} جمل أساسية و{} تعريفات.
+{} phrases clés et {} définition à connaître.	{} key sentences and {} definition to know.	{} frases clave y {} definición que hay que saber.	ما يجب معرفته: {} جمل أساسية و{} تعريفات.
+{} phrases clés et {} définitions à connaître.	{} key sentences and {} definitions to know.	{} frases clave y {} definiciones que hay que saber.	ما يجب معرفته: {} جمل أساسية و{} تعريفات.
 {} question	+question+questions	+pregunta+preguntas	~سؤال واحد~سؤالان~أسئلة~سؤالًا
+{} question de {} forme.	{} question of {} type.	{} pregunta de {} tipo.	الأسئلة: {}، أنواعها: {}.
+{} question de {} formes.	{} question of {} types.	{} pregunta de {} tipos.	الأسئلة: {}، أنواعها: {}.
 {} questions	+question+questions	+pregunta+preguntas	~سؤال واحد~سؤالان~أسئلة~سؤالًا
+{} questions de {} forme.	{} questions of {} type.	{} preguntas de {} tipo.	الأسئلة: {}، أنواعها: {}.
+{} questions de {} formes.	{} questions of {} types.	{} preguntas de {} tipos.	الأسئلة: {}، أنواعها: {}.
 {} questions, environ {} min	{} questions, about {} min	{} preguntas, unos {} min	{} سؤالًا، نحو {} د
 {} qui {} chaque semaine	{1} every week	{1} cada semana	{1} كل أسبوع
 {} requête	+request+requests	+solicitud+solicitudes	~طلب واحد~طلبان~طلبات~طلبًا
 {} requêtes	+request+requests	+solicitud+solicitudes	~طلب واحد~طلبان~طلبات~طلبًا
 {} réponse	+answer+answers	+respuesta+respuestas	~إجابة واحدة~إجابتان~إجابات~إجابة
 {} réponses	+answer+answers	+respuesta+respuestas	~إجابة واحدة~إجابتان~إجابات~إجابة
+{} source, {} mots, {} notion au programme.	{} source, {} words, {} idea to learn.	{} fuente, {} palabras, {} noción en el programa.	المصادر: {}، الكلمات: {}، المفاهيم المقررة: {}.
+{} source, {} mots, {} notions au programme.	{} source, {} words, {} ideas to learn.	{} fuente, {} palabras, {} nociones en el programa.	المصادر: {}، الكلمات: {}، المفاهيم المقررة: {}.
+{} sources, {} mots, {} notion au programme.	{} sources, {} words, {} idea to learn.	{} fuentes, {} palabras, {} noción en el programa.	المصادر: {}، الكلمات: {}، المفاهيم المقررة: {}.
+{} sources, {} mots, {} notions au programme.	{} sources, {} words, {} ideas to learn.	{} fuentes, {} palabras, {} nociones en el programa.	المصادر: {}، الكلمات: {}، المفاهيم المقررة: {}.
 {} sujet	+paper+papers	+prueba+pruebas	~موضوع واحد~موضوعان~مواضيع~موضوعًا
 {} sujets	+paper+papers	+prueba+pruebas	~موضوع واحد~موضوعان~مواضيع~موضوعًا
 {} sur 20	{} out of 20	{} sobre 20	{} من 20
 {} s’appuie{} dessus, et tu y hésites encore.	{} relies on it, and you still hesitate there.	{} se apoya en ella y aún dudas ahí.	{} يعتمد عليه، وما زلت تتردد فيه.
 {} tâche	+task+tasks	+tarea+tareas	~مهمة واحدة~مهمتان~مهام~مهمة
 {} tâches	+task+tasks	+tarea+tareas	~مهمة واحدة~مهمتان~مهام~مهمة
+{} à consolider ({}), {} en bonne voie.	{} to strengthen ({}), {} on track.	{} por consolidar ({}), {} bien encaminadas.	{} للترسيخ ({})، {} في الطريق الصحيح.
+{} à consolider ({}), {} en bonne voie. {} d’abord : {} autre en dépend.	{} to strengthen ({}), {} on track. {} first: {} other depends on it.	{} por consolidar ({}), {} bien encaminadas. Primero {}: {} más depende de esta noción.	{} للترسيخ ({})، {} في الطريق الصحيح. {} أولًا: {} مفهوم آخر يعتمد عليه.
+{} à consolider ({}), {} en bonne voie. {} d’abord : {} autres en dépendent.	{} to strengthen ({}), {} on track. {} first: {} others depend on it.	{} por consolidar ({}), {} bien encaminadas. Primero {}: {} más dependen de esta noción.	{} للترسيخ ({})، {} في الطريق الصحيح. {} أولًا: {} مفاهيم أخرى تعتمد عليه.
+{} à consolider ({}).	{} to strengthen ({}).	{} por consolidar ({}).	{} للترسيخ ({}).
+{} à consolider ({}). {} d’abord : {} autre en dépend.	{} to strengthen ({}). {} first: {} other depends on it.	{} por consolidar ({}). Primero {}: {} más depende de esta noción.	{} للترسيخ ({}). {} أولًا: {} مفهوم آخر يعتمد عليه.
+{} à consolider ({}). {} d’abord : {} autres en dépendent.	{} to strengthen ({}). {} first: {} others depend on it.	{} por consolidar ({}). Primero {}: {} más dependen de esta noción.	{} للترسيخ ({}). {} أولًا: {} مفاهيم أخرى تعتمد عليه.
+{} à découvrir, {} en bonne voie.	{} to discover, {} on track.	{} por descubrir, {} bien encaminadas.	{} للاكتشاف، {} في الطريق الصحيح.
+{} à découvrir, {} en bonne voie. {} d’abord : {} autre en dépend.	{} to discover, {} on track. {} first: {} other depends on it.	{} por descubrir, {} bien encaminadas. Primero {}: {} más depende de esta noción.	{} للاكتشاف، {} في الطريق الصحيح. {} أولًا: {} مفهوم آخر يعتمد عليه.
+{} à découvrir, {} en bonne voie. {} d’abord : {} autres en dépendent.	{} to discover, {} on track. {} first: {} others depend on it.	{} por descubrir, {} bien encaminadas. Primero {}: {} más dependen de esta noción.	{} للاكتشاف، {} في الطريق الصحيح. {} أولًا: {} مفاهيم أخرى تعتمد عليه.
+{} à découvrir, {} à consolider ({}), {} en bonne voie.	{} to discover, {} to strengthen ({}), {} on track.	{} por descubrir, {} por consolidar ({}), {} bien encaminadas.	{} للاكتشاف، {} للترسيخ ({})، {} في الطريق الصحيح.
+{} à découvrir, {} à consolider ({}), {} en bonne voie. {} d’abord : {} autre en dépend.	{} to discover, {} to strengthen ({}), {} on track. {} first: {} other depends on it.	{} por descubrir, {} por consolidar ({}), {} bien encaminadas. Primero {}: {} más depende de esta noción.	{} للاكتشاف، {} للترسيخ ({})، {} في الطريق الصحيح. {} أولًا: {} مفهوم آخر يعتمد عليه.
+{} à découvrir, {} à consolider ({}), {} en bonne voie. {} d’abord : {} autres en dépendent.	{} to discover, {} to strengthen ({}), {} on track. {} first: {} others depend on it.	{} por descubrir, {} por consolidar ({}), {} bien encaminadas. Primero {}: {} más dependen de esta noción.	{} للاكتشاف، {} للترسيخ ({})، {} في الطريق الصحيح. {} أولًا: {} مفاهيم أخرى تعتمد عليه.
+{} à découvrir, {} à consolider ({}).	{} to discover, {} to strengthen ({}).	{} por descubrir, {} por consolidar ({}).	{} للاكتشاف، {} للترسيخ ({}).
+{} à découvrir, {} à consolider ({}). {} d’abord : {} autre en dépend.	{} to discover, {} to strengthen ({}). {} first: {} other depends on it.	{} por descubrir, {} por consolidar ({}). Primero {}: {} más depende de esta noción.	{} للاكتشاف، {} للترسيخ ({}). {} أولًا: {} مفهوم آخر يعتمد عليه.
+{} à découvrir, {} à consolider ({}). {} d’abord : {} autres en dépendent.	{} to discover, {} to strengthen ({}). {} first: {} others depend on it.	{} por descubrir, {} por consolidar ({}). Primero {}: {} más dependen de esta noción.	{} للاكتشاف، {} للترسيخ ({}). {} أولًا: {} مفاهيم أخرى تعتمد عليه.
+{} à découvrir.	{} to discover.	{} por descubrir.	{} للاكتشاف.
+{} à découvrir. {} d’abord : {} autre en dépend.	{} to discover. {} first: {} other depends on it.	{} por descubrir. Primero {}: {} más depende de esta noción.	{} للاكتشاف. {} أولًا: {} مفهوم آخر يعتمد عليه.
+{} à découvrir. {} d’abord : {} autres en dépendent.	{} to discover. {} first: {} others depend on it.	{} por descubrir. Primero {}: {} más dependen de esta noción.	{} للاكتشاف. {} أولًا: {} مفاهيم أخرى تعتمد عليه.
 {} à revoir	{} to review	{} por repasar	{} للمراجعة
 {} à venir	{} upcoming	{} por venir	{} قادمة
 {} à vérifier	{} to check	{} por verificar	{} للتحقق
+{} élément relu avec le cours, rien à retirer.	{} item checked against the course, nothing to remove.	{} elemento revisado con el curso, nada que quitar.	العناصر المراجعة مع الدرس: {}، لا شيء للحذف.
+{} élément relu, {} retiré, {} question gardée.	{} item checked, {} removed, {} question kept.	{} elemento revisado, {} quitado, {} pregunta conservada.	العناصر المراجعة: {}، المحذوفة: {}، الأسئلة المحتفظ بها: {}.
+{} élément relu, {} retiré, {} questions gardées.	{} item checked, {} removed, {} questions kept.	{} elemento revisado, {} quitado, {} preguntas conservadas.	العناصر المراجعة: {}، المحذوفة: {}، الأسئلة المحتفظ بها: {}.
+{} élément relu, {} retirés, {} question gardée.	{} item checked, {} removed, {} question kept.	{} elemento revisado, {} quitados, {} pregunta conservada.	العناصر المراجعة: {}، المحذوفة: {}، الأسئلة المحتفظ بها: {}.
+{} élément relu, {} retirés, {} questions gardées.	{} item checked, {} removed, {} questions kept.	{} elemento revisado, {} quitados, {} preguntas conservadas.	العناصر المراجعة: {}، المحذوفة: {}، الأسئلة المحتفظ بها: {}.
+{} éléments relus avec le cours, rien à retirer.	{} items checked against the course, nothing to remove.	{} elementos revisados con el curso, nada que quitar.	العناصر المراجعة مع الدرس: {}، لا شيء للحذف.
+{} éléments relus, {} retiré, {} question gardée.	{} items checked, {} removed, {} question kept.	{} elementos revisados, {} quitado, {} pregunta conservada.	العناصر المراجعة: {}، المحذوفة: {}، الأسئلة المحتفظ بها: {}.
+{} éléments relus, {} retiré, {} questions gardées.	{} items checked, {} removed, {} questions kept.	{} elementos revisados, {} quitado, {} preguntas conservadas.	العناصر المراجعة: {}، المحذوفة: {}، الأسئلة المحتفظ بها: {}.
+{} éléments relus, {} retirés, {} question gardée.	{} items checked, {} removed, {} question kept.	{} elementos revisados, {} quitados, {} pregunta conservada.	العناصر المراجعة: {}، المحذوفة: {}، الأسئلة المحتفظ بها: {}.
+{} éléments relus, {} retirés, {} questions gardées.	{} items checked, {} removed, {} questions kept.	{} elementos revisados, {} quitados, {} preguntas conservadas.	العناصر المراجعة: {}، المحذوفة: {}، الأسئلة المحتفظ بها: {}.
 {} épisode	+episode+episodes	+episodio+episodios	~حلقة واحدة~حلقتان~حلقات~حلقة
 {} épisodes	+episode+episodes	+episodio+episodios	~حلقة واحدة~حلقتان~حلقات~حلقة
 {}, environ {} min, {}	{}, about {} min, {}	{}, unos {} min, {}	{}، نحو {} د، {}
