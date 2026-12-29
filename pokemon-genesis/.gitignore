@@ -1,0 +1,11 @@
+# Jamais de contenu issu de la ROM ni de binaires dans ce dépôt public
+*.gba
+*.sav
+*.bps
+*.ips
+*.elf
+*.zip
+__pycache__/
+banc/runner
+*.log
+*.syms
