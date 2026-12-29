@@ -6,7 +6,7 @@
 **Moteur 3D HD-2D (voie B, D31 à D33)**, exigence de l'utilisateur du 29/12/2026. La ROM 2D (voie A) est conservée et sert de noyau de jeu.
 
 ## Prochaine étape précise
-1) **En cours** : `src/convertir.js`, conversion des cartes extérieures de Hoenn (relief, sols, arbres, eau, escaliers, corniches **faits et regardés** ; `src/batir.js` : repérage des bâtiments fait, volumes à faire ; puis pitons, clôtures, grottes, ponts) ; 2) finir l'essai d'une vraie partie dans la page (sortie de pièce, combat, son, sauvegarde et reprise, tactile), puis envoyer la première version en privé ; 3) combats en 3D ; 4) contenu de la vallée (rencontres, Dresseurs, quêtes) ; 5) `MIGRATION_3D.md`.
+1) **En cours** : petits décors extérieurs de Hoenn (`src/hoenn_tuiles.js`, `src/convertir.js`) : forêts denses et arbres propres aux régions, clôtures, murets, fleurs, pitons, ponts, viaduc cyclable, grottes, puis découpes dressées pour tout objet restant ; Cimetronelle (plates-formes en hauteur); 2) finir l'essai d'une vraie partie dans la page (sortie de pièce, combat, son, sauvegarde et reprise, tactile), puis envoyer la première version en privé ; 3) combats en 3D ; 4) contenu de la vallée (rencontres, Dresseurs, quêtes) ; 5) `MIGRATION_3D.md`.
 
 ## Reprise
 - Conteneur vivant : dossier de travail `G=/tmp/claude-0/s/968150303267/scratchpad/genesis`.
@@ -26,6 +26,6 @@
 | Noyau du jeu en WebAssembly (0,54 ms par image) et liaison `genesis_3d.c` | terminés, vérifiés (0 faute mémoire) |
 | Moteur 3D : Bourg-en-Vol, Route 101, Rosyères et la vallée (relief, eau, forêts, bâtiments, personnages, lumière, heure, météo, caméra) | affichés et regardés dans la page depuis le vrai jeu ; partie en temps réel **à essayer** |
 | Moteur 3D : intérieurs (232 pièces) en maquette, passages de porte | terminés, une trentaine de pièces regardées, dialogue et menu vérifiés |
-| Moteur 3D : reste de Hoenn | routes converties en 3D à l'exécution (relief, forêts, plages, mer) et regardées ; bâtiments et petits décors en cours |
+| Moteur 3D : reste de Hoenn | routes converties en 3D à l'exécution (relief, forêts, plages, mer) et regardées ; 171 bâtiments originaux posés (Poivressel, Mérouville, Lavandia, Algatia regardées) ; petits décors en cours |
 | Moteur 3D : combats | à faire (affichage 2D net en attendant) |
 | Visuels, animations, équilibrage, interface, quêtes | à faire |

@@ -6,6 +6,7 @@ import { tronconEau, cascade, matEau, matCascade, courant } from './eau.js';
 import { Semis, arbre, buisson, matPlante, matPlanteOmbre, matVoile, matVoileOmbre, ESP, UP, RAMPES } from './plantes.js';
 import { Modele, matSolide, C, teinte } from './modele.js';
 import * as B from './batiments.js';
+import { batir } from './gabarits.js';
 import { O, escalier, pontBois, grandPont } from './objets.js';
 import { materiau, U } from './rendu.js';
 const SOLS = { '.': HERBE, c: CHEMIN, s: SABLE, d: DALLES, l: LAC, r: LAC, h: LAC, e: MER, H: HAUTES };
@@ -25,9 +26,9 @@ export class Monde {
     c.chutes ||= []; s.objets.forEach((o, g) => { const [k, a, b] = o, x = X0 + a, z = Z0 + b, nv = (X, Z) => c.niveau(X + .5, Z + .5);
       if (k === 'escalier') c.rampes.push(marque({ x, z, l: +o[3] || 2, p: +o[4] || 2, haut: nv(x, z - 1) * NIV, bas: nv(x, z + (+o[4] || 2)) * NIV, sens: 's' })); if (k === 'cascade') c.chutes.push(marque({ x, z, l: o[3], niv: nv(x + 1, z + o[4]) }));
       if (k === 'pont_bois') { const y = nv(x - 1, z) * NIV; c.ponts.push(marque({ x: x - .25, z, l: o[3] + .5, p: 2, y: X => y + .10 + .22 * Math.sin(borne((X - x + .25) / (o[3] + .5), 0, 1) * Math.PI), alt: 0 })); }
-      this.ranger(x, z - .01, { t: 'objet', o, x, z, g }); });
+      this.ranger(x, z - .01, { t: 'objet', num, o, x, z, g }); });
     if (sources.length) courant(c, X0, Z0, s.L, s.H, sources);
-    for (const g of s.ponts ?? []) { const z = Z0 + g.z, x0 = X0 + g.x0, x1 = X0 + g.x1, H = grandPont(null, null, x0, x1, z, 2, 0); c.ponts.push(marque({ x: x0, z, l: x1 - x0, p: 2, y: H, alt: 1 })); for (let a = x0; a < x1; ) { const b = Math.min(x1, (Math.floor(a / TR) + 1) * TR); this.ranger(a + .01, z, { t: 'grandpont', x0, x1, z, a, b }); a = b; } }
+    for (const g of s.ponts ?? []) { const z = Z0 + g.z, x0 = X0 + g.x0, x1 = X0 + g.x1, H = grandPont(null, null, x0, x1, z, 2, 0); c.ponts.push(marque({ x: x0, z, l: x1 - x0, p: 2, y: H, alt: 1 })); for (let a = x0; a < x1; ) { const b = Math.min(x1, (Math.floor(a / TR) + 1) * TR); this.ranger(a + .01, z, { t: 'grandpont', num, x0, x1, z, a, b }); a = b; } }
     this.salir(X0, Z0, s.L, s.H); this._src = null;
   }
   retirerScene(cle) {
@@ -36,6 +37,7 @@ export class Monde {
   }
   contexte(sem, t) {
     const c = this.champ, moi = this, k = { sem, sol: (x, z) => c.hauteur(x, z), eau: (x, z) => c.niveau(x, z) * NIV + EAU, lampe(x, y, z, coul, r) { t.lampes.push({ p: new T.Vector3(x, y, z), c: new T.Vector3(...coul), r }); }, fumee(x, y, z) { t.emetteurs.push({ g: 'fumee', x, y, z, a: 0 }); },
+      arbre(M, esp, x, y, z, ec, g) { arbre(sem, M, esp, x, y, z, g, ec); },
       lanterne(M, x, y, z) { M.boite(x - .03, y + .22, z + .03, .06, .05, .2, { t: teinte('4C556E') }); M.tour(x, y - .05, z, [[.05, 0], [.075, .04], [.08, .2], [.03, .27]], { t: teinte('FFE0A0'), g: 2 }, 6); k.lampe(x, y + .05, z + .25, [1.0, .68, .33], 3.6); },
       jardiniere(x, y, z, l) { for (let i = 0; i < 3; i++) sem.carte(x + (i - 1) * l * .3, y - .02, z, .52, [2, 1, 5, 8][Math.floor(alea(Math.floor(x), i, 3) * 4)], 0, 3, { souple: .02 }); },
       porte(cx, cz, x, y, z, l, h, coul, style) { const f = [], n = style === 'double' ? 2 : 1; for (let i = 0; i < n; i++) { const M = new Modele(), L = l / n, d = i ? -1 : 0; M.boite(d * L, 0, 0, L, h, .06, { c: C.PLANCHES, t: coul, tourne: 1 }); if (n === 2) M.quad([[d * L + .07, h * .42, .012], [d * L + L - .07, h * .42, .012], [d * L + L - .07, h * .9, .012], [d * L + .07, h * .9, .012]], { t: teinte('BFE2F0'), g: 1 }); else { M.quad([[L * .3, h * .62, .012], [L * .7, h * .62, .012], [L * .7, h * .86, .012], [L * .3, h * .86, .012]], { t: teinte('BFE2F0'), g: 1 }); M.boite(L * .82, h * .46, .05, .06, .06, .05, { t: teinte('F0C860'), e: .9 }); } const m = new T.Mesh(M.geometrie(), moi.m.solide), o = new T.Mesh(m.geometry, moi.m.oS); m.position.set(x + (i ? l : 0), y, z); t.poser(m); m.userData.sens = i ? 1 : -1; f.push(m); } moi.portes.set(cx + ',' + cz, { f, v: 0, but: 0, t }); t.portes.push(cx + ',' + cz); },
@@ -54,9 +56,10 @@ export class Monde {
     mesh(M.geometrie(), this.m.solide, true); const gs = sem.geometrie(); mesh(gs, this.m.plante, true); mesh(sem.voile(), this.m.voile, true); mesh(tronconEau(c, tx, tz, c.chutes), this.m.eau, false, 5); return t;
   }
   entite(e, M, k, sem) {
-    const c = this.champ, y = c.hauteur(e.x, e.z); if (e.t === 'arbre') return c.src[c.i(Math.floor(e.x), Math.floor(e.z))] === e.num ? arbre(sem, M, e.e, e.x, y, e.z, e.g, e.k) : 0; if (e.t === 'grandpont') { grandPont(M, k, e.x0, e.x1, e.z, 2, 0, e.a, e.b); return; }
+    const c = this.champ, y = c.hauteur(e.x, e.z); if (e.t === 'arbre') return c.src[c.i(Math.floor(e.x), Math.floor(e.z))] === e.num ? arbre(sem, M, e.e, e.x, y, e.z, e.g, e.k) : 0; if (e.t === 'grandpont') { const q = c.i(Math.floor((e.a + e.b) / 2), e.z); if (c.zone[q] === 1 && c.src[q] !== e.num) return; grandPont(M, k, e.x0, e.x1, e.z, 2, 0, e.a, e.b); return; }
+    { const q = e.o[0] === 'batiment' ? c.i(Math.floor(e.x + e.o[3].l / 2), Math.floor(e.z) - 1) : c.i(Math.floor(e.x), Math.floor(e.z)); if (e.num && q >= 0 && c.zone[q] === 1 && c.src[q] !== e.num) return; }
     const [n, a, b, p1, p2, p3] = e.o, { x, z, g } = e, zs = z + 1, sol = (X, Z) => c.niveau(X, Z) * NIV;
-    switch (n) { case 'maison': return B.maison(M, k, x, zs, sol(x + 2, z), B.TOITS[p1] ?? B.TOITS.maison, { porte: p2.porte_x, fen: p2.fen, g }); case 'centre': return B.pavillon(M, k, x, z + 4, sol(x + 1, z + 4)); case 'boutique': return B.comptoir(M, k, x, z + 4, sol(x + 1, z + 4)); case 'labo': return B.observatoire(M, k, x, zs, sol(x + 2, z), {}); case 'moulin': return B.moulin(M, k, x, z, sol(x, z)); case 'phare': return B.phare(M, k, x, z, sol(x, z));
+    switch (n) { case 'maison': return B.maison(M, k, x, zs, sol(x + 2, z), B.TOITS[p1] ?? B.TOITS.maison, { porte: p2.porte_x, fen: p2.fen, g }); case 'centre': return B.pavillon(M, k, x, z + 4, sol(x + 1, z + 4)); case 'boutique': return B.comptoir(M, k, x, z + 4, sol(x + 1, z + 4)); case 'labo': return B.observatoire(M, k, x, zs, sol(x + 2, z), {}); case 'moulin': return B.moulin(M, k, x, z, sol(x, z)); case 'phare': return B.phare(M, k, x, z, sol(x, z)); case 'batiment': return batir(M, k, { ...p1, zp: z - p1.dp }, x, z, sol(x + (p1.P[0] ?? p1.l >> 1) + .5, z + .5), Math.floor(alea(x, z, 7) * 997));
       case 'escalier': { const r = c.rampes.find(r => r.x === x && r.z === z); return escalier(M, k, x, z, r.l, r.p, r.haut, r.bas); } case 'cascade': { const h = c.niveau(x + 1.5, z - .5) * NIV + EAU, bas = c.niveau(x + 1.5, z + p2 + .5) * NIV + EAU, m = new T.Mesh(cascade(x, z, p1, h, bas), this.m.chute); m.renderOrder = 6; return this._chute(m, x, z, p1, bas); }
       case 'pont_bois': return pontBois(M, k, x, z, p1, 2, sol(x - 1, z)); case 'coiffe': case 'porte': case 'PUITS': case 'pave': return; }
     const [f, coul] = n.split(':'); O[f]?.(M, k, x, z, c.hauteur(x, z - .5), p1, p2, g, coul);

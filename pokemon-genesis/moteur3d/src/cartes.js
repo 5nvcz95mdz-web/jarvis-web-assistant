@@ -8,10 +8,18 @@ export class Geographie {
   // morceau de monde qui contient une carte : {cle, s, ox, oz} ou null
   morceau(e) { const c = COIN[e.cle]; if (c) return { cle: c[0], s: this.fixes.get(c[0]), ox: c[1], oz: c[2] }; if (!this.convertir) return null; if (!this.auto.has(e.cle)) this.auto.set(e.cle, this.convertir(this.j, e)); const s = this.auto.get(e.cle); return s ? { cle: e.cle, s, ox: 0, oz: 0 } : null; }
   exterieur(e) { return e.type >= 1 && e.type <= 3 || e.type === 6; }
-  // appelée quand la carte courante change ; renvoie son coin dans le monde
-  entrer(g, n) {
+  // appelée quand la carte courante change ; p : place du joueur dans la carte ; renvoie le coin de la carte dans le monde
+  entrer(g, n, p) {
     const cle = g + ',' + n; if (cle === this.cle) return this.coin; this.cle = cle; this.e = this.j.entete(g, n); if (!this.exterieur(this.e)) return this.coin = { x: 0, z: 0 };
-    this.monde ??= this.j.placer(0, 9, 0, 0, 99); const p = this.places.get(cle) ?? this.monde.get(cle) ?? { x: 0, z: 0 }; this.places = this.j.placer(g, n, p.x, p.z, 7); return this.coin = { x: p.x, z: p.z };
+    this.monde ??= this.j.placer(0, 9, 0, 0, 99); const q = this.places.get(cle) ?? this.monde.get(cle) ?? { x: 0, z: 0 }; this.places = this.placer(cle, q.x, q.z, p ?? { x: this.e.l / 2, y: this.e.h / 2 }); return this.coin = { x: q.x, z: q.z };
+  }
+  // cartes voisines, la plus proche du joueur d'abord : les boucles du monde qui ne se referment pas exactement ne se voient que loin de lui
+  placer(cle, x, z, p) {
+    const P = new Map(), F = [], N = new Map(), ent = k => { if (!N.has(k)) N.set(k, this.j.entete(...k.split(',').map(Number))); return N.get(k); }, px = x + p.x, pz = z + p.y, d = (e, X, Z) => Math.max(X - px, px - X - e.l, Z - pz, pz - Z - e.h, 0);
+    const pousser = (k, X, Z, o) => { const e = ent(k); if (!P.has(k) && this.exterieur(e)) F.push({ k, e, x: X, z: Z, d: d(e, X, Z), o }); };
+    pousser(cle, x, z, 0); while (F.length) { let m = 0; for (let i = 1; i < F.length; i++) if (F[i].d < F[m].d || F[i].d === F[m].d && F[i].o < F[m].o) m = i; const [q] = F.splice(m, 1); if (P.has(q.k)) continue; if (q.d > 150) break; const c = COIN[q.k], L = [q]; if (c) for (const [k, v] of Object.entries(COIN)) if (v[0] === c[0] && k !== q.k && !P.has(k)) { const X = q.x - c[1] + v[1], Z = q.z - c[2] + v[2]; L.push({ k, e: ent(k), x: X, z: Z, d: d(ent(k), X, Z), o: q.o + 1 }); }
+      for (const w of L) { P.set(w.k, { e: w.e, x: w.x, z: w.z, d: w.o }); for (const r of w.e.raccords) { if (r.sens < 1 || r.sens > 4) continue; const k = r.g + ',' + r.n, f = ent(k); pousser(k, r.sens === 4 ? w.x + w.e.l : r.sens === 3 ? w.x - f.l : w.x + r.decalage, r.sens === 1 ? w.z + w.e.h : r.sens === 2 ? w.z - f.h : w.z + r.decalage, w.o + 1); } } }
+    return P;
   }
   // charge ce qui approche, retire ce qui s'éloigne ; une carte à la fois hors chargement complet
   autour(p, rayon = 58, tout = false) {

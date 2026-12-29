@@ -46,6 +46,8 @@ export class Jeu {
   lireTexte(a, max = 400) { let s = ''; for (let i = 0; i < max; i++) { const c = this.u8(a + i); if (c === 0xFF) break; if (c === 0xFE || c === 0xFA || c === 0xFB) { s += c === 0xFB ? '\n\n' : '\n'; continue; } if (c === 0xFC) { const k = this.u8(a + ++i); i += k === 4 ? 3 : k === 11 || k === 16 ? 2 : [7, 9, 10, 15, 21, 22, 23, 24].includes(k) ? 0 : 1; continue; } if (c === 0xFD) { i++; continue; } s += ALPHABET[c] === '·' ? '' : ALPHABET[c]; } return s; }
   nomLieu(e) { return this.lireTexte(this.u32(this.a.regions + e.lieu * 8 + 4), 40); }
   drapeau(n) { const s = this.u32(this.a.sauve1); return n ? this.u8(s + this.t.oDrapeaux + (n >> 3)) >> (n & 7) & 1 : 0; }
+  // case du joueur dans la carte courante
+  place() { const a = this.u32(this.a.sauve1) + this.t.oPos; return { x: this.s16(a), y: this.s16(a + 2) }; }
   // cartes voisines, placées par proximité depuis une carte ancrée
   placer(g, n, x, z, pas = 6) {
     const F = [[this.entete(g, n), x, z, 0]], P = new Map([[g + ',' + n, { e: F[0][0], x, z, d: 0 }]]); while (F.length) { const [e, X, Z, d] = F.shift(); if (d >= pas) continue; for (const r of e.raccords) { if (r.sens < 1 || r.sens > 4) continue; const k = r.g + ',' + r.n; if (P.has(k)) continue; const f = this.entete(r.g, r.n), x2 = r.sens === 4 ? X + e.l : r.sens === 3 ? X - f.l : X + r.decalage, z2 = r.sens === 1 ? Z + e.h : r.sens === 2 ? Z - f.h : Z + r.decalage; P.set(k, { e: f, x: x2, z: z2, d: d + 1 }); F.push([f, x2, z2, d + 1]); } } return P;

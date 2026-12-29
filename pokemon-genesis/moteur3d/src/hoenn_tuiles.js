@@ -14,3 +14,5 @@ export const SECONDS = {
 export const TRONCS = { 0x01E: 0, 0x03D: 1, 0x03F: 1, 0x1A3: 1, 0x039: 1 };
 // coin haut gauche de petits objets reconnus
 export const MOTIFS = { 0x058: 'rocher', 0x08D: 'recif', 0x19E: 'PANNEAU', 0x135: 'PANNEAU' };
+// tuiles sans objet propre : rives, corniches, morceaux déjà rendus par un motif
+export const CONNUES = new Set(plages('1D0-1D9 06C-06F 07C-07F 08F 09F 0FD 0FE 10D 11D 12D 12E 078 079 088 089 08E 09D 09E 059 068 069 136 145 146 0B5 0C5 1C0-1C5 1B0-1BF'));

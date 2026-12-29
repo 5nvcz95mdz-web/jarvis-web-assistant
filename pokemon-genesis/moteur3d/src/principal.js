@@ -42,7 +42,7 @@ export class Genesis {
   afficher(dt) {
     const j = this.jeu, m = this.moteur, v = j.cliche(), ui = this.ui; if (!v || !v.image) { this.ecranEntier(dt, null); return; }
     const e = j.entete(v.groupe, v.numero); this.dedans = !this.geo.peut(v.groupe, v.numero) && this.geo.interieur(e); this.en3D = this.dedans || this.geo.peut(v.groupe, v.numero); const f = v.fondu / 16, couleur = [(v.couleurFondu & 31) / 31, (v.couleurFondu >> 5 & 31) / 31, (v.couleurFondu >> 10 & 31) / 31];
-    if (v.terrain) this.coin = this.geo.entrer(v.groupe, v.numero); if (!v.terrain || !this.en3D) { this.ecranEntier(dt, v, f, couleur); return; }
+    if (v.terrain) this.coin = this.geo.entrer(v.groupe, v.numero, j.place()); if (!v.terrain || !this.en3D) { this.ecranEntier(dt, v, f, couleur); return; }
     this.int.g.visible = this.int.go.visible = this.dedans; if (this.dedans) { this.piece(dt, j, v, e, f, couleur); return; }
     this.nage = !!(v.avatar & 8); this.perso.poser(j, v, this.coin, m.cam.lacet, this.sol); const p = this.perso.joueur, neuf = this.dernier !== this.geo.cle && (!this.pos || p.distanceTo(this.pos) > 6 || this.flou > .5); this.dernier = this.geo.cle; (this.pos ??= new T.Vector3()).copy(p); this.geo.autour(p, m.cam.vue === 'large' ? 70 : 52, neuf);
     for (const q of v.portes) { const o = this.portesVues ??= {}; if (!q.serie || o[q.serie] === v.serie) continue; const d = m.monde.portes.get((this.coin.x + q.x - 7) + ',' + (this.coin.z + q.y - 7)); if (d) d.but = q.etat === 1 || q.etat === 2 ? 1 : 0; }
