@@ -1,24 +1,27 @@
 // Hauteurs des cartes d'origine, retrouvées d'après le dessin des falaises : n rangées de face avant = n unités de dénivelé.
 import { COMMUN, SECONDS, REPERES, plages } from './hoenn_tuiles.js';
 let tables; const jeux = new Map();
-function table(j, sec) { // nature de chaque tuile 8×8 pour un jeu secondaire donné
+export function table(j, sec) { // nature de chaque tuile 8×8 pour un jeu secondaire donné
   if (!tables) { tables = new Map(); for (const [n, [g, k]] of Object.entries(REPERES)) tables.set(j.entete(g, k).secondaire, n); }
   if (jeux.has(sec)) return jeux.get(sec); const t = new Array(1024), poser = o => { for (const k in o) if (k.length === 1) for (const i of plages(o[k])) t[i] = k; }; poser(COMMUN); const nom = tables.get(sec); if (nom && SECONDS?.[nom]) poser(SECONDS[nom]); const r = { nom, t }; jeux.set(sec, r); return r;
 }
 const EAU_ = new Set([0x10, 0x11, 0x12, 0x14, 0x15, 0x19, 0x22, 0x2A, 0x2C, 0x50, 0x51, 0x52, 0x53]);
 const FALAISE = { F: 1, G: 1, D: 1, B: 1, e: 1, W: 1 }, FACE = { F: 1, e: 1, W: 1 };
-export function relief(j, e, T, c, exclus) { // exclus : cases cachées par un bâtiment
+export function relief(j, e, T, c, exclus, tab) { // exclus : cases cachées par un bâtiment ; tab : cases d'un pont
   const L = e.l, H = e.h, l = L * 2, h = H * 2, n = l * h, { t, nom } = table(j, e.secondaire), nat = new Array(n).fill(''), num = new Uint16Array(n), pitons = [];
   for (let i = 0; i < L * H; i++) { const m = T.meta(c.id(i)), x = i % L * 2, y = (i / L | 0) * 2, saut = m.mb >= 0x38 && m.mb <= 0x3F; for (let q = 0; q < 4; q++) { let v = '', f = ''; for (let z = m.e.length - 4 + q; z >= 0; z -= 4) { const u = m.e[z] & 1023; if (!u) continue; const w = t[u]; if (!v) v = w ?? '?'; if (w && FALAISE[w] && !f) { f = w; num[(y + (q >> 1)) * l + x + (q & 1)] = u; } } nat[(y + (q >> 1)) * l + x + (q & 1)] = saut ? 'c' : f || (EAU_.has(m.mb) && (!v || v === '?') ? 'w' : v); } }
   // pitons isolés : une pente gauche touche une pente droite ; ils ne comptent pas comme falaises
   for (let y = 1; y < h - 2; y++) for (let x = 1; x < l - 2; x += 2) { const i = y * l + x; if (num[i] !== 0x51 || num[i + 1] !== 0x54 || num[i + l] !== 0x81) continue; for (let b = -1; b < 3; b++) for (let a = -1; a < 3; a++) nat[i + b * l + a] = ''; pitons.push([(x + 1) / 2, (y + 3) / 2]); }
   // chaque quart de case hors falaise est un point ; voisins de plain-pied et faces de falaise sont des liens de force variable. On relie du plus sûr au moins sûr :
   // un dessin contradictoire se déchire ainsi à son endroit le plus fragile (fuite d'un quart de case, rocher infranchissable) et jamais sous les pas du joueur.
-  const ouvert = new Uint8Array(n), libre = new Uint8Array(n), alt = new Uint8Array(n); for (let i = 0; i < n; i++) { const k = (i / l | 0) >> 1, x = (i % l) >> 1, m = k * L + x; ouvert[i] = !FALAISE[nat[i]] && !exclus?.[m] ? 1 : 0; libre[i] = c.mur(m) ? 0 : 1; alt[i] = c.alt(m); }
+  const ouvert = new Uint8Array(n), libre = new Uint8Array(n), alt = new Uint8Array(n); for (let i = 0; i < n; i++) { const k = (i / l | 0) >> 1, x = (i % l) >> 1, m = k * L + x; ouvert[i] = !FALAISE[nat[i]] && !exclus?.[m] && !tab?.[m] ? 1 : 0; libre[i] = c.mur(m) ? 0 : 1; alt[i] = c.alt(m); }
   const A = [], B = [], K = [], P = [], rives = [], sec = { h: 1, H: 1, t: 1, p: 1, r: 1, a: 1 }, lien = (a, b, k, p) => { if (!k && (nat[a] === 'w' && sec[nat[b]] || nat[b] === 'w' && sec[nat[a]])) { rives.push(a, b); return; } A.push(a); B.push(b); K.push(k); P.push(p); }, // l'eau et l'herbe qui se touchent sans plage : lien de dernier recours
     plain = (a, b) => libre[a] && libre[b] && (alt[a] === alt[b] || !alt[a] || !alt[b] || alt[a] === 15 || alt[b] === 15) ? 4 : libre[a] || libre[b] ? 1.2 : 1;
   for (let x = 0; x + 1 < l; x++) for (let y = 0; y < h; ) { let i = y * l + x; if (!ouvert[i] || !ouvert[i + 1]) { y++; continue; } let y1 = y; while (y1 < h && ouvert[y1 * l + x] && ouvert[y1 * l + x + 1]) y1++; const w = Math.min(8, y1 - y); for (; y < y1; y++) { i = y * l + x; lien(i, i + 1, 0, w * plain(i, i + 1)); } }
   for (let y = 0; y + 1 < h; y++) for (let x = 0; x < l; ) { let i = y * l + x; if (!ouvert[i] || !ouvert[i + l]) { x++; continue; } let x1 = x; while (x1 < l && ouvert[y * l + x1] && ouvert[(y + 1) * l + x1]) x1++; const w = Math.min(8, x1 - x); for (; x < x1; x++) { i = y * l + x; lien(i, i + l, 0, w * plain(i, i + l)); } }
+  // de part et d'autre d'un pont : même rivière dessous, mêmes berges aux deux bouts
+  const passe = new Map();
+  if (tab) { const joindre = (a, b) => { if (a < 0 || b < 0 || !ouvert[a] || !ouvert[b]) return; const u = nat[a] === 'w', v = nat[b] === 'w'; if (u && v) { for (const [p, q] of [[a, b], [b, a]]) (passe.get(p) ?? passe.set(p, []).get(p)).push(q); } if (u && v || !u && !v && libre[a] && libre[b]) lien(a, b, 0, 32); else if (!u && !v) lien(a, b, 0, .9); }; for (let y = 0; y < H; y++) for (let x = 0; x < L; ) { if (!tab[y * L + x]) { x++; continue; } let r = x; while (r < L && tab[y * L + r]) r++; if (x && r < L) joindre((y * 2 + 1) * l + x * 2 - 1, (y * 2 + 1) * l + r * 2); x = r; } for (let x = 0; x < L; x++) for (let y = 0; y < H; ) { if (!tab[y * L + x]) { y++; continue; } let r = y; while (r < H && tab[r * L + x]) r++; if (y && r < H) joindre((y * 2 - 1) * l + x * 2, r * 2 * l + x * 2); y = r; } }
   // faces : hauteur en demi-cases, d'autant plus sûre que la face est longue
   const faces = new Map(); for (let x = 0; x < l; x++) for (let y = 1; y < h; ) { if (!FACE[nat[y * l + x]]) { y++; continue; } let y1 = y; while (y1 < h && FACE[nat[y1 * l + x]]) y1++; const a = (y - 1) * l + x, b = y1 * l + x; let large = y1 - y < 2; for (let q = y; q < y1 && !large; q++) for (const X of [x - 1, x + 1]) if (X >= 0 && X < l && FACE[nat[q * l + X]]) large = true; if (large && y1 < h && ouvert[a] && ouvert[b]) { const k = y * 1024 + y1; (faces.get(k) ?? faces.set(k, []).get(k)).push(x); } y = y1; }
   const vus = []; for (const [k, X] of faces) { const y = k >> 10, y1 = k & 1023; for (let q = 0; q < X.length; ) { let r = q; while (r + 1 < X.length && X[r + 1] === X[r] + 1) r++; const w = Math.min(8, r - q + 1); for (; q <= r; q++) { const a = (y - 1) * l + X[q], b = y1 * l + X[q]; lien(a, b, y1 - y === 1 ? 0 : (y1 - y) / 2, w * (libre[a] && libre[b] ? 3.6 : libre[a] || libre[b] ? 2.4 : 1.4)); vus.push(P.length - 1); } } }
@@ -39,5 +42,9 @@ export function relief(j, e, T, c, exclus) { // exclus : cases cachées par un b
   // ancrage : la plus basse des grandes étendues (la mer, s'il y en a une) à zéro
   const G = new Map(), haut = new Float64Array(nr), grand = Math.max(40, n * .012); for (let i = 0; i < nr; i++) { const [r, d] = rg(i); haut[i] = d; (G.get(r) ?? G.set(r, []).get(r)).push(i); }
   for (const R of G.values()) { let z = 1e9; for (const i of R) if (tailles[i] >= grand) z = Math.min(z, haut[i]); if (z === 1e9) for (const i of R) z = Math.min(z, haut[i]); for (const i of R) haut[i] -= z; }
-  return { nom, t, nat, pitons, reg, n: nr, tailles, haut, conflits, internes, groupes: G.size };
+  // l'eau ne déborde jamais : une nappe n'est pas plus haute que la rive basse qu'elle touche
+  const H2 = Array.from(haut), vue = new Uint8Array(n); for (let i0 = 0; i0 < n; i0++) { if (vue[i0] || nat[i0] !== 'w' || reg[i0] < 0) continue; const K = [i0], ici = haut[reg[i0]], M = new Map(); vue[i0] = 1; const voir = (i, k) => { if (reg[k] < 0) return; if (nat[k] === 'w') { if (!vue[k] && haut[reg[k]] === ici) { vue[k] = 1; K.push(k); } } else M.set(reg[k], (M.get(reg[k]) ?? 0) + 1); };
+    for (let q = 0; q < K.length; q++) { const i = K[q], x = i % l, y = i / l | 0; for (const [d, r] of [[-1, x], [1, l - 1 - x], [-l, y], [l, h - 1 - y]]) { if (r < 1) continue; if (reg[i + d] >= 0) voir(i, i + d); else if (r > 1 && FALAISE[nat[i + d]] && reg[i + 2 * d] >= 0 && nat[i + 2 * d] !== 'w') voir(i, i + 2 * d); } for (const k of passe.get(i) ?? []) voir(i, k); }
+    let bas = ici; for (const [r, k] of M) if (k > 3 && tailles[r] > 12) bas = Math.min(bas, haut[r]); if (bas < ici) { const id = H2.length; H2.push(bas); tailles.push(K.length); for (const i of K) reg[i] = id; } }
+  return { nom, t, nat, pitons, reg, n: H2.length, tailles, haut: H2, conflits, internes, groupes: G.size };
 }

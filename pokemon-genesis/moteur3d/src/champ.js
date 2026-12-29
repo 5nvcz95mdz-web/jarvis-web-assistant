@@ -7,7 +7,7 @@ export function alea(x, y, k = 0) { let h = (x * 374761393 + y * 668265263 + k *
 export function bruit(x, y, k = 0) { const i = Math.floor(x), j = Math.floor(y), u = L(x - i), v = L(y - j); return (alea(i, j, k) * (1 - u) + alea(i + 1, j, k) * u) * (1 - v) + (alea(i, j + 1, k) * (1 - u) + alea(i + 1, j + 1, k) * u) * v; }
 export class Champ {
   constructor(ox, oz, l, h, vide = MER) {
-    Object.assign(this, { ox, oz, l, h }); const n = l * h; this.sol = new Uint8Array(n).fill(vide); this.niv = new Int8Array(n); this.mur = new Uint8Array(n); this.zone = new Uint8Array(n); this.tn = new Uint8Array(n * 4).fill(128); this.tr = new Uint8Array(n * 4).fill(128); this.gue = new Uint8Array(n); this.saut = new Uint8Array(n); this.src = new Uint16Array(n); this.teint = this.sauts = false; this.feuillee = new Float32Array(n); this.sd = new Float32Array(n).fill(6); this.rampes = []; this.ponts = []; this.fond = vide;
+    Object.assign(this, { ox, oz, l, h }); const n = l * h; this.sol = new Uint8Array(n).fill(vide); this.niv = new Int8Array(n); this.mur = new Uint8Array(n); this.zone = new Uint8Array(n); this.tn = new Uint8Array(n * 4).fill(128); this.tr = new Uint8Array(n * 4).fill(128); this.gue = new Uint8Array(n); this.saut = new Uint8Array(n); this.src = new Uint16Array(n); this.teint = this.sauts = false; this.feuillee = new Float32Array(n); this.sd = new Float32Array(n).fill(6); this.rampes = []; this.ponts = []; this.pentes = []; this.fond = vide; this.tab = new Float32Array(n).fill(NaN); this.dessous = new Uint8Array(n);
   }
   i(x, z) { x -= this.ox; z -= this.oz; return x < 0 || z < 0 || x >= this.l || z >= this.h ? -1 : z * this.l + x; }
   // B-spline quadratique : 0,5 exactement à la limite de deux cases, coins arrondis
@@ -45,7 +45,14 @@ export class Champ {
   }
   hauteur(x, z) { // sol sous les pieds
     for (const r of this.rampes) if (x >= r.x && x < r.x + r.l && z >= r.z && z < r.z + r.p) return r.sens === 's' ? r.haut - (z - r.z) / r.p * (r.haut - r.bas) : r.sens === 'n' ? r.bas + (z - r.z) / r.p * (r.haut - r.bas) : r.sens === 'e' ? r.haut - (x - r.x) / r.l * (r.haut - r.bas) : r.bas + (x - r.x) / r.l * (r.haut - r.bas);
-    return this.niveau(x, z) * NIV + this.relief(x, z);
+    const k = this.niveau(x, z); return k * NIV + this.relief(x, z) + (this.pentes.length ? this.pente(x, z, k) : 0);
   }
-  pont(x, z) { for (const p of this.ponts) if (x >= p.x - .01 && x <= p.x + p.l + .01 && z >= p.z - .2 && z < p.z + p.p + .2) return p.y(x, z); return null; }
+  // pente douce entre deux cartes voisines de hauteurs différentes : le terrain du bas (niveau k) monte jusqu'au bord de celui du haut
+  pente(x, z, k) { let m = 0; for (const r of this.pentes) { if (r.bas !== k) continue; const t = r.sens === 'e' || r.sens === 'o', u = r.sens === 'e' ? x - r.x : r.sens === 'o' ? r.x - x : r.sens === 's' ? z - r.z : r.z - z, v = t ? z - r.z : x - r.x; if (u >= r.p || u < -1.5) continue; const w = v < 0 ? -v : v > r.l ? v - r.l : 0; if (w < 3.5) m = Math.max(m, r.dh * NIV * (1 - pas(0, r.p, Math.max(0, u))) * (1 - pas(0, 3.5, w))); } return m; }
+  // hauteur d'un tablier, ou null s'il n'y en a pas ou si l'on passe dessous ; alt : altitude du personnage dans le jeu (1 nage, 3 sol, 4 en hauteur)
+  pont(x, z, alt = 0) {
+    const i = this.i(Math.floor(x), Math.floor(z)), bas = alt && alt < 4; if (i >= 0 && this.dessous[i] && bas) return null;
+    for (const p of this.ponts) { if (p.acces !== undefined) { if (x < p.x || x >= p.x + 1 || z < p.z || z >= p.z + 1) continue; const d = p.acces === 0 ? p.z + 1 - z : p.acces === 2 ? z - p.z : p.acces === 1 ? x - p.x : p.x + 1 - x; if (d < .52) return p.y + (this.hauteur(x, z) - p.y) * d / .52; continue; } if (p.alt === 1 && alt === 1) continue; if (x >= p.x - .01 && x <= p.x + p.l + .01 && z >= p.z - (p.exact ? 0 : .2) && z < p.z + p.p + (p.exact ? 0 : .2)) return p.y(x, z); }
+    const h = i < 0 ? NaN : this.tab[i]; return h === h ? h : null;
+  }
 }

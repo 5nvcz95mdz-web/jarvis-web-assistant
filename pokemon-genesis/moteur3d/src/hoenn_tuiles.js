@@ -25,4 +25,4 @@ export const MOTIFS = { 0x058: 'rocher', 0x08D: 'recif', 0x19E: 'PANNEAU', 0x135
 export const CONNUES = new Set(plages('1D0-1D9 06C-06F 07C-07F 08F 09F 0FD 0FE 10D 11D 12D 12E 078 079 088 089 08E 09D 09E 059 068 069 136 145 146 0B5 0C5 1C0-1C5 1B0-1BF'));
 
 // hauteurs entre cartes voisines : SOCLES décale toute une carte, TERRES seulement ce qui n'est pas au niveau de la mer
-export const SOCLES = { '0,4': 8, '0,35': 4, '0,27': 2, '0,28': 2, '0,12': 3, '0,13': 2, '0,29': 2, '0,31': 1, '26,13': -3 }, TERRES = {};
+export const SOCLES = { '0,4': 9, '0,35': 4, '0,27': 2, '0,28': 2, '0,12': 3, '0,13': 2, '0,29': 2, '0,31': 1, '26,13': -3 }, TERRES = {};

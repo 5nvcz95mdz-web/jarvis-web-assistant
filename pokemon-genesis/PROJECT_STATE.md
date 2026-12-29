@@ -6,7 +6,7 @@
 **Moteur 3D HD-2D (voie B, D31 à D33)**, exigence de l'utilisateur du 29/12/2026. La ROM 2D (voie A) est conservée et sert de noyau de jeu.
 
 ## Prochaine étape précise
-1) **En cours** : ponts et tabliers (Routes 104, 110, 114, 119, 120, Cimetronelle, Myokara, Pacifiville), viaduc cyclable de la Route 110, grottes, marges boisées ; puis repli en découpes dressées pour tout objet inconnu ; 2) finir l'essai d'une vraie partie dans la page (sortie de pièce, combat, son, sauvegarde et reprise, tactile), puis **envoyer la première version 3D en privé** ; 3) combats en 3D ; 4) contenu de la vallée (rencontres, Dresseurs, quêtes) ; 5) `MIGRATION_3D.md`.
+1) **En cours** : finir l'essai d'une vraie partie dans la page (sortie de pièce, combat, son, sauvegarde et reprise, tactile), puis **envoyer la première version 3D en privé** ; 2) grottes, marges boisées, repli en découpes dressées pour tout objet inconnu ; 3) combats en 3D ; 4) contenu de la vallée (rencontres, Dresseurs, quêtes) ; 5) `MIGRATION_3D.md`.
 
 ## Reprise
 - Conteneur vivant : dossier de travail `G=/tmp/claude-0/s/968150303267/scratchpad/genesis`.
@@ -26,6 +26,6 @@
 | Noyau du jeu en WebAssembly (0,54 ms par image) et liaison `genesis_3d.c` | terminés, vérifiés (0 faute mémoire) |
 | Moteur 3D : Bourg-en-Vol, Route 101, Rosyères et la vallée (relief, eau, forêts, bâtiments, personnages, lumière, heure, météo, caméra) | affichés et regardés dans la page depuis le vrai jeu ; partie en temps réel **à essayer** |
 | Moteur 3D : intérieurs (232 pièces) en maquette, passages de porte | terminés, une trentaine de pièces regardées, dialogue et menu vérifiés |
-| Moteur 3D : reste de Hoenn | 72 cartes extérieures converties à l'exécution (0 erreur) : relief en terrasses, forêts, plages, mer, 171 bâtiments originaux, clôtures, murets, mobilier ; ponts en cours |
+| Moteur 3D : reste de Hoenn | 72 cartes extérieures converties à l'exécution (0 erreur) : relief en terrasses, forêts, plages, mer, 171 bâtiments originaux, clôtures, murets, mobilier, ponts, viaduc, passerelles et radeaux |
 | Moteur 3D : combats | à faire (affichage 2D net en attendant) |
 | Visuels, animations, équilibrage, interface, quêtes | à faire |

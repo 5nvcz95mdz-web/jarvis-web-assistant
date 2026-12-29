@@ -3,7 +3,7 @@ import * as T from 'three';
 import fabrique from '../noyau/noyau.js';
 import wasm from '../noyau/noyau.wasm';
 import { Moteur } from './moteur.js';
-import { Jeu, HZ, TOUCHES } from './jeu.js';
+import { Jeu, HZ, TOUCHES, JOUEUR } from './jeu.js';
 import { Personnages } from './personnages.js';
 import { Geographie } from './cartes.js';
 import { Interieur } from './interieur.js';
@@ -38,13 +38,13 @@ export class Genesis {
   // ---- une image ----
   boucle = t => { requestAnimationFrame(this.boucle); const dt = Math.min(.1, Math.max(0, (t - this.t0) / 1000)); this.t0 = t; if (document.hidden) return; const k = this.entrees.lire(dt), v = this.entrees.turbo ? 4 : 1; this.acc += dt * HZ * v; const n = Math.min(Math.floor(this.acc + .05), v > 1 ? 9 : 4); this.acc = Math.min(1, Math.max(0, this.acc - n)); for (let i = 0; i < n; i++) { this.jeu.image(k, this.en3D ? 3 : 1); this.son.envoyer(v > 1 && i % v); } this.ordres(); this.afficher(dt); if (this.pile.veiller(dt)) this.ui.dire('Partie enregistrée'); this.adapter(dt); };
   ordres() { const e = this.entrees, c = this.moteur.cam; for (const a of e.actions.splice(0)) { if (a === 'vue') this.changerVue(); if (a === 'loin') e.dZoom *= 1.12; if (a === 'pres') e.dZoom /= 1.12; if (a === 'options') this.reglages(); if (a === 'plein') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); } const m = c.vue === 'epaule' ? .9 : .62; c.butLacet = Math.max(-m, Math.min(m, c.butLacet + e.dLacet)); c.zoom = Math.max(.55, Math.min(1.7, c.zoom * e.dZoom)); e.dLacet = 0; e.dZoom = 1; }
-  sol = (x, z, s) => { if (this.dedans) return this.int.sol(x, z); const c = this.moteur.monde.champ, i = c.i(Math.floor(x), Math.floor(z)), eau = i >= 0 && (c.sol[i] === MER || c.sol[i] === LAC); const p = c.pont(x, z); if (p !== null && !(s && (s.altitude === 1 || !s.altitude && this.nage))) return p; return eau ? c.niv[i] * NIV + EAU + .04 : c.hauteur(x, z); };
+  sol = (x, z, s) => { if (this.dedans) return this.int.sol(x, z); const c = this.moteur.monde.champ, i = c.i(Math.floor(x), Math.floor(z)), eau = i >= 0 && (c.sol[i] === MER || c.sol[i] === LAC); const p = c.pont(x, z, s?.altitude || (this.nage ? 1 : this.altJ)); if (p !== null) return p; return eau ? c.niv[i] * NIV + EAU + .04 : c.hauteur(x, z); };
   afficher(dt) {
     const j = this.jeu, m = this.moteur, v = j.cliche(), ui = this.ui; if (!v || !v.image) { this.ecranEntier(dt, null); return; }
     const e = j.entete(v.groupe, v.numero); this.dedans = !this.geo.peut(v.groupe, v.numero) && this.geo.interieur(e); this.en3D = this.dedans || this.geo.peut(v.groupe, v.numero); const f = v.fondu / 16, couleur = [(v.couleurFondu & 31) / 31, (v.couleurFondu >> 5 & 31) / 31, (v.couleurFondu >> 10 & 31) / 31];
     if (v.terrain) this.coin = this.geo.entrer(v.groupe, v.numero, j.place()); if (!v.terrain || !this.en3D) { this.ecranEntier(dt, v, f, couleur); return; }
     this.int.g.visible = this.int.go.visible = this.dedans; if (this.dedans) { this.piece(dt, j, v, e, f, couleur); return; }
-    this.nage = !!(v.avatar & 8); this.perso.poser(j, v, this.coin, m.cam.lacet, this.sol); const p = this.perso.joueur, neuf = this.dernier !== this.geo.cle && (!this.pos || p.distanceTo(this.pos) > 6 || this.flou > .5); this.dernier = this.geo.cle; (this.pos ??= new T.Vector3()).copy(p); this.geo.autour(p, m.cam.vue === 'large' ? 70 : 52, neuf);
+    this.nage = !!(v.avatar & 8); this.altJ = v.sprites.find(o => o.drapeaux & JOUEUR)?.altitude ?? 3; this.perso.poser(j, v, this.coin, m.cam.lacet, this.sol); const p = this.perso.joueur, neuf = this.dernier !== this.geo.cle && (!this.pos || p.distanceTo(this.pos) > 6 || this.flou > .5); this.dernier = this.geo.cle; (this.pos ??= new T.Vector3()).copy(p); this.geo.autour(p, m.cam.vue === 'large' ? 70 : 52, neuf);
     for (const q of v.portes) { const o = this.portesVues ??= {}; if (!q.serie || o[q.serie] === v.serie) continue; const d = m.monde.portes.get((this.coin.x + q.x - 7) + ',' + (this.coin.z + q.y - 7)); if (d) d.but = q.etat === 1 || q.etat === 2 ? 1 : 0; }
     const h = v.heure + v.minute / 60; let ec = h - m.h; if (ec > 12) ec -= 24; if (ec < -12) ec += 24; m.h = Math.abs(ec) > .6 || neuf ? h : (m.h + ec * Math.min(1, dt * .8) + 24) % 24; const C = CIEL[v.meteo] ?? {}; for (const k in METEO) METEO[k] += ((C[k] ?? 0) - METEO[k]) * (neuf ? 1 : Math.min(1, dt * .7));
     this.part.effets(this.perso.effets, this.sol); this.part.animer(dt, m.cam.cible, this.petales(p)); this.flou += (0 - this.flou) * Math.min(1, dt * 7); if (this.flou < .02 || neuf) this.flou = 0; m.dessiner(dt, p, { tout: neuf, sec: neuf, fondu: f, couleur, flou: this.flou, champ: +this.R.flou }); this.surimpression(j); if (v.annonce !== this.annonce) { if (this.annonce !== undefined && this.en3D) ui.annoncer(j.nomLieu(this.geo.e)); this.annonce = v.annonce; } ui.cadre.className = 'cadre'; this.etat = 'monde';
