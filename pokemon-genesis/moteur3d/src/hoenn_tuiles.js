@@ -1,0 +1,12 @@
+// Relevé des tuiles du jeu d'origine : à quoi correspond chaque numéro de tuile 8×8. Aucune image, seulement des numéros.
+// e escalier de pierre, F face avant de falaise, G pente à gauche (haut à droite), D pente à droite, B bord arrière, a arbre, w eau, W cascade, h herbe, H hautes herbes, s sable, t terre, p allée claire, r roche plate
+export const plages = s => { const o = []; for (const q of s.trim().split(/\s+/)) { if (!q) continue; const [a, z] = q.split('-').map(v => parseInt(v, 16)); for (let i = a; i <= (z ?? a); i++) o.push(i); } return o; };
+export const REPERES = { Lilycove: [0, 5], Rustboro: [0, 3], Mossdeep: [0, 6], Pacifidlog: [0, 15], Mauville: [0, 2], Slateport: [0, 1], Dewford: [0, 11], Lavaridge: [0, 12], Fallarbor: [0, 13], Fortree: [0, 4], Sootopolis: [0, 7], EverGrande: [0, 8] };
+export const COMMUN = {
+  h: '002 003 0AE 0AF 031 182 192 0BD', H: '010-013 020-023', s: '108 118', t: '10C 11C 0FC 12C', p: '106 116 0F6 126', w: '1C6-1C9 11E 10E 1C0 1C1', W: '1F0-1F5', r: '052 053 062 063 072 073',
+  B: '041-045 047-049 030 032-035', G: '046 050 051 056 057 060 061 066 067 070 071 076 077', D: '04A-04D 054 055 05A-05D 064 065 06A 06B 074 075 07A 07B', F: '04E 04F 05E 05F 080-08C 090-09C 0D0 0D1 0E0 0E1',
+  e: '0B8 0B9', a: '006 007 016 00E 01E 008-00D 018-01D 180 181 190 191 028-02F 038-03F 1A0-1A5 0CC 0CD',
+};
+export const SECONDS = {
+  Fallarbor: { F: '300-305 310-315 340 341 350 351', D: '320 321 330 331', G: '324 325 334 335 344 345 354 355', a: '286-289 296-299 2A6-2A9 2B6-2B9 2C0-2C3 2D0-2D3 2E0-2E3 2F0-2F3' },
+};

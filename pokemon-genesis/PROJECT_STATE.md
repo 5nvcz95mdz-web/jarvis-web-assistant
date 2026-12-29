@@ -6,7 +6,7 @@
 **Moteur 3D HD-2D (voie B, D31 à D33)**, exigence de l'utilisateur du 29/12/2026. La ROM 2D (voie A) est conservée et sert de noyau de jeu.
 
 ## Prochaine étape précise
-1) `moteur3d/` : essayer une vraie partie dans la page (marche, portes, dialogues, combat, sauvegarde, son, tactile), puis envoyer la première version en privé ; 2) `src/convertir.js` : conversion du reste de Hoenn à l'exécution, depuis le fichier de l'utilisateur ; 3) intérieurs en diorama ; 4) combats en 3D ; 5) contenu de la vallée (rencontres, Dresseurs, quêtes).
+1) **En cours** : `src/convertir.js`, conversion des cartes extérieures de Hoenn (relief `relief.js` fait ; sols, arbres, eau, escaliers, puis bâtiments redressés et objets) ; 2) finir l'essai d'une vraie partie dans la page (sortie de pièce, combat, son, sauvegarde et reprise, tactile), puis envoyer la première version en privé ; 3) combats en 3D ; 4) contenu de la vallée (rencontres, Dresseurs, quêtes) ; 5) `MIGRATION_3D.md`.
 
 ## Reprise
 - Conteneur vivant : dossier de travail `G=/tmp/claude-0/s/968150303267/scratchpad/genesis`.
@@ -25,5 +25,7 @@
 | Vallée Genesis (première région inédite) : 3 cartes, Grand Pont, 8 intérieurs, Bourg-en-Vol, Route 101 et Rosyères redessinés | dans le jeu, vérifiée au banc en 2D ; quêtes et rencontres à faire |
 | Noyau du jeu en WebAssembly (0,54 ms par image) et liaison `genesis_3d.c` | terminés, vérifiés (0 faute mémoire) |
 | Moteur 3D : Bourg-en-Vol, Route 101, Rosyères et la vallée (relief, eau, forêts, bâtiments, personnages, lumière, heure, météo, caméra) | affichés et regardés dans la page depuis le vrai jeu ; partie en temps réel **à essayer** |
-| Moteur 3D : reste de Hoenn, intérieurs, combats | à faire (affichage 2D net en attendant) |
+| Moteur 3D : intérieurs (232 pièces) en maquette, passages de porte | terminés, une trentaine de pièces regardées, dialogue et menu vérifiés |
+| Moteur 3D : reste de Hoenn | relief retrouvé ; conversion en cours (affichage 2D net en attendant) |
+| Moteur 3D : combats | à faire (affichage 2D net en attendant) |
 | Visuels, animations, équilibrage, interface, quêtes | à faire |

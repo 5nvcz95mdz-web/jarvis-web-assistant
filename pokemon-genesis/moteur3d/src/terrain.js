@@ -43,44 +43,44 @@ export { Tampon };
 const croiser = (a, b, c) => { const x1 = b[0] - a[0], y1 = b[1] - a[1], z1 = b[2] - a[2], x2 = c[0] - a[0], y2 = c[1] - a[1], z2 = c[2] - a[2]; return [y1 * z2 - z1 * y2, z1 * x2 - x1 * z2, x1 * y2 - y1 * x2]; };
 
 export function tronconTerrain(ch, tx, tz, hauteurRoche) {
-  const n = TR * P, x0 = tx * TR, z0 = tz * TR, W = n + 3, R = new Float32Array(W * W); let kmax = 0, bas = 99;
-  for (let z = z0 - 2; z < z0 + TR + 2; z++) for (let x = x0 - 2; x < x0 + TR + 2; x++) { const i = ch.i(x, z), v = i < 0 ? 0 : ch.niv[i]; if (v > kmax) kmax = v; if (v < bas) bas = v; }
+  const n = TR * P, x0 = tx * TR, z0 = tz * TR, W = n + 3, R = new Float32Array(W * W), vus = new Set();
+  for (let z = z0 - 2; z < z0 + TR + 2; z++) for (let x = x0 - 2; x < x0 + TR + 2; x++) { const i = ch.i(x, z); vus.add(i < 0 ? 0 : ch.niv[i]); } const K = [...vus].sort((a, b) => a - b), mm = K.length - 1; // niveaux présents, du plus bas au plus haut
   for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) R[j * W + i] = ch.relief(x0 + (i - 1) * S, z0 + (j - 1) * S);
-  const F = []; for (let k = bas + 1; k <= kmax + 1; k++) { const f = F[k] = new Float32Array((n + 1) * (n + 1)); if (k > kmax) continue; for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const x = x0 + i * S, z = z0 + j * S; let v = ch.auNiveau(k, x, z); if (v > .1 && v < .9) v += (bruit(x * 1.6, z * 1.6, k) - .5) * .15; f[j * (n + 1) + i] = v; } }
+  const F = []; for (let m = 1; m <= mm; m++) { const f = F[m] = new Float32Array((n + 1) * (n + 1)); for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const x = x0 + i * S, z = z0 + j * S; let v = ch.auNiveau(K[m], x, z); if (v > .1 && v < .9) v += (bruit(x * 1.6, z * 1.6, 1) - .5) * .15; f[j * (n + 1) + i] = v; } }
   const sol = new Tampon({ position: 3, normal: 3, aM: 4, aA: 4, aS: 2 }), roche = new Tampon({ position: 3, normal: 3, aA: 4, aN: 2 }), frange = new Tampon({ position: 3, normal: 3, uv: 2 });
   const feu = ch.feuillee, mur = ch.mur, st = ch.sol;
-  const point = (k, x, z) => { // un sommet du sol au niveau k
+  const point = (m, x, z) => { const k = K[m]; // un sommet du sol au niveau k
     const u = (x - x0) / S + 1, v = (z - z0) / S + 1, i = Math.min(W - 2, Math.floor(u)), j = Math.min(W - 2, Math.floor(v)), a = u - i, b = v - j, r = (p, q) => R[borne(q, 0, W - 1) * W + borne(p, 0, W - 1)], y = (r(i, j) * (1 - a) + r(i + 1, j) * a) * (1 - b) + (r(i, j + 1) * (1 - a) + r(i + 1, j + 1) * a) * b;
-    const iu = Math.round(u), iv = Math.round(v), dx = (r(iu + 1, iv) - r(iu - 1, iv)) / (2 * S), dz = (r(iu, iv + 1) - r(iu, iv - 1)) / (2 * S), l = Math.hypot(dx, 1, dz); const f = F[k + 1], up = f && k < kmax ? f[borne(iv - 1, 0, n) * (n + 1) + borne(iu - 1, 0, n)] : 0;
+    const iu = Math.round(u), iv = Math.round(v), dx = (r(iu + 1, iv) - r(iu - 1, iv)) / (2 * S), dz = (r(iu, iv + 1) - r(iu, iv - 1)) / (2 * S), l = Math.hypot(dx, 1, dz); const f = F[m + 1], up = f ? f[borne(iv - 1, 0, n) * (n + 1) + borne(iu - 1, 0, n)] : 0;
     const ao = (1 - .62 * pas(.03, .5, up)) * (1 - .5 * pas(.08, .8, ch.lisse(q => mur[q] ? 1 : 0, x, z))), d = ch.rive(x, z); let sp = 0, sc = 6; const ci = ch.i(Math.floor(x), Math.floor(z)); if (ci >= 0) { sp = ch.lisse(q => SPECIAL[st[q]] ? 1 : 0, x, z); if (sp > 0) for (const [p, q] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) { const w = ch.i(Math.floor(x) + p, Math.floor(z) + q); if (w >= 0 && SPECIAL[st[w]]) { sc = SPECIAL[st[w]]; break; } } }
     return { position: [x, k * NIV + y, z], normal: [-dx / l, 1 / l, -dz / l], aM: [ch.part(CHEMIN, x, z), ch.part(SABLE, x, z) + pas(-.2, .8, d) * pas(.05, .4, ch.part(SABLE, x, z)), ch.part(DALLES, x, z), ch.lisse(q => feu[q], x, z)], aA: [ao, d, 0, d > -1.5 ? k * NIV + EAU : -99], aS: [sp, sc] };
   };
-  for (let k = bas; k <= kmax; k++) {
-    const f = F[k], g = k < kmax ? F[k + 1] : null, memo = new Map(), segs = [];
-    const som = (i, j) => { const c = j * (n + 1) + i; let v = memo.get(c); if (v === undefined) memo.set(c, v = sol.pousser(point(k, x0 + i * S, z0 + j * S))); return v; };
-    const coupe = (i1, j1, i2, j2) => { const a = f[j1 * (n + 1) + i1], b = f[j2 * (n + 1) + i2], t = borne((.5 - a) / (b - a), .02, .98), c = 'c' + Math.min(j1 * 9999 + i1, j2 * 9999 + i2) + (i1 === i2 ? 'v' : 'h'); let v = memo.get(c); if (!v) { const x = x0 + (i1 + (i2 - i1) * t) * S, z = z0 + (j1 + (j2 - j1) * t) * S; memo.set(c, v = { s: sol.pousser(point(k, x, z)), x, z, c }); } return v; };
+  for (let m = 0; m <= mm; m++) {
+    const k = K[m], f = F[m], g = F[m + 1] ?? null, memo = new Map(), segs = [];
+    const som = (i, j) => { const c = j * (n + 1) + i; let v = memo.get(c); if (v === undefined) memo.set(c, v = sol.pousser(point(m, x0 + i * S, z0 + j * S))); return v; };
+    const coupe = (i1, j1, i2, j2) => { const a = f[j1 * (n + 1) + i1], b = f[j2 * (n + 1) + i2], t = borne((.5 - a) / (b - a), .02, .98), c = 'c' + Math.min(j1 * 9999 + i1, j2 * 9999 + i2) + (i1 === i2 ? 'v' : 'h'); let v = memo.get(c); if (!v) { const x = x0 + (i1 + (i2 - i1) * t) * S, z = z0 + (j1 + (j2 - j1) * t) * S; memo.set(c, v = { s: sol.pousser(point(m, x, z)), x, z, c }); } return v; };
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-      const q = [[i, j], [i, j + 1], [i + 1, j + 1], [i + 1, j]], w = q.map(([a, b]) => b * (n + 1) + a); if (g && w.every(c => g[c] > .60)) continue;
-      const d = k === bas ? [1, 1, 1, 1] : w.map(c => f[c] >= .5 ? 1 : 0), m = d[0] + d[1] + d[2] + d[3]; if (!m) continue;
-      if (m === 4) { const [a, b, c, e] = q.map(v => som(...v)); (i + j) & 1 ? sol.i.push(a, b, c, a, c, e) : sol.i.push(a, b, e, b, c, e); continue; }
+      const q = [[i, j], [i, j + 1], [i + 1, j + 1], [i + 1, j]], w = q.map(([a, b]) => b * (n + 1) + a), double = g && (g[w[0]] + g[w[1]] + g[w[2]] + g[w[3]]) / 4 > .44; // paroi confondue avec celle du niveau suivant if (g && w.every(c => g[c] > .60)) continue;
+      const d = m === 0 ? [1, 1, 1, 1] : w.map(c => f[c] >= .5 ? 1 : 0), somme = d[0] + d[1] + d[2] + d[3]; if (!somme) continue;
+      if (somme === 4) { const [a, b, c, e] = q.map(v => som(...v)); (i + j) & 1 ? sol.i.push(a, b, c, a, c, e) : sol.i.push(a, b, e, b, c, e); continue; }
       const poly = [], cr = []; for (let s = 0; s < 4; s++) { const s2 = (s + 1) % 4; if (d[s]) poly.push(som(...q[s])); if (d[s] !== d[s2]) { const c = coupe(...q[s], ...q[s2]); poly.push(c.s); cr.push([c, d[s]]); } }
       for (let s = 1; s + 1 < poly.length; s++) sol.i.push(poly[0], poly[s], poly[s + 1]);
-      if (cr.length === 2) segs.push(cr[0][1] ? [cr[0][0], cr[1][0]] : [cr[1][0], cr[0][0]]); else for (let s = 0; s < 4; s += 2) segs.push(cr[s][1] ? [cr[s][0], cr[s + 1][0]] : [cr[(s + 3) % 4][0], cr[s][0]]);
+      if (double) continue; if (cr.length === 2) segs.push(cr[0][1] ? [cr[0][0], cr[1][0]] : [cr[1][0], cr[0][0]]); else for (let s = 0; s < 4; s += 2) segs.push(cr[s][1] ? [cr[s][0], cr[s + 1][0]] : [cr[(s + 3) % 4][0], cr[s][0]]);
     }
-    if (segs.length) falaises(ch, k, segs, roche, frange, hauteurRoche);
+    if (segs.length) falaises(ch, k, K[m - 1], segs, roche, frange, hauteurRoche);
   }
   return { sol: sol.geometrie(), roche: roche.geometrie(), frange: frange.geometrie() };
 }
-function falaises(ch, k, segs, roche, frange, hr) {
+function falaises(ch, k, dessous, segs, roche, frange, hr) {
   const suite = new Map(), avant = new Set(); for (const [a, b] of segs) { suite.set(a.c, [a, b]); avant.add(b.c); } const lignes = [];
   const suivre = c0 => { const l = []; let c = c0; while (suite.has(c)) { const [a, b] = suite.get(c); suite.delete(c); if (!l.length) l.push(a); l.push(b); c = b.c; } if (l.length > 1) lignes.push(l); };
   for (const [a] of segs) if (!avant.has(a.c)) suivre(a.c); for (const [a] of segs) suivre(a.c);
   const E = .08, nor = (x, z) => { let a = ch.auNiveau(k, x - E, z) - ch.auNiveau(k, x + E, z), b = ch.auNiveau(k, x, z - E) - ch.auNiveau(k, x, z + E); const l = Math.hypot(a, b) || 1; return [a / l, b / l]; };
   for (const l of lignes) {
     const pts = []; let long = 0; for (let i = 0; i < l.length; i++) { const a = l[i]; if (i) { const b = l[i - 1]; pts.push([(a.x + b.x) / 2, (a.z + b.z) / 2, long + Math.hypot(a.x - b.x, a.z - b.z) / 2]); long += Math.hypot(a.x - b.x, a.z - b.z); } pts.push([a.x, a.z, long]); }
-    const col = pts.map(([x, z, u]) => { const [nx, nz] = nor(x, z); let bas = k - 1; for (const d of [.4, .8]) bas = Math.min(bas, ch.niveau(x + nx * d, z + nz * d)); bas = Math.max(bas, 0); const i = ch.i(Math.floor(x + nx * .5), Math.floor(z + nz * .5)), large = i >= 0 && (ch.mur[i] || ch.sol[i] === MER || ch.sol[i] === LAC); return { x, z, u, nx, nz, bas, large: large ? 1 : 0 }; });
+    const col = pts.map(([x, z, u]) => { const [nx, nz] = nor(x, z); let bas = dessous; for (const d of [.4, .8]) bas = Math.min(bas, ch.niveau(x + nx * d, z + nz * d)); bas = Math.max(bas, 0); const i = ch.i(Math.floor(x + nx * .5), Math.floor(z + nz * .5)), large = i >= 0 && (ch.mur[i] || ch.sol[i] === MER || ch.sol[i] === LAC); return { x, z, u, nx, nz, bas, large: large ? 1 : 0 }; });
     for (let t = 0; t < 2; t++) for (let i = 1; i + 1 < col.length; i++) col[i].large = (col[i - 1].large + col[i].large * 2 + col[i + 1].large) / 4;
-    const N_ = 7 * (k - Math.min(...col.map(c => c.bas))) + 1, G = col.map(c => { const h = k * NIV + ch.relief(c.x, c.z), b = c.bas * NIV + ch.relief(c.x + c.nx * .5, c.z + c.nz * .5) - .25; return Array.from({ length: N_ + 1 }, (_, r) => { const t = r / N_, y = h + (b - h) * t, H = h - y, e = hr(Math.abs(c.nz) > Math.abs(c.nx) * 1.02 ? c.x : c.z, -y), o = -.03 + (c.large ? .34 * c.large : 0) * Math.min(2.2, H / 2) ** 1.15 + .07 * Math.min(1, H / 2) + (e - .42) * (.10 + .24 * c.large) * pas(0, .35, H) + .06 * c.large * Math.sin(H * 3.3 + bruit(c.x * .8, c.z * .8, 3) * 6); return [c.x + c.nx * o, y, c.z + c.nz * o, t, H]; }); });
+    const N_ = Math.ceil(3.5 * (k - Math.min(...col.map(c => c.bas)))) + 1, G = col.map(c => { const h = k * NIV + ch.relief(c.x, c.z), b = c.bas * NIV + ch.relief(c.x + c.nx * .5, c.z + c.nz * .5) - .25; return Array.from({ length: N_ + 1 }, (_, r) => { const t = r / N_, y = h + (b - h) * t, H = h - y, e = hr(Math.abs(c.nz) > Math.abs(c.nx) * 1.02 ? c.x : c.z, -y), o = -.03 + (c.large ? .34 * c.large : 0) * Math.min(2.2, H / 2) ** 1.15 + .07 * Math.min(1, H / 2) + (e - .42) * (.10 + .24 * c.large) * pas(0, .35, H) + .06 * c.large * Math.sin(H * 3.3 + bruit(c.x * .8, c.z * .8, 3) * 6); return [c.x + c.nx * o, y, c.z + c.nz * o, t, H]; }); });
     const I = G.map((g, i) => g.map((p, r) => { const c = col[i], a = G[Math.max(0, i - 1)][r], b = G[Math.min(G.length - 1, i + 1)][r], u = g[Math.max(0, r - 1)], d = g[Math.min(N_, r + 1)]; const e1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], e2 = [d[0] - u[0], d[1] - u[1], d[2] - u[2]]; let nn = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]]; const s = Math.sign(nn[0] * c.nx + nn[2] * c.nz) || 1, L = Math.hypot(...nn) * s || 1; nn = nn.map(v => v / L);
       const m = [nn[0] * .8 + c.nx * .2, nn[1] * .8 + .04, nn[2] * .8 + c.nz * .2], q = Math.hypot(...m); return roche.pousser({ position: p, normal: m.map(v => v / q), aA: [(1 - .45 * pas(.55, 1, p[3])) * (.72 + .28 * pas(0, .5, p[4])), 5, p[3], 0], aN: [c.nx, c.nz] }); }));
     for (let i = 0; i + 1 < I.length; i++) for (let r = 0; r < N_; r++) roche.i.push(I[i][r], I[i][r + 1], I[i + 1][r], I[i + 1][r], I[i][r + 1], I[i + 1][r + 1]);

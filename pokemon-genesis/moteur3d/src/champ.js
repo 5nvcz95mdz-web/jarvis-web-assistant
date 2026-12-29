@@ -1,13 +1,13 @@
 // Le monde en cases : sols, niveaux, obstacles. Toutes les formes 3D (relief, falaises, rives, chemins) en sont déduites.
 export const HERBE = 0, CHEMIN = 1, SABLE = 2, DALLES = 3, MER = 4, LAC = 5, HAUTES = 6, ROCHER = 7, CENDRE = 8, GRES = 9, NEIGE = 10, PLANCHER = 11;
-export const NIV = 2, EAU = -.26;                        // hauteur d'un niveau, surface de l'eau sous le sol
+export const NIV = 1, EAU = -.26;                        // hauteur d'un niveau, surface de l'eau sous le sol
 const L = x => x * x * (3 - 2 * x), borne = (x, a, b) => x < a ? a : x > b ? b : x, pas = (a, b, x) => L(borne((x - a) / (b - a), 0, 1));
 export { borne, pas };
 export function alea(x, y, k = 0) { let h = (x * 374761393 + y * 668265263 + k * 2147483647) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
 export function bruit(x, y, k = 0) { const i = Math.floor(x), j = Math.floor(y), u = L(x - i), v = L(y - j); return (alea(i, j, k) * (1 - u) + alea(i + 1, j, k) * u) * (1 - v) + (alea(i, j + 1, k) * (1 - u) + alea(i + 1, j + 1, k) * u) * v; }
 export class Champ {
   constructor(ox, oz, l, h, vide = MER) {
-    Object.assign(this, { ox, oz, l, h }); const n = l * h; this.sol = new Uint8Array(n).fill(vide); this.niv = new Uint8Array(n); this.mur = new Uint8Array(n); this.zone = new Uint8Array(n); this.feuillee = new Float32Array(n); this.sd = new Float32Array(n).fill(6); this.rampes = []; this.ponts = []; this.fond = vide;
+    Object.assign(this, { ox, oz, l, h }); const n = l * h; this.sol = new Uint8Array(n).fill(vide); this.niv = new Uint8Array(n); this.mur = new Uint8Array(n); this.zone = new Uint8Array(n); this.tn = new Uint8Array(n * 4).fill(128); this.gue = new Uint8Array(n); this.saut = new Uint8Array(n); this.feuillee = new Float32Array(n); this.sd = new Float32Array(n).fill(6); this.rampes = []; this.ponts = []; this.fond = vide;
   }
   i(x, z) { x -= this.ox; z -= this.oz; return x < 0 || z < 0 || x >= this.l || z >= this.h ? -1 : z * this.l + x; }
   // B-spline quadratique : 0,5 exactement à la limite de deux cases, coins arrondis

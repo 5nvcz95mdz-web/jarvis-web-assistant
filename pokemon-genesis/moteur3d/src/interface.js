@@ -31,7 +31,7 @@ export class Interface {
     for (const [n, k, c] of [['A', K.A, 'a'], ['B', K.B, 'b'], ['Menu', K.START, 'start'], ['Sélect.', K.SELECT, 'select']]) { const b = el('button', 'touche ' + c, p, n); b.onpointerdown = e => { b.setPointerCapture(e.pointerId); t.tactile |= k; b.classList.add('vu'); navigator.vibrate?.(6); }; b.onpointerup = b.onpointercancel = () => { t.tactile &= ~k; b.classList.remove('vu'); }; } this.r.classList.add('tactile');
   }
   // ---- écran du jeu ----
-  plein(src) { const s = new Uint32Array(src.buffer, src.byteOffset, 256 * 160), d = this.im32; for (let y = 0; y < 160; y++) for (let x = 0; x < 240; x++) d[y * 240 + x] = s[y * 256 + x] | 0xFF000000; this.x.putImageData(this.im, 0, 0); }
+  plein(src) { const s = new Uint32Array(src.buffer, src.byteOffset, 256 * 160), d = this.im32; for (let y = 0; y < 160; y++) for (let x = 0; x < 240; x++) d[y * 240 + x] = s[y * 256 + x] | 0xFF000000; this.x.putImageData(this.im, 0, 0); this.vide = false; }
   calque(src) { if (src) { this.im.data.set(src); this.x.putImageData(this.im, 0, 0); this.vide = false; } else if (!this.vide) { this.x.clearRect(0, 0, 240, 160); this.vide = true; } }
 }
 export const STYLE = `
