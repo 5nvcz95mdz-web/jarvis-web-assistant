@@ -7,7 +7,7 @@ import { Semis, arbre, buisson, matPlante, matPlanteOmbre, matVoile, matVoileOmb
 import { Modele, matSolide, C, teinte } from './modele.js';
 import * as B from './batiments.js';
 import { batir } from './gabarits.js';
-import { O, escalier, pontBois, grandPont } from './objets.js';
+import { O, escalier, marches, pontBois, grandPont } from './objets.js';
 import { decor, lisse, bloc } from './decors.js';
 import { materiau, U } from './rendu.js';
 const SOLS = { '.': HERBE, c: CHEMIN, s: SABLE, d: DALLES, l: LAC, r: LAC, h: LAC, e: MER, H: HAUTES };
@@ -28,13 +28,22 @@ export class Monde {
       if (k === 'escalier') c.rampes.push(marque({ x, z, l: +o[3] || 2, p: +o[4] || 2, haut: nv(x, z - 1) * NIV, bas: nv(x, z + (+o[4] || 2)) * NIV, sens: 's' })); if (k === 'cascade') c.chutes.push(marque({ x, z, l: o[3], niv: nv(x + 1, z + o[4]) }));
       if (k === 'pont_bois') { const y = nv(x - 1, z) * NIV; c.ponts.push(marque({ x: x - .25, z, l: o[3] + .5, p: 2, y: X => y + .10 + .22 * Math.sin(borne((X - x + .25) / (o[3] + .5), 0, 1) * Math.PI), alt: 0 })); }
       this.ranger(x, z - .01, { t: 'objet', num, o, x, z, g }); });
+    this.coutures(s.cle, num, X0, Z0, s.L, s.H);
     if (sources.length) courant(c, X0, Z0, s.L, s.H, sources);
     for (const g of s.ponts ?? []) { const z = Z0 + g.z, x0 = X0 + g.x0, x1 = X0 + g.x1, H = grandPont(null, null, x0, x1, z, 2, 0); c.ponts.push(marque({ x: x0, z, l: x1 - x0, p: 2, y: H, alt: 1 })); for (let a = x0; a < x1; ) { const b = Math.min(x1, (Math.floor(a / TR) + 1) * TR); this.ranger(a + .01, z, { t: 'grandpont', num, x0, x1, z, a, b }); a = b; } }
     this.salir(X0, Z0, s.L, s.H); this._src = null;
   }
   retirerScene(cle) {
     const r = this.scenes?.get(cle), c = this.champ; if (!r) return; this.scenes.delete(cle); for (let j = -3; j < r.h + 3; j++) for (let i = -3; i < r.l + 3; i++) { const k = c.i(r.x0 + i, r.z0 + j); if (k < 0) continue; if (c.src[k] === r.num) { c.feuillee[k] = 0; c.zone[k] = c.src[k] = c.saut[k] = c.gue[k] = 0; c.sol[k] = c.fond; c.niv[k] = 0; c.mur[k] = 0; c.sd[k] = 6; c.tn.fill(128, k * 4, k * 4 + 4); c.tr.fill(128, k * 4, k * 4 + 4); } }
-    for (const q of ['rampes', 'ponts', 'chutes']) c[q] = (c[q] ?? []).filter(o => o.src !== cle); for (const [k, L] of this.par) { const M = L.filter(e => e.src !== cle); if (M.length) this.par.set(k, M); else this.par.delete(k); } c.distances(r.x0, r.z0, r.l, r.h); this.salir(r.x0, r.z0, r.l, r.h);
+    for (const q of ['rampes', 'ponts', 'chutes']) c[q] = (c[q] ?? []).filter(o => o.src !== cle && o.avec !== cle); for (const [k, L] of this.par) { const M = L.filter(e => e.src !== cle && e.avec !== cle); if (M.length) this.par.set(k, M); else this.par.delete(k); } c.distances(r.x0, r.z0, r.l, r.h); this.salir(r.x0, r.z0, r.l, r.h);
+  }
+  // marches posées là où l'on passe d'une carte à sa voisine avec un dénivelé, du côté le plus bas
+  coutures(cle, num, X0, Z0, l, h) {
+    const c = this.champ, noms = new Map([...this.scenes].map(([k, v]) => [v.num, k])), ok = i => i >= 0 && c.zone[i] === 1 && !c.mur[i] && c.sol[i] !== MER && c.sol[i] !== LAC;
+    const suite = (n, f, poser) => { for (let q = 0; q < n; ) { const v = f(q); if (!v) { q++; continue; } let r = q + 1; while (r < n) { const w = f(r); if (!w || w.d !== v.d || w.a !== v.a) break; r++; } if (r - q > 1) poser(q, r - q, v); q = r; } };
+    const lire = (i, k) => { if (!ok(i) || !ok(k) || (c.src[i] === num) === (c.src[k] === num)) return null; const d = c.niv[i] - c.niv[k]; return d && Math.abs(d) < 4 ? { d, a: c.src[i] === num ? c.src[k] : c.src[i] } : null; };
+    const mettre = (x, z, dx, dz, n, v) => { const bas = v.d > 0 ? 1 : -1, H = v.d > 0 ? c.niv[c.i(x, z)] : c.niv[c.i(x + dx, z + dz)], B = H - Math.abs(v.d); let p = 0; for (; p < 2 * Math.abs(v.d); p++) { let libre = true; for (let q = 0; q < n && libre; q++) { const i = dx ? c.i(bas > 0 ? x + 1 + p : x - p, z + q) : c.i(x + q, bas > 0 ? z + 1 + p : z - p); if (!ok(i) || c.niv[i] !== B) libre = false; } if (!libre) break; } if (!p) return; const r = dx ? { x: bas > 0 ? x + 1 : x + 1 - p, z, l: p, p: n, sens: bas > 0 ? 'e' : 'o' } : { x, z: bas > 0 ? z + 1 : z + 1 - p, l: n, p, sens: bas > 0 ? 's' : 'n' }; Object.assign(r, { haut: H * NIV, bas: B * NIV, src: cle, avec: noms.get(v.a) }); c.rampes.push(r); const k = Math.floor(r.x / TR) + ',' + Math.floor(r.z / TR); (this.par.get(k) ?? this.par.set(k, []).get(k)).push({ t: 'marches', r, src: cle, avec: r.avec }); this.salir(r.x, r.z, r.l, r.p); };
+    for (let x = X0 - 1; x < X0 + l; x++) suite(h, q => lire(c.i(x, Z0 + q), c.i(x + 1, Z0 + q)), (q, n, v) => mettre(x, Z0 + q, 1, 0, n, v)); for (let z = Z0 - 1; z < Z0 + h; z++) suite(l, q => lire(c.i(X0 + q, z), c.i(X0 + q, z + 1)), (q, n, v) => mettre(X0 + q, z, 0, 1, n, v));
   }
   contexte(sem, t) {
     const c = this.champ, moi = this, k = { sem, sol: (x, z) => c.hauteur(x, z), appui(x, z) { const i = c.i(Math.floor(x), Math.floor(z)); return i >= 0 && (c.sol[i] === MER || c.sol[i] === LAC) ? c.niveau(x, z) * NIV + EAU : c.hauteur(x, z); }, mobile(x, y, z, faire, anime) { const M = new Modele(); faire(M); const m = new T.Mesh(M.geometrie(), moi.m.solide); m.position.set(x, y, z); t.poser(m); t.mobiles.push(() => anime(m, U.uTemps.value, y)); }, eau: (x, z) => c.niveau(x, z) * NIV + EAU, lampe(x, y, z, coul, r) { t.lampes.push({ p: new T.Vector3(x, y, z), c: new T.Vector3(...coul), r }); }, fumee(x, y, z) { t.emetteurs.push({ g: 'fumee', x, y, z, a: 0 }); },
@@ -57,7 +66,7 @@ export class Monde {
     mesh(M.geometrie(), this.m.solide, true); const gs = sem.geometrie(); mesh(gs, this.m.plante, true); mesh(sem.voile(), this.m.voile, true); mesh(tronconEau(c, tx, tz, c.chutes), this.m.eau, false, 5); return t;
   }
   entite(e, M, k, sem) {
-    const c = this.champ, y = c.hauteur(e.x, e.z); if (e.t === 'arbre') return c.src[c.i(Math.floor(e.x), Math.floor(e.z))] === e.num ? arbre(sem, M, e.e, e.x, y, e.z, e.g, e.k) : 0; if (e.t === 'grandpont') { const q = c.i(Math.floor((e.a + e.b) / 2), e.z); if (c.zone[q] === 1 && c.src[q] !== e.num) return; grandPont(M, k, e.x0, e.x1, e.z, 2, 0, e.a, e.b); return; }
+    const c = this.champ, y = e.x === undefined ? 0 : c.hauteur(e.x, e.z); if (e.t === 'arbre') return c.src[c.i(Math.floor(e.x), Math.floor(e.z))] === e.num ? arbre(sem, M, e.e, e.x, y, e.z, e.g, e.k) : 0; if (e.t === 'marches') { const r = e.r; return marches(M, k, r.x, r.z, r.l, r.p, r.haut, r.bas, r.sens); } if (e.t === 'grandpont') { const q = c.i(Math.floor((e.a + e.b) / 2), e.z); if (c.zone[q] === 1 && c.src[q] !== e.num) return; grandPont(M, k, e.x0, e.x1, e.z, 2, 0, e.a, e.b); return; }
     { const n = e.o[0], q = n === 'batiment' ? c.i(Math.floor(e.x + e.o[3].l / 2), Math.floor(e.z) - 1) : n === 'deco' ? c.i(Math.floor(e.x), Math.floor(e.z - .3)) : n === 'lisse' ? c.i(Math.floor(e.x + (e.o[4] ? .3 : 0)), Math.floor(e.z - (e.o[4] ? .3 : -.3))) : n === 'bloc' ? c.i(Math.floor(e.x + .2), Math.floor(e.z + .2)) : c.i(Math.floor(e.x), Math.floor(e.z)); if (e.num && q >= 0 && c.zone[q] === 1 && c.src[q] !== e.num) return; }
     const [n, a, b, p1, p2, p3] = e.o, { x, z, g } = e, zs = z + 1, sol = (X, Z) => c.niveau(X, Z) * NIV;
     switch (n) { case 'deco': return decor(M, k, x, z, c.hauteur(x, z - .5), p1, p2, e.o.slice(5), g); case 'lisse': return lisse(M, k, x, z, p1, p2, p3); case 'bloc': return bloc(M, k, x, z, p1, p2, p3); case 'maison': return B.maison(M, k, x, zs, sol(x + 2, z), B.TOITS[p1] ?? B.TOITS.maison, { porte: p2.porte_x, fen: p2.fen, g }); case 'centre': return B.pavillon(M, k, x, z + 4, sol(x + 1, z + 4)); case 'boutique': return B.comptoir(M, k, x, z + 4, sol(x + 1, z + 4)); case 'labo': return B.observatoire(M, k, x, zs, sol(x + 2, z), {}); case 'moulin': return B.moulin(M, k, x, z, sol(x, z)); case 'phare': return B.phare(M, k, x, z, sol(x, z)); case 'batiment': return batir(M, k, { ...p1, zp: z - p1.dp }, x, z, sol(x + (p1.P[0] ?? p1.l >> 1) + .5, z + .5), Math.floor(alea(x, z, 7) * 997));

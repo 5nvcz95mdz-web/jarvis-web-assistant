@@ -2,7 +2,7 @@
 import { HERBE, CHEMIN, SABLE, DALLES, MER, LAC, HAUTES, ROCHER, CENDRE, GRES, NEIGE, PLANCHER, borne, alea } from './champ.js';
 import { Tuiles, cases } from './tuiles.js';
 import { relief } from './relief.js';
-import { TRONCS, TRONCS2, MOTIFS } from './hoenn_tuiles.js';
+import { TRONCS, TRONCS2, MOTIFS, SOCLES, TERRES } from './hoenn_tuiles.js';
 import { decorer } from './decorer.js';
 import { BATIMENTS } from './hoenn_batiments.js';
 import { PORTES } from './batir.js';
@@ -16,9 +16,9 @@ function couleur(T, v) { const m = T.coul ??= new Map(), k = v & 0xF3FF; if (m.h
 function devine([r, g, b], ville) { const M = Math.max(r, g, b), m = Math.min(r, g, b), s = M ? (M - m) / M : 0, d = M - m || 1; let t = M === r ? (g - b) / d : M === g ? 2 + (b - r) / d : 4 + (r - g) / d; t = (t * 60 + 360) % 360; if (s < .13) return ville ? DALLES : ROCHER; if (t >= 75 && t < 175) return HERBE; if (t >= 175 && t < 290) return DALLES; if (t >= 28 && t < 75) return M > 205 && s < .5 ? ville ? DALLES : SABLE : CHEMIN; return ville ? DALLES : ROCHER; }
 const lin = v => (v / 255) ** 2.2, teinte = (c, ref, f = .7) => c.map((v, k) => Math.round(borne(128 * (lin(v) / lin(ref[k])) ** f, 40, 255)));
 export function convertir(j, e) {
-  const T = new Tuiles(j, e.primaire, e.secondaire), c = cases(j, e), R = relief(j, e, T, c), L = e.l, H = e.h, n = L * H, l = L * 2, h = H * 2, ville = e.type === 1 || e.type === 2;
-  const sol = new Uint8Array(n).fill(255), niv = new Uint8Array(n), mur = new Uint8Array(n), tn = new Uint8Array(n * 4).fill(128), tr = new Uint8Array(n * 4).fill(128), saut = new Uint8Array(n), gue = new Uint8Array(n), arbres = [], objets = [], pont = new Uint8Array(n);
-  const { nat, reg, haut, t } = R, H_ = r => Math.max(0, Math.round(haut[r]));
+  const T = new Tuiles(j, e.primaire, e.secondaire), c = cases(j, e), L = e.l, H = e.h, R = relief(j, e, T, c, emprises(e, L, H)), n = L * H, l = L * 2, h = H * 2, ville = e.type === 1 || e.type === 2;
+  const sol = new Uint8Array(n).fill(255), niv = new Int8Array(n), mur = new Uint8Array(n), tn = new Uint8Array(n * 4).fill(128), tr = new Uint8Array(n * 4).fill(128), saut = new Uint8Array(n), gue = new Uint8Array(n), arbres = [], objets = [], pont = new Uint8Array(n);
+  const { nat, reg, haut, t } = R, dh = TERRES[e.cle] ?? 0, socle = SOCLES[e.cle] ?? 0, H_ = r => { const v = Math.max(0, Math.round(haut[r])); return v ? v + dh : 0; };
   // hauteurs : région du bas de la case si on y marche, sinon la plus proche au-dessus ou au-dessous de la falaise
   const nv = new Int16Array(n).fill(-1), quart = (x, y) => x < 0 || y < 0 || x >= l || y >= h ? -1 : reg[y * l + x];
   for (let y = 0; y < H; y++) for (let x = 0; x < L; x++) {
@@ -29,7 +29,7 @@ export function convertir(j, e) {
     if (!mieux) for (const Y of [y * 2 + 1, y * 2]) { let a = x * 2, b = x * 2 + 1; while (a >= 0 && quart(a, Y) < 0) a--; while (b < l && quart(b, Y) < 0) b++; const ra = quart(a, Y), rb = quart(b, Y); if (ra < 0 && rb < 0) continue; const da = x * 2 + .5 - a, db = b - x * 2 - .5, r = ra < 0 ? rb : rb < 0 ? ra : da === db ? H_(ra) < H_(rb) ? ra : rb : da < db ? ra : rb; mieux = [r]; break; }
     if (mieux) nv[i] = H_(mieux[0]);
   }
-  const file = []; for (let i = 0; i < n; i++) if (nv[i] >= 0) file.push(i); for (let q = 0; q < file.length; q++) { const i = file[q], x = i % L; for (const k of [x > 0 ? i - 1 : -1, x < L - 1 ? i + 1 : -1, i - L, i + L]) if (k >= 0 && k < n && nv[k] < 0) { nv[k] = nv[i]; file.push(k); } } for (let i = 0; i < n; i++) niv[i] = Math.max(0, nv[i]);
+  const file = []; for (let i = 0; i < n; i++) if (nv[i] >= 0) file.push(i); for (let q = 0; q < file.length; q++) { const i = file[q], x = i % L; for (const k of [x > 0 ? i - 1 : -1, x < L - 1 ? i + 1 : -1, i - L, i + L]) if (k >= 0 && k < n && nv[k] < 0) { nv[k] = nv[i]; file.push(k); } } for (let i = 0; i < n; i++) niv[i] = Math.max(0, nv[i]) + socle;
   // bâtiments : emprise, portes, couleurs dominantes du toit et des murs
   const bati = new Uint8Array(n), B_ = batiments(e, T, c, t, L, H); for (const b of B_) { const k = borne(b.x + (b.P[0] ?? b.l >> 1), 0, L - 1), q = niv[Math.min(H - 1, b.y) * L + k]; for (let y = Math.max(0, b.y - b.H); y < b.y; y++) for (let x = Math.max(0, b.x); x < Math.min(L, b.x + b.l); x++) { bati[y * L + x] = 1; niv[y * L + x] = q; } const { x, y, ...o } = b; objets.push(['batiment', x, y, { ...o, loc: [x, y - b.H], lieu: e.g + ',' + e.n }]); }
   const deco = decorer(e, T, c, R.nom, L, H, bati, couleur), lignes = deco.lignes, tronc = { ...TRONCS, ...TRONCS2[R.nom] }; objets.push(...deco.objets); for (const [x, z] of R.pitons) { const m = T.meta(c.id((Math.round(z) - 1) * L + Math.floor(x))); objets.push(['deco', x, z, 'piton', '', moyen(T, m, u => t[u] === 'F')]); }
@@ -52,6 +52,8 @@ export function convertir(j, e) {
   const S = ESSENCES[R.nom] ?? ESSENCES.defaut; for (const a of arbres) { const p = a[0] === 'petit', L_ = S[p ? 1 : 0]; a[3] = p ? .52 : a[0] === 'geant' ? 1.32 : .86; a[0] = a[4] ? 'cendre' : L_[Math.floor(alea(a[1] * 2, a[2] * 2, 5) * L_.length)]; a.length = 4; } arbres.push(...deco.arbres);
   return elargir(j, e, T, { cle: e.cle, x0: 0, y0: 0, L, H, sol, niv, mur, tn, tr, saut, gue, pont, arbres, objets, auto: true, R }, S);
 }
+// cases couvertes par un bâtiment
+export const emprises = (e, L, H) => { const m = new Uint8Array(L * H); for (const s of (BATIMENTS[e.g + ',' + e.n] ?? '').split(', ').filter(Boolean)) { const [x, y, l, h] = s.split(' ').slice(1).map(Number); for (let b = Math.max(0, y - h); b < Math.min(H, y); b++) for (let a = Math.max(0, x); a < Math.min(L, x + l); a++) m[b * L + a] = 1; } return m; };
 // couleur moyenne de certaines tuiles d'une métatuile (0 à 1)
 const moyen = (T, m, f) => { const o = [0, 0, 0, 0]; for (const u of m.e) if (f(u & 1023)) { const w = couleur(T, u); for (let a = 0; a < 3; a++) o[a] += w[a] * w[3]; o[3] += w[3]; } return o[3] ? o.slice(0, 3).map(v => v / o[3] / 255) : [.55, .45, .42]; };
 // bâtiments reconnus de la carte : { type, x, y rangée sous la façade, l, H, P colonnes des portes, dp rangées entre la porte et la façade, q couleurs }
@@ -65,7 +67,7 @@ const C = 'chene', P = 'sapin', E = 'erable', K = 'cerisier', ESSENCES = { defau
 // marge autour de la carte : le motif de bordure d'origine, prolongé, cède la place aux cartes voisines
 const M_ = 20;
 function elargir(j, e, T, s, S) {
-  const { L, H } = s, l = L + 2 * M_, h = H + 2 * M_, n = l * h, o = { ...s, x0: -M_, y0: -M_, L: l, H: h, zone: new Uint8Array(n).fill(2), sol: new Uint8Array(n), niv: new Uint8Array(n), mur: new Uint8Array(n).fill(1), tn: new Uint8Array(n * 4).fill(128), tr: new Uint8Array(n * 4).fill(128), saut: new Uint8Array(n), gue: new Uint8Array(n) };
+  const { L, H } = s, l = L + 2 * M_, h = H + 2 * M_, n = l * h, o = { ...s, x0: -M_, y0: -M_, L: l, H: h, zone: new Uint8Array(n).fill(2), sol: new Uint8Array(n), niv: new Int8Array(n), mur: new Uint8Array(n).fill(1), tn: new Uint8Array(n * 4).fill(128), tr: new Uint8Array(n * 4).fill(128), saut: new Uint8Array(n), gue: new Uint8Array(n) };
   const B = Array.from(j.mots(e.bord, 4)).map(v => T.meta(v & 1023)), t = s.R.t, G = B.map(m => { if (EAUX.has(m.mb)) return { s: EAUX.get(m.mb) }; let a = 0, f = 0, w = 0; const troncs = []; for (let k = 0; k < m.e.length; k++) { const u = m.e[k] & 1023, q = k & 3; if (!u) continue; if (t[u] === 'a') a++; if (FORT[t[u]]) f++; if (t[u] === 'w') w++; if (TRONCS[u] !== undefined && !(m.e[k] & 1024)) troncs.push([TRONCS[u] ? 'grand' : 'petit', (q & 1) / 2 + .5, q >> 1 ? 1 : .5]); } return { s: w > 2 ? LAC : f > 2 && !a ? ROCHER : HERBE, a, troncs }; });
   for (let y = 0; y < h; y++) for (let x = 0; x < l; x++) { const X = x - M_, Y = y - M_, i = y * l + x, cx = borne(X, 0, L - 1), cy = borne(Y, 0, H - 1), k = cy * L + cx; if (X === cx && Y === cy) { o.zone[i] = 1; o.sol[i] = s.sol[k]; o.niv[i] = s.niv[k]; o.mur[i] = s.mur[k]; o.saut[i] = s.saut[k]; o.gue[i] = s.gue[k]; for (let q = 0; q < 4; q++) { o.tn[i * 4 + q] = s.tn[k * 4 + q]; o.tr[i * 4 + q] = s.tr[k * 4 + q]; } continue; }
     const g = G[(X & 1) + (Y & 1) * 2]; o.sol[i] = g.s; o.niv[i] = g.s === MER ? 0 : s.niv[k]; for (const [p, a, b] of g.troncs ?? []) { const A = S[p === 'petit' ? 1 : 0]; s.arbres.push([A[Math.floor(alea((X + a) * 2, (Y + b) * 2, 5) * A.length)], X + a, Y + b, p === 'petit' ? .52 : .86]); } }

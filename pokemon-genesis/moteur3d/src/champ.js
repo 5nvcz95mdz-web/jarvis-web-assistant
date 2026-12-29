@@ -7,7 +7,7 @@ export function alea(x, y, k = 0) { let h = (x * 374761393 + y * 668265263 + k *
 export function bruit(x, y, k = 0) { const i = Math.floor(x), j = Math.floor(y), u = L(x - i), v = L(y - j); return (alea(i, j, k) * (1 - u) + alea(i + 1, j, k) * u) * (1 - v) + (alea(i, j + 1, k) * (1 - u) + alea(i + 1, j + 1, k) * u) * v; }
 export class Champ {
   constructor(ox, oz, l, h, vide = MER) {
-    Object.assign(this, { ox, oz, l, h }); const n = l * h; this.sol = new Uint8Array(n).fill(vide); this.niv = new Uint8Array(n); this.mur = new Uint8Array(n); this.zone = new Uint8Array(n); this.tn = new Uint8Array(n * 4).fill(128); this.tr = new Uint8Array(n * 4).fill(128); this.gue = new Uint8Array(n); this.saut = new Uint8Array(n); this.src = new Uint16Array(n); this.teint = this.sauts = false; this.feuillee = new Float32Array(n); this.sd = new Float32Array(n).fill(6); this.rampes = []; this.ponts = []; this.fond = vide;
+    Object.assign(this, { ox, oz, l, h }); const n = l * h; this.sol = new Uint8Array(n).fill(vide); this.niv = new Int8Array(n); this.mur = new Uint8Array(n); this.zone = new Uint8Array(n); this.tn = new Uint8Array(n * 4).fill(128); this.tr = new Uint8Array(n * 4).fill(128); this.gue = new Uint8Array(n); this.saut = new Uint8Array(n); this.src = new Uint16Array(n); this.teint = this.sauts = false; this.feuillee = new Float32Array(n); this.sd = new Float32Array(n).fill(6); this.rampes = []; this.ponts = []; this.fond = vide;
   }
   i(x, z) { x -= this.ox; z -= this.oz; return x < 0 || z < 0 || x >= this.l || z >= this.h ? -1 : z * this.l + x; }
   // B-spline quadratique : 0,5 exactement à la limite de deux cases, coins arrondis

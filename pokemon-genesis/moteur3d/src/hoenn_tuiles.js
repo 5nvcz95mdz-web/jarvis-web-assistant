@@ -10,6 +10,7 @@ export const COMMUN = {
 export const SECONDS = {
   Fallarbor: { F: '300-305 310-315 340 341 350 351', D: '320 321 330 331', G: '324 325 334 335 344 345 354 355', a: '286-289 296-299 2A6-2A9 2B6-2B9 2C0-2C3 2D0-2D3 2E0-2E3 2F0-2F3' },
   Mossdeep: { a: '220-223 230-233 240 241 250 251 266 267 320-322 330-332 340-342 350-352 360-362 370-372' },
+  Sootopolis: { e: '208 209' },
   Dewford: { a: '248 258 20A 21A 268 278' },
   Lavaridge: { a: '22C 22D 23C-23F 24C 24D 24F 25C 25F 26C 26E 26F 27C-27F 28C-28F 29C-29F' },
   Fortree: { a: '320 330 240-243 250 251 230-232 260-262 271-273 281-283', h: '302 303 312 313' },
@@ -22,3 +23,6 @@ export const DENSES = { COMMUN: '004 014 026 036', Fortree: '320 330', Dewford: 
 export const MOTIFS = { 0x058: 'rocher', 0x08D: 'recif', 0x19E: 'PANNEAU', 0x135: 'PANNEAU' };
 // tuiles sans objet propre : rives, corniches, morceaux déjà rendus par un motif
 export const CONNUES = new Set(plages('1D0-1D9 06C-06F 07C-07F 08F 09F 0FD 0FE 10D 11D 12D 12E 078 079 088 089 08E 09D 09E 059 068 069 136 145 146 0B5 0C5 1C0-1C5 1B0-1BF'));
+
+// hauteurs entre cartes voisines : SOCLES décale toute une carte, TERRES seulement ce qui n'est pas au niveau de la mer
+export const SOCLES = { '0,4': 8, '0,35': 4, '0,27': 2, '0,28': 2, '0,12': 3, '0,13': 2, '0,29': 2, '0,31': 1, '26,13': -3 }, TERRES = {};
