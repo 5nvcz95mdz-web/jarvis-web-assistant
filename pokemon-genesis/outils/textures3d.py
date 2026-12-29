@@ -98,6 +98,23 @@ t = .6+.5*(fbm(40, 170)-.5)+.1*(bruit(3, 171)-.5); couche('neige', tons(t, 'BFD3
 t = .5+.5*(fbm(30, 180)-.5)+.2*(bruit(3, 181)-.5); couche('cendre', tons(t, '7E7A84 918D94 A5A1A5 B9B5B5 CCC8C5'), fbm(12, 182)*2, force=.8)
 d, b, n, P = cellules(5, 8, 190, (.62, 1.3), .9, decale=True); r = RNG(191); k = r.random(len(P))[n]; t = .45+.2*(k-.5)+.2*np.clip(b/6, 0, 1)+.2*(fbm(10, 192)-.5); C = tons(t, '7A4334 95543C AF6A47 C68455 D99F69 E8BC86'); C[b < 1.1] = hexa('5E352F'); couche('grès', C, k*3+np.clip(b/4, 0, 1)*2.6+fbm(8, 193)*1.5, force=.7)
 
+# 19 plateau (sol de montagne, clair et neutre, teinté par région) ------------------------------------------------------------
+t = .55+.42*(fbm(34, 200)-.5)+.16*(bruit(3, 201)-.5); h = fbm(12, 202)*2+bruit(3, 203)*.4; d, b, n, _ = cellules(4, 4, 204, gigue=1.1); fis = (b < 1.0) & (fbm(22, 205) > .54); C = tons(t, '8C837E A0968F B1A79E C0B6AB CEC5B8'); C[fis] = C[fis]*.80; h[fis] -= 1.2; C[np.roll(fis, 1, 0) & ~fis] *= 1.05; r = RNG(206)
+for _ in range(58):
+    y, x, s_ = r.integers(0, N), r.integers(0, N), r.integers(1, 4); g = r.uniform(.9, 1.08)
+    for dy in range(-1, s_+1):
+        for dx in range(-1, s_+2):
+            u, v = (dx-(s_-1)/2)/(s_*.62), (dy-(s_-1)/2)/(s_*.5); q = u*u+v*v; Y, X = (y+dy) % N, (x+dx) % N
+            if q < 1: C[Y, X] = hexa('8A807C A79D94 C9C0B4 E2DACB')[int(np.clip(2.2-v*1.4-u*.7, 0, 3))]*g; h[Y, X] = 1.6+1.2*(1-q)
+            elif q < 1.9 and v > 0: C[Y, X] = C[Y, X]*.88
+couche('plateau', np.clip(C, 0, 255), h, force=.9)
+# 20 talus (coupe de terre : strates horizontales) --------------------------------------------------------------------------
+yy, xx = np.mgrid[0:N, 0:N]; o = (yy+4.5*fbm(38, 210)*2)/N*8; s_ = o % 1; k = np.floor(o).astype(int) % 8; r = RNG(211); ton = r.uniform(-.16, .16, 8)[k]; t = .48+ton+.20*(fbm(9, 212)-.5)+.14*(bruit(2, 213)-.5)-.14*(s_ > .86)+.08*(s_ < .14); C = tons(t, '5B4A46 72605A 897569 A18B7A B9A28D CDB8A0'); h = (1-abs(s_-.5)*2)*1.8+ton*4; d, b, n, _ = cellules(11, 11, 214, (1, 1.5), .9); z = (r.random(121)[n] > .80) & (b > 1.3); C[z] = tons(np.clip(.5+.25*np.clip(b/4, 0, 1)+.1*(bruit(3, 215)-.5), 0, 1), '8D817A A59A90 BDB2A5 D5CBBB')[z]; h[z] += 1.6; couche('talus', C, h, force=1.)
+# 21 pavés en écailles, 22 grandes dalles lisses, 23 briques (clairs et neutres, teintés par ville) ------------------------------
+rg = yy//8; u = (xx+(rg % 2)*8) % 16; v = yy % 8; num = ((xx+(rg % 2)*8) % N)//16; r = RNG(220); ton = r.uniform(-.10, .10, (16, 8)); arc = 7.4-((u-7.5)/7.5)**2*5.2; bas = v > arc; t = .66+np.where(bas, np.roll(ton, -1, 0)[rg, num], ton[rg, num])+.12*(fbm(20, 221)-.5)+.08*(bruit(2, 222)-.5); j = abs(v-arc) < .75; C = tons(t, '9F9994 B4AEA7 C6C0B8 D6D1C8 E6E1D8 F2EEE6'); C[j] = C[j]*.80; couche('écailles', C, np.where(j, 0, 1.6)+t, force=.9)
+u, v = xx % 32, yy % 32; e = np.minimum(np.minimum(u, 31-u), np.minimum(v, 31-v)); r = RNG(230); ton = r.uniform(-.09, .09, (4, 4))[yy//32, xx//32]; t = .62+ton+.18*(fbm(26, 231)-.5)+.07*(bruit(2, 232)-.5)+.06*((u == 1) | (v == 1)); C = tons(t, 'A6A19C BAB5AF CBC6BF DAD6CE E8E4DC F3F0E9'); C[e == 0] *= .78; couche('dalles lisses', C, np.clip(e, 0, 2)*1.1+fbm(9, 233), force=.8)
+rg = yy//8; u = (xx+(rg % 2)*8) % 16; v = yy % 8; num = ((xx+(rg % 2)*8) % N)//16; r = RNG(240); ton = r.uniform(-.15, .15, (16, 8))[rg, num]; t = .55+ton+.16*(fbm(14, 241)-.5)+.08*(v == 1)-.10*(v == 7); C = tons(t, '8E8781 A59D95 B9B1A8 CBC4BA DCD6CC'); j = (v == 0) | (u == 0); C[j] = hexa('8A8079'); couche('briques', C, np.where(j, 0, 1.6)+ton*2, force=.9)
+
 # ==== feuillages : tons (R), variation (G), hauteur relative (B), présence (A) =============================================
 C = 64
 def cellule(): return np.zeros((C, C, 4), np.uint8)

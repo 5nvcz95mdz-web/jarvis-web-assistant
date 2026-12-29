@@ -1,5 +1,5 @@
 // Hauteurs des cartes d'origine, retrouvées d'après le dessin des falaises : n rangées de face avant = n unités de dénivelé.
-import * as Q from "./hoenn_tuiles.js"; const { COMMUN, SECONDS, REPERES, plages } = Q; // {} from './hoenn_tuiles.js';
+import { COMMUN, SECONDS, REPERES, plages } from './hoenn_tuiles.js';
 let tables; const jeux = new Map();
 function table(j, sec) { // nature de chaque tuile 8×8 pour un jeu secondaire donné
   if (!tables) { tables = new Map(); for (const [n, [g, k]] of Object.entries(REPERES)) tables.set(j.entete(g, k).secondaire, n); }
@@ -22,5 +22,5 @@ export function relief(j, e, T, c) {
   // ancrage : la mer à zéro, sinon la plus grande région basse
   const G = new Map(), haut = new Float64Array(nr); for (let i = 0; i < nr; i++) { const [r, d] = racine(i); haut[i] = d; (G.get(r) ?? G.set(r, []).get(r)).push(i); }
   const mer = new Int32Array(nr); for (let i = 0; i < n; i++) if (nat[i] === 'w' && reg[i] >= 0) mer[reg[i]]++; for (const R of G.values()) { let z = 1e9, m = 0; for (const i of R) if (mer[i] > m) { m = mer[i]; z = haut[i]; } if (!m) for (const i of R) z = Math.min(z, haut[i]); for (const i of R) haut[i] -= z; }
-  return { nom, nat, reg, n: nr, tailles, haut, conflits, internes, groupes: G.size };
+  return { nom, t, nat, reg, n: nr, tailles, haut, conflits, internes, groupes: G.size };
 }

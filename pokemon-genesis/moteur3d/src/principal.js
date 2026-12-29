@@ -13,6 +13,7 @@ import { Son } from './son.js';
 import { Interface, STYLE } from './interface.js';
 import { METEO } from './ciel.js';
 import { NIV, EAU, MER, LAC } from './champ.js';
+import { convertir } from './convertir.js';
 import * as Sauve from './sauvegarde.js';
 import sols from '../ressources/sols.png'; import reliefs from '../ressources/reliefs.png'; import feuilles from '../ressources/feuilles.png'; import fleurs from '../ressources/fleurs.png'; import scenes from '../ressources/vallee.json';
 const CIEL = { 1: { couvert: .12 }, 3: { pluie: .55, couvert: .75 }, 4: { neige: .8, couvert: .55 }, 5: { pluie: .85, couvert: 1, orage: 1 }, 6: { brume: .8, couvert: .5 }, 7: { cendre: .8, couvert: .45, brume: .25 }, 8: { sable: .9, couvert: .25, brume: .55 }, 9: { brume: 1, couvert: .5 }, 11: { couvert: .8 }, 13: { pluie: 1, couvert: 1 }, 15: { pluie: .5, couvert: .6 } };
@@ -24,7 +25,7 @@ export class Genesis {
   }
   async preparer() {
     this.jeu = await Jeu.creer(fabrique, wasm); const q = new URLSearchParams(location.search).get('q') ?? (this.R.qualite === 'auto' ? matchMedia('(pointer: coarse)').matches ? 'basse' : 'moyenne' : this.R.qualite); this.qualite = q; this.moteur = await Moteur.creer(this.ui.toile, { sols, reliefs, feuilles, fleurs }, q); this.moteur.cam.changer(this.R.vue); this.entrees = new Entrees(this.ui.toile); this.ui.entrees = this.entrees; this.son = new Son(this.jeu); this.son.regler(this.R.volume);
-    const M = this.moteur.monde; this.perso = new Personnages(M); this.part = new Particules(M); this.int = new Interieur(M); this.geo = new Geographie(this.jeu, M, scenes, Genesis.convertir); this.ui.surTaille = (w, h) => this.moteur.taille(w, h); this.ui.ajuster(); this.ui.bVue.onclick = () => this.changerVue(); this.ui.bOpt.onclick = () => this.reglages();
+    const M = this.moteur.monde; this.perso = new Personnages(M); this.part = new Particules(M); this.int = new Interieur(M); this.geo = new Geographie(this.jeu, M, scenes, convertir); this.ui.surTaille = (w, h) => this.moteur.taille(w, h); this.ui.ajuster(); this.ui.bVue.onclick = () => this.changerVue(); this.ui.bOpt.onclick = () => this.reglages();
   }
   async accueillir() {
     const inclus = document.getElementById('jeu-inclus'); let rom = null; if (inclus) rom = await degonfler(inclus.textContent); else { const r = await Sauve.lire('rom'); if (r) rom = new Uint8Array(r); } const cle = rom && Sauve.empreinte(rom), etat = cle && await Sauve.lire('etat-' + cle);
