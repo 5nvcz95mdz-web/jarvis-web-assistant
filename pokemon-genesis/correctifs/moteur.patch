@@ -1,17 +1,29 @@
 diff --git a/data/event_scripts.s b/data/event_scripts.s
-index 08f571c8..87a108c5 100644
+index 08f571c8..c1fc3f1d 100644
 --- a/data/event_scripts.s
 +++ b/data/event_scripts.s
 @@ -1737,2 +1737,3 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
  	.include "data/text/save.inc"
 +	.include "data/text/genesis.inc"
  	.include "data/text/birch_speech.inc"
-@@ -1742,2 +1743,3 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
+@@ -1742,2 +1743,15 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
  	.include "data/scripts/wild_encounter.inc"
++	.include "data/maps/CretesEole/scripts.inc"
++	.include "data/maps/Valaurore/scripts.inc"
++	.include "data/maps/CoteEmbruns/scripts.inc"
++	.include "data/maps/GrandPont/scripts.inc"
++	.include "data/maps/Valaurore_CentrePokemon_RDC/scripts.inc"
++	.include "data/maps/Valaurore_CentrePokemon_Etage/scripts.inc"
++	.include "data/maps/Valaurore_Boutique/scripts.inc"
++	.include "data/maps/Valaurore_Maison1/scripts.inc"
++	.include "data/maps/Valaurore_Maison2/scripts.inc"
++	.include "data/maps/Valaurore_Maison3/scripts.inc"
++	.include "data/maps/Valaurore_Moulin/scripts.inc"
++	.include "data/maps/CoteEmbruns_Phare/scripts.inc"
 +	.include "data/scripts/genesis.inc"
  	.include "data/scripts/bxpy.inc" 
 diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
-index 2b25587a..1bb43ff0 100644
+index 2b25587a..2cfbd2e1 100644
 --- a/data/layouts/layouts.json
 +++ b/data/layouts/layouts.json
 @@ -9,3 +9,3 @@
@@ -67,7 +79,7 @@ index 2b25587a..1bb43ff0 100644
 -      "secondary_tileset": "gTileset_Petalburg",
 +      "secondary_tileset": "gTileset_Genesis_Route103",
        "border_filepath": "data/layouts/Route103/border.bin",
-@@ -9325,2 +9329,35 @@
+@@ -9325,2 +9329,46 @@
        "layout_version": "frlg"
 +    },
 +    {
@@ -101,6 +113,17 @@ index 2b25587a..1bb43ff0 100644
 +      "secondary_tileset": "gTileset_Genesis_Cote",
 +      "border_filepath": "data/layouts/Genesis_CoteEmbruns/border.bin",
 +      "blockdata_filepath": "data/layouts/Genesis_CoteEmbruns/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_GRAND_PONT",
++      "name": "GrandPont_Layout",
++      "width": 32,
++      "height": 24,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Slateport",
++      "border_filepath": "data/layouts/Genesis_GrandPont/border.bin",
++      "blockdata_filepath": "data/layouts/Genesis_GrandPont/map.bin",
 +      "layout_version": "emerald"
      }
 diff --git a/data/maps/AquaHideout_B2F/scripts.inc b/data/maps/AquaHideout_B2F/scripts.inc
@@ -207,8 +230,64 @@ index 9273816d..f2726ce6 100644
 -	goto_if_set FLAG_BADGE07_GET, LilycoveCity_PokemonCenter_1F_EventScript_ManiacBadTeamGone
 +	goto_if_ge VAR_GENESIS_HISTOIRE, HISTOIRE_ESPACE, LilycoveCity_PokemonCenter_1F_EventScript_ManiacBadTeamGone
  	msgbox LilycoveCity_PokemonCenter_1F_Text_HeardAboutRottenScoundrels, MSGBOX_DEFAULT
+diff --git a/data/maps/LittlerootTown/map.json b/data/maps/LittlerootTown/map.json
+index 1e91f8cf..0310c64d 100644
+--- a/data/maps/LittlerootTown/map.json
++++ b/data/maps/LittlerootTown/map.json
+@@ -20,2 +20,12 @@
+       "direction": "up"
++    },
++    {
++      "map": "MAP_CRETES_EOLE",
++      "offset": -40,
++      "direction": "right"
++    },
++    {
++      "map": "MAP_VALAURORE",
++      "offset": 2,
++      "direction": "right"
+     }
+@@ -236,2 +246,38 @@
+       "script": "LittlerootTown_EventScript_GiveRunningShoesTrigger1"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 8,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 9,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 10,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 11,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
+     }
 diff --git a/data/maps/LittlerootTown/scripts.inc b/data/maps/LittlerootTown/scripts.inc
-index 6a2c6af4..71ac42f2 100644
+index 6a2c6af4..7e134d41 100644
 --- a/data/maps/LittlerootTown/scripts.inc
 +++ b/data/maps/LittlerootTown/scripts.inc
 @@ -39,3 +39,4 @@ LittlerootTown_OnTransition:
@@ -224,6 +303,21 @@ index 6a2c6af4..71ac42f2 100644
 +	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 1, Genesis_EventScript_DepartGarcon
 +	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 2, Genesis_EventScript_DepartFille
  	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1, LittlerootTown_EventScript_BeginDexUpgradeScene
+@@ -1016 +1017,14 @@ LittlerootTown_Text_BirchSomethingToShowYouAtLab:
+ 
++
++LittlerootTown_EventScript_SansPokemonEst::
++	lockall
++	msgbox Genesis_Texte_SansPokemonEst, MSGBOX_DEFAULT
++	closemessage
++	applymovement LOCALID_PLAYER, LittlerootTown_Movement_ReculerOuest
++	waitmovement 0
++	releaseall
++	end
++
++LittlerootTown_Movement_ReculerOuest:
++	walk_left
++	step_end
 diff --git a/data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc b/data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc
 index 76fda0f3..2f982f61 100644
 --- a/data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc
@@ -360,6 +454,38 @@ index 33668483..8cdbdda0 100644
  	setflag FLAG_HIDE_JAGGED_PASS_MAGMA_GUARD
 +	call Genesis_EventScript_Histoire_Magma
  	releaseall
+diff --git a/data/maps/OldaleTown/map.json b/data/maps/OldaleTown/map.json
+index 1c43428a..b95376c1 100644
+--- a/data/maps/OldaleTown/map.json
++++ b/data/maps/OldaleTown/map.json
+@@ -30,2 +30,7 @@
+       "direction": "left"
++    },
++    {
++      "map": "MAP_CRETES_EOLE",
++      "offset": 0,
++      "direction": "right"
+     }
+@@ -98,3 +103,3 @@
+     {
+-      "x": 15,
++      "x": 6,
+       "y": 16,
+@@ -105,3 +110,3 @@
+     {
+-      "x": 6,
++      "x": 14,
+       "y": 16,
+@@ -168,3 +173,3 @@
+       "type": "sign",
+-      "x": 7,
++      "x": 15,
+       "y": 16,
+@@ -184,3 +189,3 @@
+       "type": "sign",
+-      "x": 8,
++      "x": 16,
+       "y": 16,
 diff --git a/data/maps/PetalburgCity/map.json b/data/maps/PetalburgCity/map.json
 index ab8eade2..863a0f0e 100644
 --- a/data/maps/PetalburgCity/map.json
@@ -449,6 +575,30 @@ index 14cf1aab..8054e377 100644
  	setvar VAR_PETALBURG_WOODS_STATE, 1
 +	call_if_eq VAR_RUSTBORO_CITY_STATE, 0, Genesis_EventScript_Histoire_Vol
  	releaseall
+diff --git a/data/maps/Route101/map.json b/data/maps/Route101/map.json
+index 4fcd98d9..2b41cc15 100644
+--- a/data/maps/Route101/map.json
++++ b/data/maps/Route101/map.json
+@@ -25,2 +25,7 @@
+       "direction": "down"
++    },
++    {
++      "map": "MAP_CRETES_EOLE",
++      "offset": -20,
++      "direction": "right"
+     }
+diff --git a/data/maps/Route103/map.json b/data/maps/Route103/map.json
+index e3bd3354..77fc07e0 100644
+--- a/data/maps/Route103/map.json
++++ b/data/maps/Route103/map.json
+@@ -25,2 +25,7 @@
+       "direction": "right"
++    },
++    {
++      "map": "MAP_CRETES_EOLE",
++      "offset": 20,
++      "direction": "down"
+     }
 diff --git a/data/maps/Route103/scripts.inc b/data/maps/Route103/scripts.inc
 index 941d464c..9b5ab9e7 100644
 --- a/data/maps/Route103/scripts.inc
@@ -471,6 +621,30 @@ index 941d464c..9b5ab9e7 100644
 -	setvar VAR_OLDALE_RIVAL_STATE, 1
 -	clearflag FLAG_HIDE_OLDALE_TOWN_RIVAL
  	savebgm MUS_DUMMY
+diff --git a/data/maps/Route108/map.json b/data/maps/Route108/map.json
+index dd52183e..f6ece67e 100644
+--- a/data/maps/Route108/map.json
++++ b/data/maps/Route108/map.json
+@@ -25,2 +25,7 @@
+       "direction": "right"
++    },
++    {
++      "map": "MAP_COTE_EMBRUNS",
++      "offset": 0,
++      "direction": "up"
+     }
+diff --git a/data/maps/Route109/map.json b/data/maps/Route109/map.json
+index a60aaf7d..91995275 100644
+--- a/data/maps/Route109/map.json
++++ b/data/maps/Route109/map.json
+@@ -25,2 +25,7 @@
+       "direction": "left"
++    },
++    {
++      "map": "MAP_COTE_EMBRUNS",
++      "offset": 0,
++      "direction": "left"
+     }
 diff --git a/data/maps/Route110_TrickHouseEntrance/scripts.inc b/data/maps/Route110_TrickHouseEntrance/scripts.inc
 index 93daa17b..33546a56 100644
 --- a/data/maps/Route110_TrickHouseEntrance/scripts.inc
@@ -596,6 +770,18 @@ index 48cc55b0..d5944a7f 100644
  	setflag FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN
 +	call Genesis_EventScript_Histoire_Cieux
  	setflag FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_STEVEN
+diff --git a/data/maps/SlateportCity/map.json b/data/maps/SlateportCity/map.json
+index b199bbbf..27832d2e 100644
+--- a/data/maps/SlateportCity/map.json
++++ b/data/maps/SlateportCity/map.json
+@@ -30,2 +30,7 @@
+       "direction": "right"
++    },
++    {
++      "map": "MAP_GRAND_PONT",
++      "offset": 16,
++      "direction": "left"
+     }
 diff --git a/data/maps/SlateportCity/scripts.inc b/data/maps/SlateportCity/scripts.inc
 index 00f02b6c..6fc0d579 100644
 --- a/data/maps/SlateportCity/scripts.inc
@@ -687,6 +873,36 @@ index 22fae592..e29a8405 100644
 -	msgbox SootopolisCity_Gym_1F_Text_GoGetFortreeBadge, MSGBOX_DEFAULT
 +	msgbox Genesis_Texte_JuanAutresBadges, MSGBOX_DEFAULT
  	release
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+index d6320f48..3eed886d 100644
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -76,3 +76,5 @@
+     "gMapGroup_IndoorSixIslandRoute_Frlg",
+-    "gMapGroup_IndoorSevenIslandRoute_Frlg"
++    "gMapGroup_IndoorSevenIslandRoute_Frlg",
++    "gMapGroup_GenesisVallee",
++    "gMapGroup_GenesisValleeInterieurs"
+   ],
+@@ -1162,2 +1164,18 @@
+     "SevenIsland_SevaultCanyon_House_Frlg"
++  ],
++  "gMapGroup_GenesisVallee": [
++    "CretesEole",
++    "Valaurore",
++    "CoteEmbruns",
++    "GrandPont"
++  ],
++  "gMapGroup_GenesisValleeInterieurs": [
++    "Valaurore_CentrePokemon_RDC",
++    "Valaurore_CentrePokemon_Etage",
++    "Valaurore_Boutique",
++    "Valaurore_Maison1",
++    "Valaurore_Maison2",
++    "Valaurore_Maison3",
++    "Valaurore_Moulin",
++    "CoteEmbruns_Phare"
+   ]
 diff --git a/data/specials.inc b/data/specials.inc
 index 26c8453a..a9e003dd 100644
 --- a/data/specials.inc
@@ -1438,6 +1654,26 @@ index 36604353..59cf0cb0 100644
 -        #endif
 +            "Le froid refait son masque."),
          .aiRating = 4,
+diff --git a/src/data/heal_locations.json b/src/data/heal_locations.json
+index ad1e5f1d..942e2a35 100644
+--- a/src/data/heal_locations.json
++++ b/src/data/heal_locations.json
+@@ -117,3 +117,3 @@
+       "map": "MAP_OLDALE_TOWN",
+-      "x": 6,
++      "x": 14,
+       "y": 17,
+@@ -351,2 +351,10 @@
+       "respawn_npc": "LOCALID_SIX_ISLAND_NURSE"
++    },
++    {
++      "id": "HEAL_LOCATION_VALAURORE",
++      "map": "MAP_VALAURORE",
++      "x": 32,
++      "y": 6,
++      "respawn_map": "MAP_VALAURORE_CENTRE_POKEMON_RDC",
++      "respawn_npc": "LOCALID_VALAURORE_INFIRMIERE"
+     }
 diff --git a/src/data/items.h b/src/data/items.h
 index c51a5acf..a4721ae6 100644
 --- a/src/data/items.h
@@ -2491,6 +2727,45 @@ index 9968c9d7..b82d3da9 100644
 +            "Attaque Dynamax Glace. Fait\n"
 +            "tomber la grêle."),
          .effect = EFFECT_MAX_MOVE,
+diff --git a/src/data/region_map/region_map_sections.json b/src/data/region_map/region_map_sections.json
+index e1703383..5c41ee2c 100644
+--- a/src/data/region_map/region_map_sections.json
++++ b/src/data/region_map/region_map_sections.json
+@@ -1632,2 +1632,34 @@
+       "height": 1
++    },
++    {
++      "id": "MAPSEC_CRETES_EOLE",
++      "name": "Crêtes d'Éole",
++      "x": 5,
++      "y": 9,
++      "width": 2,
++      "height": 2
++    },
++    {
++      "id": "MAPSEC_VALAURORE",
++      "name": "Valaurore",
++      "x": 6,
++      "y": 11,
++      "width": 1,
++      "height": 1
++    },
++    {
++      "id": "MAPSEC_COTE_EMBRUNS",
++      "name": "Côte des Embruns",
++      "x": 5,
++      "y": 12,
++      "width": 2,
++      "height": 2
++    },
++    {
++      "id": "MAPSEC_GRAND_PONT",
++      "name": "Grand Pont",
++      "x": 7,
++      "y": 11,
++      "width": 1,
++      "height": 1
+     }
 diff --git a/src/data/trainers.party b/src/data/trainers.party
 index 72691940..aa3ae4c3 100644
 --- a/src/data/trainers.party
@@ -4314,10 +4589,14 @@ index 0e54b506..ba49a0d1 100644
 +            RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
          if (crossedConnection)
 diff --git a/src/field_door.c b/src/field_door.c
-index 1358374a..108a92f2 100644
+index 1358374a..5849e49b 100644
 --- a/src/field_door.c
 +++ b/src/field_door.c
-@@ -351,4 +351,7 @@ static const u8 sDoorAnimPalettes_TrainerTowerRoofElevator[] = {11, 11, 2, 2, 2,
+@@ -1,2 +1,3 @@
+ #include "global.h"
++#include "genesis_3d.h"
+ #include "event_data.h"
+@@ -351,4 +352,7 @@ static const u8 sDoorAnimPalettes_TrainerTowerRoofElevator[] = {11, 11, 2, 2, 2,
  
 +#include "data/genesis_portes.h"
 +
@@ -4325,6 +4604,22 @@ index 1358374a..108a92f2 100644
  {
 +    PORTES_GENESIS
  #if !IS_FRLG
+@@ -1316,2 +1320,3 @@ void FieldSetDoorOpened(u32 x, u32 y)
+ {
++    Genesis3D_Porte(x, y, 2);
+     if (MetatileBehavior_IsDoor(MapGridGetMetatileBehaviorAt(x, y)))
+@@ -1322,2 +1327,3 @@ void FieldSetDoorClosed(u32 x, u32 y)
+ {
++    Genesis3D_Porte(x, y, 0);
+     if (MetatileBehavior_IsDoor(MapGridGetMetatileBehaviorAt(x, y)))
+@@ -1328,2 +1334,3 @@ s8 FieldAnimateDoorClose(u32 x, u32 y)
+ {
++    Genesis3D_Porte(x, y, 3);
+     if (!MetatileBehavior_IsDoor(MapGridGetMetatileBehaviorAt(x, y)))
+@@ -1336,2 +1343,3 @@ s8 FieldAnimateDoorOpen(u32 x, u32 y)
+ {
++    Genesis3D_Porte(x, y, 1);
+     if (!MetatileBehavior_IsDoor(MapGridGetMetatileBehaviorAt(x, y)))
 diff --git a/src/field_move.c b/src/field_move.c
 index a8faf4d9..241a9a87 100644
 --- a/src/field_move.c
@@ -4767,6 +5062,33 @@ index 8b9818bc..a2a22823 100644
 -    if (!BuyMenuCheckForOverlapWithMenuBg(object[X_COORD], object[Y_COORD] + 2) && object[LAYER_TYPE] != METATILE_LAYER_TYPE_COVERED)
 +    if (!BuyMenuCheckForOverlapWithMenuBg(object[X_COORD], object[Y_COORD] + 2) && object[LAYER_TYPE] != METATILE_LAYER_TYPE_COVERED && object[LAYER_TYPE] != METATILE_LAYER_TYPE_TRIPLE)
          return TRUE;
+diff --git a/src/sprite.c b/src/sprite.c
+index 002bbb21..6fb0d1b0 100644
+--- a/src/sprite.c
++++ b/src/sprite.c
+@@ -2,2 +2,3 @@
+ #include "sprite.h"
++#include "genesis_3d.h"
+ #include "main.h"
+@@ -390,5 +391,10 @@ void BuildOamBuffer(void)
+ 
++    Genesis3D_Debuter();
+     for (i = 0, oamIndex = 0; i < toSort; i++)
+     {
+-        if (AddSpriteToOamBuffer(&gSprites[spritePriorities[i] & 0xFF], &oamIndex))
++        u32 premier = oamIndex;
++        bool32 plein = AddSpriteToOamBuffer(&gSprites[spritePriorities[i] & 0xFF], &oamIndex);
++
++        Genesis3D_Noter(spritePriorities[i] & 0xFF, premier, oamIndex);
++        if (plein)
+             break;
+@@ -609,3 +615,6 @@ void LoadOam(void)
+     if (!gMain.oamLoadDisabled)
++    {
+         CpuCopy32(gMain.oamBuffer, (void *)OAM, sizeof(gMain.oamBuffer));
++        Genesis3D_Publier();
++    }
+ }
 diff --git a/src/tileset_anims.c b/src/tileset_anims.c
 index bee91512..2e360d71 100644
 --- a/src/tileset_anims.c

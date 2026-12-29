@@ -36,6 +36,12 @@ for f in vieux.get('fichiers', {}):
 json.dump({'empreinte': I.empreinte, 'fichiers': neuf, 'manque': manque}, open(J, 'w'), ensure_ascii=False)
 json.dump(manque, open(G+'/align/manque.json', 'w'), ensure_ascii=False, indent=0)
 print(f'{len(neuf)} fichiers, {ecrits} écrits, {sum(map(len, manque.values()))} textes encore en anglais ({time.time()-t0:.0f} s)', flush=True)
+# retouches des cartes d'origine : seules les cases changées sont notées, jamais la carte entière
+r = S+'/data/layouts/genesis_retouches.json'
+for f, cases in (json.load(open(r)) if os.path.exists(r) else {}).items():
+    L = {x.get('blockdata_filepath'): x['width'] for x in json.load(open(S+'/data/layouts/layouts.json'))['layouts']}; d = bytearray(open(S+'/'+f, 'rb').read())
+    for x, y, v in cases: i = (y*L[f]+x)*2; d[i:i+2] = v.to_bytes(2, 'little')
+    if open(B+'/'+f, 'rb').read() != bytes(d): open(B+'/'+f, 'wb').write(d)
 open(B+'/.histignore', 'w').close()          # la copie de compilation n'a pas d'historique git
 if '--sans-make' in args: sys.exit(0)
 cibles = [a for a in args if not a.startswith('--')] or ['rom']

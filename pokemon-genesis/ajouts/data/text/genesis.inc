@@ -153,3 +153,158 @@ Genesis_Texte_GuideDesertDeja::
 	.string "Marche au milieu du sable et ouvre l’œil:\n"
 	.string "le désert cache toujours quelque\l"
 	.string "chose.$"
+
+Genesis_Texte_SansPokemonEst::
+	.string "Attends! Les hautes herbes de la vallée\n"
+	.string "commencent juste là.\p"
+	.string "Sans Pokémon, c’est trop risqué. Va\n"
+	.string "d’abord voir le Prof. Seko sur la Route\l"
+	.string "101!$"
+
+Genesis_Texte_PanneauValaurore::
+	.string "VALAURORE\n"
+	.string "Le village où l’aube se lève deux fois$"
+
+Genesis_Texte_Puits::
+	.string "Tout au fond de l’eau, une lueur bleutée\n"
+	.string "bat comme un cœur, puis s’éteint.$"
+
+Genesis_Texte_Doyenne::
+	.string "Bienvenue à Valaurore, voyageur.\n"
+	.string "Regarde le lac au petit matin: l’aube s’y\l"
+	.string "lève une seconde fois.\p"
+	.string "On raconte que la vallée est née la nuit\n"
+	.string "où une étoile s’est posée sur les Crêtes\l"
+	.string "d’Éole.\p"
+	.string "Depuis quelque temps, des Pokémon que\n"
+	.string "personne ici n’a jamais vus reviennent\l"
+	.string "vers elle. Comme s’ils rentraient chez\l"
+	.string "eux…$"
+
+Genesis_Texte_Fillette::
+	.string "Je compte les fleurs! Une, deux, trois…\n"
+	.string "Oh, un Pokémon a bougé! Il faut tout\l"
+	.string "recommencer.$"
+
+Genesis_Texte_Meunier::
+	.string "Mon moulin tourne même quand il n’y a\n"
+	.string "pas un souffle de vent.\p"
+	.string "Mon grand-père disait que c’est un\n"
+	.string "Pokémon qui pousse les ailes pour\l"
+	.string "s’amuser. Je n’ai jamais osé vérifier!$"
+
+Genesis_Texte_PecheurLac::
+	.string "Ce lac n’a pas de fond, je te le jure! J’y\n"
+	.string "ai mis toute ma ligne, et rien.\p"
+	.string "À la nuit tombée, ce ne sont plus du\n"
+	.string "tout les mêmes Pokémon qui mordent.\l"
+	.string "Reviens voir!$"
+
+Genesis_Texte_GardienPont::
+	.string "Voici le Grand Pont! Il traverse la mer\n"
+	.string "jusqu’à Poivressel.\p"
+	.string "Les gens du village ont mis trente ans à\n"
+	.string "le bâtir. Admire la vue, elle ne coûte\l"
+	.string "rien!$"
+
+Genesis_Texte_GarconPlace::
+	.string "Tu vas où, toi? Au nord, il y a les\n"
+	.string "falaises et la cascade. Au sud, la plage\l"
+	.string "et le phare. À l’est, le Grand Pont.\p"
+	.string "Moi, j’ai pas encore le droit de quitter\n"
+	.string "la place…$"
+
+Genesis_Texte_Promeneuse::
+	.string "Je marche tous les jours d’un bout à\n"
+	.string "l’autre du sentier. Les cerisiers ne\l"
+	.string "sont jamais deux fois du même rose.$"
+
+Genesis_Texte_PanneauCretes::
+	.string "CRÊTES D’ÉOLE\n"
+	.string "Escaliers raides, vent fort, vue\l"
+	.string "superbe$"
+
+Genesis_Texte_Randonneur::
+	.string "Les Pokémon des crêtes sont plus\n"
+	.string "costauds que ceux d’en bas. Plus tu\l"
+	.string "montes, plus ça se corse!\p"
+	.string "Le sommet se trouve tout en haut des\n"
+	.string "trois terrasses. Prends tes\l"
+	.string "précautions avant de grimper.$"
+
+Genesis_Texte_Chercheuse::
+	.string "Ces pierres dressées sont bien plus\n"
+	.string "vieilles que Hoenn elle-même. Et\l"
+	.string "pourtant, aucune mousse dessus.\p"
+	.string "Je relève une énergie très faible,\n"
+	.string "toujours à la même heure, juste avant\l"
+	.string "l’aube. Je finirai bien par comprendre!$"
+
+Genesis_Texte_PanneauPhare::
+	.string "PHARE DES EMBRUNS\n"
+	.string "Sa lumière porte jusqu’à Myokara$"
+
+Genesis_Texte_Peintre::
+	.string "Le coucher de soleil sur cette côte\n"
+	.string "change toutes les secondes. Impossible\l"
+	.string "d’en peindre deux pareils!$"
+
+Genesis_Texte_Baigneur::
+	.string "L’eau est bonne! Mais ne nage pas trop\n"
+	.string "loin vers le sud: le courant t’emmène\l"
+	.string "droit sur l’Épave.$"
+
+Genesis_Texte_Marin::
+	.string "Regarde sous le pont! Avec Surf, tu\n"
+	.string "passes entre les piles sans même\l"
+	.string "baisser la tête.$"
+
+Genesis_Texte_Voyageur::
+	.string "Je viens de Poivressel à pied par le\n"
+	.string "Grand Pont. Mes jambes demandent\l"
+	.string "grâce, mais quelle vue!$"
+
+Genesis_Texte_Cliente::
+	.string "Les Pokémon de la vallée changent selon\n"
+	.string "l’heure. Le matin, la nuit… On croirait\l"
+	.string "deux endroits différents.$"
+
+Genesis_Texte_ClientBoutique::
+	.string "Avant de grimper aux Crêtes d’Éole,\n"
+	.string "achète des Potions. Crois-en mes\l"
+	.string "chaussures usées!$"
+
+Genesis_Texte_Herboriste::
+	.string "Je cultive des Baies derrière la maison.\n"
+	.string "Tiens, prends-en quelques-unes pour la\l"
+	.string "route!$"
+
+Genesis_Texte_HerboristeDeja::
+	.string "Plante une Baie dans un carré de terre\n"
+	.string "meuble et arrose-la. La patience fait le\l"
+	.string "reste.$"
+
+Genesis_Texte_Conteur::
+	.string "Une étoile tombée, un moulin qui tourne\n"
+	.string "sans vent, un phare qui s’allume seul…\p"
+	.string "Chaque légende d’ici parle de la même\n"
+	.string "nuit. Personne n’a jamais pensé à les\l"
+	.string "raconter ensemble!$"
+
+Genesis_Texte_Collectionneur::
+	.string "Je note tous les Pokémon que j’aperçois\n"
+	.string "depuis ma fenêtre. J’en suis à\l"
+	.string "quarante-deux. Quarante-deux, tu te\l"
+	.string "rends compte?$"
+
+Genesis_Texte_FilsMeunier::
+	.string "Papa a peur du grenier. Pas moi!\n"
+	.string "Quelqu’un y rit, la nuit, et c’est un rire\l"
+	.string "gentil.$"
+
+Genesis_Texte_GardienPhare::
+	.string "Cette lampe n’a plus d’huile depuis des\n"
+	.string "années, et pourtant elle s’allume\l"
+	.string "chaque soir.\p"
+	.string "Je monte quand même la garde. On ne\n"
+	.string "laisse pas une lumière toute seule.$"

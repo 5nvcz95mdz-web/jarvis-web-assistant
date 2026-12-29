@@ -37,7 +37,7 @@ T.falaise(c, n1, eau=eaux); T.chemin(c, haut1 & n1 & ~n2 & ~parois(n2) & ~eaux);
 T.cascade(c, 26, 28, 3, 2); T.cascade(c, 26, 34, 3, 2)
 for x, y in ((18, 34), (36, 28), (34, 17), (43, 34), (38, 94)): T.escalier(c, x, y)
 T.pont_bois(c, 25, 50, 5)
-T.pont_pierre(c, 51, 68, 45, O.pave()); c.alt[45:47, 50] = 0; c.alt[45:47, 51] = 4; c.mb[45:47, 65] = c.MB['MB_EAST_ARROW_WARP'] # Grand Pont vers Poivressel
+c.sol[45, 51:68], c.sol[46, 51:68] = 0x1AB, 0x1B9; c.alt[45:47, 51:68] = 15; c.mb[45:47, 51:68] = 0; c.mur[45:47, 51:68] = False # Grand Pont vers Poivressel : tuiles communes, visibles depuis les deux rives
 # --- occupation, arbres ------------------------------------------------------------------------
 pris = eaux | ch | (haut1 & n1) | (haut2 & n2) | c.mur | (c.alt == 0); 
 for z in (n1, n2, n3, cap): # le bord des plateaux reste dégagé

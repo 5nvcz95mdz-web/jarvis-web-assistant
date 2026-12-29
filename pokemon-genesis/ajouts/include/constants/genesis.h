@@ -16,6 +16,25 @@
 #define FLAG_GENESIS_MULTI_EXP              0x26  // Multi Exp actif pour toute l'équipe
 #define FLAG_GENESIS_CARNET                 0x27  // le carnet de quêtes apparaît dans le menu
 
+// Objets à ramasser et cadeaux de la Vallée Genesis (0x028 - 0x04F)
+#define FLAG_GENESIS_OBJET_1                   0x28
+#define FLAG_GENESIS_OBJET_2                   0x29
+#define FLAG_GENESIS_OBJET_3                   0x2a
+#define FLAG_GENESIS_OBJET_4                   0x2b
+#define FLAG_GENESIS_OBJET_5                   0x2c
+#define FLAG_GENESIS_OBJET_6                   0x2d
+#define FLAG_GENESIS_OBJET_7                   0x2e
+#define FLAG_GENESIS_OBJET_8                   0x2f
+#define FLAG_GENESIS_OBJET_9                   0x30
+#define FLAG_GENESIS_OBJET_10                  0x31
+#define FLAG_GENESIS_OBJET_11                  0x32
+#define FLAG_GENESIS_OBJET_12                  0x33
+#define FLAG_GENESIS_OBJET_13                  0x34
+#define FLAG_GENESIS_OBJET_14                  0x35
+#define FLAG_GENESIS_OBJET_15                  0x36
+#define FLAG_GENESIS_OBJET_16                  0x37
+#define FLAG_GENESIS_CADEAU_HERBORISTE      0x38
+
 // Variables
 #define VAR_GENESIS_NAVIDEX_ESPECE          0x404E
 #define VAR_GENESIS_NAVIDEX_PAS             0x4083

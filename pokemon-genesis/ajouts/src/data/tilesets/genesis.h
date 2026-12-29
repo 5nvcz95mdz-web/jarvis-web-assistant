@@ -34,7 +34,7 @@ static const struct AnimationTuiles sPlages_Genesis_Hauteurs[] =
     {}
 };
 
-static const u32 sTuiles_Genesis_Hauteurs[] = INCGFX_U32("data/tilesets/secondary/genesis_hauteurs/tiles.png", ".4bpp.fastSmol", "-num_tiles 481 -Wnum_tiles");
+static const u32 sTuiles_Genesis_Hauteurs[] = INCGFX_U32("data/tilesets/secondary/genesis_hauteurs/tiles.png", ".4bpp.fastSmol", "-num_tiles 468 -Wnum_tiles");
 static const u16 sMetatuiles_Genesis_Hauteurs[] = INCBIN_U16("data/tilesets/secondary/genesis_hauteurs/metatiles.bin");
 static const u16 sCoucheHaute_Genesis_Hauteurs[] = INCBIN_U16("data/tilesets/secondary/genesis_hauteurs/couche_haute.bin");
 static const u16 sAttributs_Genesis_Hauteurs[] = INCBIN_U16("data/tilesets/secondary/genesis_hauteurs/metatile_attributes.bin");
@@ -64,7 +64,7 @@ static const struct AnimationTuiles sPlages_Genesis_Valaurore[] =
     {}
 };
 
-static const u32 sTuiles_Genesis_Valaurore[] = INCGFX_U32("data/tilesets/secondary/genesis_valaurore/tiles.png", ".4bpp.fastSmol", "-num_tiles 501 -Wnum_tiles");
+static const u32 sTuiles_Genesis_Valaurore[] = INCGFX_U32("data/tilesets/secondary/genesis_valaurore/tiles.png", ".4bpp.fastSmol", "-num_tiles 487 -Wnum_tiles");
 static const u16 sMetatuiles_Genesis_Valaurore[] = INCBIN_U16("data/tilesets/secondary/genesis_valaurore/metatiles.bin");
 static const u16 sCoucheHaute_Genesis_Valaurore[] = INCBIN_U16("data/tilesets/secondary/genesis_valaurore/couche_haute.bin");
 static const u16 sAttributs_Genesis_Valaurore[] = INCBIN_U16("data/tilesets/secondary/genesis_valaurore/metatile_attributes.bin");
@@ -91,7 +91,7 @@ static const struct AnimationTuiles sPlages_Genesis_Cote[] =
     {}
 };
 
-static const u32 sTuiles_Genesis_Cote[] = INCGFX_U32("data/tilesets/secondary/genesis_cote/tiles.png", ".4bpp.fastSmol", "-num_tiles 416 -Wnum_tiles");
+static const u32 sTuiles_Genesis_Cote[] = INCGFX_U32("data/tilesets/secondary/genesis_cote/tiles.png", ".4bpp.fastSmol", "-num_tiles 403 -Wnum_tiles");
 static const u16 sMetatuiles_Genesis_Cote[] = INCBIN_U16("data/tilesets/secondary/genesis_cote/metatiles.bin");
 static const u16 sCoucheHaute_Genesis_Cote[] = INCBIN_U16("data/tilesets/secondary/genesis_cote/couche_haute.bin");
 static const u16 sAttributs_Genesis_Cote[] = INCBIN_U16("data/tilesets/secondary/genesis_cote/metatile_attributes.bin");

@@ -2,8 +2,11 @@
 
 **Mise à jour :** 29/12/2026 · **Phase :** 2, monde ouvert
 
+## Direction actuelle
+**Moteur 3D HD-2D (voie B, D31 à D33)**, exigence de l'utilisateur du 29/12/2026. La ROM 2D (voie A) est conservée et sert de noyau de jeu.
+
 ## Prochaine étape précise
-Vallée Genesis : la composition graphique est terminée et tient dans les limites (`outils/vallee.py`, trois cartes : hauteurs, Valaurore, côte). Reste à : 1) coder la troisième couche et le Surf en altitude dans le moteur ; 2) exporter tuiles et cartes ; 3) redessiner Bourg-en-Vol, Route 101 et Rosyères avec le même atlas ; 4) connexions, PNJ, rencontres, intérieurs, quêtes ; 5) vérifier au banc.
+1) `moteur3d/` : afficher en 3D Bourg-en-Vol, Route 101, Rosyères et la vallée (relief, eau, arbres, bâtiments, personnages, lumière, caméra) ; 2) intérieurs et combats en 3D ; 3) conversion automatique du reste de Hoenn ; 4) contenu de la vallée (intérieurs, quêtes, écosystèmes) ; 5) livraison en privé.
 
 ## Reprise
 - Conteneur vivant : dossier de travail `G=/tmp/claude-0/s/968150303267/scratchpad/genesis`.
@@ -19,5 +22,7 @@ Vallée Genesis : la composition graphique est terminée et tient dans les limit
 | Français : textes, images et glyphes repris de la ROM fournie | terminé, vérifié en jeu (dialogues, combat, menus, Pokédex, PokéNav) |
 | Fonctions modernes activées : Pokémon visibles, suiveurs, cycle jour/nuit (24 h = 72 min), Navidex, CT réutilisables, plafond de niveau par badges | activées ; combat et menus vérifiés |
 | Hoenn ouvert, histoire découplée, niveaux adaptatifs | terminé ; 14 épisodes et la Ligue vérifiés au banc (`banc/campagne.py`) |
-| Vallée Genesis (première région inédite) | **en cours** |
+| Vallée Genesis (première région inédite) : 3 cartes, Grand Pont, 8 intérieurs, Bourg-en-Vol, Route 101 et Rosyères redessinés | dans le jeu, vérifiée au banc en 2D ; quêtes et rencontres à faire |
+| Noyau du jeu en WebAssembly (0,54 ms par image) et liaison `genesis_3d.c` | compilés ; noyau vérifié |
+| Moteur 3D | **en cours** |
 | Visuels, animations, équilibrage, interface, quêtes | à faire |
