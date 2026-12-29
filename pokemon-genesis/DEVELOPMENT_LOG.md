@@ -18,3 +18,4 @@
 - **Outils** : `rendu_carte.py` (cartes en image), `textes_genesis.py` (textes nouveaux).
 - **Champions** : 24 équipes écrites par `outils/champions.py` (attaques contrôlées contre les listes du jeu), trois paliers par Champion ; Dresseurs d'arène toujours juste sous le Champion ; revanches aux niveaux 64 à 76 ; argent gagné selon le niveau réel.
 - **Contrôles** : `banc/outils.py` (Surf, Coupe, Éclate-Roc, Force, Cascade, Plongée, Flash sans badge) et `banc/dresseurs.py` (équipes à 0, 2, 4, 7 et 8 badges) réussis.
+- **29/12/2026 — Vallée Genesis, dessin** : moteur de dessin par code (`outils/art/` : pinceau, terrain, objets, bâtiments, géographie, chantier) ; composition de la vallée en trois cartes ; numérotation commune des tuiles entre cartes voisines (`Atlas`). Rien n'est encore dans le jeu.

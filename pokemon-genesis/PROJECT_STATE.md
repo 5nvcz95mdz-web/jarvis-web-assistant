@@ -3,7 +3,7 @@
 **Mise à jour :** 29/12/2026 · **Phase :** 2, monde ouvert
 
 ## Prochaine étape précise
-Phase 2 : construire la Vallée Genesis à l'est de Bourg-en-Vol (tileset original dessiné par code, 4 cartes reliées et plus, chemin vers Poivressel), avec l'outil de cartes par autotuilage.
+Vallée Genesis : la composition graphique est terminée et tient dans les limites (`outils/vallee.py`, trois cartes : hauteurs, Valaurore, côte). Reste à : 1) coder la troisième couche et le Surf en altitude dans le moteur ; 2) exporter tuiles et cartes ; 3) redessiner Bourg-en-Vol, Route 101 et Rosyères avec le même atlas ; 4) connexions, PNJ, rencontres, intérieurs, quêtes ; 5) vérifier au banc.
 
 ## Reprise
 - Conteneur vivant : dossier de travail `G=/tmp/claude-0/s/968150303267/scratchpad/genesis`.

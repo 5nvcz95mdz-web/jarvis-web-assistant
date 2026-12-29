@@ -24,3 +24,8 @@
 | D20 | Seul verrou du jeu : la Ligue, avec 8 badges (n'importe lesquels) **et** la crise climatique terminée. | Donne un but clair à l'histoire et aux Arènes. |
 | D21 | Niveaux adaptés au **nombre** de badges : bornes par palier pour les sauvages et les Dresseurs, écart divisé par quatre au-delà (`src/genesis_monde.c`) ; trois équipes par Champion. | Une zone dangereuse le reste, une zone paisible aussi, sans jamais devenir injouable ou insignifiante. |
 | D22 | Départ devant la maison (plus de camion ni de réveil à régler), rival de la Route 103 facultatif. | Liberté en moins de cinq minutes. |
+| D23 | La **Vallée Genesis** remplit exactement le vide de 60 × 118 cases de la carte de Hoenn entre Bourg-en-Vol, Rosyères, Poivressel et la mer. | Les ouvertures existaient déjà à l'est de ces cartes ; aucune carte d'origine à déplacer, continuité géographique parfaite. |
+| D24 | Tous les graphismes nouveaux sont **dessinés par code** (`outils/art/`) : un monde est peint au pixel puis converti en tuiles, métatuiles et cartes. | Style unique, publiable, régénérable en quelques secondes. |
+| D25 | Métatuiles à **trois couches** (sol, objet, feuillage au-dessus du joueur) : 4ᵉ type de couche et tableau supplémentaire par jeu de tuiles. | Grands arbres et bâtiments superposés à n'importe quel sol sans multiplier les métatuiles des cartes d'origine. |
+| D26 | Un **atlas** numérote ensemble les cartes voisines : une métatuile visible depuis plusieurs cartes porte le même numéro dans leurs jeux de tuiles. | Passage d'une carte à l'autre sans coupure ni carré abîmé. |
+| D27 | Poivressel est relié par un **Grand Pont** terminé par un fondu, pas par une connexion. | Son jeu de tuiles est plein. |
