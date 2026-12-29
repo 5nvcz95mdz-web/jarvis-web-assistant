@@ -164,7 +164,7 @@
 "@gText_MonsHealed": "Tes Pokémon sont en pleine forme.\\pBonne chance!",
 "@gText_MonsHealedShouldBuyPotions": "Tes Pokémon sont en pleine forme.\\pSi leur énergie, les PV, baisse,\\nreviens nous voir.\\pSi tu pars loin, pense à acheter\\ndes Potions à la Boutique Pokémon.\\pBonne chance!",
 "@gText_NothingToPutThemIn": "Dommage!\\nIl n’y a rien pour les ranger…",
-"@gText_ObtainedTheItems": "Vous obtenez {STR_VAR_1} {STR_VAR_2}!",
+"@gText_ObtainedTheItems": "Obtenu: {STR_VAR_1} {STR_VAR_2}!",
 "@gText_PkmnSentToPCAfterCatch": "{STR_VAR_2} est envoyé sur le\\nPC de {B_PC_CREATOR_NAME}.\\pIl est placé dans la\\nBoîte “{STR_VAR_1}”.",
 "@gText_PkmnTransferredLanettesPC": "{STR_VAR_2} est transféré\\n",
 "@gText_PkmnTransferredLanettesPCBoxFull": "La Boîte “{STR_VAR_3}”\\n",

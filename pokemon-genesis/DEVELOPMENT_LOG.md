@@ -10,3 +10,9 @@
 - **Réglages** (`reglages.py`) : Pokémon visibles, suiveurs, temps accéléré, rencontres selon l'heure, Navidex, noms des Dresseurs, CT réutilisables, Multi Exp commutable, plafond de niveau par badges (`src/caps.c`).
 - **Banc** : `src/genesis_banc.c` + `banc/jeu.py` (téléporter, donner, combattre, régler l'heure).
 - **Correction** : `GetSetPokedexFlag` lisait hors de la sauvegarde pour une ligne vide du Pokédex.
+- **Hoenn ouvert** : barrages retirés (Rosyères, Clémenti-Ville, Routes 104, 110, 112, 119, Nénucrique…), histoire pilotée par `VAR_GENESIS_HISTOIRE`, Arènes dans n'importe quel ordre, Ligue à 8 badges + crise résolue, outils offerts par les Champions.
+- **Départ** : arrivée devant la maison, chaussures, sauvetage, labo (Pokédex national, 10 Poké Balls, Carte), puis liberté.
+- **Niveaux adaptatifs** : `src/genesis_monde.c` (sauvages, Dresseurs, Champions).
+- **Banc** : `banc/campagne.py` joue les 14 épisodes de l'histoire puis la Ligue (14/14, 0 erreur mémoire) ; pile d'appels affichée pour chaque faute.
+- **Corrections du moteur** : écran de surnom, coupure automatique des lignes, possessif anglais des talents.
+- **Outils** : `rendu_carte.py` (cartes en image), `textes_genesis.py` (textes nouveaux).

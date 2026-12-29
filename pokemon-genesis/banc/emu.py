@@ -48,6 +48,19 @@ class Emu:
     def shot(self, path, scale=1):
         im = self.img(); im.resize((im.width*scale, im.height*scale), Image.NEAREST).save(path); return path
     def faults(self): return int(self.cmd('faults'))
+    def nom(self, a):
+        """nom de la fonction qui contient l'adresse a"""
+        import bisect
+        if not hasattr(self, '_tri'): self._tri = sorted((v[0] & ~1, k) for k, v in self.sym.items() if 0x03000000 <= v[0] < 0x0A000000)
+        i = bisect.bisect_right(self._tri, ((a & ~1), '~'))-1; return f'{self._tri[i][1]}+{(a & ~1)-self._tri[i][0]:#x}' if i >= 0 else hex(a)
+    def fautes(self, n=3):
+        """premières fautes du journal, avec les fonctions en cause"""
+        r = []
+        for l in open(self.log, errors='replace'):
+            m = re.search(r'(.*) pc=(\w+) lr=(\w+) r0=(\w+) r1=(\w+) pile:(.*)', l)
+            if m: r.append(m.group(1)+' | '+self.nom(int(m.group(2),16))+' < '+self.nom(int(m.group(3),16))+' | pile '+' < '.join(self.nom(int(x,16)) for x in m.group(6).split()[:14]))
+            if len(r) >= n: break
+        return r
     def close(self):
         try: self.cmd('quit')
         except Exception: pass

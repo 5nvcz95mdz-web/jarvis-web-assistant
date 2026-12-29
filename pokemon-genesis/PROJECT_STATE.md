@@ -3,7 +3,7 @@
 **Mise à jour :** 29/12/2026 · **Phase :** 2, monde ouvert
 
 ## Prochaine étape précise
-Phase 2 : inventorier les verrous de Hoenn (scripts, CS, badges), les retirer, régler les niveaux par palier, puis construire la première région inédite (tileset original, 4 cartes reliées et plus).
+Phase 2 : tester les outils (Surf, Vol…) et les Arènes dans le désordre, écrire les équipes de Champions par palier, puis construire la Vallée Genesis à l'est de Bourg-en-Vol (tileset original, 4 cartes reliées et plus, chemin vers Poivressel).
 
 ## Reprise
 - Conteneur vivant : dossier de travail `G=/tmp/claude-0/s/968150303267/scratchpad/genesis`.
@@ -18,5 +18,6 @@ Phase 2 : inventorier les verrous de Hoenn (scripts, CS, badges), les retirer, r
 | Banc d'essai sans écran (jeu réel, captures, mémoire, commandes) | terminé |
 | Français : textes, images et glyphes repris de la ROM fournie | terminé, vérifié en jeu (dialogues, combat, menus, Pokédex, PokéNav) |
 | Fonctions modernes activées : Pokémon visibles, suiveurs, cycle jour/nuit (24 h = 72 min), Navidex, CT réutilisables, plafond de niveau par badges | activées ; combat et menus vérifiés |
-| Monde ouvert | **en cours** |
+| Hoenn ouvert, histoire découplée, niveaux adaptatifs | terminé ; 14 épisodes et la Ligue vérifiés au banc (`banc/campagne.py`) |
+| Vallée Genesis (première région inédite) | **en cours** |
 | Visuels, animations, équilibrage, interface, quêtes | à faire |

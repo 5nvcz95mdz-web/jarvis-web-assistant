@@ -32,6 +32,7 @@ enum {
     BANC_SCRIPT,         // adresse du script
     BANC_VIDER_EQUIPE,
     BANC_SOIGNER,
+    BANC_ATTAQUE,        // emplacement (0 à 3), attaque : premier Pokémon de l'équipe
 };
 
 EWRAM_DATA u32 gBancCommande[8] = {0};
@@ -64,6 +65,8 @@ void GenesisBanc_Executer(void)
     case BANC_POKEMON:
         gBancResultat = 0x100 + ScriptGiveMon(c[1], c[2], ITEM_NONE);
         FlagSet(FLAG_SYS_POKEMON_GET);
+        for (u32 i = 0, rencontre = 5; i < PARTY_SIZE; i++) // toujours obéissants
+            SetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_MET_LEVEL, &rencontre);
         break;
     case BANC_COMBAT_SAUVAGE:
         CreateScriptedWildMon(c[1], c[2], ITEM_NONE);
@@ -84,6 +87,9 @@ void GenesisBanc_Executer(void)
         break;
     case BANC_SOIGNER:
         HealPlayerParty();
+        break;
+    case BANC_ATTAQUE:
+        SetMonMoveSlot(&gParties[B_TRAINER_PLAYER][0], c[2], c[1]);
         break;
     }
     c[0] = BANC_RIEN;

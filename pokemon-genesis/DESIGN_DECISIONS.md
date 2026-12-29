@@ -18,3 +18,9 @@
 | D14 | Temps du jeu propre à la partie : 24 h en 72 min de jeu. | Aube, nuit, horaires des PNJ et espèces nocturnes visibles à chaque séance, sans dépendre de l'horloge du support. |
 | D15 | Plafond de niveau souple lié au **nombre** de badges (16, 21, 26, 31, 36, 41, 46, 51, 62) et léger bonus d'expérience aux Pokémon en retard. | Arènes dans n'importe quel ordre sans difficulté artificielle ni répétition. |
 | D16 | Pokédex d'origine conservé ; la version « HGSS » du moteur attend des libellés français. | Aucun texte anglais visible. |
+| D17 | **Capacités de terrain = outils** : posséder la CS suffit, un Pokémon compatible de l'équipe l'utilise sans l'apprendre et sans badge ; obéissance = plafond de niveau + 6 ; grottes éclairées si Flash est disponible. | Aucun badge ne doit fermer une route ; aucun emplacement d'attaque gaspillé. |
+| D18 | **Histoire et exploration séparées** : une seule variable `VAR_GENESIS_HISTOIRE` (0 à 16) ; chaque épisode terminé prépare le suivant (`data/scripts/genesis.inc`). | Le joueur explore dans l'ordre qu'il veut sans jamais casser le scénario. |
+| D19 | Chaque Champion offre la CS liée à son badge si le joueur ne l'a pas ; Surf dès Clémenti-Ville. | Les outils arrivent quel que soit l'ordre des Arènes. |
+| D20 | Seul verrou du jeu : la Ligue, avec 8 badges (n'importe lesquels) **et** la crise climatique terminée. | Donne un but clair à l'histoire et aux Arènes. |
+| D21 | Niveaux adaptés au **nombre** de badges : bornes par palier pour les sauvages et les Dresseurs, écart divisé par quatre au-delà (`src/genesis_monde.c`) ; trois équipes par Champion. | Une zone dangereuse le reste, une zone paisible aussi, sans jamais devenir injouable ou insignifiante. |
+| D22 | Départ devant la maison (plus de camion ni de réveil à régler), rival de la Route 103 facultatif. | Liberté en moins de cinq minutes. |

@@ -6,6 +6,7 @@
 #include <mgba/core/config.h>
 #include <mgba/gba/interface.h>
 #include <mgba/internal/gba/gba.h>
+#include <mgba/internal/arm/arm.h>
 #include <mgba-util/vfs.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -27,7 +28,20 @@ static void logger(struct mLogger* l, int cat, enum mLogLevel lvl, const char* f
     int game = strstr(id, "debug") != NULL;
     int bad = (lvl & (mLOG_FATAL | mLOG_ERROR)) || strstr(buf, "Bad memory") || strstr(buf, "Jumped to invalid") || strstr(buf, "Illegal opcode") || strstr(buf, "Hit illegal");
     if (bad && !game) crashes++;
-    if (logf_ && (game || bad)) { fprintf(logf_, "[%s:%d] %s\n", id, lvl, buf); fflush(logf_); }
+    if (logf_ && (game || bad)) {
+        fprintf(logf_, "[%s:%d] %s", id, lvl, buf);
+        if (bad && !game && core && core->cpu) { // d'où vient la faute : compteur de programme, adresse de retour, pile
+            struct ARMCore* cpu = core->cpu;
+            fprintf(logf_, " pc=%08x lr=%08x r0=%08x r1=%08x pile:", cpu->gprs[15], cpu->gprs[14], cpu->gprs[0], cpu->gprs[1]);
+            uint32_t sp = cpu->gprs[13];
+            for (int i = 0; i < 48; i++) {
+                uint32_t v = 0;
+                if (sp + i * 4 >= 0x03000000 && sp + i * 4 < 0x03008000) v = ((uint32_t*) ((struct GBA*) core->board)->memory.iwram)[(sp + i * 4 - 0x03000000) / 4];
+                if ((v >> 24) == 8 || (v >> 24) == 9) fprintf(logf_, " %08x", v);
+            }
+        }
+        fputc('\n', logf_); fflush(logf_);
+    }
 }
 static struct mLogger L = { .log = logger };
 

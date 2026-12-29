@@ -6,11 +6,11 @@
 - [ ] `amorcer.sh` : ajouter l'extraction des images (`graphismes_fr.py`, `images_vers_png.py`) et l'essayer dans un conteneur neuf
 
 ## 2. Phase 2 — Monde ouvert (priorité du cahier des charges)
-- [ ] Introduction très courte puis liberté complète
-- [ ] Retirer les verrous (histoire, CS, badges) de Hoenn ; barrières douces et chemins alternatifs
-- [ ] Capacités de terrain en outils, sans badge
+- [x] Introduction très courte puis liberté complète
+- [x] Retirer les verrous (histoire, CS, badges) de Hoenn ; barrières douces et chemins alternatifs
+- [x] Capacités de terrain en outils, sans badge
 - [ ] Arènes dans l'ordre voulu : équipes par palier (0 à 7 badges)
-- [ ] Niveaux sauvages selon danger de zone et badges
+- [x] Niveaux sauvages selon danger de zone et badges
 - [ ] Première région inédite (4 cartes reliées et plus) + tileset original + carte du monde
 
 ## 3. Phase 3 — Visuels

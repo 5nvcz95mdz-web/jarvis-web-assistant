@@ -1,3 +1,607 @@
+diff --git a/data/event_scripts.s b/data/event_scripts.s
+index 08f571c8..87a108c5 100644
+--- a/data/event_scripts.s
++++ b/data/event_scripts.s
+@@ -1737,2 +1737,3 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
+ 	.include "data/text/save.inc"
++	.include "data/text/genesis.inc"
+ 	.include "data/text/birch_speech.inc"
+@@ -1742,2 +1743,3 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
+ 	.include "data/scripts/wild_encounter.inc"
++	.include "data/scripts/genesis.inc"
+ 	.include "data/scripts/bxpy.inc" 
+diff --git a/data/maps/AquaHideout_B2F/scripts.inc b/data/maps/AquaHideout_B2F/scripts.inc
+index dab7a4d5..759f67b0 100644
+--- a/data/maps/AquaHideout_B2F/scripts.inc
++++ b/data/maps/AquaHideout_B2F/scripts.inc
+@@ -49,2 +49,3 @@ AquaHideout_B2F_EventScript_SubmarineEscape::
+ 	setflag FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE
++	call Genesis_EventScript_Histoire_Espace
+ 	setflag FLAG_HIDE_LILYCOVE_CITY_AQUA_GRUNTS
+diff --git a/data/maps/DewfordTown_Gym/scripts.inc b/data/maps/DewfordTown_Gym/scripts.inc
+index c4258193..904dd118 100644
+--- a/data/maps/DewfordTown_Gym/scripts.inc
++++ b/data/maps/DewfordTown_Gym/scripts.inc
+@@ -151,4 +151,2 @@ DewfordTown_Gym_EventScript_BrawlyDefeated::
+ 	setflag FLAG_BADGE02_GET
+-	addvar VAR_PETALBURG_GYM_STATE, 1
+-	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
+ 	setvar VAR_0x8008, 2
+@@ -156,2 +154,4 @@ DewfordTown_Gym_EventScript_BrawlyDefeated::
+ 	call DewfordTown_Gym_EventScript_GiveBulkUp
++	call Genesis_EventScript_OutilFlash
++	closemessage
+ 	closemessage
+diff --git a/data/maps/EverGrandeCity_PokemonLeague_1F/scripts.inc b/data/maps/EverGrandeCity_PokemonLeague_1F/scripts.inc
+index 86c4dc93..6aa55000 100644
+--- a/data/maps/EverGrandeCity_PokemonLeague_1F/scripts.inc
++++ b/data/maps/EverGrandeCity_PokemonLeague_1F/scripts.inc
+@@ -56,3 +56,5 @@ EverGrandeCity_PokemonLeague_1F_EventScript_DoorGuard::
+ 	delay 120
+-	goto_if_unset FLAG_BADGE06_GET, EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges
++	specialvar VAR_RESULT, Genesis_NombreBadges
++	goto_if_ne VAR_RESULT, NUM_BADGES, Genesis_EventScript_LigueManqueBadges
++	goto_if_lt VAR_GENESIS_HISTOIRE, HISTOIRE_LIGUE, Genesis_EventScript_LigueFermee
+ 	closemessage
+diff --git a/data/maps/FortreeCity_Gym/scripts.inc b/data/maps/FortreeCity_Gym/scripts.inc
+index 1c9a2756..ebf27285 100644
+--- a/data/maps/FortreeCity_Gym/scripts.inc
++++ b/data/maps/FortreeCity_Gym/scripts.inc
+@@ -38,2 +38,4 @@ FortreeCity_Gym_EventScript_WinonaDefeated::
+ 	call FortreeCity_Gym_EventScript_GiveAerialAce
++	call Genesis_EventScript_OutilVol
++	closemessage
+ 	closemessage
+diff --git a/data/maps/GraniteCave_StevensRoom/scripts.inc b/data/maps/GraniteCave_StevensRoom/scripts.inc
+index 68d8b829..cb1d233b 100644
+--- a/data/maps/GraniteCave_StevensRoom/scripts.inc
++++ b/data/maps/GraniteCave_StevensRoom/scripts.inc
+@@ -6,2 +6,4 @@ GraniteCave_StevensRoom_EventScript_Steven::
+ 	faceplayer
++	checkitem ITEM_LETTER
++	goto_if_eq VAR_RESULT, FALSE, Genesis_EventScript_PierreSansLettre
+ 	msgbox GraniteCave_StevensRoom_Text_ImStevenLetterForMe, MSGBOX_DEFAULT
+diff --git a/data/maps/LavaridgeTown_Gym_1F/scripts.inc b/data/maps/LavaridgeTown_Gym_1F/scripts.inc
+index 68615f6f..ab019c76 100644
+--- a/data/maps/LavaridgeTown_Gym_1F/scripts.inc
++++ b/data/maps/LavaridgeTown_Gym_1F/scripts.inc
+@@ -62,4 +62,2 @@ LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated::
+ 	setflag FLAG_BADGE04_GET
+-	addvar VAR_PETALBURG_GYM_STATE, 1
+-	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
+ 	setvar VAR_0x8008, 4
+@@ -69,2 +67,4 @@ LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated::
+ 	call LavaridgeTown_Gym_1F_EventScript_GiveOverheat
++	call Genesis_EventScript_OutilForce
++	closemessage
+ 	closemessage
+diff --git a/data/maps/LilycoveCity/scripts.inc b/data/maps/LilycoveCity/scripts.inc
+index 6ef95fcf..52fb0816 100644
+--- a/data/maps/LilycoveCity/scripts.inc
++++ b/data/maps/LilycoveCity/scripts.inc
+@@ -22,6 +22,2 @@ LilycoveCity_EventScript_SetWailmerMetatiles::
+ 	setmetatile 77, 13, METATILE_Lilycove_Wailmer3, TRUE
+-	setmetatile 76, 14, METATILE_Lilycove_Wailmer0_Alt, TRUE
+-	setmetatile 77, 14, METATILE_Lilycove_Wailmer1_Alt, TRUE
+-	setmetatile 76, 15, METATILE_Lilycove_Wailmer2, TRUE
+-	setmetatile 77, 15, METATILE_Lilycove_Wailmer3, TRUE
+ 	setmetatile 77, 16, METATILE_Lilycove_Wailmer0_Alt, TRUE
+@@ -57,3 +53,3 @@ LilycoveCity_EventScript_Girl::
+ 	faceplayer
+-	goto_if_set FLAG_BADGE07_GET, LilycoveCity_EventScript_GirlAquaGone
++	goto_if_ge VAR_GENESIS_HISTOIRE, HISTOIRE_ESPACE, LilycoveCity_EventScript_GirlAquaGone
+ 	msgbox LilycoveCity_Text_StrangeCaveInCove, MSGBOX_DEFAULT
+@@ -112,3 +108,3 @@ LilycoveCity_EventScript_ExpertM2::
+ 	faceplayer
+-	goto_if_set FLAG_BADGE07_GET, LilycoveCity_EventScript_ExpertM2AquaGone
++	goto_if_ge VAR_GENESIS_HISTOIRE, HISTOIRE_ESPACE, LilycoveCity_EventScript_ExpertM2AquaGone
+ 	msgbox LilycoveCity_Text_TeamAquaRenovatedCavern, MSGBOX_DEFAULT
+diff --git a/data/maps/LilycoveCity_CoveLilyMotel_1F/scripts.inc b/data/maps/LilycoveCity_CoveLilyMotel_1F/scripts.inc
+index a6ef6760..03994308 100644
+--- a/data/maps/LilycoveCity_CoveLilyMotel_1F/scripts.inc
++++ b/data/maps/LilycoveCity_CoveLilyMotel_1F/scripts.inc
+@@ -6,3 +6,3 @@ LilycoveCity_CoveLilyMotel_1F_EventScript_MotelOwner::
+ 	goto_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_CoveLilyMotel_1F_EventScript_GameClear
+-	goto_if_set FLAG_BADGE07_GET, LilycoveCity_CoveLilyMotel_1F_EventScript_AquaHideoutBusted
++	goto_if_ge VAR_GENESIS_HISTOIRE, HISTOIRE_ESPACE, LilycoveCity_CoveLilyMotel_1F_EventScript_AquaHideoutBusted
+ 	msgbox LilycoveCity_CoveLilyMotel_1F_Text_GuestsDoubledByMascot, MSGBOX_DEFAULT
+diff --git a/data/maps/LilycoveCity_PokemonCenter_1F/scripts.inc b/data/maps/LilycoveCity_PokemonCenter_1F/scripts.inc
+index 9273816d..f2726ce6 100644
+--- a/data/maps/LilycoveCity_PokemonCenter_1F/scripts.inc
++++ b/data/maps/LilycoveCity_PokemonCenter_1F/scripts.inc
+@@ -40,3 +40,3 @@ LilycoveCity_PokemonCenter_1F_EventScript_Maniac::
+ 	faceplayer
+-	goto_if_set FLAG_BADGE07_GET, LilycoveCity_PokemonCenter_1F_EventScript_ManiacBadTeamGone
++	goto_if_ge VAR_GENESIS_HISTOIRE, HISTOIRE_ESPACE, LilycoveCity_PokemonCenter_1F_EventScript_ManiacBadTeamGone
+ 	msgbox LilycoveCity_PokemonCenter_1F_Text_HeardAboutRottenScoundrels, MSGBOX_DEFAULT
+diff --git a/data/maps/LittlerootTown/scripts.inc b/data/maps/LittlerootTown/scripts.inc
+index 6a2c6af4..71ac42f2 100644
+--- a/data/maps/LittlerootTown/scripts.inc
++++ b/data/maps/LittlerootTown/scripts.inc
+@@ -39,3 +39,4 @@ LittlerootTown_OnTransition:
+ 	call Common_EventScript_SetupRivalGfxId
+-	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 2, LittlerootTown_EventScript_MoveMomToMaysDoor
++	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 1, Genesis_EventScript_PlacerMamanGarcon
++	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 2, Genesis_EventScript_PlacerMamanFille
+ 	call_if_unset FLAG_RESCUED_BIRCH, LittlerootTown_EventScript_SetTwinPos
+@@ -104,4 +105,4 @@ LittlerootTown_EventScript_SetMomInFrontOfDoorFemale::
+ LittlerootTown_OnFrame:
+-	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 1, LittlerootTown_EventScript_StepOffTruckMale
+-	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 2, LittlerootTown_EventScript_StepOffTruckFemale
++	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 1, Genesis_EventScript_DepartGarcon
++	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 2, Genesis_EventScript_DepartFille
+ 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1, LittlerootTown_EventScript_BeginDexUpgradeScene
+diff --git a/data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc b/data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc
+index 76fda0f3..2f982f61 100644
+--- a/data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc
++++ b/data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc
+@@ -125,5 +125,3 @@ LittlerootTown_ProfessorBirchsLab_EventScript_NicknameStarter::
+ LittlerootTown_ProfessorBirchsLab_EventScript_GoSeeRival::
+-	msgbox LittlerootTown_ProfessorBirchsLab_Text_MightBeGoodIdeaToGoSeeRival, MSGBOX_YESNO
+-	goto_if_eq VAR_RESULT, YES, LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRival
+-	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_DeclineSeeingRival
++	goto Genesis_EventScript_SekoConfiePokedex
+ 	end
+diff --git a/data/maps/MagmaHideout_4F/scripts.inc b/data/maps/MagmaHideout_4F/scripts.inc
+index d534e7db..37696000 100644
+--- a/data/maps/MagmaHideout_4F/scripts.inc
++++ b/data/maps/MagmaHideout_4F/scripts.inc
+@@ -63,2 +63,3 @@ MagmaHideout_4F_EventScript_Maxie::
+ 	setvar VAR_SLATEPORT_HARBOR_STATE, 1
++	call Genesis_EventScript_Histoire_SousMarin
+ 	fadescreen FADE_TO_BLACK
+diff --git a/data/maps/MauvilleCity/scripts.inc b/data/maps/MauvilleCity/scripts.inc
+index 6f6ea027..ffb51c35 100644
+--- a/data/maps/MauvilleCity/scripts.inc
++++ b/data/maps/MauvilleCity/scripts.inc
+@@ -5,2 +5,4 @@ MauvilleCity_MapScripts::
+ MauvilleCity_OnTransition:
++	call Genesis_EventScript_TimmyALavandia
++	call Genesis_EventScript_VoltereEnVille
+ 	setflag FLAG_VISITED_MAUVILLE_CITY
+diff --git a/data/maps/MauvilleCity_Gym/scripts.inc b/data/maps/MauvilleCity_Gym/scripts.inc
+index 433c45bf..fc236b6c 100644
+--- a/data/maps/MauvilleCity_Gym/scripts.inc
++++ b/data/maps/MauvilleCity_Gym/scripts.inc
+@@ -94,4 +94,2 @@ MauvilleCity_Gym_EventScript_WattsonDefeated::
+ 	setflag FLAG_BADGE03_GET
+-	addvar VAR_PETALBURG_GYM_STATE, 1
+-	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
+ 	setvar VAR_0x8008, 3
+@@ -102,2 +100,4 @@ MauvilleCity_Gym_EventScript_WattsonDefeated::
+ 	call MauvilleCity_Gym_EventScript_GiveShockWave
++	call Genesis_EventScript_OutilEclateRoc
++	closemessage
+ 	closemessage
+diff --git a/data/maps/MeteorFalls_1F_1R/map.json b/data/maps/MeteorFalls_1F_1R/map.json
+index 8a2ce3cd..09af3991 100644
+--- a/data/maps/MeteorFalls_1F_1R/map.json
++++ b/data/maps/MeteorFalls_1F_1R/map.json
+@@ -203,4 +203,4 @@
+       "elevation": 4,
+-      "var": "VAR_METEOR_FALLS_STATE",
+-      "var_value": "0",
++      "var": "VAR_GENESIS_HISTOIRE",
++      "var_value": "HISTOIRE_METEORITE",
+       "script": "MeteorFalls_1F_1R_EventScript_MagmaStealsMeteoriteScene"
+diff --git a/data/maps/MeteorFalls_1F_1R/scripts.inc b/data/maps/MeteorFalls_1F_1R/scripts.inc
+index e41c6a63..e4fd9858 100644
+--- a/data/maps/MeteorFalls_1F_1R/scripts.inc
++++ b/data/maps/MeteorFalls_1F_1R/scripts.inc
+@@ -89,2 +89,3 @@ MeteorFalls_1F_1R_EventScript_MagmaStealsMeteoriteScene::
+ 	setvar VAR_METEOR_FALLS_STATE, 1
++	call Genesis_EventScript_Histoire_Chimnee
+ 	releaseall
+diff --git a/data/maps/MossdeepCity_Gym/scripts.inc b/data/maps/MossdeepCity_Gym/scripts.inc
+index 419bec2a..da3b6377 100644
+--- a/data/maps/MossdeepCity_Gym/scripts.inc
++++ b/data/maps/MossdeepCity_Gym/scripts.inc
+@@ -71,16 +71,7 @@ MossdeepCity_Gym_EventScript_TateAndLizaDefeated::
+ 	setflag FLAG_BADGE07_GET
+-	setflag FLAG_HIDE_AQUA_HIDEOUT_GRUNTS
+-	clearflag FLAG_HIDE_SLATEPORT_CITY_STERNS_SHIPYARD_MR_BRINEY
+-	clearflag FLAG_UNKNOWN_0x393
+ 	setvar VAR_0x8008, 7
+ 	call Common_EventScript_SetGymTrainers
+-	clearflag FLAG_HIDE_SLATEPORT_CITY_HARBOR_PATRONS
+-	clearflag FLAG_HIDE_MOSSDEEP_CITY_TEAM_MAGMA
+-	clearflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_TEAM_MAGMA
+-	clearflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_2F_TEAM_MAGMA
+-	clearflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_2F_STEVEN
+-	setvar VAR_MOSSDEEP_CITY_STATE, 1
+-	setflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_STEVEN
+-	setvar VAR_MOSSDEEP_SPACE_CENTER_STATE, 1
+ 	call MossdeepCity_Gym_EventScript_GiveCalmMind
++	call Genesis_EventScript_OutilPlongee
++	closemessage
+ 	closemessage
+diff --git a/data/maps/MossdeepCity_StevensHouse/scripts.inc b/data/maps/MossdeepCity_StevensHouse/scripts.inc
+index cf69bfe8..9b8361c3 100644
+--- a/data/maps/MossdeepCity_StevensHouse/scripts.inc
++++ b/data/maps/MossdeepCity_StevensHouse/scripts.inc
+@@ -39,4 +39,4 @@ MossdeepCity_StevensHouse_EventScript_StevenGivesDive::
+ 	msgbox MossdeepCity_StevensHouse_Text_YouveEarnedHMDive, MSGBOX_DEFAULT
+-	giveitem ITEM_HM_DIVE
+-	setflag FLAG_RECEIVED_HM_DIVE
++	call Genesis_EventScript_DonnerPlongee
++	call Genesis_EventScript_Histoire_Abysses
+ 	setflag FLAG_OMIT_DIVE_FROM_STEVEN_LETTER
+diff --git a/data/maps/MtChimney/scripts.inc b/data/maps/MtChimney/scripts.inc
+index cf0fde97..1488d3e2 100644
+--- a/data/maps/MtChimney/scripts.inc
++++ b/data/maps/MtChimney/scripts.inc
+@@ -69,2 +69,3 @@ MtChimney_EventScript_Maxie::
+ 	setflag FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY
++	call Genesis_EventScript_Histoire_Institut
+ 	clearflag FLAG_HIDE_FALLARBOR_HOUSE_PROF_COZMO
+diff --git a/data/maps/MtPyre_Summit/map.json b/data/maps/MtPyre_Summit/map.json
+index 798a3eeb..59c8da01 100644
+--- a/data/maps/MtPyre_Summit/map.json
++++ b/data/maps/MtPyre_Summit/map.json
+@@ -158,4 +158,4 @@
+       "elevation": 3,
+-      "var": "VAR_MT_PYRE_STATE",
+-      "var_value": "0",
++      "var": "VAR_GENESIS_HISTOIRE",
++      "var_value": "HISTOIRE_MEMORIA",
+       "script": "MtPyre_Summit_EventScript_TeamAquaTrigger0"
+@@ -167,4 +167,4 @@
+       "elevation": 3,
+-      "var": "VAR_MT_PYRE_STATE",
+-      "var_value": "0",
++      "var": "VAR_GENESIS_HISTOIRE",
++      "var_value": "HISTOIRE_MEMORIA",
+       "script": "MtPyre_Summit_EventScript_TeamAquaTrigger1"
+@@ -176,4 +176,4 @@
+       "elevation": 3,
+-      "var": "VAR_MT_PYRE_STATE",
+-      "var_value": "0",
++      "var": "VAR_GENESIS_HISTOIRE",
++      "var_value": "HISTOIRE_MEMORIA",
+       "script": "MtPyre_Summit_EventScript_TeamAquaTrigger2"
+diff --git a/data/maps/MtPyre_Summit/scripts.inc b/data/maps/MtPyre_Summit/scripts.inc
+index 33668483..8cdbdda0 100644
+--- a/data/maps/MtPyre_Summit/scripts.inc
++++ b/data/maps/MtPyre_Summit/scripts.inc
+@@ -62,2 +62,3 @@ MtPyre_Summit_EventScript_TeamAquaExits::
+ 	setflag FLAG_HIDE_JAGGED_PASS_MAGMA_GUARD
++	call Genesis_EventScript_Histoire_Magma
+ 	releaseall
+diff --git a/data/maps/PetalburgCity/map.json b/data/maps/PetalburgCity/map.json
+index ab8eade2..863a0f0e 100644
+--- a/data/maps/PetalburgCity/map.json
++++ b/data/maps/PetalburgCity/map.json
+@@ -196,38 +196,2 @@
+   "coord_events": [
+-    {
+-      "type": "trigger",
+-      "x": 8,
+-      "y": 10,
+-      "elevation": 3,
+-      "var": "VAR_PETALBURG_CITY_STATE",
+-      "var_value": "0",
+-      "script": "PetalburgCity_EventScript_ShowGymToPlayer0"
+-    },
+-    {
+-      "type": "trigger",
+-      "x": 8,
+-      "y": 11,
+-      "elevation": 3,
+-      "var": "VAR_PETALBURG_CITY_STATE",
+-      "var_value": "0",
+-      "script": "PetalburgCity_EventScript_ShowGymToPlayer1"
+-    },
+-    {
+-      "type": "trigger",
+-      "x": 8,
+-      "y": 12,
+-      "elevation": 3,
+-      "var": "VAR_PETALBURG_CITY_STATE",
+-      "var_value": "0",
+-      "script": "PetalburgCity_EventScript_ShowGymToPlayer2"
+-    },
+-    {
+-      "type": "trigger",
+-      "x": 8,
+-      "y": 13,
+-      "elevation": 3,
+-      "var": "VAR_PETALBURG_CITY_STATE",
+-      "var_value": "0",
+-      "script": "PetalburgCity_EventScript_ShowGymToPlayer3"
+-    },
+     {
+diff --git a/data/maps/PetalburgCity_Gym/scripts.inc b/data/maps/PetalburgCity_Gym/scripts.inc
+index 01daef2b..87640793 100644
+--- a/data/maps/PetalburgCity_Gym/scripts.inc
++++ b/data/maps/PetalburgCity_Gym/scripts.inc
+@@ -89,5 +89,3 @@ PetalburgCity_Gym_EventScript_ReturnFromWallyTutorial::
+ 	waitmovement 0
+-	msgbox PetalburgCity_Gym_Text_DadGoCollectBadges, MSGBOX_DEFAULT
+-	setvar VAR_PETALBURG_GYM_STATE, 2
+-	releaseall
++	goto Genesis_EventScript_ArenePapaOuverte
+ 	end
+@@ -371,3 +369,3 @@ PetalburgCity_Gym_EventScript_GiveEnigmaBerry::
+ PetalburgCity_Gym_EventScript_NormanBattle::
+-	msgbox PetalburgCity_Gym_Text_NormanIntro, MSGBOX_DEFAULT
++	msgbox Genesis_Texte_PapaDefi, MSGBOX_DEFAULT
+ 	trainerbattle_no_intro TRAINER_NORMAN_1, PetalburgCity_Gym_Text_NormanDefeat
+@@ -380,6 +378,2 @@ PetalburgCity_Gym_EventScript_NormanBattle::
+ 	setflag FLAG_BADGE05_GET
+-	special ResetHealLocationFromDewford
+-	call EventScript_HideMrBriney
+-	setflag FLAG_HIDE_MAUVILLE_GYM_WATTSON
+-	clearflag FLAG_HIDE_MAUVILLE_CITY_WATTSON
+ 	setvar VAR_0x8008, 5
+@@ -393,2 +387,3 @@ PetalburgCity_Gym_EventScript_NormanBattle::
+ 	closemessage
++	goto_if_set FLAG_RECEIVED_HM_SURF, Genesis_EventScript_PapaFin
+ 	delay 40
+diff --git a/data/maps/PetalburgCity_WallysHouse/scripts.inc b/data/maps/PetalburgCity_WallysHouse/scripts.inc
+index fd889606..a8e3089c 100644
+--- a/data/maps/PetalburgCity_WallysHouse/scripts.inc
++++ b/data/maps/PetalburgCity_WallysHouse/scripts.inc
+@@ -34,4 +34,6 @@ PetalburgCity_WallysHouse_EventScript_WallysDad::
+ 	goto_if_set FLAG_THANKED_FOR_PLAYING_WITH_WALLY, PetalburgCity_WallysHouse_EventScript_PlayedWithWally
++	goto_if_lt VAR_PETALBURG_CITY_STATE, 3, PetalburgCity_WallysHouse_EventScript_PlayedWithWally
+ 	msgbox PetalburgCity_WallysHouse_Text_ThanksForPlayingWithWally, MSGBOX_DEFAULT
+ 	setflag FLAG_THANKED_FOR_PLAYING_WITH_WALLY
++	goto Genesis_EventScript_PereDeTimmySurf
+ 	release
+diff --git a/data/maps/PetalburgWoods/scripts.inc b/data/maps/PetalburgWoods/scripts.inc
+index 14cf1aab..8054e377 100644
+--- a/data/maps/PetalburgWoods/scripts.inc
++++ b/data/maps/PetalburgWoods/scripts.inc
+@@ -111,2 +111,3 @@ PetalburgWoods_EventScript_RemoveDevonResearcher::
+ 	setvar VAR_PETALBURG_WOODS_STATE, 1
++	call_if_eq VAR_RUSTBORO_CITY_STATE, 0, Genesis_EventScript_Histoire_Vol
+ 	releaseall
+diff --git a/data/maps/Route103/scripts.inc b/data/maps/Route103/scripts.inc
+index 941d464c..9b5ab9e7 100644
+--- a/data/maps/Route103/scripts.inc
++++ b/data/maps/Route103/scripts.inc
+@@ -91,3 +91,3 @@ Route103_EventScript_StartBrendanBattleMudkip::
+ Route103_EventScript_AfterMayBattle::
+-	msgbox Route103_Text_MayTimeToHeadBack, MSGBOX_DEFAULT
++	msgbox Genesis_Texte_RivalRoute103, MSGBOX_DEFAULT
+ 	goto Route103_EventScript_RivalExit
+@@ -96,3 +96,3 @@ Route103_EventScript_AfterMayBattle::
+ Route103_EventScript_AfterBrendanBattle::
+-	msgbox Route103_Text_BrendanTimeToHeadBack, MSGBOX_DEFAULT
++	msgbox Genesis_Texte_RivalRoute103, MSGBOX_DEFAULT
+ 	goto Route103_EventScript_RivalExit
+@@ -140,7 +140,3 @@ Route103_EventScript_RivalEnd::
+ 	removeobject LOCALID_ROUTE103_RIVAL
+-	setvar VAR_BIRCH_LAB_STATE, 4
+-	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+ 	setflag FLAG_DEFEATED_RIVAL_ROUTE103
+-	setvar VAR_OLDALE_RIVAL_STATE, 1
+-	clearflag FLAG_HIDE_OLDALE_TOWN_RIVAL
+ 	savebgm MUS_DUMMY
+diff --git a/data/maps/Route110_TrickHouseEntrance/scripts.inc b/data/maps/Route110_TrickHouseEntrance/scripts.inc
+index 93daa17b..33546a56 100644
+--- a/data/maps/Route110_TrickHouseEntrance/scripts.inc
++++ b/data/maps/Route110_TrickHouseEntrance/scripts.inc
+@@ -59,3 +59,4 @@ Route110_TrickHouseEntrance_EventScript_CheckReadyForNextPuzzle::
+ Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle2::
+-	call_if_unset FLAG_BADGE03_GET, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
++	specialvar VAR_RESULT, Genesis_NombreBadges
++	call_if_lt VAR_RESULT, 3, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
+ 	return
+@@ -63,3 +64,4 @@ Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle2::
+ Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle3::
+-	call_if_unset FLAG_BADGE04_GET, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
++	specialvar VAR_RESULT, Genesis_NombreBadges
++	call_if_lt VAR_RESULT, 4, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
+ 	return
+@@ -67,3 +69,4 @@ Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle3::
+ Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle4::
+-	call_if_unset FLAG_BADGE05_GET, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
++	specialvar VAR_RESULT, Genesis_NombreBadges
++	call_if_lt VAR_RESULT, 5, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
+ 	return
+@@ -71,3 +74,4 @@ Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle4::
+ Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle5::
+-	call_if_unset FLAG_BADGE06_GET, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
++	specialvar VAR_RESULT, Genesis_NombreBadges
++	call_if_lt VAR_RESULT, 6, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
+ 	return
+@@ -75,3 +79,4 @@ Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle5::
+ Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle6::
+-	call_if_unset FLAG_BADGE07_GET, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
++	specialvar VAR_RESULT, Genesis_NombreBadges
++	call_if_lt VAR_RESULT, 7, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
+ 	return
+@@ -79,3 +84,4 @@ Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle6::
+ Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle7::
+-	call_if_unset FLAG_BADGE08_GET, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
++	specialvar VAR_RESULT, Genesis_NombreBadges
++	call_if_lt VAR_RESULT, 8, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
+ 	return
+diff --git a/data/maps/Route119/map.json b/data/maps/Route119/map.json
+index 481302c5..89423ec1 100644
+--- a/data/maps/Route119/map.json
++++ b/data/maps/Route119/map.json
+@@ -317,4 +317,4 @@
+       "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
+-      "x": 13,
+-      "y": 33,
++      "x": 4,
++      "y": 34,
+       "elevation": 4,
+@@ -330,3 +330,3 @@
+       "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
+-      "x": 13,
++      "x": 8,
+       "y": 34,
+diff --git a/data/maps/Route119/scripts.inc b/data/maps/Route119/scripts.inc
+index d218fb60..78a0b607 100644
+--- a/data/maps/Route119/scripts.inc
++++ b/data/maps/Route119/scripts.inc
+@@ -130,4 +130,3 @@ Route119_EventScript_DefeatedBrendan::
+ Route119_EventScript_GiveFlyHM::
+-	giveitem ITEM_HM_FLY
+-	setflag FLAG_RECEIVED_HM_FLY
++	call Genesis_EventScript_DonnerVol
+ 	return
+diff --git a/data/maps/Route119_WeatherInstitute_2F/scripts.inc b/data/maps/Route119_WeatherInstitute_2F/scripts.inc
+index 5dd797ab..e321c472 100644
+--- a/data/maps/Route119_WeatherInstitute_2F/scripts.inc
++++ b/data/maps/Route119_WeatherInstitute_2F/scripts.inc
+@@ -62,2 +62,3 @@ Route119_WeatherInstitute_2F_EventScript_ShellyDefeated::
+ 	setvar VAR_WEATHER_INSTITUTE_STATE, 1
++	call Genesis_EventScript_Histoire_Memoria
+ 	clearflag FLAG_HIDE_WEATHER_INSTITUTE_2F_WORKERS
+diff --git a/data/maps/RustboroCity/scripts.inc b/data/maps/RustboroCity/scripts.inc
+index f156bfa5..564ff673 100644
+--- a/data/maps/RustboroCity/scripts.inc
++++ b/data/maps/RustboroCity/scripts.inc
+@@ -301,2 +301,3 @@ RustboroCity_EventScript_StolenGoodsScene::
+ 	setflag FLAG_DEVON_GOODS_STOLEN
++	call Genesis_EventScript_Histoire_Tunnel
+ 	setvar VAR_RUSTBORO_CITY_STATE, 2
+diff --git a/data/maps/RustboroCity_DevonCorp_3F/scripts.inc b/data/maps/RustboroCity_DevonCorp_3F/scripts.inc
+index 91b1ad52..0966bdd8 100644
+--- a/data/maps/RustboroCity_DevonCorp_3F/scripts.inc
++++ b/data/maps/RustboroCity_DevonCorp_3F/scripts.inc
+@@ -70,2 +70,3 @@ RustboroCity_DevonCorp_3F_EventScript_MeetPresident::
+ 	setvar VAR_RUSTBORO_CITY_STATE, 6
++	call Genesis_EventScript_Histoire_Livraison
+ 	releaseall
+diff --git a/data/maps/RustboroCity_Gym/scripts.inc b/data/maps/RustboroCity_Gym/scripts.inc
+index 53ed0b20..dc265861 100644
+--- a/data/maps/RustboroCity_Gym/scripts.inc
++++ b/data/maps/RustboroCity_Gym/scripts.inc
+@@ -19,7 +19,5 @@ RustboroCity_Gym_EventScript_RoxanneDefeated::
+ 	setflag FLAG_BADGE01_GET
+-	setvar VAR_RUSTBORO_CITY_STATE, 1
+-	addvar VAR_PETALBURG_GYM_STATE, 1
++	call_if_eq VAR_RUSTBORO_CITY_STATE, 0, Genesis_EventScript_Histoire_Vol
+ 	setvar VAR_0x8008, 1
+ 	call Common_EventScript_SetGymTrainers
+-	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
+ 	goto RustboroCity_Gym_EventScript_GiveRockTomb
+@@ -32,2 +30,3 @@ RustboroCity_Gym_EventScript_GiveRockTomb::
+ 	msgbox RustboroCity_Gym_Text_ExplainRockTomb, MSGBOX_DEFAULT
++	call Genesis_EventScript_OutilCoupe
+ 	release
+diff --git a/data/maps/RusturfTunnel/scripts.inc b/data/maps/RusturfTunnel/scripts.inc
+index 7340ab79..8f7f3570 100644
+--- a/data/maps/RusturfTunnel/scripts.inc
++++ b/data/maps/RusturfTunnel/scripts.inc
+@@ -57,4 +57,3 @@ RusturfTunnel_EventScript_ClearTunnelScene::
+ 	call_if_between VAR_TEMP_1, 2, 3, RusturfTunnel_EventScript_WandasBoyfriendApproachPlayer
+-	giveitem ITEM_HM_STRENGTH
+-	setflag FLAG_RECEIVED_HM_STRENGTH
++	call Genesis_EventScript_DonnerForce
+ 	msgbox RusturfTunnel_Text_ExplainStrength, MSGBOX_DEFAULT
+diff --git a/data/maps/SeafloorCavern_Room9/scripts.inc b/data/maps/SeafloorCavern_Room9/scripts.inc
+index 48cc55b0..d5944a7f 100644
+--- a/data/maps/SeafloorCavern_Room9/scripts.inc
++++ b/data/maps/SeafloorCavern_Room9/scripts.inc
+@@ -128,2 +128,3 @@ SeafloorCavern_Room9_EventScript_ArchieAwakenKyogre::
+ 	setflag FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN
++	call Genesis_EventScript_Histoire_Cieux
+ 	setflag FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_STEVEN
+diff --git a/data/maps/SlateportCity/scripts.inc b/data/maps/SlateportCity/scripts.inc
+index 00f02b6c..6fc0d579 100644
+--- a/data/maps/SlateportCity/scripts.inc
++++ b/data/maps/SlateportCity/scripts.inc
+@@ -263,3 +263,3 @@ SlateportCity_EventScript_SternsShipyardSign::
+ 	goto_if_set FLAG_SYS_GAME_CLEAR, SlateportCity_EventScript_SternsShipyardFerryComplete
+-	goto_if_set FLAG_BADGE07_GET, SlateportCity_EventScript_SternsShipyardNearsCompletion
++	goto_if_ge VAR_GENESIS_HISTOIRE, HISTOIRE_ESPACE, SlateportCity_EventScript_SternsShipyardNearsCompletion
+ 	msgbox SlateportCity_Text_SternsShipyardWantedSign, MSGBOX_DEFAULT
+diff --git a/data/maps/SlateportCity_Harbor/scripts.inc b/data/maps/SlateportCity_Harbor/scripts.inc
+index 2d70cab5..3154a037 100644
+--- a/data/maps/SlateportCity_Harbor/scripts.inc
++++ b/data/maps/SlateportCity_Harbor/scripts.inc
+@@ -65,2 +65,3 @@ SlateportCity_Harbor_EventScript_AquaEscapeScene::
+ 	setflag FLAG_MET_TEAM_AQUA_HARBOR
++	call Genesis_EventScript_Histoire_Aqua
+ 	setflag FLAG_HIDE_LILYCOVE_MOTEL_SCOTT
+@@ -286,3 +287,3 @@ SlateportCity_Harbor_EventScript_CaptStern::
+ 	faceplayer
+-	goto_if_set FLAG_BADGE07_GET, SlateportCity_Harbor_EventScript_CaptSternFerryOrScannerComment
++	goto_if_ge VAR_GENESIS_HISTOIRE, HISTOIRE_ESPACE, SlateportCity_Harbor_EventScript_CaptSternFerryOrScannerComment
+ 	goto_if_set FLAG_EVIL_TEAM_ESCAPED_STERN_SPOKE, SlateportCity_Harbor_EventScript_NeedDive
+diff --git a/data/maps/SlateportCity_OceanicMuseum_2F/scripts.inc b/data/maps/SlateportCity_OceanicMuseum_2F/scripts.inc
+index c46099e3..cc2e5a40 100644
+--- a/data/maps/SlateportCity_OceanicMuseum_2F/scripts.inc
++++ b/data/maps/SlateportCity_OceanicMuseum_2F/scripts.inc
+@@ -81,2 +81,3 @@ SlateportCity_OceanicMuseum_2F_EventScript_CaptStern::
+ 	setflag FLAG_DELIVERED_DEVON_GOODS
++	call Genesis_EventScript_Histoire_Meteorite
+ 	clearflag FLAG_HIDE_ROUTE_116_DEVON_EMPLOYEE
+diff --git a/data/maps/SlateportCity_SternsShipyard_1F/scripts.inc b/data/maps/SlateportCity_SternsShipyard_1F/scripts.inc
+index cf2752fd..b06c43d4 100644
+--- a/data/maps/SlateportCity_SternsShipyard_1F/scripts.inc
++++ b/data/maps/SlateportCity_SternsShipyard_1F/scripts.inc
+@@ -6,5 +6,6 @@ SlateportCity_SternsShipyard_1F_EventScript_Dock::
+ 	goto_if_set FLAG_SYS_GAME_CLEAR, SlateportCity_SternsShipyard_1F_EventScript_FerryReady
+-	goto_if_set FLAG_BADGE07_GET, SlateportCity_SternsShipyard_1F_EventScript_BrineyJoined
++	goto_if_ge VAR_GENESIS_HISTOIRE, HISTOIRE_ESPACE, SlateportCity_SternsShipyard_1F_EventScript_BrineyJoined
+ 	goto_if_set FLAG_DELIVERED_DEVON_GOODS, SlateportCity_SternsShipyard_1F_EventScript_NeedVeteran
+ 	goto_if_set FLAG_DOCK_REJECTED_DEVON_GOODS, SlateportCity_SternsShipyard_1F_EventScript_GoFindStern
++	goto_if_lt VAR_GENESIS_HISTOIRE, HISTOIRE_LIVRAISON, Genesis_EventScript_DockSansColis
+ 	msgbox SlateportCity_SternsShipyard_1F_Text_CantMakeHeadsOrTails, MSGBOX_DEFAULT
+diff --git a/data/maps/SootopolisCity/scripts.inc b/data/maps/SootopolisCity/scripts.inc
+index 9c2cc184..3f4d5762 100644
+--- a/data/maps/SootopolisCity/scripts.inc
++++ b/data/maps/SootopolisCity/scripts.inc
+@@ -9,4 +9,4 @@ SootopolisCity_MapScripts::
+ SootopolisCity_OnLoad:
+-	call_if_unset FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE, SootopolisCity_EventScript_LockGymDoor
+ 	goto_if_unset FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN, SootopolisCity_EventScript_LegendariesNotArrived
++	call_if_unset FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE, SootopolisCity_EventScript_LockGymDoor
+ 	call_if_unset FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE, SootopolisCity_EventScript_LockHouseDoors
+@@ -1270,4 +1270,3 @@ SootopolisCity_EventScript_GiveWaterfall::
+ 	msgbox SootopolisCity_Text_ThankYouForHelpAcceptThis, MSGBOX_DEFAULT
+-	giveitem ITEM_HM_WATERFALL
+-	setflag FLAG_RECEIVED_HM_WATERFALL
++	call Genesis_EventScript_DonnerCascade
+ 	msgbox SootopolisCity_Text_ExplainWaterfallGoToGym, MSGBOX_DEFAULT
+@@ -1348,2 +1347,3 @@ SootopolisCity_EventScript_MaxieArchieLeave::
+ 	setflag FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE
++	call Genesis_EventScript_Histoire_Ligue
+ 	clearflag FLAG_HIDE_MT_PYRE_SUMMIT_MAXIE
+diff --git a/data/maps/SootopolisCity_Gym_1F/scripts.inc b/data/maps/SootopolisCity_Gym_1F/scripts.inc
+index 22fae592..e29a8405 100644
+--- a/data/maps/SootopolisCity_Gym_1F/scripts.inc
++++ b/data/maps/SootopolisCity_Gym_1F/scripts.inc
+@@ -86,3 +86,4 @@ SootopolisCity_Gym_1F_EventScript_Juan::
+ 	goto_if_unset FLAG_RECEIVED_TM_WATER_PULSE, SootopolisCity_Gym_1F_EventScript_GiveWaterPulse2
+-	goto_if_unset FLAG_BADGE06_GET, SootopolisCity_Gym_1F_EventScript_GoGetFortreeBadge
++	specialvar VAR_RESULT, Genesis_NombreBadges
++	goto_if_ne VAR_RESULT, NUM_BADGES, SootopolisCity_Gym_1F_EventScript_GoGetFortreeBadge
+ 	msgbox SootopolisCity_Gym_1F_Text_JuanPostBattle, MSGBOX_DEFAULT
+@@ -98,7 +99,3 @@ SootopolisCity_Gym_1F_EventScript_JuanDefeated::
+ 	setflag FLAG_BADGE08_GET
+-	setflag FLAG_HIDE_SOOTOPOLIS_CITY_RESIDENTS
+-	setflag FLAG_HIDE_SOOTOPOLIS_CITY_STEVEN
+-	setflag FLAG_HIDE_SOOTOPOLIS_CITY_WALLACE
+-	setvar VAR_SOOTOPOLIS_CITY_STATE, 6
+-	clearflag FLAG_HIDE_SOOTOPOLIS_CITY_MAN_1
++	call Genesis_EventScript_AtalanopolisApaisee
+ 	setvar VAR_0x8008, 8
+@@ -106,2 +103,4 @@ SootopolisCity_Gym_1F_EventScript_JuanDefeated::
+ 	call SootopolisCity_Gym_1F_EventScript_GiveWaterPulse
++	call Genesis_EventScript_OutilCascade
++	closemessage
+ 	closemessage
+@@ -133,3 +132,3 @@ SootopolisCity_Gym_1F_EventScript_GiveWaterPulse2::
+ SootopolisCity_Gym_1F_EventScript_GoGetFortreeBadge::
+-	msgbox SootopolisCity_Gym_1F_Text_GoGetFortreeBadge, MSGBOX_DEFAULT
++	msgbox Genesis_Texte_JuanAutresBadges, MSGBOX_DEFAULT
+ 	release
+diff --git a/data/specials.inc b/data/specials.inc
+index 26c8453a..a9e003dd 100644
+--- a/data/specials.inc
++++ b/data/specials.inc
+@@ -20,2 +20,3 @@ gSpecials::
+ 	def_special HealPlayerParty
++	def_special Genesis_NombreBadges
+ 	def_special SetCableClubWarp
 diff --git a/graphics/battle_interface/battle_status_window_l.png b/graphics/battle_interface/battle_status_window_l.png
 index 3dfba150c963b3b68ee88d8ee6e504917d2550e4..ebab2667e94396a52064e8d35cfff8f5020e8989 100644
 GIT binary patch
@@ -294,6 +898,34 @@ index 40aefb6a..90893bd4 100644
 -    u8 generic[17];
 +    u8 generic[27];
      u8 palette;
+diff --git a/include/field_move.h b/include/field_move.h
+index d73867ce..5305e29f 100644
+--- a/include/field_move.h
++++ b/include/field_move.h
+@@ -34,2 +34,4 @@ extern const struct FieldMoveUnlock gFieldMoveUnlocks[];
+ 
++u32 GetFieldMoveUser(enum FieldMove fieldMove);
++
+ static inline bool32 SetUpFieldMove(enum FieldMove fieldMove)
+diff --git a/src/battle_interface.c b/src/battle_interface.c
+index 1b12ad4a..dbe12510 100644
+--- a/src/battle_interface.c
++++ b/src/battle_interface.c
+@@ -2587,3 +2587,2 @@ static void PrintBattlerOnAbilityPopUp(enum BattlerId battler, u8 spriteId1, u8
+ {
+-    u32 totalChar = 0, lastChar;
+     struct Pokemon *illusionMon = GetIllusionMonPtr(battler);
+@@ -2595,10 +2594,2 @@ static void PrintBattlerOnAbilityPopUp(enum BattlerId battler, u8 spriteId1, u8
+ 
+-    while (gStringVar1[totalChar] != EOS)
+-        totalChar++;
+-
+-    lastChar = gStringVar1[totalChar - 1];
+-    StringAppend(gStringVar1, COMPOUND_STRING("'"));
+-    if (lastChar != CHAR_S && lastChar != CHAR_s)
+-        StringAppend(gStringVar1, COMPOUND_STRING("s"));
+-
+     u32 x;
 diff --git a/src/battle_message.c b/src/battle_message.c
 index d8822f3f..21477cd3 100644
 --- a/src/battle_message.c
@@ -413,6 +1045,67 @@ index d8822f3f..21477cd3 100644
 +            if (!IsOnPlayerSide(src[srcID + 1]))
 +                StringAppend(dst, GetNickSuffix());
              srcID += 3;
+diff --git a/src/battle_setup.c b/src/battle_setup.c
+index 3dc7de1f..110e8b3e 100644
+--- a/src/battle_setup.c
++++ b/src/battle_setup.c
+@@ -19,2 +19,3 @@
+ #include "field_message_box.h"
++#include "genesis_monde.h"
+ #include "field_player_avatar.h"
+@@ -2255,4 +2256,8 @@ void BattleSetup_StartBXPYBattle(u32 battleFlags)
+ 
++// Numéro du Dresseur dont l'équipe est adaptée aux Badges ; 0 = équipe telle qu'elle est écrite.
++static EWRAM_DATA u16 sDresseurAdapte = 0;
++
+ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer *trainer)
+ {
++    s32 decalage = sDresseurAdapte ? Genesis_DecalageNiveauDresseur(sDresseurAdapte, trainer) : 0;
+     s32 i;
+@@ -2277,3 +2282,6 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
+         u32 monIndex = monIndices[i];
+-        GenerateMonFromTrainerMon(&party[i], &trainer->party[monIndex], trainerGen);
++        struct TrainerMon mon = trainer->party[monIndex];
++        if (sDresseurAdapte)
++            Genesis_AdapterPokemonDresseur(&mon, decalage, Genesis_EstChampion(sDresseurAdapte));
++        GenerateMonFromTrainerMon(&party[i], &mon, trainerGen);
+     }
+@@ -2286,3 +2294,5 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
+     {
+-        CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum));
++        sDresseurAdapte = trainerNum;
++        CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(Genesis_EquipeSelonPalier(trainerNum)));
++        sDresseurAdapte = 0;
+         return;
+diff --git a/src/battle_util.c b/src/battle_util.c
+index a0eca444..a36d11d1 100644
+--- a/src/battle_util.c
++++ b/src/battle_util.c
+@@ -10,2 +10,3 @@
+ #include "battle_util.h"
++#include "caps.h"
+ #include "battle_controllers.h"
+@@ -5744,18 +5745,4 @@ enum Obedience GetAttackerObedienceForAction(void)
+ 
+-    obedienceLevel = 10;
+-
+-    if (FlagGet(FLAG_BADGE01_GET)) // Stone Badge
+-        obedienceLevel = 20;
+-    if (FlagGet(FLAG_BADGE02_GET)) // Knuckle Badge
+-        obedienceLevel = 30;
+-    if (FlagGet(FLAG_BADGE03_GET)) // Dynamo Badge
+-        obedienceLevel = 40;
+-    if (FlagGet(FLAG_BADGE04_GET)) // Heat Badge
+-        obedienceLevel = 50;
+-    if (FlagGet(FLAG_BADGE05_GET)) // Balance Badge
+-        obedienceLevel = 60;
+-    if (FlagGet(FLAG_BADGE06_GET)) // Feather Badge
+-        obedienceLevel = 70;
+-    if (FlagGet(FLAG_BADGE07_GET)) // Mind Badge
+-        obedienceLevel = 80;
++    // Monde ouvert : l'obéissance suit le nombre de badges, pas leur ordre.
++    obedienceLevel = GetCurrentLevelCap() + 6;
+ 
 diff --git a/src/caps.c b/src/caps.c
 index f8e171c8..f3cf58b1 100644
 --- a/src/caps.c
@@ -1633,6 +2326,102 @@ index 9968c9d7..b82d3da9 100644
 +            "Attaque Dynamax Glace. Fait\n"
 +            "tomber la grêle."),
          .effect = EFFECT_MAX_MOVE,
+diff --git a/src/field_move.c b/src/field_move.c
+index a8faf4d9..241a9a87 100644
+--- a/src/field_move.c
++++ b/src/field_move.c
+@@ -5,2 +5,4 @@
+ #include "fldeff_misc.h"
++#include "item.h"
++#include "pokemon.h"
+ #include "party_menu.h"
+@@ -8,2 +10,3 @@
+ #include "constants/field_move.h"
++#include "constants/items.h"
+ #include "constants/moves.h"
+@@ -21,5 +24,48 @@ static bool32 IsAlwaysTrue(enum FieldMove fieldMove)
+ 
+-static bool32 HasBadgeForFieldMove(enum FieldMove fieldMove)
++// Monde ouvert : aucun badge n'est exigé. Posséder l'outil (la CS) suffit,
++// et n'importe quel Pokémon compatible de l'équipe s'en charge sans oublier d'attaque.
++static enum Item GetFieldMoveTool(enum FieldMove fieldMove)
+ {
+-    return FlagGet(gFieldMoveInfo[fieldMove].arg + FLAG_BADGE01_GET);
++    switch (fieldMove)
++    {
++    case FIELD_MOVE_CUT:        return ITEM_HM_CUT;
++    case FIELD_MOVE_FLASH:      return ITEM_HM_FLASH;
++    case FIELD_MOVE_ROCK_SMASH: return ITEM_HM_ROCK_SMASH;
++    case FIELD_MOVE_STRENGTH:   return ITEM_HM_STRENGTH;
++    case FIELD_MOVE_SURF:       return ITEM_HM_SURF;
++    case FIELD_MOVE_FLY:        return ITEM_HM_FLY;
++    case FIELD_MOVE_DIVE:       return ITEM_HM_DIVE;
++    case FIELD_MOVE_WATERFALL:  return ITEM_HM_WATERFALL;
++    default:                    return ITEM_NONE;
++    }
++}
++
++// Renvoie l'emplacement du Pokémon qui utilisera la capacité, ou PARTY_SIZE.
++u32 GetFieldMoveUser(enum FieldMove fieldMove)
++{
++    enum Move move = FieldMove_GetMoveId(fieldMove);
++    enum Item tool = GetFieldMoveTool(fieldMove);
++    u32 compatible = PARTY_SIZE;
++    bool32 hasTool = (tool != ITEM_NONE && CheckBagHasItem(tool, 1));
++
++    for (u32 i = 0; i < PARTY_SIZE; i++)
++    {
++        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
++        enum Species species = GetMonData(mon, MON_DATA_SPECIES);
++
++        if (species == SPECIES_NONE)
++            break;
++        if (GetMonData(mon, MON_DATA_IS_EGG))
++            continue;
++        if (MonKnowsMove(mon, move))
++            return i;
++        if (hasTool && compatible == PARTY_SIZE && CanLearnTeachableMove(species, move))
++            compatible = i;
++    }
++    return compatible;
++}
++
++static bool32 HasToolForFieldMove(enum FieldMove fieldMove)
++{
++    return GetFieldMoveUser(fieldMove) != PARTY_SIZE;
+ }
+@@ -40,3 +86,3 @@ const struct FieldMoveUnlock gFieldMoveUnlocks[FIELD_MOVE_UNLOCK_COUNT] =
+     {
+-        .isUnlockedFunc = HasBadgeForFieldMove,
++        .isUnlockedFunc = HasToolForFieldMove,
+         .lockedMessage = gText_CantUseUntilNewBadge,
+diff --git a/src/field_player_avatar.c b/src/field_player_avatar.c
+index 215eba1e..5a4d8123 100644
+--- a/src/field_player_avatar.c
++++ b/src/field_player_avatar.c
+@@ -10,2 +10,3 @@
+ #include "field_screen_effect.h"
++#include "field_move.h"
+ #include "field_player_avatar.h"
+@@ -1618,15 +1619,5 @@ bool8 PartyHasMonWithSurf(void)
+ {
+-    u8 i;
+-
+-    if (!TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
+-    {
+-        for (i = 0; i < PARTY_SIZE; i++)
+-        {
+-            if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) == SPECIES_NONE)
+-                break;
+-            if (MonKnowsMove(&gParties[B_TRAINER_PLAYER][i], MOVE_SURF))
+-                return TRUE;
+-        }
+-    }
+-    return FALSE;
++    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
++        return FALSE;
++    return GetFieldMoveUser(FIELD_MOVE_SURF) != PARTY_SIZE;
+ }
 diff --git a/src/fonts.c b/src/fonts.c
 index cc8fdedd..13a703de 100644
 --- a/src/fonts.c
@@ -1759,21 +2548,127 @@ index 46c3d2ea..b4b846d3 100644
 +    *str++ = CHAR_SPACE;
 +    StringCopy(str, GetSpeciesCategory(species));
  }
+diff --git a/src/line_break.c b/src/line_break.c
+index 1031b9b9..7153ba42 100644
+--- a/src/line_break.c
++++ b/src/line_break.c
+@@ -269,3 +269,3 @@ void BreakSubStringAutomatic(u8 *src, u32 maxWidth, u32 screenLines, u8 fontId,
+                 currLineWidth += SCROLL_PROMPT_WIDTH;
+-            if (currLineWidth + allWords[currWordIndex].length > maxWidth)
++            if (currLineWidth + allWords[currWordIndex].width > maxWidth)
+             {
+@@ -285,2 +285,3 @@ void BreakSubStringAutomatic(u8 *src, u32 maxWidth, u32 screenLines, u8 fontId,
+         struct StringLine *stringLines;
++        u32 usedLines; // lignes réellement remplies : l'estimation peut en compter trop
+         do
+@@ -345,5 +346,6 @@ void BreakSubStringAutomatic(u8 *src, u32 maxWidth, u32 screenLines, u8 fontId,
+             }
++            usedLines = currLineIndex + 1;
+         } while (shouldTryAgain);
+         //u32 currBadness = GetStringBadness(stringLines, totalLines, maxWidth);
+-        BuildNewString(stringLines, totalLines, screenLines, src, toggleScrollPrompt);
++        BuildNewString(stringLines, usedLines, screenLines, src, toggleScrollPrompt);
+         Free(stringLines);
+diff --git a/src/naming_screen.c b/src/naming_screen.c
+index e889c625..154b5a21 100644
+--- a/src/naming_screen.c
++++ b/src/naming_screen.c
+@@ -1745,2 +1745,17 @@ static void DrawNormalTextEntryBox(void)
+ 
++// Élision : « d'Évoli », « d'Hypotrempe », mais « de Hariyama »
++static bool32 IsVowelSound(const u8 *name)
++{
++    static const u8 sVowels[] = _("AEIOUYÀÂÉÈÊÎÔÙÛŒaeiouy");
++
++    if (name[0] == CHAR_H)
++        return name[1] == CHAR_y || name[1] == CHAR_e_ACUTE || name[1] == CHAR_e || name[1] == CHAR_i;
++    for (u32 i = 0; sVowels[i] != EOS; i++)
++    {
++        if (sVowels[i] == name[0])
++            return TRUE;
++    }
++    return FALSE;
++}
++
+ static void DrawMonTextEntryBox(void)
+@@ -1749,5 +1764,7 @@ static void DrawMonTextEntryBox(void)
+ 
+-    u8 *end = StringCopy(buffer, GetSpeciesName(sNamingScreen->monSpecies));
+-    WrapFontIdToFit(buffer, end, FONT_NORMAL, 128 - 64);
+-    StringAppendN(end, sNamingScreen->template->title, 15);
++    const u8 *name = GetSpeciesName(sNamingScreen->monSpecies);
++    u8 *end = StringCopy(buffer, IsVowelSound(name) ? COMPOUND_STRING("Surnom d’") : COMPOUND_STRING("Surnom de "));
++    end = StringCopy(end, name);
++    end = StringCopy(end, COMPOUND_STRING("?"));
++    WrapFontIdToFit(buffer, end, FONT_NORMAL, 128);
+     FillWindowPixelBuffer(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], PIXEL_FILL(1));
+@@ -2034,2 +2051,4 @@ static void CB2_NamingScreen(void)
+     RunTasks();
++    if (sNamingScreen == NULL) // l'écran vient d'être refermé : ses éléments ne doivent plus être animés
++        return;
+     AnimateSprites();
+diff --git a/src/new_game.c b/src/new_game.c
+index 89a2bf4c..750b18d4 100644
+--- a/src/new_game.c
++++ b/src/new_game.c
+@@ -21,2 +21,3 @@
+ #include "event_data.h"
++#include "fake_rtc.h"
+ #include "money.h"
+@@ -57,2 +58,3 @@ extern const u8 EventScript_ResetAllMapFlags[];
+ extern const u8 EventScript_ResetAllMapFlagsFrlg[];
++extern const u8 EventScript_GenesisNouvellePartie[];
+ 
+@@ -102,3 +104,3 @@ static void SetDefaultOptions(void)
+ {
+-    gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_MID;
++    gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;
+     gSaveBlock2Ptr->optionsWindowFrameType = 0;
+@@ -139,4 +141,4 @@ static void WarpToTruck(void)
+         SetWarpDestination(MAP_GROUP(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), MAP_NUM(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), WARP_ID_NONE, 6, 6);
+-    else
+-        SetWarpDestination(MAP_GROUP(MAP_INSIDE_OF_TRUCK), MAP_NUM(MAP_INSIDE_OF_TRUCK), WARP_ID_NONE, -1, -1);
++    else // Genesis : l'aventure commence directement devant la maison familiale
++        SetWarpDestination(MAP_GROUP(MAP_LITTLEROOT_TOWN), MAP_NUM(MAP_LITTLEROOT_TOWN), WARP_ID_NONE, gSaveBlock2Ptr->playerGender == MALE ? 5 : 14, 10);
+     WarpIntoMap();
+@@ -218,2 +220,5 @@ void NewGameInitData(void)
+         RunScriptImmediately(EventScript_ResetAllMapFlags);
++    RunScriptImmediately(EventScript_GenesisNouvellePartie);
++    if (OW_USE_FAKE_RTC)
++        FakeRtc_ManuallySetTime(1, 9, 0, 0); // il est neuf heures du matin
+ #if IS_FRLG
 diff --git a/src/overworld.c b/src/overworld.c
-index 728bc8a1..4308160e 100644
+index 728bc8a1..eb4408e4 100644
 --- a/src/overworld.c
 +++ b/src/overworld.c
 @@ -15,2 +15,3 @@
  #include "fake_rtc.h"
 +#include "genesis_banc.h"
  #include "field_camera.h"
-@@ -1685,3 +1686,6 @@ void CB1_Overworld(void)
+@@ -20,2 +21,3 @@
+ #include "field_message_box.h"
++#include "field_move.h"
+ #include "field_player_avatar.h"
+@@ -1116,3 +1118,3 @@ void SetDefaultFlashLevel(void)
+         gSaveBlock1Ptr->flashLevel = 0;
+-    else if (FlagGet(FLAG_SYS_USE_FLASH))
++    else if (FlagGet(FLAG_SYS_USE_FLASH) || GetFieldMoveUser(FIELD_MOVE_FLASH) != PARTY_SIZE) // la grotte s'éclaire dès l'entrée
+         gSaveBlock1Ptr->flashLevel = 1;
+@@ -1685,3 +1687,6 @@ void CB1_Overworld(void)
      if (gMain.callback2 == CB2_Overworld)
 +    {
 +        GenesisBanc_Executer();
          DoCB1_Overworld(gMain.newKeys, gMain.heldKeys);
 +    }
  }
+@@ -1943,6 +1948,3 @@ void CB2_NewGame(void)
+     UnlockPlayerFieldControls();
+-    if (IS_FRLG)
+-        gFieldCallback = FieldCB_WarpExitFadeFromBlack;
+-    else
+-        gFieldCallback = ExecuteTruckSequence;
++    gFieldCallback = FieldCB_WarpExitFadeFromBlack; // Genesis : plus de trajet en camion, on arrive devant la maison
+     gFieldCallback2 = NULL;
 diff --git a/src/pokedex.c b/src/pokedex.c
 index 4df68cca..b1d62cfe 100644
 --- a/src/pokedex.c
@@ -1785,3 +2680,58 @@ index 4df68cca..b1d62cfe 100644
 +        return 0;
 +
      nationalDexNo--;
+diff --git a/src/scrcmd.c b/src/scrcmd.c
+index 2227354a..9daffbcf 100644
+--- a/src/scrcmd.c
++++ b/src/scrcmd.c
+@@ -2313,3 +2313,2 @@ bool8 ScrCmd_checkfieldmove(struct ScriptContext *ctx)
+     bool32 doUnlockedCheck = ScriptReadByte(ctx);
+-    enum Move move;
+ 
+@@ -2321,15 +2320,5 @@ bool8 ScrCmd_checkfieldmove(struct ScriptContext *ctx)
+ 
+-    move = FieldMove_GetMoveId(fieldMove);
+-    for (enum PartySlot i = PARTY_SLOT_0; i < PARTY_SIZE; i++)
+-    {
+-        enum Species species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES);
+-        if (!species)
+-            break;
+-        if (!GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG) && MonKnowsMove(&gParties[B_TRAINER_PLAYER][i], move) == TRUE)
+-        {
+-            gSpecialVar_Result = i;
+-            gSpecialVar_0x8004 = species;
+-            break;
+-        }
+-    }
++    gSpecialVar_Result = GetFieldMoveUser(fieldMove);
++    if (gSpecialVar_Result != PARTY_SIZE)
++        gSpecialVar_0x8004 = GetMonData(&gParties[B_TRAINER_PLAYER][gSpecialVar_Result], MON_DATA_SPECIES);
+ 
+diff --git a/src/wild_encounter.c b/src/wild_encounter.c
+index ca6a6555..3a9e00b7 100644
+--- a/src/wild_encounter.c
++++ b/src/wild_encounter.c
+@@ -8,2 +8,3 @@
+ #include "fishing.h"
++#include "genesis_monde.h"
+ #include "follower_npc.h"
+@@ -373,3 +374,3 @@ static u32 ChooseWildMonIndex_Fishing(u8 rod)
+ 
+-u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, enum WildPokemonArea area)
++static u8 ChooseWildMonBaseLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, enum WildPokemonArea area)
+ {
+@@ -422,2 +423,7 @@ u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, en
+ 
++u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, enum WildPokemonArea area)
++{
++    return Genesis_NiveauSauvage(ChooseWildMonBaseLevel(wildPokemon, wildMonIndex, area));
++}
++
+ u16 GetCurrentMapWildMonHeaderId(void)
+@@ -566,3 +572,5 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
+ 
+-    CreateWildMon(wildMonInfo->wildPokemon[wildMonIndex].species, level);
++    // Un niveau relevé par les Badges peut révéler une forme évoluée, un niveau abaissé rend sa jeunesse au Pokémon.
++    CreateWildMon(Genesis_EspecePourNiveau(wildMonInfo->wildPokemon[wildMonIndex].species, level,
++                                           level > wildMonInfo->wildPokemon[wildMonIndex].maxLevel ? 40 : 0), level);
+     return TRUE;

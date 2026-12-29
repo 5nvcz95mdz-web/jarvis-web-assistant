@@ -13,3 +13,6 @@
 | Palette de l'écran d'équipe fausse | Image réécrite en 4 bits : palette de plus de 16 couleurs tronquée | Palette complète conservée dans `images_vers_png.py` |
 | « Bad memory Load8 0x2201… » à l'ouverture du Pokédex | Numéro 0 passé à `GetSetPokedexFlag` | Contrôle ajouté |
 | Bandeau de lieu transparent | Couleurs fausses la nuit selon la documentation du moteur | Transparence laissée désactivée |
+| « Bad memory Load8 0xe3a02005 » après le surnom d'un Pokémon | Défaut du moteur : l'écran de surnom anime ses éléments une image après sa libération | Test ajouté dans `CB2_NamingScreen` |
+| « Bad memory » dans `BuildNewString` pendant les combats | Défaut du moteur : la coupure automatique des lignes lit des lignes jamais remplies | Seules les lignes utilisées sont relues (`src/line_break.c`) |
+| Scène du port de Poivressel | Archie absent si l'on entre au port sans parler au Capt. Poupe | Impossible en jeu : il se tient devant la porte ; vérifié |
