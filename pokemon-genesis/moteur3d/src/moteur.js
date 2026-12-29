@@ -4,7 +4,7 @@ import { U, Ombres, pixels, pile, atlas, bruit256 } from './rendu.js';
 import { Monde } from './zone.js';
 import { UP, rampes } from './plantes.js';
 import { UE } from './eau.js';
-import { heure, dome } from './ciel.js';
+import { heure, dome, METEO } from './ciel.js';
 import { Camera } from './camera.js';
 import { Post, QUALITES } from './post.js';
 export class Moteur {
@@ -13,7 +13,9 @@ export class Moteur {
     this.r = new T.WebGLRenderer({ canvas: toile, antialias: false, powerPreference: 'high-performance', alpha: false }); this.r.outputColorSpace = T.LinearSRGBColorSpace; this.r.shadowMap.enabled = false; this.r.info.autoReset = false; const [sols, reliefs, feuilles, fleurs] = await Promise.all([res.sols, res.reliefs, res.feuilles, res.fleurs].map(pixels)); const n = sols.height / 128; U.uSols.value = pile(sols, n); U.uReliefs.value = pile(reliefs, n); UP.uFeuilles.value = atlas(feuilles); UP.uFleurs.value = atlas(fleurs); UP.uRampes.value = rampes(); U.uBruitT.value = bruit256();
     this.q = { ...QUALITES[qualite] }; this.ombres = new Ombres(this.q.ombres); this.monde = new Monde(this.ombres, { reliefs }); this.monde.rayon = this.q.rayon; this.cam = new Camera(); this.cam.plancher = (x, z) => this.monde.champ.niveau(x, z) * 2 + .1; this.post = new Post(this.r, this.q); this.monde.scene.add(this.dome = dome()); this.h = 10; this.miroir = new T.PerspectiveCamera(); this.rtM = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType }); UE.uReflet.value = this.rtM.texture; this.taille(toile.clientWidth || 1280, toile.clientHeight || 720);
   }
-  taille(w, h) { const e = this.q.echelle; this.r.setPixelRatio(1); this.r.setSize(Math.round(w * e), Math.round(h * e), false); this.cam.c.aspect = w / h; this.post.taille(Math.round(w * e), Math.round(h * e)); this.rtM.setSize(Math.max(2, w * e / 2 | 0), Math.max(2, h * e / 2 | 0)); UE.uEcran.value.set(Math.round(w * e), Math.round(h * e)); }
+  regler(nom) { // change de qualité en cours de partie
+    this.q = { ...QUALITES[nom] }; this.ombres.regler(this.q.ombres); this.monde.rayon = this.q.rayon; this.post.q = this.q; this.taille(this.lw, this.lh); }
+  taille(w, h) { this.lw = w; this.lh = h; const e = this.q.echelle * Math.min(1.5, globalThis.devicePixelRatio || 1) ** .5; this.r.setPixelRatio(1); this.r.setSize(Math.round(w * e), Math.round(h * e), false); this.cam.c.aspect = w / h; this.post.taille(Math.round(w * e), Math.round(h * e)); this.rtM.setSize(Math.max(2, w * e / 2 | 0), Math.max(2, h * e / 2 | 0)); UE.uEcran.value.set(Math.round(w * e), Math.round(h * e)); }
   reflet(c, y) { // la scène vue de sous l'eau
     const m = this.miroir; m.fov = c.fov; m.aspect = c.aspect; m.near = c.near; m.far = c.far; m.updateProjectionMatrix(); const p = c.position, f = new T.Vector3(); c.getWorldDirection(f); m.position.set(p.x, 2 * y - p.y, p.z); m.up.set(0, 1, 0); m.lookAt(p.x + f.x, 2 * y - p.y - f.y, p.z + f.z); m.updateMatrixWorld(); m.projectionMatrix.elements[5] *= 1;
     // plan de coupe oblique au ras de l'eau
@@ -22,6 +24,6 @@ export class Moteur {
   }
   dessiner(dt, but, opt = {}) {
     U.uTemps.value += dt; heure(this.h); const reste = this.monde.suivre(but, opt.tout); this.cam.suivre(but, dt, opt.sec); this.monde.animer(dt, this.cam.cible); const c = this.cam.c; U.uOeil.value.copy(c.position); U.uHaut.value = 1 / Math.max(.55, Math.cos(this.cam.angle)); this.r.info.reset(); const v = this.cam.vue, ray = v === 'large' ? 34 : v === 'epaule' ? 26 : 21; const f = new T.Vector3(); c.getWorldDirection(f); f.y = 0; f.normalize(); this.ombres.cadrer(this.cam.cible.clone().addScaledVector(f, v === 'epaule' ? 12 : 4), ray); this.ombres.dessiner(this.r);
-    U.uBrumeP.value.set(v === 'epaule' ? 22 : v === 'large' ? 46 : 24, v === 'epaule' ? .011 : .013, .10, .5); let y = null; if (this.q.reflets) { y = this.monde.eauProche(this.cam.cible); if (y !== null) { UE.uRefletY.value = y; UE.uRefletF.value = .85; this.reflet(c, y); } else UE.uRefletF.value = 0; } this.r.setClearColor(0, 1); this.r.setRenderTarget(this.post.scene); this.r.clear(); this.r.render(this.monde.scene, c); this.post.finir(c, { distance: this.cam.dist, champ: v === 'hd2d' ? 1 : v === 'epaule' ? .55 : .35, ...opt }); return reste;
+    U.uBrumeP.value.set(v === 'epaule' ? 22 : v === 'large' ? 46 : 24, v === 'epaule' ? .011 : .013, .10, .5); U.uBrumeP.value.y *= 1 + METEO.brume * 5; U.uBrumeP.value.x *= 1 - METEO.brume * .55; U.uTrou.value.w = 0; let y = null; if (this.q.reflets) { y = this.monde.eauProche(this.cam.cible); if (y !== null) { UE.uRefletY.value = y; UE.uRefletF.value = .85; this.reflet(c, y); } else UE.uRefletF.value = 0; } { const P = new T.Vector3(but.x, but.y + .85, but.z), d = P.distanceTo(c.position), q = P.project(c); U.uTrou.value.set((q.x * .5 + .5) * this.post.w, (q.y * .5 + .5) * this.post.h, d - .9, this.post.h * 1.55 / (2 * d * Math.tan(c.fov * Math.PI / 360))); U.uTrouY.value = but.y; } this.r.setClearColor(0, 1); this.r.setRenderTarget(this.post.scene); this.r.clear(); this.r.render(this.monde.scene, c); this.post.finir(c, { distance: this.cam.dist, ...opt, champ: (v === 'hd2d' ? 1 : v === 'epaule' ? .55 : .35) * (opt.champ ?? 1) }); return reste;
   }
 }

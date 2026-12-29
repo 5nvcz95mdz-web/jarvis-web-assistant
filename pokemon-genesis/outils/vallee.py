@@ -67,7 +67,7 @@ A = Atlas(CARTES)
 if '--scene' in sys.argv:
     from scene3d import scene, ecrire
     V = scene(c, 'vallee', 20, -40, [(ch | haut1 & n1 & ~n2 | haut2 & n2 & ~n3, 'c'), (sab, 's'), (place, 'd'), (douce, 'l'), (salee, 'e'), (ruisseau, 'r'), (haute, 'h')], [(n1, 1), (cap, 1), (ruisseau, 1), (n2, 2), (haute, 2), (n3, 3)], plantes, herbes)
-    U = scene(cb, 'bourg', 0, -40, [(N['ch'], 'c'), (N['sab'], 's'), (N['salee'], 'e')], [], N['plantes'], N['herbes']); ecrire(os.path.join(ICI, '../moteur3d/ressources/vallee.json'), [V, U]); print('scène 3D :', [(s_['cle'], len(s_['arbres']), len(s_['objets'])) for s_ in (V, U)]); sys.exit(0)
+    U = scene(cb, 'bourg', 0, -40, [(N['ch'], 'c'), (N['sab'], 's'), (N['salee'], 'e')], [], N['plantes'], N['herbes']); V['ponts'] = [dict(x0=51.2, x1=100, z=45)]; ecrire(os.path.join(ICI, '../moteur3d/ressources/vallee.json'), [V, U]); print('scène 3D :', [(s_['cle'], len(s_['arbres']), len(s_['objets'])) for s_ in (V, U)]); sys.exit(0)
 if '--apercu' in sys.argv:
     for n, k in enumerate(CARTES): A.rendu(k).save(G+f'/work/vues/vallee{n}.png')
 if '--exporter' in sys.argv:

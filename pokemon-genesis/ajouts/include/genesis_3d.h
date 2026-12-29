@@ -54,17 +54,23 @@ struct Genesis3DCliche
     u8 enCombat;
     u8 verrou;               // commandes du joueur bloquées
     u8 portes;               // numéro de série de la dernière porte
-    u8 vide;
+    u8 transition;           // un combat est sur le point de commencer
+    u8 annonce;              // change quand le nom du lieu doit s'afficher
+    u8 vide[3];
     struct Genesis3DPorte porte[G3D_PORTES_MAX];
     struct Genesis3DSprite sprites[G3D_SPRITES_MAX];
 };
 
 extern struct Genesis3DCliche gGenesis3DCliche;
-extern u8 gGenesis3DActif;   // mis à 1 par le moteur 3D
+#define G3D_LIRE    1        // le moteur 3D lit le cliché
+#define G3D_MONDE   2        // la carte courante est affichée en 3D : ombres et reflets 2D inutiles
+extern u8 gGenesis3DActif;   // écrit par le moteur 3D
 
 void Genesis3D_Debuter(void);
 bool32 Genesis3D_Noter(u32 sprite, u32 premier, u32 suivant);
 void Genesis3D_Publier(void);
 void Genesis3D_Porte(u32 x, u32 y, u32 etat);
+bool32 Genesis3D_CombatArrive(void);
+bool32 Genesis3D_Annoncer(void);
 
 #endif // GUARD_GENESIS_3D_H

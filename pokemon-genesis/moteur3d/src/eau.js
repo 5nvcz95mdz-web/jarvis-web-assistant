@@ -11,7 +11,7 @@ uniform sampler2D uReflet; uniform float uRefletF, uRefletY; uniform vec2 uEcran
 float onde(vec2 p, vec2 f){ float t = uTemps; float a = texture(uBruitT, (p-f*t*.9)*.11+vec2(.011, .006)*t*.8).r, b = texture(uBruitT, (p-f*t*1.2)*.19-vec2(.009, -.012)*t*.8).g; return a+b; }
 void main(){ vec2 p = vP.xz, q = (floor(p*24.)+.5)/24.; float cours = length(vF); vec2 fl = vF; float h = onde(p, fl), hx = onde(p+vec2(.12, 0.), fl), hz = onde(p+vec2(0., .12), fl); vec3 n = normalize(vec3((h-hx)*1.5, 1., (h-hz)*1.5));
   vec3 v = normalize(uOeil-vP); float prof = max(0., vE.y), rive = vE.x, f = .07+.75*pow(1.-max(0., dot(n, v)), 2.6);
-  vec3 peu = lin(vec3(.30, .74, .72)), loin = lin(vec3(.07, .34, .60)), doux = lin(vec3(.08, .41, .54)); float k = 1.-exp(-prof*1.25); vec3 c = mix(peu, mix(loin, doux, vE.z), k); float al = mix(.24, .93, 1.-exp(-prof*1.7));
+  vec3 peu = lin(vec3(.30, .74, .72)), loin = lin(vec3(.07, .34, .60)), doux = lin(vec3(.08, .41, .54)); float k = 1.-exp(-prof*1.25); vec3 c = mix(peu, mix(loin, doux, vE.z), k); float al = max(mix(.24, .94, 1.-exp(-prof*1.7)), smoothstep(.9, 1.35, prof));
   // rides en pixels
   float hq = onde(q, fl)*.5, tr = texture(uBruitT, vec2(q.x*.055, q.y*.20)+(cours > .05 ? -normalize(vF+1e-4).yx*0. : vec2(0.))-vF*uTemps*vec2(.05, .20)+vec2(uTemps*.006, 0.)).b; float ligne = smoothstep(.028, .0, abs(hq-.5-.05*sin(uTemps*.35)))*smoothstep(.50, .60, tr); c = mix(c, peu*1.35+.05, ligne*.50*mix(1., .8, k)); 
   if(cours > .05){ vec2 d = normalize(vF); vec2 w = vec2(dot(q, vec2(-d.y, d.x)), dot(q, d)); float s = texture(uBruitT, vec2(w.x*.42, w.y*.06-uTemps*cours*.10)).a; float ec = smoothstep(.66, .74, s); c = mix(c, vec3(.75, .93, .95), ec*.55*min(1., cours)); al = max(al, ec*.5); }

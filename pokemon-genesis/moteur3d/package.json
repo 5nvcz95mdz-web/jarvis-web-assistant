@@ -1,0 +1,8 @@
+{
+  "name": "pokemon-genesis-moteur3d",
+  "private": true,
+  "type": "module",
+  "description": "Moteur d’affichage 3D de Pokémon Genesis",
+  "scripts": { "construire": "node construire.mjs dist" },
+  "devDependencies": { "esbuild": "0.28.2", "three": "0.188.0" }
+}

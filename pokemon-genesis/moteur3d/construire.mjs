@@ -1,0 +1,8 @@
+// Assemble le moteur 3D en une seule page HTML.
+//   node construire.mjs <dossier de sortie> [--rom fichier.gba] [--essai]      (NODE_PATH : dossier node_modules avec three et esbuild)
+// --rom produit une page privée « tout en un » : ne jamais la publier ni l'enregistrer dans le dépôt.
+import { createRequire } from 'module'; import fs from 'fs'; import path from 'path'; import zlib from 'zlib'; import { fileURLToPath } from 'url';
+const ICI = path.dirname(fileURLToPath(import.meta.url)), A = process.argv.slice(2), sortie = A[0], rom = A.includes('--rom') ? A[A.indexOf('--rom') + 1] : null, req = createRequire(path.join((process.env.NODE_PATH ?? '').split(':')[0] || ICI, 'x.js')), esbuild = req('esbuild');
+fs.mkdirSync(sortie, { recursive: true }); const r = await esbuild.build({ entryPoints: [path.join(ICI, 'src/principal.js')], bundle: true, write: false, format: 'iife', target: 'es2022', minify: !A.includes('--essai'), loader: { '.png': 'dataurl', '.wasm': 'binary' }, nodePaths: [(process.env.NODE_PATH ?? '').split(':')[0]], define: { 'import.meta.url': '"http://localhost/"' }, logLevel: 'warning', external: ['module', 'fs', 'path', 'crypto', 'ws', 'url'] });
+const js = r.outputFiles[0].text.replace(/<\/script/g, '<\\/script'), page = fs.readFileSync(path.join(ICI, 'page.html'), 'utf8'); let h = page.replace('/*PROGRAMME*/', () => js); if (rom) h = h.replace('<!--JEU-->', () => '<script type="application/octet-stream" id="jeu-inclus">' + zlib.gzipSync(fs.readFileSync(rom), { level: 9 }).toString('base64') + '</script>');
+const nom = path.join(sortie, rom ? 'Pokemon-Genesis-3D-prive.html' : 'pokemon-genesis-3d.html'); fs.writeFileSync(nom, h); console.log(nom, (h.length / 1048576).toFixed(2), 'Mo');

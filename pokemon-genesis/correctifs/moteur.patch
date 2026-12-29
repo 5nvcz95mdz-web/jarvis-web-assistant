@@ -1418,18 +1418,30 @@ index b6b1461f..7e4cda74 100644
 +        lastMonLevel = Genesis_NiveauPourArgent(trainerId);
          trainerMoney = gTrainerClasses[GetTrainerClassFromId(trainerId)].money ?: 5;
 diff --git a/src/battle_setup.c b/src/battle_setup.c
-index 3dc7de1f..ee3bbdbd 100644
+index 3dc7de1f..9d9702e6 100644
 --- a/src/battle_setup.c
 +++ b/src/battle_setup.c
-@@ -19,2 +19,3 @@
+@@ -1,2 +1,3 @@
+ #include "global.h"
++#include "genesis_3d.h"
+ #include "data.h"
+@@ -19,2 +20,3 @@
  #include "field_message_box.h"
 +#include "genesis_monde.h"
  #include "field_player_avatar.h"
-@@ -98,3 +99,2 @@ static const u8 *GetIntroSpeechOfApproachingTrainer(void);
+@@ -98,3 +100,2 @@ static const u8 *GetIntroSpeechOfApproachingTrainer(void);
  static const u8 *GetTrainerCantBattleSpeech(void);
 -static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum);
  static void DoTrainerBattle(void);
-@@ -2255,4 +2255,8 @@ void BattleSetup_StartBXPYBattle(u32 battleFlags)
+@@ -279,2 +280,7 @@ static void Task_BattleStart(u8 taskId)
+ 
++bool32 Genesis3D_CombatArrive(void)
++{
++    return FuncIsActiveTask(Task_BattleStart);
++}
++
+ static void CreateBattleStartTask(enum BattleTransition transition, u16 song)
+@@ -2255,4 +2261,8 @@ void BattleSetup_StartBXPYBattle(u32 battleFlags)
  
 +// Numéro du Dresseur dont l'équipe est adaptée aux Badges ; 0 = équipe telle qu'elle est écrite.
 +static EWRAM_DATA u16 sDresseurAdapte = 0;
@@ -1438,7 +1450,7 @@ index 3dc7de1f..ee3bbdbd 100644
  {
 +    s32 decalage = sDresseurAdapte ? Genesis_DecalageNiveauDresseur(sDresseurAdapte, trainer) : 0;
      s32 i;
-@@ -2277,3 +2281,6 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
+@@ -2277,3 +2287,6 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
          u32 monIndex = monIndices[i];
 -        GenerateMonFromTrainerMon(&party[i], &trainer->party[monIndex], trainerGen);
 +        struct TrainerMon mon = trainer->party[monIndex];
@@ -1446,12 +1458,12 @@ index 3dc7de1f..ee3bbdbd 100644
 +            Genesis_AdapterPokemonDresseur(&mon, decalage, Genesis_EstChampion(sDresseurAdapte));
 +        GenerateMonFromTrainerMon(&party[i], &mon, trainerGen);
      }
-@@ -2282,3 +2289,3 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
+@@ -2282,3 +2295,3 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
  
 -static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 +void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
  {
-@@ -2286,3 +2293,5 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
+@@ -2286,3 +2299,5 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
      {
 -        CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum));
 +        sDresseurAdapte = trainerNum;
@@ -4503,6 +4515,15 @@ index 72691940..aa3ae4c3 100644
 -- Rest
 +- Focus Energy
  
+diff --git a/src/event_object_movement.c b/src/event_object_movement.c
+index 2f070237..0d83a6ab 100644
+--- a/src/event_object_movement.c
++++ b/src/event_object_movement.c
+@@ -498,3 +498,3 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
+ 
+-static const struct SpritePalette sObjectEventSpritePalettes[] = {
++const struct SpritePalette sObjectEventSpritePalettes[] = { // lue aussi par le moteur 3D (genesis_3d.c)
+     {gObjectEventPal_Npc1,                  OBJ_EVENT_PAL_TAG_NPC_1},
 diff --git a/src/field_camera.c b/src/field_camera.c
 index 0e54b506..ba49a0d1 100644
 --- a/src/field_camera.c
@@ -4620,6 +4641,24 @@ index 1358374a..5849e49b 100644
  {
 +    Genesis3D_Porte(x, y, 1);
      if (!MetatileBehavior_IsDoor(MapGridGetMetatileBehaviorAt(x, y)))
+diff --git a/src/field_effect_helpers.c b/src/field_effect_helpers.c
+index 7e7e6e4c..eee87d2f 100755
+--- a/src/field_effect_helpers.c
++++ b/src/field_effect_helpers.c
+@@ -1,2 +1,3 @@
+ #include "global.h"
++#include "genesis_3d.h"
+ #include "event_object_movement.h"
+@@ -61,2 +62,4 @@ void SetUpShadow(struct ObjectEvent *objectEvent)
+ {
++    if (gGenesis3DActif & G3D_MONDE)
++        return;
+     gFieldEffectArguments[0] = objectEvent->localId;
+@@ -69,2 +72,4 @@ void SetUpReflection(struct ObjectEvent *objectEvent, struct Sprite *sprite, boo
+ {
++    if (gGenesis3DActif & G3D_MONDE)
++        return;
+     if (IsOverworldWildEncounter(objectEvent, OWE_GENERATED))
 diff --git a/src/field_move.c b/src/field_move.c
 index a8faf4d9..241a9a87 100644
 --- a/src/field_move.c
@@ -4911,6 +4950,19 @@ index 1031b9b9..7153ba42 100644
 -        BuildNewString(stringLines, totalLines, screenLines, src, toggleScrollPrompt);
 +        BuildNewString(stringLines, usedLines, screenLines, src, toggleScrollPrompt);
          Free(stringLines);
+diff --git a/src/map_name_popup.c b/src/map_name_popup.c
+index 92e36501..b340a080 100644
+--- a/src/map_name_popup.c
++++ b/src/map_name_popup.c
+@@ -1,2 +1,3 @@
+ #include "global.h"
++#include "genesis_3d.h"
+ #include "battle_pyramid.h"
+@@ -369,2 +370,4 @@ void ShowMapNamePopup(void)
+     {
++        if (Genesis3D_Annoncer())
++            return;
+         if (!FuncIsActiveTask(Task_MapNamePopUpWindow))
 diff --git a/src/naming_screen.c b/src/naming_screen.c
 index e889c625..154b5a21 100644
 --- a/src/naming_screen.c

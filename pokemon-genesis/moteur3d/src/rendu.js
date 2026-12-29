@@ -6,7 +6,7 @@ export const U = {
   uTemps: { value: 0 }, uSoleil: { value: new T.Vector3(.4, .8, .5) }, uLum: { value: new T.Vector3(3, 2.8, 2.4) }, uAmbH: { value: new T.Vector3(.5, .6, .8) }, uAmbB: { value: new T.Vector3(.3, .3, .25) },
   uOmbre: { value: null }, uOmbreMat: { value: new T.Matrix4() }, uOmbreP: { value: new T.Vector4(1 / 2048, 1, .0012, 1) }, uBruitT: { value: vide }, uSols: { value: null }, uReliefs: { value: null },
   uBrume: { value: new T.Vector3(.6, .75, .9) }, uBrumeP: { value: new T.Vector4(26, .012, .12, .5) }, uLampe: { value: Array.from({ length: NL }, () => new T.Vector4()) }, uLampeC: { value: Array.from({ length: NL }, () => new T.Vector3()) }, uNL: { value: 0 },
-  uNuit: { value: 0 }, uHumide: { value: 0 }, uNuages: { value: .5 }, uVent: { value: new T.Vector3(.8, .3, 1) }, uPassant: { value: Array.from({ length: 8 }, () => new T.Vector4(0, -99, 0, 0)) }, uOeil: { value: new T.Vector3() }, uHaut: { value: 1.3 }, uNeige: { value: 0 },
+  uNuit: { value: 0 }, uHumide: { value: 0 }, uNuages: { value: .5 }, uVent: { value: new T.Vector3(.8, .3, 1) }, uPassant: { value: Array.from({ length: 8 }, () => new T.Vector4(0, -99, 0, 0)) }, uOeil: { value: new T.Vector3() }, uHaut: { value: 1.3 }, uNeige: { value: 0 }, uTrou: { value: new T.Vector4(0, 0, 0, 0) }, uTrouY: { value: 0 },
 };
 const COMMUN = /* glsl */`
 precision highp float; precision highp int; precision highp sampler2DArray; precision highp sampler2DShadow;
@@ -27,7 +27,9 @@ vec3 ecarter(vec3 p, float h){ // l'herbe s'ouvre au passage des personnages
 `;
 const PIXEL = COMMUN + /* glsl */`
 uniform sampler2DShadow uOmbre; uniform sampler2DArray uSols, uReliefs; uniform vec4 uLampe[NL]; uniform vec3 uLampeC[NL]; uniform int uNL;
-layout(location = 0) out vec4 sortie;
+uniform vec4 uTrou; uniform float uTrouY; layout(location = 0) out vec4 sortie;
+void trouer(vec3 p){ // tamis autour du joueur dans ce qui le cache
+  if(uTrou.w <= 0. || p.y < uTrouY+.95) return; float d = uTrou.z-length(p-uOeil); if(d < 0.) return; float k = (1.-smoothstep(.55, 1., length((gl_FragCoord.xy-uTrou.xy)/uTrou.w)))*smoothstep(0., .8, d)*.94; ivec2 q = ivec2(gl_FragCoord.xy) & 3; int m[16] = int[16](0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5); if(k > (float(m[q.y*4+q.x])+.5)/16.) discard; }
 vec3 lin(vec3 c){ return c*(c*(c*.305306+.682171)+.012523); }
 // texels nets mais sans crénelage : l'interpolation n'a lieu que sur leur frontière
 vec2 net(vec2 uv, vec2 t){ vec2 p = uv*t, f = max(fwidth(p), vec2(1e-5)), i = floor(p+.5); return (i+clamp((p-i)/f, -.5, .5))/t; }
