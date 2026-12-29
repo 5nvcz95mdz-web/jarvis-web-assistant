@@ -33,6 +33,7 @@ def parterre(z, teintes, densite=1.):
 def herbe_haute(z):
     z = nappe(z & ~pris & ~sab) & ~pris & ~sab; c.sol[z] = H_HERBE; pris[z] = True; herbes[z] = True
 def bloc_commun(x, y, ids, murs):
+    journal.noter(c, 'centre' if ids[0][0] == 0x48 else 'boutique', x, y)
     for j, l in enumerate(ids):
         for i, v in enumerate(l): c.sol[y+j, x+i] = v; c.mur[y+j, x+i] = murs[j]
     pris[y-1:y+len(ids)+1, x-1:x+len(ids[0])+1] = True

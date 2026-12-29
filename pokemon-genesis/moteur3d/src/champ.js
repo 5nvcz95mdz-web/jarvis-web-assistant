@@ -1,0 +1,38 @@
+// Le monde en cases : sols, niveaux, obstacles. Toutes les formes 3D (relief, falaises, rives, chemins) en sont déduites.
+export const HERBE = 0, CHEMIN = 1, SABLE = 2, DALLES = 3, MER = 4, LAC = 5, HAUTES = 6, ROCHER = 7, CENDRE = 8, GRES = 9, NEIGE = 10, PLANCHER = 11;
+export const NIV = 2, EAU = -.26;                        // hauteur d'un niveau, surface de l'eau sous le sol
+const L = x => x * x * (3 - 2 * x), borne = (x, a, b) => x < a ? a : x > b ? b : x, pas = (a, b, x) => L(borne((x - a) / (b - a), 0, 1));
+export { borne, pas };
+export function alea(x, y, k = 0) { let h = (x * 374761393 + y * 668265263 + k * 2147483647) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+export function bruit(x, y, k = 0) { const i = Math.floor(x), j = Math.floor(y), u = L(x - i), v = L(y - j); return (alea(i, j, k) * (1 - u) + alea(i + 1, j, k) * u) * (1 - v) + (alea(i, j + 1, k) * (1 - u) + alea(i + 1, j + 1, k) * u) * v; }
+export class Champ {
+  constructor(ox, oz, l, h, vide = MER) {
+    Object.assign(this, { ox, oz, l, h }); const n = l * h; this.sol = new Uint8Array(n).fill(vide); this.niv = new Uint8Array(n); this.mur = new Uint8Array(n); this.zone = new Uint8Array(n); this.feuillee = new Float32Array(n); this.sd = new Float32Array(n).fill(6); this.rampes = []; this.ponts = []; this.fond = vide;
+  }
+  i(x, z) { x -= this.ox; z -= this.oz; return x < 0 || z < 0 || x >= this.l || z >= this.h ? -1 : z * this.l + x; }
+  // B-spline quadratique : 0,5 exactement à la limite de deux cases, coins arrondis
+  lisse(f, x, z) {
+    const u = x - this.ox, v = z - this.oz, i = Math.floor(u), j = Math.floor(v), a = u - i - .5, b = v - j - .5, X = [.5 * (.5 - a) ** 2, .75 - a * a, .5 * (.5 + a) ** 2], Z = [.5 * (.5 - b) ** 2, .75 - b * b, .5 * (.5 + b) ** 2]; let s = 0;
+    for (let q = 0; q < 3; q++) { const zz = borne(j + q - 1, 0, this.h - 1) * this.l; for (let p = 0; p < 3; p++) s += X[p] * Z[q] * f(zz + borne(i + p - 1, 0, this.l - 1)); } return s;
+  }
+  part(type, x, z) { const s = this.sol; return this.lisse(i => s[i] === type ? 1 : 0, x, z); }
+  auNiveau(k, x, z) { const n = this.niv; return this.lisse(i => n[i] >= k ? 1 : 0, x, z); }
+  niveau(x, z) { const i = this.i(Math.floor(x), Math.floor(z)); return i < 0 ? 0 : this.niv[i]; }
+  rive(x, z) { const d = this.sd; return this.lisse(i => d[i], x, z); }
+  distances(x0, z0, l, h) { // distance signée à la rive, en cases (positive dans l'eau)
+    const R = 7, e = i => this.sol[i] === MER || this.sol[i] === LAC;
+    for (let z = Math.max(0, z0 - this.oz - R); z < Math.min(this.h, z0 - this.oz + h + R); z++) for (let x = Math.max(0, x0 - this.ox - R); x < Math.min(this.l, x0 - this.ox + l + R); x++) {
+      const i = z * this.l + x, a = e(i); let m = R * R; for (let r = 1; r <= R && r * r <= m; r++) for (let k = -r; k <= r; k++) for (const [p, q] of [[k, -r], [k, r], [-r, k], [r, k]]) { const X = x + p, Z = z + q; if (X < 0 || Z < 0 || X >= this.l || Z >= this.h) continue; if (e(Z * this.l + X) !== a) { const d = (Math.max(0, Math.abs(p) - .5)) ** 2 + (Math.max(0, Math.abs(q) - .5)) ** 2; if (d < m) m = d; } }
+      this.sd[i] = (a ? 1 : -1) * Math.max(.5, Math.sqrt(m));
+    }
+  }
+  relief(x, z) { // creux de l'eau, plages, légères ondulations ; relatif au niveau de la case
+    const d = this.rive(x, z), o = .10 * (bruit(x * .42, z * .42, 7) - .5) + .05 * (bruit(x * 1.3, z * 1.3, 8) - .5); if (d < -3) return o; const s = d > -3 ? pas(.12, .5, this.part(SABLE, x, z) + this.part(SABLE, x, z - 1.2) + (d > 0 ? this.part(SABLE, x - .8 * d, z) + this.part(SABLE, x + .8 * d, z) + this.part(SABLE, x, z - d) + this.part(SABLE, x, z + d) : 0)) : 0;
+    const h = d < -.12 ? 0 : d < .34 ? -.52 * pas(-.12, .34, d) : -.52 - .30 * (d - .34), g = d < -2.4 ? 0 : d < .2 ? -.36 * ((d + 2.4) / 2.6) ** 1.6 : -.36 - .20 * (d - .2); return Math.max(-1.9, (d < 0 ? o * (1 - pas(-1, 0, d)) : 0) + h * (1 - s) + g * s);
+  }
+  hauteur(x, z) { // sol sous les pieds
+    for (const r of this.rampes) if (x >= r.x && x < r.x + r.l && z >= r.z && z < r.z + r.p) return r.sens === 's' ? r.haut - (z - r.z) / r.p * (r.haut - r.bas) : r.sens === 'n' ? r.bas + (z - r.z) / r.p * (r.haut - r.bas) : r.sens === 'e' ? r.haut - (x - r.x) / r.l * (r.haut - r.bas) : r.bas + (x - r.x) / r.l * (r.haut - r.bas);
+    return this.niveau(x, z) * NIV + this.relief(x, z);
+  }
+  pont(x, z) { for (const p of this.ponts) if (x >= p.x - .01 && x <= p.x + p.l + .01 && z >= p.z - .2 && z < p.z + p.p + .2) return p.y(x, z); return null; }
+}

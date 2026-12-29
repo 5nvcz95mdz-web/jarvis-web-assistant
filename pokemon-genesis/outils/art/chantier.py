@@ -1,5 +1,5 @@
 """Chantier : un monde peint au pixel (fragments liés à une palette) devient tuiles, métatuiles à trois couches et cartes."""
-import sys, os, struct, json, re
+import journal; import sys, os, struct, json, re
 import numpy as np
 from collections import defaultdict, Counter
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -13,7 +13,7 @@ class Chantier:
     def __init__(s, G, L, H, palettes, primaire='gTileset_General', sol=1):
         s.G, s.L, s.H, s.prim = G, L, H, primaire; s.R = G+'/work/genesis'; s.J = Jeu(s.R); t = s.J.tileset(primaire); s.gt = [np.array(x, np.uint8).reshape(8, 8) for x in t[0]]; s.gm = struct.unpack(f'<{len(t[2])//2}H', t[2]); s.ga = struct.unpack(f'<{len(t[3])//2}H', t[3])
         s.pals = [np.array(p, np.int32).reshape(16, 3) for p in t[1][:6]]+[np.array(P.palette(p), np.int32) for p in palettes]; s.np = {p: 6+i for i, p in enumerate(palettes)}
-        s.sol = np.full((H, L), sol, int); s.frag = defaultdict(list); s.mb = np.full((H, L), -1); s.mur = np.zeros((H, L), bool); s.alt = np.full((H, L), 3); s.MB = comportements(s.R); s.libre = np.zeros((H, L), bool); s.portes = []
+        s.sol = np.full((H, L), sol, int); s.frag = defaultdict(list); s.mb = np.full((H, L), -1); s.mur = np.zeros((H, L), bool); s.alt = np.full((H, L), 3); s.MB = comportements(s.R); s.libre = np.zeros((H, L), bool); s.portes = []; s.journal = []
         s.herbe = np.zeros((16, 16), np.uint8); g = s.gm[8:12] # motif de l'herbe commune : 0 clair, 1 base, 2 sombre (d'après la clarté)
         for k, e in enumerate(g):
             q = s.gt[e & 1023]; q = q[:, ::-1] if e & 1024 else q; q = q[::-1] if e & 2048 else q; s.herbe[k//2*8:k//2*8+8, k % 2*8:k % 2*8+8] = q
@@ -27,6 +27,7 @@ class Chantier:
     # --- peinture ---
     def poser(s, img, pal, px, py, base=None):
         """img : indices (H×L) ou images animées (N×H×L) ; base : 1re rangée de cases où l'objet passe SOUS le joueur (rien : tout dessous)"""
+        journal.noter(s, 'poser', journal.nom(img), pal, px, py, img.shape[-1], img.shape[-2])
         a = img[None] if img.ndim == 2 else img; n, h, w = a.shape; dx, dy = px % 8, py % 8; W, Hh = -(-(w+dx)//8)*8, -(-(h+dy)//8)*8
         b = np.zeros((n, Hh, W), np.uint8); b[:, dy:dy+h, dx:dx+w] = a; tx0, ty0 = (px-dx)//8, (py-dy)//8
         for j in range(Hh//8):

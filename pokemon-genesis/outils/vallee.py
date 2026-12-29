@@ -3,6 +3,7 @@ import sys, os
 G = sys.argv[1]; ICI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(ICI, 'art'))
 from chantier import *; import terrain as T, pinceau as P, objets as O, batiments as B
 from geographie import *
+import journal; [journal.suivre(q) for q in (T, O, B)]
 L, H = 68, 118; m = Monde(L, H, 7); PALETTES = ['chene', 'sapin', 'cerisier', 'roche', 'terre', 'fleurs', 'maison']; c = Chantier(G, L, H, PALETTES)
 # --- eaux ------------------------------------------------------------------------------------
 fjord = m.polygone([(5.5, -1), (23.5, -1), (22.5, 5), (20, 8), (18.5, 12.6), (11.5, 12.6), (10, 8), (7, 5)], 1, 1.2); fjord[0, :] = False; fjord[0:2, 6:24] = True
@@ -63,6 +64,10 @@ r102, r103, clem = origine('Route102'), origine('Route103'), origine('PetalburgC
 clem.sol[21, 23:25] = 1; clem.poser(O.potager(), 'terre', 23*16, 21*16); clem.sol[20, 10] = 1; clem.resoudre()
 CARTES += [Carte('route_102', r102, 0, 0, 50, 20, -50, -40), Carte('route_103', r103, 0, 0, 80, 22, 0, -62), Carte('clementi', clem, 0, 0, 30, 30, -80, -50)]
 A = Atlas(CARTES)
+if '--scene' in sys.argv:
+    from scene3d import scene, ecrire
+    V = scene(c, 'vallee', 20, -40, [(ch | haut1 & n1 & ~n2 | haut2 & n2 & ~n3, 'c'), (sab, 's'), (place, 'd'), (douce, 'l'), (salee, 'e'), (ruisseau, 'r'), (haute, 'h')], [(n1, 1), (cap, 1), (ruisseau, 1), (n2, 2), (haute, 2), (n3, 3)], plantes, herbes)
+    U = scene(cb, 'bourg', 0, -40, [(N['ch'], 'c'), (N['sab'], 's'), (N['salee'], 'e')], [], N['plantes'], N['herbes']); ecrire(os.path.join(ICI, '../moteur3d/ressources/vallee.json'), [V, U]); print('scène 3D :', [(s_['cle'], len(s_['arbres']), len(s_['objets'])) for s_ in (V, U)]); sys.exit(0)
 if '--apercu' in sys.argv:
     for n, k in enumerate(CARTES): A.rendu(k).save(G+f'/work/vues/vallee{n}.png')
 if '--exporter' in sys.argv:
