@@ -1,4 +1,4 @@
-// Sauvegardes dans le navigateur : pile du jeu (.sav) et reprise instantanée.
+// Stockage du navigateur et fichiers de sauvegarde (les parties elles-mêmes : parties.js).
 // Stockage interdit, plein ou muet (aperçu d'une application, navigation privée) : tout reste en mémoire le temps de la séance, et la page le dit.
 const secours = new Map(); export const stock = { durable: true, erreur: '' }; let b = null, perdu = false;
 const delai = (p, ms, m) => new Promise((ok, non) => { const t = setTimeout(() => non(new Error(m)), ms); p.then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); non(e); }); });
@@ -18,12 +18,5 @@ export async function exporter(octets) { // → « Pokemon-Genesis.sav », ou un
 }
 export function lireExport(o) { // .sav ou fichier texte → 131 072 octets
   if (o[0] === 123) { const b = atob(JSON.parse(new TextDecoder().decode(o)).sauvegarde); o = Uint8Array.from(b, c => c.charCodeAt(0)); } if (o.length < 131072 || o.length > 131328) throw new Error('taille'); return o.slice(0, 131072); }
-const somme = s => { let h = 2166136261; for (let i = 0; i < s.length; i += 5) h = Math.imul(h ^ s[i], 16777619); return h; };
-const vierge = s => { for (let i = 0; i < s.length; i += 64) if (s[i] !== 255) return false; return true; };
-// La pile suit le joueur d'une version du jeu à l'autre : une seule clé pour toutes les versions de Genesis.
-export async function lirePile(genesis, cle) { const k = genesis ? 'pile-genesis' : 'pile-' + cle; let p = await lire(k); if (!p && genesis) for (const a of await cles()) if (/^pile-/.test(a) && a !== k) { const v = await lire(a); if (v && !vierge(v)) { p = v; await ecrire(k, v); break; } } return { k, p }; }
-export class Pile { // surveille la pile du jeu et la recopie quand il a fini de l'écrire (le jeu met quelques secondes à tout enregistrer)
-  constructor(jeu, k) { this.j = jeu; this.k = k; this.n = 0; this.vu = this.ecrit = somme(jeu.sauvegarde()); }
-  get calme() { return somme(this.j.sauvegarde()) === this.ecrit; }
-  veiller(images) { if ((this.n += images) < 75) return false; this.n = 0; const s = this.j.sauvegarde(), h = somme(s), fini = h === this.vu; this.vu = h; if (!fini || h === this.ecrit) return false; this.ecrit = h; ecrire(this.k, s); garantir(); return true; }
-}
+export const somme = s => { let h = 2166136261; for (let i = 0; i < s.length; i += 5) h = Math.imul(h ^ s[i], 16777619); return h; };
+export const vierge = s => { for (let i = 0; i < s.length; i += 64) if (s[i] !== 255) return false; return true; };

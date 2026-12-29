@@ -6,12 +6,12 @@ export const U = {
   uTemps: { value: 0 }, uSoleil: { value: new T.Vector3(.4, .8, .5) }, uLum: { value: new T.Vector3(3, 2.8, 2.4) }, uAmbH: { value: new T.Vector3(.5, .6, .8) }, uAmbB: { value: new T.Vector3(.3, .3, .25) },
   uOmbre: { value: null }, uOmbreMat: { value: new T.Matrix4() }, uOmbreP: { value: new T.Vector4(1 / 2048, 1, .0012, 1) }, uBruitT: { value: vide }, uSols: { value: null }, uReliefs: { value: null },
   uBrume: { value: new T.Vector3(.6, .75, .9) }, uBrumeP: { value: new T.Vector4(26, .012, .12, .5) }, uLampe: { value: Array.from({ length: NL }, () => new T.Vector4()) }, uLampeC: { value: Array.from({ length: NL }, () => new T.Vector3()) }, uNL: { value: 0 },
-  uNuit: { value: 0 }, uHumide: { value: 0 }, uNuages: { value: .5 }, uVent: { value: new T.Vector3(.8, .3, 1) }, uPassant: { value: Array.from({ length: 8 }, () => new T.Vector4(0, -99, 0, 0)) }, uOeil: { value: new T.Vector3() }, uHaut: { value: 1.3 }, uNeige: { value: 0 }, uTrou: { value: new T.Vector4(0, 0, 0, 0) }, uTrouY: { value: 0 },
+  uNuit: { value: 0 }, uHumide: { value: 0 }, uNuages: { value: .5 }, uVent: { value: new T.Vector3(.8, .3, 1) }, uPassant: { value: Array.from({ length: 8 }, () => new T.Vector4(0, -99, 0, 0)) }, uOeil: { value: new T.Vector3() }, uHaut: { value: 1.3 }, uNeige: { value: 0 }, uTrou: { value: new T.Vector4(0, 0, 0, 0) }, uTrouY: { value: 0 }, uLeger: { value: 0 }, // 1 : appareil sans accélération, le strict nécessaire par pixel
 };
 const COMMUN = /* glsl */`
 precision highp float; precision highp int; precision highp sampler2DArray; precision highp sampler2DShadow;
 #define NL ${NL}
-uniform float uTemps, uNuit, uHumide, uNuages, uHaut, uNeige; uniform vec3 uSoleil, uLum, uAmbH, uAmbB, uBrume, uVent, uOeil; uniform vec4 uBrumeP, uOmbreP; uniform mat4 uOmbreMat; uniform sampler2D uBruitT;
+uniform float uTemps, uNuit, uHumide, uNuages, uHaut, uNeige, uLeger; uniform vec3 uSoleil, uLum, uAmbH, uAmbB, uBrume, uVent, uOeil; uniform vec4 uBrumeP, uOmbreP; uniform mat4 uOmbreMat; uniform sampler2D uBruitT;
 float alea(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7)))*43758.5453); }
 float alea3(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7)))*43758.5453); }
 `;
@@ -35,10 +35,10 @@ vec3 lin(vec3 c){ return c*(c*(c*.305306+.682171)+.012523); }
 vec2 net(vec2 uv, vec2 t){ vec2 p = uv*t, f = max(fwidth(p), vec2(1e-5)), i = floor(p+.5); return (i+clamp((p-i)/f, -.5, .5))/t; }
 vec4 lireNet(sampler2D s, vec2 uv, vec2 t){ return textureGrad(s, net(uv, t), dFdx(uv), dFdy(uv)); }
 vec3 couche(vec2 uv, float c){ return lin(textureGrad(uSols, vec3(net(uv, vec2(128.)), c), dFdx(uv), dFdy(uv)).rgb); }
-vec3 bosse(vec2 uv, float c){ vec3 r = textureGrad(uReliefs, vec3(net(uv, vec2(128.)), c), dFdx(uv), dFdy(uv)).rgb; return vec3((r.xy-.502)*2., r.z); }
+vec3 bosse(vec2 uv, float c){ if(uLeger > .5) return vec3(0., 0., .8); vec3 r = textureGrad(uReliefs, vec3(net(uv, vec2(128.)), c), dFdx(uv), dFdy(uv)).rgb; return vec3((r.xy-.502)*2., r.z); }
 float ombre(vec3 p, vec3 n){
   float nl = clamp(dot(n, uSoleil), 0., 1.); vec3 c = (uOmbreMat*vec4(p+n*(.03+.05*(1.-nl)), 1.)).xyz*.5+.5; vec2 b = abs(c.xy-.5)*2.; float bord = smoothstep(1., .86, max(b.x, b.y)); if(bord <= 0. || c.z > 1.) return 1.;
-  c.z -= uOmbreP.z*(1.+1.5*(1.-nl)); float a = alea(gl_FragCoord.xy)*6.283, s = 0.; vec2 e = vec2(cos(a), sin(a))*uOmbreP.x*uOmbreP.w; vec2 f = vec2(-e.y, e.x);
+  c.z -= uOmbreP.z*(1.+1.5*(1.-nl)); if(uLeger > .5) return mix(1., mix(1., texture(uOmbre, c), uOmbreP.y), bord); float a = alea(gl_FragCoord.xy)*6.283, s = 0.; vec2 e = vec2(cos(a), sin(a))*uOmbreP.x*uOmbreP.w; vec2 f = vec2(-e.y, e.x);
   s += texture(uOmbre, c)*2.; s += texture(uOmbre, vec3(c.xy+e, c.z)); s += texture(uOmbre, vec3(c.xy-e, c.z)); s += texture(uOmbre, vec3(c.xy+f, c.z)); s += texture(uOmbre, vec3(c.xy-f, c.z));
   s += texture(uOmbre, vec3(c.xy+(e+f)*1.6, c.z)); s += texture(uOmbre, vec3(c.xy-(e+f)*1.6, c.z)); s += texture(uOmbre, vec3(c.xy+(e-f)*1.6, c.z)); s += texture(uOmbre, vec3(c.xy-(e-f)*1.6, c.z));
   return mix(1., mix(1., s*.1, uOmbreP.y), bord);
