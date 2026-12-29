@@ -1,0 +1,688 @@
+0|Capacité inutilisable.\nEffet en développement.
+1|Un poing de glace qui peut\n
+2|Une pince puissante qui met K.O.
+3|Souffle l’ennemi pour le remplacer ou finir le combat.
+4|Ligote et serre l’ennemi\npendant 
+5|Un coup de pied tournoyant. Peut apeurer.
+6|Jette du sable au visage. Baisse la précision.
+7|Enroule et serre l’ennemi\n
+8|Remue la queue et baisse la Défense ennemie.
+9|Pique deux fois avec ses dards. Peut empoisonner.
+10|Un regard méchant qui baisse la Défense.
+11|Un cri mignon qui baisse l’Attaque ennemie.
+12|Effraie l’ennemi pour le remplacer ou finir le combat.
+13|Des ondes sonores étranges qui rendent confus.
+14|Bloque une capacité au hasard pendant 0 à 7 tours.
+15|Bloque la dernière capacité pendant 1 à 7 tours.
+16|Bloque la dernière capacité pendant 2 à 5 tours.
+17|Bloque la dernière capacité pendant 4 à 7 tours.
+18|Bloque la dernière capacité pendant 4 tours.
+19|Un acide qui fait fondre.\n
+20|Une brume qui protège les stats des alliés.
+21|Une énorme vague qui\n
+22|Un rayon de glace qui\n
+23|Une tempête de neige qui\n
+24|Lance des feuilles. Taux de critiques élevé.
+25|Une poudre toxique qui empoisonne.
+26|Une poudre qui paralyse.
+27|Une poudre qui endort.
+28|Enroule l’ennemi de soie\n
+29|Un cercle de feu qui dure\n
+30|Un séisme qui frappe tous les autres Pokémon.
+31|Un regard hypnotique qui endort.
+32|Détend le corps et augmente beaucoup la Vitesse.
+33|Copie la dernière capacité ennemie pour le combat.
+34|Un cri strident qui baisse beaucoup la Défense.
+35|Rapetisse le lanceur\n
+36|Un mur qui réduit les dégâts spéciaux 5 tours.
+37|Un mur qui réduit les dégâts physiques 5 tours.
+38|Une charge qui remonte les cascades. Peut apeurer.
+39|Attrape et serre l’ennemi\npendant 
+40|Rentre la tête (+Défense), puis attaque au 2e tour.
+41|Distrait l’ennemi et baisse sa précision.
+42|Absorbe la moitié des dégâts sur un ennemi endormi.
+43|Agit en 2 tours. Critiques fréquents, peut apeurer.
+44|Projette des bulles. Peut baisser la Vitesse.
+45|Des coups de poing donnés en rythme.
+46|Un éclair de lumière qui baisse la précision.
+47|Une avalanche de rochers.
+48|Le lanceur prend le type\n
+49|Trois rayons. Peut brûler, paralyser ou geler.
+50|Trois rayons. Peut brûler, paralyser ou geler.
+51|Projette un triangle d’énergie.
+52|Attaque et vole l’objet tenu par l’ennemi.
+53|Un ronflement utilisable en dormant. Peut apeurer.
+54|Retire des PP à la dernière\n
+55|Une rafale de poudreuse.\n
+56|Une grimace qui baisse beaucoup la Vitesse.
+57|Un baiser adorable qui rend confus.
+58|Sacrifie la moitié des PV pour l’Attaque maximale.
+59|Jette de la boue au visage. Baisse la précision.
+60|Crache de l’encre. Peut baisser la précision.
+61|Annule l’esquive et l’immunité du type Spectre.
+62|Une attaque glaciale qui baisse la Vitesse.
+63|Une tempête de sable qui dure 5 tours.
+64|Résiste 1 tour avec au moins 1 PV.
+65|Un charme qui baisse beaucoup l’Attaque.
+66|Rend confus, mais monte beaucoup l’Attaque ennemie.
+67|Des ailes d’acier. Peut monter la Défense.
+68|Un son apaisant qui soigne le statut de l’équipe.
+69|Protège l’équipe des statuts pendant 5 tours.
+70|Un souffle puissant. Peut paralyser.
+71|Dégâts doublés si l’ennemi quitte le combat.
+72|Tournoie, chasse les pièges et augmente la Vitesse.
+73|Tournoie et chasse les pièges.
+74|Une tornade qui déchire l’ennemi. Peut apeurer.
+75|Des crocs acérés.\n
+76|Copie les changements de stats de l’ennemi.
+77|Une charge très puissante qui frappe en premier.
+78|Piège dans un tourbillon\npendant 
+79|Frappe avant tout le monde et apeure. 1er tour.
+80|Stocke de l’énergie jusqu’à\n
+81|Un souffle brûlant. Peut brûler.
+82|Le lanceur tombe K.O. et ruine l’attaque ennemie.
+83|Plus fort si brûlé, paralysé ou empoisonné.
+84|Se concentre, puis frappe. Échoue s’il est touché.
+85|Fort sur un ennemi paralysé, mais le soigne.
+86|Renforce le prochain Électrik et monte la D.Sp.
+87|Renforce le prochain Électrik et monte la D.Sp.
+88|Renforce la prochaine capacité Électrik.
+89|L’ennemi ne peut qu’agir\n
+90|Renforce la capacité d’un allié.
+91|Imite la cible et copie son talent.
+92|Un vœu qui rend des PV au tour suivant.
+93|Utilise au hasard une capacité de l’équipe.
+94|Puissant, mais baisse l’Attaque et la Défense.
+95|Ramène les PV ennemis au niveau de ceux du lanceur.
+96|Échange les talents du lanceur et de la cible.
+97|Vole le prochain soin ou bonus de stats.
+98|Couvre l’ennemi de plumes et baisse beaucoup l’Attaque.
+99|Rend confus tous les autres Pokémon.
+100|Fait semblant de pleurer. Baisse beaucoup la D.Sp.
+101|Pleine puissance, mais baisse beaucoup l’A.Sp.
+102|Des rochers bloquent l’ennemi et le ralentissent.
+103|Une poudre argentée. Peut monter toutes les stats.
+104|Un bruit horrible qui baisse beaucoup la D.Sp.
+105|Piège dans les sables\nmouvants pendant 
+106|Gonfle les muscles: monte l’Attaque et la Défense.
+107|Un tir de boue qui baisse la Vitesse.
+108|Une charge qui blesse aussi. Peut paralyser.
+109|Une danse qui monte l’Attaque et la Vitesse.
+110|Une lumière qui frappe 2 tours plus tard.
+111|Rend la moitié des PV max.
+112|Renforce la gravité. Plus personne ne lévite.
+113|Annule l’esquive et l’immunité du type Ténèbres.
+114|Fort sur un ennemi endormi, mais le réveille.
+115|Un poing très lourd qui ralentit le lanceur.
+116|Plus l’ennemi est rapide, plus les dégâts montent.
+117|Se sacrifie pour soigner entièrement le suivant.
+118|Dégâts doublés si l’ennemi a la moitié de ses PV.
+119|L’effet dépend de la Baie tenue.
+120|Touche et annule les protections de l’ennemi.
+121|Mange la Baie de l’ennemi et profite de son effet.
+122|Un vent qui augmente la\n
+123|Monte beaucoup une stat au hasard.
+124|Riposte contre le dernier à avoir blessé le lanceur.
+125|Attaque, puis laisse la place à un allié.
+126|Combat au corps à corps. Baisse ses défenses.
+127|Plus fort si le lanceur agit en dernier.
+128|Plus fort si l’ennemi a déjà été blessé ce tour.
+129|Empêche l’ennemi d’utiliser des objets.
+130|L’effet dépend de l’objet tenu.
+131|Transmet son problème de statut à l’ennemi.
+132|Moins il reste de PP, plus la puissance est grande.
+133|Empêche l’ennemi de se soigner pendant 5 tours.
+134|Plus l’ennemi a de PV, plus la puissance est grande.
+135|Échange son Attaque et sa Défense.
+136|Un acide gastrique qui annule le talent ennemi.
+137|Empêche l’ennemi de placer des coups critiques.
+138|Utilise la capacité de l’ennemi, en plus fort.
+139|Imite la dernière capacité utilisée.
+140|Échange les changements d’Attaque et d’A.Sp.
+141|Échange les changements de Défense et de D.Sp.
+142|Plus l’ennemi s’est renforcé, plus ça fait mal.
+143|Utilisable après avoir utilisé toutes les autres.
+144|Plante une graine qui donne le talent Insomnia.
+145|Frappe avant si l’ennemi prépare une attaque.
+146|Des pics qui empoisonnent les nouveaux venus.
+147|Échange les stats modifiées avec l’ennemi.
+148|Un voile d’eau qui rend des PV à chaque tour.
+149|Lévite grâce au magnétisme.
+150|Une charge en feu qui blesse aussi. Peut brûler.
+151|Une onde de choc qui peut paralyser.
+152|Une onde d’aura qui touche toujours.
+153|Se polit pour augmenter beaucoup la Vitesse.
+154|Un coup perforant qui peut empoisonner.
+155|Une aura horrible qui peut apeurer.
+156|Frappe au bon moment. Critiques fréquents.
+157|Balance sa queue comme une vague.
+158|Une pluie de graines dures.
+159|Une lame d’air qui peut apeurer.
+160|Croise ses griffes ou ses lames pour trancher.
+161|Un son destructeur qui peut baisser la D.Sp.
+162|Une onde de choc qui frappe l’ennemi.
+163|Une charge menaçante qui peut apeurer.
+164|Des rayons qui brillent comme des gemmes.
+165|Un poing qui absorbe la moitié des dégâts.
+166|Une onde née de ses poings, qui frappe en premier.
+167|Attaque à pleine puissance. Peut baisser la D.Sp.
+168|La force de la nature. Peut baisser la D.Sp.
+169|Une charge en rase-mottes qui blesse aussi.
+170|Fait jaillir la terre. Peut baisser la D.Sp.
+171|Échange les objets en un clin d’œil.
+172|Rumine de noires pensées. Monte beaucoup l’A.Sp.
+173|Des poings vifs comme l’éclair. Agit en premier.
+174|Lance un bloc de glace. Agit en premier.
+175|Une griffe d’ombre. Critiques fréquents.
+176|Peut apeurer ou paralyser l’ennemi.
+177|Peut apeurer l’ennemi\n
+178|Peut apeurer ou brûler l’ennemi.
+179|Étend son ombre pour frapper en premier.
+180|Lance une boule de boue. Peut baisser la précision.
+181|Des lames psychiques. Critiques fréquents.
+182|Un violent coup de tête qui peut apeurer.
+183|Une lumière vive. Peut baisser la précision.
+184|Un éclat de lumière. Peut baisser la D.Sp.
+185|Une charge qui peut rendre confus.
+186|Chasse les obstacles et baisse l’esquive.
+187|Les plus lents agissent en premier 5 tours.
+188|Une pluie de comètes. Baisse beaucoup l’A.Sp.
+189|Électrocute tout le monde. Peut paralyser.
+190|Des flammes pourpres sur tout le monde. Peut brûler.
+191|Une tempête de feuilles. Baisse beaucoup l’A.Sp.
+192|Fouette avec des lianes ou des tentacules.
+193|Une lame de poison. Peut faire un critique.
+194|Lance des ordures. Peut empoisonner.
+195|Une tête d’acier qui peut apeurer.
+196|Une bombe aimantée qui touche toujours.
+197|Des pierres tranchantes. Critiques fréquents.
+198|Séduit le sexe opposé et baisse beaucoup l’A.Sp.
+199|Des pierres qui blessent les nouveaux venus.
+200|Fait trébucher. Plus fort sur les plus lourds.
+201|Un babil sonore qui rend confus.
+202|Le type dépend de la Plaque tenue.
+203|Un rayon électrique qui peut monter l’A.Sp.
+204|Une charge du corps entier qui blesse aussi.
+205|Un plongeon à toute vitesse. Agit en premier.
+206|Des sbires attaquent. Critiques fréquents.
+207|Un bouclier de sbires monte la Défense et la D.Sp.
+208|Ses sbires lui rendent la moitié de ses PV max.
+209|Un coup de tête qui met sa vie en danger.
+210|Deux coups de queue de suite.
+211|Déchire l’espace. Critiques fréquents.
+212|Se sacrifie pour soigner PV, PP et statut du suivant.
+213|Piège dans un cyclone de\nfeu pendant 
+214|Entraîne dans les ténèbres et endort.
+215|Une onde de choc qui baisse beaucoup la D.Sp.
+216|Un vent sinistre qui peut monter toutes les stats.
+217|Disparaît, puis frappe à travers les protections.
+218|Aiguise ses griffes: monte l’Attaque et la précision.
+219|Protège l’équipe des attaques de zone 1 tour.
+220|Partage la Défense et la D.Sp. avec l’ennemi.
+221|Partage l’Attaque et l’A.Sp. avec l’ennemi.
+222|Échange Défense et D.Sp. pendant 5 tours.
+223|Une onde psychique aux dégâts physiques.
+224|Dégâts doublés sur un ennemi empoisonné.
+225|S’allège pour augmenter beaucoup la Vitesse.
+226|Une poudre qui attire toutes les attaques.
+227|Fait flotter l’ennemi: il est touché 3 tours.
+228|Les objets tenus n’ont plus d’effet pendant 5 tours.
+229|Une pierre qui fait tomber l’ennemi au sol.
+230|Un coup violent toujours critique.
+231|Une explosion de flammes qui touche les ennemis.
+232|Une vague de boue sur tous. Peut empoisonner.
+233|Une danse qui monte A.Sp., D.Sp. et Vitesse.
+234|Plus le lanceur est lourd, plus la force est grande.
+235|Frappe les Pokémon du même type que le lanceur.
+236|Plus l’ennemi est lent, plus ça fait mal.
+237|Arrose l’ennemi, qui devient de type Eau.
+238|S’entoure de flammes et augmente la Vitesse.
+239|S’enroule: monte Attaque, Défense et précision.
+240|Frappe les jambes et baisse la Vitesse.
+241|Un acide corrosif qui baisse beaucoup la D.Sp.
+242|Plus l’Attaque ennemie est haute, plus ça fait mal.
+243|Un rayon qui donne à l’ennemi le talent Simple.
+244|L’ennemi imite le lanceur et prend son talent.
+245|La cible agit juste après le lanceur.
+246|Un chant repris en chœur par les alliés.
+247|Plus on l’utilise à la suite, plus c’est fort.
+248|Ignore les changements de stats de l’ennemi.
+249|Une brume blanche qui annule les stats modifiées.
+250|Plus le lanceur s’est renforcé, plus c’est fort.
+251|Protège l’équipe des attaques prioritaires.
+252|Change de place avec son partenaire.
+253|Projette de l’eau bouillante. Peut brûler.
+254|Monte beaucoup Atq, A.Sp et Vit. Baisse les défenses.
+255|Rend à la cible la moitié de ses PV max.
+256|Dégâts doublés si l’ennemi a un problème de statut.
+257|Emporte l’ennemi au ciel, puis le lâche au 2e tour.
+258|Fait tourner ses rouages: monte Attaque et Vitesse.
+259|Projette l’ennemi pour le remplacer ou finir.
+260|Force l’ennemi à agir en dernier.
+261|Dégâts doublés si le lanceur n’a pas d’objet.
+262|Le lanceur prend le type de l’ennemi.
+263|Venge un allié mis K.O. au tour précédent.
+264|Se sacrifie: les dégâts valent ses PV restants.
+265|Donne son objet à l’ennemi.
+266|Puissant et brûle à coup sûr, mais peu précis.
+267|Une colonne d’eau. Peut créer un arc-en-ciel.
+268|Une colonne de feu. Peut embraser l’herbe.
+269|Une colonne d’herbe. Peut créer un marécage.
+270|Résiste et attaque les ennemis. Baisse l’A.Sp.
+271|Piétine le sol. Touche tout le monde et ralentit.
+272|Un souffle glacé toujours critique.
+273|Balaie l’ennemi pour le remplacer ou finir.
+274|S’exalte: monte l’Attaque et l’A.Sp.
+275|Un filet électrique qui ralentit les ennemis.
+276|Une charge électrique qui blesse aussi.
+277|Tourne comme une foreuse. Critiques fréquents.
+278|Frappe brutalement deux fois de suite.
+279|Un air mignon, puis un coup soudain. Peut apeurer.
+280|Ses cornes absorbent la moitié des dégâts.
+281|Une coquille tranchante. Peut baisser la Défense.
+282|Des feuilles tournoyantes. Peut baisser la précision.
+283|Écrase de tout son corps. Peut apeurer.
+284|S’entoure de coton: monte énormément la Défense.
+285|Une onde noire. Peut baisser la précision.
+286|Frappe de 2 à 5 fois avec la queue.
+287|Un vent violent qui peut rendre confus.
+288|Une charge crinière au vent. Blesse un peu.
+289|Lance deux engrenages qui frappent deux fois.
+290|Le type dépend du Module tenu.
+291|Un chant antique qui peut endormir.
+292|Une longue corne aux dégâts physiques.
+293|Un air très froid qui baisse la Vitesse ennemie.
+294|Une énorme décharge qui peut paralyser.
+295|Une flamme bleue qui peut brûler.
+296|Une danse enflammée. Peut monter l’A.Sp.
+297|Puissant, en 2 tours. Peut paralyser.
+298|Puissant, en 2 tours. Peut brûler.
+299|Hurle sur l’ennemi et baisse son A.Sp.
+300|Fait tomber de gros glaçons. Peut apeurer.
+301|Très puissant, mais baisse Déf, D.Sp. et Vitesse.
+302|Une boule de feu. Plus forte avec Éclair Croix.
+303|Un éclair géant. Plus fort avec Flamme Croix.
+304|Une attaque à la fois Combat et Vol.
+305|Protège des attaques. 1er tour seulement.
+306|Un rot violent. Il faut avoir mangé une Baie.
+307|Monte l’Attaque et l’A.Sp. des Pokémon Plante.
+308|Une toile qui ralentit les nouveaux venus.
+309|S’il met K.O., l’Attaque\n
+310|Donne le type Spectre à l’ennemi.
+311|Un cri qui baisse l’Attaque et l’A.Sp.
+312|Les capacités Normal deviennent Électrik.
+313|Frappe tout le monde et absorbe la moitié.
+314|Maudit l’ennemi et lui donne le type Plante.
+315|Une violente tempête de fleurs qui frappe tous.
+316|Super efficace sur le type\n
+317|Super efficace sur le type Eau.
+318|Un cri charmant qui touche toujours.
+319|Baisse l’Attaque et l’A.Sp., puis cède sa place.
+320|Inverse les changements de stats de la cible.
+321|Un baiser qui vole plus de la moitié des dégâts.
+322|Protège des capacités de statut pendant 1 tour.
+323|Monte la Défense des Pokémon Plante.
+324|L’herbe pousse 5 tours et rend des PV.
+325|La brume bloque les statuts pendant 5 tours.
+326|La prochaine capacité ennemie sera Électrik.
+327|Un câlin un peu brutal. Peut baisser l’Attaque.
+328|Un vent féerique qui frappe l’ennemi.
+329|Le pouvoir de la lune. Peut baisser l’A.Sp.
+330|Une onde sonore qui détruit tout.
+331|Personne ne peut fuir au prochain tour.
+332|Se lie d’amitié et baisse l’Attaque à coup sûr.
+333|Confie un secret et baisse l’A.Sp. ennemie.
+334|Une pluie de diamants. Peut monter la Défense.
+335|Un jet de vapeur brûlante. Peut brûler.
+336|Attaque par l’hyperespace. Ignore les protections.
+337|Lance 2 à 5 étoiles. Agit en premier.
+338|Un feu magique qui baisse l’A.Sp.
+339|Protège et blesse qui touche le lanceur.
+340|Monte la D.Sp. d’un partenaire.
+341|Une onde qui baisse beaucoup l’A.Sp.
+342|Baisse Atq, A.Sp. et Vitesse des empoisonnés.
+343|Explose si l’ennemi utilise une capacité Feu.
+344|Au 2e tour, monte beaucoup A.Sp., D.Sp. et Vitesse.
+345|Monte les défenses des Pokémon Plus et Minus.
+346|Double l’argent gagné au combat.
+347|Électrise le sol 5 tours. Empêche de dormir.
+348|Une lumière éblouissante sur les ennemis.
+349|Toutes nos félicitations en ce jour spécial.
+350|Le lanceur et son allié se tiennent la main.
+351|Baisse l’Attaque ennemie. Agit en premier.
+352|Frotte ses joues contre l’ennemi et le paralyse.
+353|Harcèle l’ennemi pendant\n
+354|Un poing dur qui monte l’Attaque.
+355|Une onde qui absorbe plus de la moitié des dégâts.
+356|Touche même en vol et fait tomber au sol.
+357|Une onde qui empêche l’ennemi de fuir.
+358|L’énergie de la terre frappe tous les ennemis.
+359|Un énorme rayon qui blesse aussi le lanceur.
+360|Des vagues de lumière bleue sur les ennemis.
+361|De terribles lames de pierre sur les ennemis.
+362|Plonge du ciel. Baisse les défenses du lanceur.
+363|Ignore les protections, mais baisse la Défense.
+364|Rend des PV, davantage sous une tempête de sable.
+365|Frappe fort et en premier. 1er tour seulement.
+366|Protège et empoisonne au contact.
+367|L’ennemi touché ne peut plus fuir.
+368|Balance ses bras. Ignore les stats modifiées.
+369|Chante avec des bulles. Soigne les brûlures.
+370|Rend des PV à la cible, davantage sur l’herbe.
+371|Percute l’ennemi de tout son corps.
+372|Rend des PV selon l’Attaque ennemie et la baisse.
+373|Se charge, puis tranche avec une lame de lumière.
+374|Une nuée de petites feuilles.
+375|Attire les attaques sur le Pokémon éclairé.
+376|Un fil qui empoisonne et baisse la Vitesse.
+377|La prochaine attaque sera un coup critique.
+378|Monte Atq et A.Sp. des Pokémon Plus et Minus.
+379|Coupe la voix: pas de capacité sonore 2 tours.
+380|Explose sur l’ennemi, mais soigne un allié.
+381|Une chaîne enserre l’ennemi et l’empêche de fuir.
+382|Un champ psychique bloque les priorités 5 tours.
+383|Bondit sur l’ennemi et baisse son Attaque.
+384|Un fouet de feu qui baisse la Défense.
+385|Brûle tout son feu et perd le type Feu.
+386|Échange sa Vitesse avec celle de la cible.
+387|Une corne précise qui ne rate jamais.
+388|Soigne le statut ennemi pour récupérer des PV.
+389|Une danse mystique du même type que le lanceur.
+390|Un rayon qui annule le talent de l’ennemi.
+391|Un coup de pied des tropiques. Baisse l’Attaque.
+392|La cible réutilise sa dernière capacité.
+393|Chauffe son bec. Brûle qui le touche avant.
+394|Un vacarme terrible qui baisse la Défense.
+395|Frappe avec son corps comme avec un marteau.
+396|Tourbillonne et blesse tout le monde.
+397|Pose un piège qui explose au contact.
+398|Un rayon puissant. Baisse beaucoup l’A.Sp.
+399|Mord avec ses crocs et brise les murs.
+400|Dégâts doublés après une capacité ratée.
+401|Un os hanté qui peut baisser la Défense.
+402|Une pierre très rapide qui frappe en premier.
+403|Un choc d’eau qui peut baisser la Défense.
+404|Un laser puissant. Repos forcé au tour suivant.
+405|Vole les bonus de stats de la cible, puis attaque.
+406|Un choc solaire qui ignore les talents.
+407|Un rayon lunaire qui ignore les talents.
+408|Fond en larmes: baisse Attaque et A.Sp.
+409|Un choc électrique qui peut apeurer.
+410|La force de la nature réduit les PV de moitié.
+411|Le type dépend de la ROM tenue.
+412|Fait exploser sa tête et blesse tout le monde.
+413|Poings électriques. Normal devient Électrik.
+414|Utilise la meilleure stat, Attaque ou A.Sp.
+415|Une énorme vague électrique. Peut paralyser.
+416|Flotte puis plonge. Peut apeurer.
+417|L’amour de Pikachu. Ne rate jamais.
+418|Des bulles qui absorbent\n
+419|Une décharge qui paralyse toujours.
+420|Une charge de feu qui brûle toujours.
+421|Dresse un mur contre les capacités spéciales.
+422|Dresse un mur contre les capacités physiques.
+423|Sème des graines qui drainent les PV.
+424|Un cristal de glace qui annule les stats modifiées.
+425|Un tourbillon parfumé qui soigne l’équipe.
+426|L’amour d’Évoli. Ne rate jamais.
+427|Tournoie et frappe des bras. Peut apeurer.
+428|Double les dégâts sur un ennemi Dynamax.
+429|Ignore les effets qui attirent les capacités.
+430|Ni le lanceur ni la cible ne peuvent plus fuir.
+431|Mange sa Baie et monte beaucoup la Défense.
+432|Monte toutes les stats, mais empêche de fuir.
+433|Ralentit l’ennemi et le rend sensible au Feu.
+434|Une poudre qui rend la cible de type Psy.
+435|Deux attaques, une par cible s’il y en a deux.
+436|C’est l’heure du thé: tous mangent leur Baie.
+437|Empêche de fuir et baisse les défenses à chaque tour.
+438|Puissance doublée si le lanceur agit avant l’ennemi.
+439|Échange les effets des deux côtés du terrain.
+440|Sacrifie des PV pour monter toutes les stats.
+441|Plus sa Défense est haute, plus ça fait mal.
+442|Monte beaucoup l’Attaque et l’A.Sp. de la cible.
+443|Un tambour qui frappe et baisse la Vitesse.
+444|Un piège à mâchoires qui dure 4 à 5 tours.
+445|Une balle enflammée qui peut brûler.
+446|Une épée qui frappe double sur le Dynamax.
+447|Un bouclier qui frappe double sur le Dynamax.
+448|Augmente la Vitesse. Le type dépend de la forme.
+449|Balance sa queue et baisse l’Attaque.
+450|Pique la cible avec une branche pointue.
+451|Joue de la guitare et envoie des vibrations.
+452|L’acide d’une pomme acidulée baisse la D.Sp.
+453|Fait tomber une pomme. Baisse la Défense.
+454|Un choc qui brise le moral. Baisse l’A.Sp.
+455|Une vapeur étrange qui peut rendre confus.
+456|Une eau de vie qui soigne aussi les alliés.
+457|Protège. Le contact baisse beaucoup la Défense.
+458|S’incline et pique avec ses cheveux. Touche toujours.
+459|Un gros poireau. Repos forcé au tour suivant.
+460|Le rayon d’Éthernatos. Repos au tour suivant.
+461|Un rayon d’acier qui blesse aussi le lanceur.
+462|Plus fort et plus large sur Champ Psychique.
+463|Détruit le champ actif. Échoue s’il n’y en a pas.
+464|2 à 5 écailles. Monte la Vitesse, baisse la Déf.
+465|Agit en 2 tours. Monte d’abord l’A.Sp.
+466|Physique ou spécial, au mieux. Peut empoisonner.
+467|Explose et tombe K.O. Plus fort dans la brume.
+468|Glisse au sol. En premier sur Champ Herbu.
+469|Puissance doublée sur Champ Électrifié.
+470|Le type et la force dépendent du champ.
+471|Attaque par derrière et baisse l’A.Sp.
+472|Brûle ceux qui se sont renforcés pendant le tour.
+473|Force doublée si ses stats ont baissé ce tour.
+474|Contrôle l’objet ennemi. Échoue s’il n’en a pas.
+475|Un gaz acide qui fait fondre les objets tenus.
+476|Conseille ses alliés: monte Attaque et Défense.
+477|Trois coups de pied de plus en plus forts.
+478|Frappe deux fois de suite avec ses ailes.
+479|Du sable brûlant qui peut brûler.
+480|Soigne les PV et le statut du lanceur et des alliés.
+481|Le style Ténèbres. Toujours critique.
+482|Le style Eau. Trois coups toujours critiques.
+483|Une cage électrique qui\ndure 
+484|Un pouvoir psychique jaillit\n
+485|Une colère furieuse. Peut apeurer.
+486|Un coup de pied éclair qui baisse la Défense.
+487|Une lance de glace qui frappe les ennemis.
+488|Une nuée de petits spectres sur les ennemis.
+489|Retire 3 PP à la dernière capacité ennemie.
+490|Peut paralyser, empoisonner ou endormir.
+491|Une force psychique qui peut monter la Défense.
+492|Laisse des pierres flottantes.
+493|Un vent d’amour qui peut baisser l’Attaque.
+494|Un pouvoir mystérieux qui monte l’A.Sp.
+495|Une vague qui frappe et blesse aussi le lanceur.
+496|Un rayon de chlorophylle qui blesse aussi.
+497|D’énormes blocs de glace. Peut apeurer.
+498|Une danse qui monte Atq, Déf et Vitesse.
+499|Un choc frontal qui baisse ses défenses.
+500|Double sur un empoisonné. Peut empoisonner.
+501|Critiques fréquents. Monte la Vitesse.
+502|Une rancœur glaciale qui baisse l’Attaque.
+503|Durcit sa peau et monte beaucoup la Défense.
+504|Critiques fréquents. Baisse la Déf ou apeure.
+505|Double sur un ennemi à statut. Peut brûler.
+506|Laisse des picots au sol.
+507|Des vents glacés. Peut baisser la Vitesse.
+508|Une tempête brutale. Peut paralyser.
+509|Du sable brûlant. Peut brûler.
+510|Soigne les PV et le statut du lanceur et de l’allié.
+511|Soigne son statut et monte Attaque et A.Sp.
+512|Une fois Téracristallisé, prend son type Téra.
+513|Protège. Le contact baisse la Vitesse.
+514|Peut rater et blesser. Peut rendre confus.
+515|Plus fort pour chaque allié mis K.O.
+516|Une lumière qui baisse beaucoup la D.Sp.
+517|L’effet dépend de la forme de Nigirigon.
+518|Un poing si rapide qu’il frappe en premier.
+519|Monte beaucoup l’Attaque, baisse beaucoup la Défense.
+520|Force sur ses jambes. Baisse beaucoup la Vitesse.
+521|Les copains frappent d’un à dix coups de suite.
+522|Des pieds glacés qui détruisent le champ.
+523|Puissant, mais rend très vulnérable 1 tour.
+524|Ranime un allié K.O. avec la moitié de ses PV.
+525|Blesse à chaque tour. Double sur Acier et Eau.
+526|Trois éclaboussures de suite.
+527|Chasse les pièges et empoisonne les ennemis.
+528|Donne à l’équipe le talent de la cible.
+529|Perd des PV, mais monte beaucoup Atq, A.Sp. et Vit.
+530|S’agenouille puis tranche. Touche toujours.
+531|Un bouquet piégé. Touche toujours, critique assuré.
+532|Des flammes ardentes qui montent l’A.Sp.
+533|Des pas de danse fluides qui montent la Vitesse.
+534|Brise les murs. Le type dépend de la forme.
+535|Baisse l’A.Sp. Rapporte de l’argent après le combat.
+536|Un désastre qui réduit les PV de moitié.
+537|Plus fort encore s’il est super efficace.
+538|Plus fort encore s’il est super efficace.
+539|Crée un clone, puis laisse la place à un allié.
+540|Range tout. Monte l’Attaque et la Vitesse.
+541|Saute sur l’ennemi et baisse sa Vitesse.
+542|Attaque par surprise et monte sa Vitesse.
+543|Une douche glacée qui baisse l’Attaque.
+544|Une perceuse qui traverse les protections.
+545|Deux rayons mystiques de suite.
+546|Plus il a reçu de coups, plus c’est fort.
+547|Projette son armure et baisse ses défenses.
+548|Une lame qui absorbe la moitié des dégâts.
+549|Se décharge et perd le type Électrik.
+550|Un marteau géant. Jamais deux fois de suite.
+551|Un jet d’eau tranchant. Critiques fréquents.
+552|Plus fort sur Champ Électrifié.
+553|Plus fort sous le soleil.
+554|La lune rousse. Jamais deux fois de suite.
+555|Absorbe la moitié des dégâts. Peut brûler.
+556|Un sirop qui ralentit pendant 3 tours.
+557|Le type dépend du masque. Critiques fréquents.
+558|Se charge, puis tire. Monte d’abord l’A.Sp.
+559|Touche tous les ennemis en Forme Stellaire.
+560|Un rayon parfois deux fois plus puissant.
+561|Protège et brûle au contact.
+562|Tranche avec la lumière. Ignore les protections.
+563|Deux lames de particules de suite.
+564|Critiques plus fréquents, surtout pour les Dragons.
+565|Rend confus ceux qui se sont renforcés ce tour.
+566|Un choc électrique. S’il rate, le lanceur souffre.
+567|Un son qui empêche de se soigner 2 tours.
+568|Apeure qui prépare une capacité prioritaire.
+569|Une chaîne corrosive. Peut empoisonner gravement.
+570|Prend son élan et percute. Puissance variable.
+571|Une boule d’énergie pure. Puissance variable.
+572|Plonge du haut du ciel. Puissance variable.
+573|Noie dans un marais toxique. Puissance variable.
+574|Creuse et percute la cible. Puissance variable.
+575|Lâche une montagne de roche. Puissance variable.
+576|Ligote avec des fils de soie. Puissance variable.
+577|Des rancunes tenaces. Puissance variable.
+578|Tourne très vite et percute. Puissance variable.
+579|Crache un feu intense. Puissance variable.
+580|Un énorme tourbillon. Puissance variable.
+581|L’énergie des plantes. Puissance variable.
+582|Une décharge surpuissante. Puissance variable.
+583|Contrôle la cible. Puissance variable.
+584|Un froid absolu. Puissance variable.
+585|Déchaîne son aura. Puissance variable.
+586|Un trou noir engloutit tout. Puissance variable.
+587|Joue avec la cible. Puissance variable.
+588|Pikachu bondit, chargé d’électricité au maximum.
+589|Un éclair à casquette. Critiques fréquents.
+590|Raichu d’Alola à pleine puissance. Paralyse.
+591|Évoli reçoit la force de ses amis: +2 partout.
+592|Ronflex se lève et attaque de tout son poids.
+593|Mew à pleine puissance. Crée un Champ Psychique.
+594|Archéduc tire une pluie de flèches.
+595|Félinferno s’écrase sur la cible.
+596|Oratoria invoque des tonnes d’eau.
+597|Lougaroc attaque et détruit le champ.
+598|Mimiqui frappe de toutes ses forces.
+599|Ékaïser à pleine puissance. Monte toutes ses stats.
+600|L’esprit gardien réduit beaucoup les PV ennemis.
+601|Solgaleo à pleine puissance. Ignore les talents.
+602|Lunala à pleine puissance. Ignore les talents.
+603|Utilise Attaque ou A.Sp. Ignore les talents.
+604|Marshadow frappe des pieds et des poings.
+605|Attaque Dynamax Feu. Fait briller le soleil.
+606|Attaque Dynamax Insecte. Baisse l’A.Sp. ennemie.
+607|Attaque Dynamax Électrik. Électrise le sol.
+608|Attaque Dynamax Normal. Baisse la Vitesse ennemie.
+609|Attaque Dynamax Combat. Monte l’Attaque alliée.
+610|Attaque Dynamax Spectre. Baisse la Défense ennemie.
+611|Attaque Dynamax Glace.\n
+612|Attaque Dynamax Poison. Monte l’A.Sp. alliée.
+613|Attaque Dynamax Eau. Fait tomber la pluie.
+614|Attaque Dynamax Vol. Monte la Vitesse alliée.
+615|Attaque Dynamax Fée. Répand la brume.
+616|Attaque Dynamax Dragon. Baisse l’Attaque ennemie.
+617|Attaque Dynamax Psy. Crée un Champ Psychique.
+618|Attaque Dynamax Roche. Lève une tempête de sable.
+619|Attaque Dynamax Sol. Monte la D.Sp. alliée.
+620|Attaque Dynamax Ténèbres. Baisse la D.Sp. ennemie.
+621|Attaque Dynamax Plante. Crée un Champ Herbu.
+622|Attaque Dynamax Acier. Monte la Défense alliée.
+623|Fouet G-Max
+624|Florizarre Gigamax. Blesse 4 tours, sauf Plante.
+625|Fournaise G-Max
+626|Dracaufeu Gigamax. Blesse 4 tours, sauf Feu.
+627|Canonnade G-Max
+628|Tortank Gigamax. Blesse 4 tours, sauf Eau.
+629|Illusion G-Max
+630|Papilusion Gigamax. Inflige un statut au hasard.
+631|Foudre G-Max
+632|Pikachu Gigamax. Paralyse les ennemis.
+633|Pactole G-Max
+634|Miaouss Gigamax. Rend les ennemis confus.
+635|Frappe G-Max
+636|Mackogneur Gigamax. Critiques plus fréquents.
+637|Hantise G-Max
+638|Ectoplasma Gigamax. Empêche l’ennemi de fuir.
+639|Bulles G-Max
+640|Krabboss Gigamax. Baisse beaucoup la Vitesse.
+641|Résonance G-Max
+642|Lokhlass Gigamax. Réduit les dégâts 5 tours.
+643|Câlin G-Max
+644|Évoli Gigamax. Rend les ennemis amoureux.
+645|Récolte G-Max
+646|Ronflex Gigamax. Peut rendre les Baies mangées.
+647|Pestilence G-Max
+648|Miasmax Gigamax. Empoisonne les ennemis.
+649|Fonte G-Max
+650|Melmetal Gigamax. Tourmente les ennemis.
+651|Percussion G-Max
+652|Gorythmic Gigamax. Ignore le talent ennemi.
+653|Pyroball G-Max
+654|Pyrobut Gigamax. Ignore le talent ennemi.
+655|Gâchette G-Max
+656|Lézargus Gigamax. Ignore le talent ennemi.
+657|Rafale G-Max
+658|Corvaillus Gigamax. Détruit les murs ennemis.
+659|Ondoiement G-Max
+660|Astronelle Gigamax. Renforce la gravité 5 tours.
+661|Récif G-Max
+662|Torgamord Gigamax. Répand des pierres pointues.
+663|Téphra G-Max
+664|Monthracite Gigamax. Blesse 4 tours, sauf Roche.
+665|Corrosion G-Max
+666|Pomdrapi Gigamax. Baisse l’esquive ennemie.
+667|Nectar G-Max
+668|Dratatin Gigamax. Soigne le statut des alliés.
+669|Enlisement G-Max
+670|Dunaconda Gigamax. Piège dans une tempête de sable.
+671|Choc G-Max
+672|Salarsen Gigamax. Empoisonne ou paralyse.
+673|Combustion G-Max
+674|Scolocendre Gigamax. Piège dans les flammes.
+675|Sentence G-Max
+676|Sorcilence Gigamax. Rend les ennemis confus.
+677|Torpeur G-Max
+678|Angoliath Gigamax. Endort l’ennemi.
+679|Cure G-Max
+680|Charmilly Gigamax. Rend des PV aux alliés.
+681|Percée G-Max
+682|Pachyradjah Gigamax. Répand des pics d’acier.
+683|Usure G-Max
+684|Duralugon Gigamax. Retire des PP à la cible.
+685|Coup Fatal G-Max
+686|Shifours Gigamax. Ignore les protections.
+687|Multicoup G-Max

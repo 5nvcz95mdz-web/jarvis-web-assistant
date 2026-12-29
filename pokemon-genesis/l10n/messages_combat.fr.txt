@@ -1,0 +1,667 @@
+0|<b1> empêche tout changement grâce à <la>!\p
+1|<b1> de <D> augmente<b2>!
+2|{PLAY_SE SE_FLEE}Vous prenez la fuite!\p
+3|Vous avez battu <o1>!
+4|Vous avez battu <o1> et <o2>!
+5|Vous avez perdu contre <o1>!
+6|Vous avez perdu contre <o1> et <o2>!
+7|Match nul contre <o1>!
+8|Match nul contre <o1> et <o2>!
+9|{PLAY_SE SE_FLEE}<o1> prend la fuite!
+10|{PLAY_SE SE_FLEE}<o1> et <o2> prennent la fuite!
+11|Vous avez battu <t1>!\p
+12|Un <om1> sauvage apparaît!\p
+13|Un <om1> sauvage apparaît!\p
+14|Un <om1> sauvage apparaît!{PAUSE 127}
+15|Oh! Un <om1> et un <om2> sauvages apparaissent!\p
+16|Le SPECTRE apparaît!\pZut!\nImpossible d’identifier le SPECTRE!\p
+17|Le SPECTRE apparaît!\p
+18|<t1> veut se battre!\p
+19|<o1> veut se battre!
+20|<o1> et <o2> veulent se battre!
+21|<t1> envoie <om1>!
+22|<t1> envoie <om1> et <om2>!
+23|<t1> envoie <b1>!
+24|<o1> envoie <lom1>!
+25|<o2> envoie <b1>!
+26|<o1> envoie <lom2>!
+27|À toi de jouer, <b1>!
+28|Fais attention, <pm1>!
+29|Encore un petit effort! Tiens bon, <b1>!
+30|L’ennemi faiblit! Vas-y, <b1>!
+31|<lp> envoie <lpm1>! <lpm2>, go!
+32|<lp> envoie <lpm2>! <lpm1>, go!
+33|<lp> envoie <b1>!
+34|<lp> envoie <b1>!
+35|<lp> rappelle <lpm1>!
+36|<lp> rappelle <lpm2>!
+37|<b1>, on change! Reviens!
+38|OK, <b1>! Reviens!
+39|Bon travail, <b1>! Reviens!
+40|<t1> rappelle <b1>!
+41|<t2> rappelle <b1>!
+42|<o2> rappelle <b1>!
+43| sauvage
+44| ennemi
+45| sauvage
+46| ennemi
+47|Ennemi
+48|Ennemi
+49|Ennemi
+50|<A> utilise <b3>!
+51|est trop épicé!
+52|est trop sec!
+53|est trop sucré!
+54|est trop amer!
+55|est trop acide!
+56|quelqu’un
+57|Annette
+58|Léo
+59|Vous avez battu <t1> et <t2>!\p
+60| énormément
+61| énormément
+62|Le terrain redevient normal!
+63|<b1> veut apprendre la capacité <b2>.\p
+64|Mais <b1> connaît déjà quatre capacités.\p
+65|Faut-il oublier une ancienne capacité pour <b2>?
+66|<b1> oublie <b2>…\p
+67|{PAUSE 32}Voulez-vous vraiment que <b1> renonce à <b2>?
+68|<S> se protège!
+69|Ça n’affecte pas <D2>…
+70|Ça n’affecte pas <S2>…
+71|Ça n’affecte pas <E2>…
+72|<S> est K.O.!\p
+73|Vous remportez <b1>¥!\p
+74|Vous n’avez plus aucun Pokémon en état de se battre!\p
+75|Dans la panique, vous perdez <b1>¥…
+76|Vous donnez <b1>¥ au vainqueur…
+77|Vous êtes accablé par la défaite!
+78|<S> empêche la fuite avec <sa>!\p
+79|Touché <b1> fois<b2>!
+80|<b1> de <S> endort <E2>!
+81|<S> est déjà endormi!
+82|<E> est empoisonné par <b1> de <S2>!
+83|<A> souffre du poison!
+84|<S> est déjà empoisonné!
+85|<E> est gravement empoisonné!
+86|L’énergie de <S> est drainée!
+87|<b1> de <S> brûle <E2>!
+88|<A> souffre de sa brûlure!
+89|<b1> de <S> gèle <E2>!
+90|<S> n’est plus gelé!
+91|<mv> de <S> fait fondre la glace!
+92|<E> est paralysé! Il aura du mal à attaquer!
+93|<b1> de <S> paralyse <E2>! Il aura du mal à attaquer!
+94|<A> est paralysé! Il ne peut pas attaquer!
+95|<S> est déjà paralysé!
+96|<E> n’est plus paralysé!
+97|<b1> de <S> est déjà au maximum!
+98|<b1> de <S> est déjà au minimum!
+99|<A> n’est plus confus!
+100|<E> tombe amoureux!
+101|<A> est amoureux de <S2>!
+102|<A> a la trouille! Il ne peut pas attaquer!
+103|<A> récupère des PV!
+104|Les PV de <E> sont au maximum!
+105|Mur Lumière protège <at2> des capacités spéciales!
+106|Protection protège <at2> des capacités physiques!
+107|Voile Aurore protège <at2> des capacités physiques et spéciales!
+108|<at1> est recouverte d’un voile mystérieux!
+109|<E> est protégé par Rune Protect!
+110|<at1> n’est plus protégée par le voile mystérieux!
+111|<A> s’endort et récupère ses PV!
+112|<A> absorbe la lumière!
+113|<A> baisse la tête!
+114|<A> se cache dans le sol!
+115|<E> est pris dans l’étreinte de <S2>!
+116|<E> est piégé par le tourbillon!
+117|<E> est ligoté par <S2>!
+118|<S> referme ses pinces sur <E2>!
+119|<E> s’entoure de brume!
+120|<S> est protégé par la brume!
+121|<E> est prêt à tout donner!
+122|<A> est blessé par le contrecoup!
+123|<A> est touché par la grêle!
+124|<E> est infecté!
+125|<S> évite l’attaque!
+126|<E> évite l’attaque!
+127|Vampigraine draine l’énergie de <S>!
+128|Le brouhaha réveille <E2>!
+129|<E> provoque un brouhaha!
+130|Mais <D2> ne peut pas dormir dans ce brouhaha!
+131|Mais le brouhaha garde <D2> éveillé!
+132|<D> reste éveillé!
+133|<A> libère son énergie!
+134|<S> est confus à cause de la fatigue!
+135|Vous ramassez <b1>¥!\p
+136|<E> crée un clone!
+137|Le clone prend les dégâts à la place de <S2>!\p
+138|Le clone de <S> disparaît!\p
+139|La frénésie de <S> augmente!
+140|<b1> de <E> est sous entrave!
+141|<mv> de <A> est sous entrave!\p
+142|La capacité de <S> n’est plus sous entrave!
+143|<E> doit faire un encore!
+144|<S> ne peut utiliser que <mv>!\p
+145|L’encore de <S> est terminé!
+146|<A> vise <E2>!
+147|<E> veut entraîner son assaillant dans sa chute!
+148|<D> entraîne son assaillant dans sa chute!
+149|<b1> de <E> perd <b2> PP!
+150|<A> vole l’objet <it> de <b2>!
+151|<E> ne peut plus s’enfuir!
+152|<E> commence à cauchemarder!
+153|<A> sacrifie des PV et lance une malédiction sur <E2>!
+154|Des picots s’éparpillent autour de <dt2>!
+155|<S> est blessé par les picots!
+156|<E> est identifié!
+157|<S> encaisse les coups!
+158|<A> sacrifie des PV et porte son Attaque au maximum!
+159|<S> copie les changements de stats de <E2>!
+160|<A> se libère de Vampigraine!
+161|<E> devient le centre de l’attention!
+162|Force Nature de <A> devient <mv>!
+163|<A> n’a plus de capacité utilisable!\p
+164|<E> est victime de Tourmente!
+165|La tourmente empêche <A2> d’utiliser deux fois de suite la même capacité!\p
+166|<S> se concentre au maximum!
+167|<E> répond à la provocation!
+168|<A> ne peut pas utiliser <mv> après la provocation!\p
+169|<A> est prêt à aider <D2>!
+170|<A> échange son objet avec sa cible!
+171|<E> copie le talent de <D2>!
+172|<E> plante ses racines!
+173|<E> est ancré au sol par ses racines!
+174|<E> commence à somnoler!
+175|<A> fait tomber l’objet <it> de <E2>!
+176|<A> échange son talent avec sa cible!
+177|<A> scelle les capacités qu’il partage avec sa cible!
+178|<A> ne peut pas utiliser la capacité scellée <mv>!\p
+179|<E> veut que sa cible subisse sa rancune!
+180|<A> perd tous les PP de <b1> à cause de la rancune!
+181|<A> s’entoure du Reflet Magik!
+182|<A> renvoie <mv>!
+183|<A> attend que sa cible agisse!
+184|<A> saisit la capacité de <S2>!
+185|<sa> de <S> fait tomber la pluie!
+186|<da> de <D> empêche <A2> d’utiliser <mv>!
+187|<S> récupère des PV.
+188|<E> prend le type <b1>!
+189|<S> ne peut pas être confus!
+190|La puissance des capacités Feu de <S> augmente!
+191|<E> est ancré au sol par ses ventouses!
+192|Les stats de <S> ne baissent pas!
+193|<A> est blessé par <b1> de <D2>!
+194|Il calque <b2> de <b1>!
+195|<b1> de <S> augmente<b2>!
+196|<b1> de <S> baisse<b2>!
+197|Un…{PAUSE 10}deux…{PAUSE 10}et…{PAUSE 10}{PAUSE 20}{PLAY_SE SE_BALL_BOUNCE_1}tadaaa!\p
+198|{PLAY_SE SE_FLEE}<b1> sauvage s’enfuit!
+199|Impossible de s’enfuir!\p
+200|Une tempête de sable se lève!
+201|La tempête de sable fait rage.
+202|Le soleil se met à briller!
+203|La grêle continue de tomber.
+204|Il y a des pièces partout!
+205|Mais il n’a pas assez de PV pour créer un clone!
+206|Tous les Pokémon qui ont entendu le chant seront K.O. dans trois tours!
+207|Vous utilisez <it>!
+208|Le Dresseur bloque votre Poké Ball!
+209|Il évite votre Poké Ball! Ce Pokémon ne peut pas être capturé!
+210|Oh non! Le Pokémon s’est libéré!
+211|Aaah! Presque!
+212|Et hop! <dn> est capturé!{WAIT_SE}{PLAY_BGM MUS_CAUGHT}\p
+213|Et hop! <dn> est capturé!{WAIT_SE}{PLAY_BGM MUS_CAUGHT}{PAUSE 127}
+214|Donner un surnom à <dn>?
+215|Les données de <dn> sont ajoutées au Pokédex!\p
+216|Il pleut!
+217|La tempête de sable fait rage!
+218|Fuite impossible!\p
+219|<A> ignore les ordres et continue à dormir!
+220|<t1> va envoyer <b2>. Voulez-vous changer de Pokémon?
+221|{PLAY_SE SE_DING_DONG}ANNONCE: Vous n’avez plus de Safari Balls! C’est fini!\p
+222|<it> soigne la paralysie de <S2>!
+223|<it> soigne l’empoisonnement de <S2>!
+224|<it> soigne la brûlure de <S2>!
+225|<it> dégèle <S2>!
+226|<it> réveille <S2>!
+227|<it> met fin à la confusion de <S2>!
+228|<it> soigne le problème de <b1> de <S2>!
+229|<S> récupère de la santé grâce à <it>!
+230|<S> restaure les PP de <b1> grâce à <it>!
+231|<S> ramène ses stats à la normale grâce à <it>!
+232|<S> récupère quelques PV grâce à <it>!
+233|<it> n’autorise que l’utilisation de <mv>!\p
+234|<S> tient bon grâce à <it>!
+235|<A> récupère des PV.
+236|<sa> de <S> déclenche une tempête de sable!
+237|<b1> de <S> ne baisse pas!
+238|<A> tombe amoureux!
+239|L’objet de <S> ne peut pas être retiré!
+240|<E> aspire le suintement!
+241|<S> se transforme!
+242|<E> trouve l’objet <it>!
+243|<it> augmente<b2> <b1> de <S2>!
+244|<it> baisse<b2> <b1> de <S2>!
+245|<S> utilise <it> et se motive!
+246|<sa> de <S> rend <mv> inefficace!
+247|<E> est piégé par les sables mouvants!
+248|<sa> de <S> intensifie les rayons du soleil!
+249|<D> prend l’attaque sur lui!
+250|<A> choisit Vœu Destructeur comme destinée!
+251|{PLAY_SE SE_FLEE}<A> s’enfuit grâce à <it>!\p
+252|{PLAY_SE SE_FLEE}<A> s’enfuit grâce à <aa>!\p
+253|<it> ramène <S2> à son état normal!
+254|<atc> utilise <it>!
+255|<S> rend l’attaque inefficace!
+256|<D> est déjà brûlé!
+257|<sa> de <S> bloque <mv>!
+258|L’effet de <b1> se dissipe pour <at2>!
+259|<sa> de <S> soigne son problème de <b1>!
+260|Une lueur apparaît dans les yeux de <S2>!
+261|<S> se met en position!
+262|<S> commence à gronder!
+263|<S> en redemande!
+264|Le combat est abandonné.
+265|<D> encaisse les coups grâce à <da>!
+266|<A> est chargé à bloc grâce à <it>!
+267|<A> est blessé par <it>!
+268|La gravité s’intensifie!
+269|<E> se réveille!
+270|Un vent arrière souffle pour <at2>!
+271|<A> revient vers <atn>!
+272|<E> ne peut plus utiliser d’objets!
+273|<E> lance l’objet <it>!
+274|<E> ne peut plus être soigné!
+275|<E> échange son Attaque et sa Défense!
+276|Le talent de <E> est annulé!
+277|Air Veinard protège <at2> des coups critiques!
+278|<E> acquiert <da>!
+279|Des pics toxiques s’éparpillent autour de <dt2>!
+280|<A> échange ses changements de stats avec sa cible!
+281|<E> s’entoure d’un voile d’eau!
+282|<E> lévite sur un champ magnétique!
+283|<A> fausse les dimensions!
+284|Des pierres pointues lévitent autour de <dt2>!
+285|<E> est piégé par le tourbillon de magma!
+286|<A> disparaît instantanément!
+287|<mv> protège <at2>!
+288|<E> partage sa garde avec sa cible!
+289|<E> partage sa force avec sa cible!
+290|Un espace étrange se crée! La Défense et la Défense Spéciale sont échangées!
+291|<E> devient plus agile!
+292|<E> est envoyé dans les airs!
+293|Un espace étrange se crée! Les objets tenus n’ont plus d’effet!
+294|<E> tombe à pic!
+295|<E> prend le type <b1>!
+296|<E> accepte la proposition!
+297|Les changements de stats de <E> sont annulés!
+298|<A> et <S2> échangent leurs places!
+299|<A> prend le même type que <D2>!
+300|<A> peut de nouveau utiliser des objets!
+301|vol magnétik
+302|<b1> de <S> se dissipe!
+303|<A> n’est plus sous l’effet de Lévikinésie!
+304|Le vent arrière de <at2> s’essouffle!
+305|L’Air Veinard de <at2> se dissipe!
+306|Les dimensions redeviennent normales!
+307|Zone Étrange se dissipe! La Défense et la Défense Spéciale redeviennent normales!
+308|Zone Magique se dissipe! Les objets tenus retrouvent leurs effets!
+309|L’effet de Lance-Boue se dissipe.
+310|L’effet de Tourniquet se dissipe.
+311|La gravité redevient normale!
+312|Un voile d’eau restaure les PV de <A2>!
+313|L’électricité quitte le terrain.
+314|La brume quitte le terrain.
+315|L’étrangeté quitte le terrain!
+316|L’herbe disparaît du terrain.
+317|<da> de <D> augmente<b2> <b1>!
+318|<S> monte <b1> au maximum!
+319|<aa> de <A> augmente<b2> <b1>!
+320|Le poison soigne un peu <A2>!
+321|<D> souffre de Mauvais Rêve!
+322|<S> brise le moule!
+323|<S> dégage une aura instable!
+324|<S> dégage une aura flamboyante!
+325|<S> a du mal à démarrer!
+326|<A> arrive enfin à se bouger!
+327|<aa> de <A> lui coûte cher!
+328|<A> est blessé!
+329|<S> frissonne!
+330|<sa> prévient <S2>: <E2> possède <b1>!
+331|<aa> de <A> le soigne un peu!
+332|<S> est fouillé! Il tient l’objet <it>!
+333|<et1> est trop tendue pour manger des Baies!
+334|<A> récolte l’objet <it>!
+335|<aa> de <A> lui donne le type <b1>!
+336|<S> partage <it> avec <E2>!
+337|Des pierres pointues transpercent <S2>!
+338|Les pics toxiques autour de <et2> disparaissent!
+339|<S> est empoisonné!
+340|<S> est gravement empoisonné!
+341|<E> est pris dans une toile gluante!
+342|Le vœu de soin se réalise pour <S2>!
+343|<S> récupère de l’énergie!
+344|<S> est entouré d’un clair de lune mystique!
+345|<b1> de <A> est sous entrave!
+346|<A> acquiert <aa>!
+347|<da> de <D> baisse<b2> <b1>!
+348|<b1> de <D> est déjà au maximum!
+349|<mv> de <D> est renvoyé!
+350|<E> prend l’apparence de <S2>!
+351|<it> empêche d’utiliser des capacités de statut!\p
+352|<A> ne peut pas utiliser <mv> à cause de la gravité!\p
+353|<A> ne peut pas être soigné!\p
+354|Cet effet n’est pas encore disponible!\p
+355|Une toile gluante s’étend autour de <dt2>!
+356|L’action de <E> est retardée!
+357|<A> balaie les Pics Toxik!
+358|<A> balaie la Toile Gluante!
+359|<A> balaie le Piège de Roc!
+360|Un déluge de plasma s’abat sur le terrain!
+361|Les changements de stats de <E2> sont inversés!
+362|La brume recouvre le terrain!
+363|L’herbe recouvre le terrain!
+364|L’électricité parcourt le terrain!
+365|Le terrain devient étrange!
+366|Les capacités de <E> sont électrifiées!
+367|<it> de <A> réagit au Méga-Anneau de <atn>!
+368|<A> méga-évolue en Méga-<b1>!
+369|<E> est harcelé par <S2>!
+370|Ça n’aura aucun effet sur <E2>!
+371|Les flammes jaillissantes touchent <E2>!
+372|<E> reçoit <it> de <A2>!
+373|Le type <b1> est ajouté à <E2>!
+374|<E> se laisse prendre à la feinte!
+375|<A> ne peut pas utiliser <mv>!
+376|<E> est couvert de poudre!
+377|La poudre qui recouvre le Pokémon explose au contact du feu!
+378|<A> n’a mangé aucune Baie tenue et ne peut pas roter!\p
+379|<A> vole les bonus de stats de sa cible!
+380|La gravité fait chuter <E2>!
+381|<D> s’entoure de brume protectrice!
+382|<A> est soigné par le champ herbu!
+383|<D> est protégé par le champ électrifié!
+384|<S> est protégé par le champ psychique!
+385|<S> n’est pas affecté grâce à <it>!
+386|<S> s’entoure d’un voile de pétales!
+387|<D> est protégé par un voile aromatique!
+388|Félicitations, <pl>!
+389|<D> suit les instructions de <A2>!
+390|<A> peut de nouveau utiliser des capacités sonores!
+391|Exécu-Son empêche <A2> d’utiliser certaines capacités!\p
+392|<E> se concentre intensément!
+393|<it> augmente la puissance de <A2>!
+394|<it> réduit les dégâts subis par <S2>!
+395|<S> flotte grâce à son Ballon!
+396|Le Ballon de <S> éclate!
+397|<it> de <E> brûle!
+398|<A> vole et mange <it> de sa cible!
+399|L’illusion de <S> se dissipe!
+400|<A> soigne le problème de <D2>!
+401|<E> s’est entièrement consumé!
+402|<A> n’est plus sous l’effet de <S2>!
+403|<sa> de <S> augmente<b2> <b1>!
+404|<sa> de <S> est transmis!
+405|<A> absorbe de l’énergie!
+406|Personne ne pourra quitter le terrain au prochain tour!
+407|<D> tombe amoureux à cause de <it>!
+408|<A> s’entoure d’une lumière glaciale!
+409|<it> de <S> empêche ses stats de baisser!
+410|Le souhait ardent de <atn> atteint <A2>!
+411|Les effets de la météo disparaissent.
+412|<S> exerce sa pression!
+413|<S> dégage une aura ténébreuse!
+414|<S> dégage une aura féerique!
+415|<S> inverse les auras des autres Pokémon!
+416|<S> somnole!
+417|Tous les écrans du terrain sont dissipés!
+418|<S> trouve l’objet <it>!
+419|Une tempête de sable se lève!
+420|Les deux Pokémon seront K.O. dans trois tours!
+421|L’aura de <A> s’embrase!
+422|<S> possède deux talents!
+423|Les changements de stats de <E> sont annulés!
+424|<A> agit plus vite que d’habitude grâce à <b1>!
+425|<S> améliore la précision de sa prochaine capacité grâce à <it>!
+426|<S> oublie la provocation!
+427|<S> n’est plus amoureux!
+428|L’objet de <A> ne peut pas être retiré!
+429|<it> s’accroche à <A2>!
+430|<E> n’est plus brûlé!
+431|<S> brandit un Carton Rouge face à <A2>!
+432|<S> est rappelé grâce à <it>!
+433|<S> n’est plus amoureux grâce à <it>!
+434|<S> n’est plus tourmenté!
+435|<S> peut de nouveau être soigné!
+436|<A> déborde d’énergie grâce au lien avec son Dresseur!\p
+437|<A> devient Sachanobi!\p
+438|Le soleil devient extrêmement intense!
+439|Le soleil redevient normal!
+440|L’attaque Eau s’évapore sous le soleil intense!
+441|Le soleil extrêmement intense n’est pas du tout affecté!
+442|Une pluie battante se met à tomber!
+443|La pluie battante s’est arrêtée!
+444|L’attaque Feu s’éteint sous la pluie battante!
+445|La pluie battante ne faiblit pas!
+446|Un vent mystérieux protège les Pokémon de type Vol!
+447|Le vent mystérieux s’est dissipé!
+448|Le vent mystérieux continue de souffler!
+449|Le vent mystérieux affaiblit l’attaque!
+450|Il n’a pas de Baie et ne peut pas utiliser cette capacité!\p
+451|Primo-Résurgence de <S>! Il retrouve sa forme originelle!
+452|Mais <A2> ne peut pas utiliser cette capacité!
+453|Mais <A2> ne peut pas l’utiliser dans son état actuel!
+454|La protection de <E2> est brisée!
+455|<aa> n’autorise que l’utilisation de <mv>!\p
+456|<S> échange son talent avec sa cible!
+457|<E> n’est plus empoisonné!
+458|<S> prend le type <b1>!
+459|Aucun des deux Pokémon ne peut s’enfuir!
+460|<A> ne peut plus s’enfuir à cause de Dernier Carré!
+461|<D> devient vulnérable au feu!
+462|<E> va être attaqué par son objet <it>!
+463|<E> ne peut plus s’enfuir à cause d’Octoprise!
+464|Un gaz inhibiteur envahit les lieux!
+465|Le gaz inhibiteur se dissipe!
+466|<D> est trop lourd pour être soulevé!
+467|<A> emporte <D2> dans les airs!
+468|<E> est pris dans un piège!
+469|<A> déborde d’énergie cosmique!
+470|<S> commence à chauffer son bec!
+471|<A> échange les effets qui touchent chaque camp!
+472|<A> s’entoure de la Force Z!
+473|<A> déchaîne toute la puissance de sa capacité Z!
+474|La Force Z ramène les stats réduites de <S2> à la normale!
+475|La Force Z augmente les stats de <S2>!
+476|La Force Z augmente le taux de critique de <S2>!
+477|La Force Z restaure les PV de <S2>!
+478|La Force Z augmente les stats de <S2>!
+479|La Force Z restaure les PV de <S2>!
+480|<A> évacue le poison pour ne pas vous inquiéter!
+481|<A> se réveille pour ne pas vous inquiéter!
+482|<A> rassemble son énergie et surmonte sa paralysie pour ne pas vous inquiéter!
+483|<A> guérit sa brûlure par pure volonté pour ne pas vous inquiéter!
+484|<A> fait fondre la glace avec détermination pour ne pas vous inquiéter!
+485|<S> tient bon pour ne pas vous faire de peine!
+486|<E> utilise toute son électricité!
+487|<E> échange <b1> avec sa cible!
+488|<mv> charge <E2> d’énergie!
+489|Le soleil active Paléosynthèse de <S2>!
+490|<S> fait briller le soleil et accélère son pouls ancestral!
+491|<S> se dore au soleil et accélère son pouls ancestral!
+492|<b1> de <S> est renforcé!
+493|Le Champ Électrifié active Charge Quantique de <S2>!
+494|<S> électrifie le terrain et alimente son moteur du futur!
+495|<S> alimente son moteur du futur grâce au Champ Électrifié!
+496|<sa> de <S> affaiblit <b1> des Pokémon alentour!\p
+497|<S> puise sa force dans ses alliés vaincus!
+498|<sa> de <S> empêche <da> de <D2> d’agir!
+499|<S> pose un piège-carapace!
+500|Le piège-carapace de <A> ne fonctionne pas!
+501|Les picots autour de <at2> disparaissent!
+502|Les pics toxiques autour de <at2> disparaissent!
+503|La toile gluante autour de <at2> disparaît!
+504|Les pierres pointues autour de <at2> disparaissent!
+505|<S> n’a pas pu se protéger entièrement et subit des dégâts!
+506|L’effet de Stockage de <A> se dissipe!
+507|<b1> est ranimé et prêt à se battre!
+508|<b1> récupère des PV.
+509|<b1> est guéri!
+510|Les PP de <b2> de <b1> sont restaurés!
+511|<S> piège <E2>!
+512|<A> souffre de ses gelures!
+513|<E> a des gelures!
+514|<it> soigne les gelures de <S2>!
+515|<A> guérit ses gelures par pure volonté pour ne pas vous inquiéter!
+516|<S> n’a plus de gelures!
+517|<mv> de <S> soigne ses gelures!
+518|<S> copie les bonus de l’adversaire grâce à son Herbe Miroir!
+519|Il commence à neiger!
+520|La neige continue de tomber.
+521|La neige s’arrête.
+522|Il commence à neiger!
+523|<A> corrode <it> de <E2>!
+524|Une lumière éclatante jaillit de <A2>!
+525|<A> retrouve sa vraie puissance grâce à l’Ultra-Explosion!
+526|Le reste de l’équipe gagne aussi des points Exp. grâce au Multi Exp!\p
+527|<b1> ne peut pas être utilisé!\p
+528|<E> est attaqué par Salaison!
+529|<E> est couvert de sirop collant!
+530|Des pointes d’acier lévitent autour de <dt2>!
+531|Les pointes d’acier transpercent <D2>!
+532|<A> balaie les pointes d’acier!
+533|Les pointes d’acier autour de <at2> disparaissent!
+534|<et1> est prise au piège par des lianes!
+535|<A> est blessé par le Fouet G-Max!
+536|<et1> est prise dans un tourbillon d’eau!
+537|<A> est blessé par la Canonnade G-Max!
+538|<et1> est entourée de flammes!
+539|<A> est brûlé par la Fournaise G-Max!
+540|<et1> est entourée de rochers!
+541|<A> est blessé par le Téphra G-Max!
+542|La puissance du Dynamax bloque la capacité!
+543|<S> devient un véritable héros!
+544|Les deux capacités n’en font plus qu’une! C’est une capacité combinée!{PAUSE 16}
+545|Un arc-en-ciel apparaît au-dessus de <et2>!
+546|L’arc-en-ciel au-dessus de <at2> disparaît!
+547|<A> attend la capacité de <apn>…{PAUSE 16}
+548|Une mer de feu enveloppe <et2>!
+549|<A> est blessé par la mer de feu!
+550|La mer de feu autour de <at2> disparaît!
+551|Un marécage enveloppe <et2>!
+552|Le marécage autour de <at2> disparaît!
+553|<A> s’apprête à raconter une blague qui jette un froid!
+554|<E> boit tout le matcha préparé par <S2>!
+555|<A> absorbe l’électricité!
+556|<it> est épuisé…
+557|<E> perd son type <b1>!
+558|<E> se défait de sa queue pour créer un leurre!
+559|<A> s’entoure d’une lumière intense!
+560|Un parfum sucré s’échappe du sirop qui recouvre <E2>!
+561|Les dimensions sont faussées!
+562|Un espace étrange se crée! Les objets tenus n’ont plus d’effet!
+563|Un espace étrange se crée! La Défense et la Défense Spéciale sont échangées!
+564|Le grand ménage est terminé!
+565|<A> se téracristallise en type <b1>!
+566|<S> utilise <it> et active <sa>!
+567|Un épais brouillard se lève!
+568|Le brouillard est épais…
+569|Le brouillard se dissipe.
+570|La carapace de <D> brille! Les affinités de types sont faussées!
+571|<A> se donne à fond dans cette attaque!
+572|<S> est avalé par <b1> et en prend le commandement!
+573|<pl> joue de l’objet <it>.\pQuelle mélodie entraînante!
+574|<pl> joue de l’objet <it>.
+575|Le son de la flûte réveille les Pokémon!
+576|Le soleil brille intensément!
+577|Il grêle!
+578|Il neige!
+579|Le terrain est recouvert d’herbe!
+580|La brume recouvre le terrain!
+581|L’électricité parcourt le terrain!
+582|Le terrain est étrange!
+583|Métronome permet d’utiliser <mv>!
+584|La règle du sommeil garde <D2> éveillé!
+585|C’est super efficace sur <S2> et <spn>!
+586|Ce n’est pas très efficace sur <S2> et <spn>.
+587|Ça n’affecte pas <S2> et <spn>…
+588|Ajouter <dn> à l’équipe?
+589|<A> prend sa forme Dynamax géante!
+590|<A> prend sa forme Gigamax géante!
+591|C’est l’heure du Dynamax!
+592|C’est l’heure du Gigamax!
+593|Voulez-vous abandonner ce combat? Abandonner équivaut à une défaite.
+594|Vous sentez de nombreuses présences!
+595|<A> prend sa Forme Parfaite!
+596|Le talent de <A> est protégé par <it>!
+597|<A> a trop peur pour bouger!
+598|SPECTRE: Va-t’en…… Va-t’en……
+599|Le SCOPE SYLPHE révèle l’identité\ndu SPECTRE!
+600|Le SPECTRE était Ossatueur!\p
+601|{B_TRAINER1_NAME}: <om1>, reviens!
+602|<pl> lance un CAILLOU\nsur <om1>!
+603|<pl> lance un APPÂT\nà <om1>!
+604|<om1> est en colère!
+605|<om1> mange!
+606|Le déguisement de <S> est brisé!
+607|<sa> s’active!
+608|<sa> prend fin!
+609|<S> n’est plus paralysé!
+610|<S> n’est plus empoisonné!
+611|<S> n’est plus brûlé!
+612|<S> se réveille!
+613|<S> n’est plus confus!
+614|<b1> n’est plus paralysé!
+615|<b1> n’est plus empoisonné!
+616|<b1> n’est plus brûlé!
+617|<b1> se réveille!
+618|<b1> n’est plus gelé!
+619|<b1> n’a plus de gelures!
+620|L’Attaque de <S> ne baisse pas!
+621|<dn> est affaibli!\nLance une Poké Ball!
+622|Cette capacité est inutilisable!\p
+623|La Protection de <dt2> se dissipe!
+624|Le Mur Lumière de <dt2> se dissipe!
+625|Le Voile Aurore de <dt2> se dissipe!
+626|Ce n’est presque pas efficace…
+627|C’est extrêmement efficace!
+628|Ce n’est pas très efficace sur <S2>.
+629|C’est super efficace sur <S2>!
+630|Ce n’est presque pas efficace sur <S2>.
+631|C’est extrêmement efficace sur <S2>!
+632|C’est extrêmement efficace sur <S2> et <spn>!
+633|Ce n’est presque pas efficace sur <S2> et <spn>.
+634|Coup critique sur <S2>!
+635|<A> perd une partie de ses PV!
+636|<A> n’a mangé aucune Baie tenue et ne peut pas roter!\p
+637|Que doit faire\n<b1>?
+638|Attaque{CLEAR_TO 56}Sac\nPokémon{CLEAR_TO 56}Fuite
+639|{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW 13 14 15}BALL{CLEAR_TO 56}APPÂT\nCAILLOU{CLEAR_TO 56}FUITE
+640|{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}PP\nTYPE/
+641|{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}Quelle capacité\noublier?
+642|{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}Capturer\nLaisser
+643|{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}Oui\nNon
+644|{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}Échanger\nlequel?
+645|Safari Balls
+646|Reste: $
+647|{BACKGROUND TRANSPARENT}{ACCENT TRANSPARENT}Vict.
+648|{BACKGROUND TRANSPARENT}{ACCENT TRANSPARENT}Déf.
+649|{BACKGROUND TRANSPARENT}{ACCENT TRANSPARENT}Nul
+650|<t1> envoie <om1>!\p<t2> envoie <om2>!
+651|<t2> envoie <b1>!
+652|<t1> et <t2> veulent se battre!\p
+653|<pc> envoie <pm2>! <pm1>, go!
+654|<pc> envoie <pm1>! <pm2>, go!
+655|<pc> envoie <pm1>!
+656|<pc> envoie <pm2>!
+657|<pc> rappelle <pm1>!
+658|<pc> rappelle <pm2>!
+659|{PLAY_SE SE_FLEE}<t1> prend la fuite!
+660|Vous avez perdu contre <t1>!
+661|Match nul contre <t1>!
+662|<o1> veut se battre!\p
+663|<o1> et <o2> veulent se battre!\p
+664|L’équipe ennemie
+665|l’équipe ennemie
+666|Le vieil homme

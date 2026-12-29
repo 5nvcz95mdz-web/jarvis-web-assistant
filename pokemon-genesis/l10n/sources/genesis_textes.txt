@@ -1,0 +1,137 @@
+// ===== Départ =====
+@Genesis_Texte_MamanArrivee
+Maman: Et voilà, {PLAYER}! Les déménageurs sont repartis et tout est rangé.
+Bienvenue à Bourg-en-Vol! Ici, la nature commence juste derrière la maison.
+Avant de filer, enfile donc ça. C'est mon cadeau de bienvenue!
+@Genesis_Texte_MamanVaVoirSeko
+Maman: Maintiens le bouton B pour courir.
+Le Prof. Seko, un vieil ami de papa, étudie les Pokémon sur la Route 101, juste au nord d'ici.
+Il t'attend. Va vite le voir!
+@Genesis_Texte_SekoPokedex
+Prof. Seko: Tu sais, {PLAYER}, Hoenn est en train de changer.
+Des Pokémon venus de très loin s'installent chez nous, et personne ne sait pourquoi.
+J'ai besoin de quelqu'un qui n'a pas peur de marcher. Prends ce Pokédex et aide-moi à comprendre!
+@Genesis_Texte_SekoBalls
+Prof. Seko: Voilà aussi de quoi attraper tes premiers Pokémon.
+@Genesis_Texte_SekoLiberte
+Prof. Seko: Aucune route n'est imposée, {PLAYER}. Va où ta curiosité te mène!
+Au nord, il y a Rosyères et tout le reste de Hoenn. À l'est, un vieux sentier descend vers la Vallée Genesis.
+Les huit Arènes t'attendent dans l'ordre que tu veux. Leurs Champions adaptent leur équipe à tes Badges.
+Mais méfie-toi: loin des villes, certains Pokémon sont redoutables. Savoir fuir, c'est aussi de la sagesse!
+@Genesis_Texte_RivalRoute103
+{RIVAL}: Alors comme ça, papa t'a confié un Pokédex? On est à égalité!
+Moi, je continue mes recherches. On se recroisera quelque part dans Hoenn, c'est sûr!
+// ===== Clémenti-Ville =====
+@Genesis_Texte_PapaArenesLibres
+Papa: Bon, maintenant…
+{PLAYER}, Hoenn compte huit Arènes. Tu peux les affronter dans l'ordre qui te plaît, la mienne comprise.
+Chaque Champion adapte son équipe à tes Badges. Un combat gagné d'avance n'apprend rien!
+Je serai au fond de l'Arène. Traverse les salles et viens me trouver quand tu te sentiras à la hauteur.
+@Genesis_Texte_PapaDefi
+Papa: Ah! Te voilà.
+{PLAYER}… Tu n'imagines pas depuis combien de temps j'attends ce jour.
+Ici, je ne suis plus seulement ton père. Je suis le Champion de Clémenti-Ville, et je ne te ferai aucun cadeau!
+Montre-moi tout ce que tu as appris en chemin!
+@Genesis_Texte_PapaTimmySurf
+Ah, attends! Je tiens à te remercier comme il se doit. Accepte ceci!
+@Genesis_Texte_OutilSansApprendre
+Tes Pokémon n'ont pas besoin d'apprendre la capacité. Il suffit d'avoir dans l'équipe un Pokémon qui en est capable!
+// ===== Outils offerts par les Champions =====
+@Genesis_Texte_ChampionOutil
+Ah, une dernière chose! Cette CS va de pair avec mon Badge.
+Inutile de l'apprendre à un Pokémon: il suffit d'en avoir un dans l'équipe qui en est capable.
+// ===== Histoire : personnages rencontrés trop tôt =====
+@Genesis_Texte_DockSansColis
+Dock: Désolé, je suis débordé!
+On attend des pièces de la Devon SARL de Mérouville. Sans elles, impossible d'avancer.
+Si tu croises leur livreur, envoie-le-moi!
+@Genesis_Texte_PierreSansLettre
+Je m'appelle Pierre. Je suis passionné de pierres rares, alors je voyage un peu partout.
+Cette grotte est ancienne. Les peintures de ses murs racontent un combat entre la terre et la mer…
+Si tu passes par Mérouville, salue mon père de ma part: il dirige la Devon SARL.
+// ===== Ligue =====
+@Genesis_Texte_LigueBadges
+Seuls les Dresseurs qui possèdent les huit Badges de Hoenn peuvent passer.
+Il t'en manque encore {STR_VAR_1}. Reviens quand tu les auras tous!
+@Genesis_Texte_LigueHistoire
+Tes huit Badges sont en règle, {PLAYER}!
+Hélas, la Ligue est fermée. Notre Maître est parti veiller sur le climat de Hoenn, qui se dérègle.
+Reviens quand tout sera rentré dans l'ordre. Ton aide lui serait sûrement précieuse…
+@Genesis_Texte_JuanAutresBadges
+Il te manque des Badges pour entrer à la Ligue Pokémon. D'autres Champions attendent ta visite!
+// ===== Désert =====
+@Genesis_Texte_GuideDesert
+La tempête de sable de ce désert aveugle n'importe qui. Sans Lunettes Sable, c'est demi-tour!
+J'en ai une paire de rechange. Je te la cède pour 500¥, ça te va?
+@Genesis_Texte_GuideDesertMerci
+Parfait! Il paraît qu'une tour apparaît et disparaît là-dedans, comme un mirage…
+@Genesis_Texte_GuideDesertRefus
+Comme tu veux. Mais ne viens pas te plaindre d'avoir du sable plein les yeux!
+@Genesis_Texte_GuideDesertPauvre
+Il te manque quelques sous. Je ne bouge pas d'ici, reviens quand tu veux.
+@Genesis_Texte_GuideDesertDeja
+Marche au milieu du sable et ouvre l'œil: le désert cache toujours quelque chose.
+// ===== Vallée Genesis =====
+@Genesis_Texte_SansPokemonEst
+Attends! Les hautes herbes de la vallée commencent juste là.
+Sans Pokémon, c'est trop risqué. Va d'abord voir le Prof. Seko sur la Route 101!
+@Genesis_Texte_PanneauValaurore
+VALAURORE|Le village où l'aube se lève deux fois
+@Genesis_Texte_Puits
+Tout au fond de l'eau, une lueur bleutée bat comme un cœur, puis s'éteint.
+@Genesis_Texte_Doyenne
+Bienvenue à Valaurore, voyageur. Regarde le lac au petit matin: l'aube s'y lève une seconde fois.
+On raconte que la vallée est née la nuit où une étoile s'est posée sur les Crêtes d'Éole.
+Depuis quelque temps, des Pokémon que personne ici n'a jamais vus reviennent vers elle. Comme s'ils rentraient chez eux…
+@Genesis_Texte_Fillette
+Je compte les fleurs! Une, deux, trois… Oh, un Pokémon a bougé! Il faut tout recommencer.
+@Genesis_Texte_Meunier
+Mon moulin tourne même quand il n'y a pas un souffle de vent.
+Mon grand-père disait que c'est un Pokémon qui pousse les ailes pour s'amuser. Je n'ai jamais osé vérifier!
+@Genesis_Texte_PecheurLac
+Ce lac n'a pas de fond, je te le jure! J'y ai mis toute ma ligne, et rien.
+À la nuit tombée, ce ne sont plus du tout les mêmes Pokémon qui mordent. Reviens voir!
+@Genesis_Texte_GardienPont
+Voici le Grand Pont! Il traverse la mer jusqu'à Poivressel.
+Les gens du village ont mis trente ans à le bâtir. Admire la vue, elle ne coûte rien!
+@Genesis_Texte_GarconPlace
+Tu vas où, toi? Au nord, il y a les falaises et la cascade. Au sud, la plage et le phare. À l'est, le Grand Pont.
+Moi, j'ai pas encore le droit de quitter la place…
+@Genesis_Texte_Promeneuse
+Je marche tous les jours d'un bout à l'autre du sentier. Les cerisiers ne sont jamais deux fois du même rose.
+@Genesis_Texte_PanneauCretes
+CRÊTES D'ÉOLE|Escaliers raides, vent fort, vue superbe
+@Genesis_Texte_Randonneur
+Les Pokémon des crêtes sont plus costauds que ceux d'en bas. Plus tu montes, plus ça se corse!
+Le sommet se trouve tout en haut des trois terrasses. Prends tes précautions avant de grimper.
+@Genesis_Texte_Chercheuse
+Ces pierres dressées sont bien plus vieilles que Hoenn elle-même. Et pourtant, aucune mousse dessus.
+Je relève une énergie très faible, toujours à la même heure, juste avant l'aube. Je finirai bien par comprendre!
+@Genesis_Texte_PanneauPhare
+PHARE DES EMBRUNS|Sa lumière porte jusqu'à Myokara
+@Genesis_Texte_Peintre
+Le coucher de soleil sur cette côte change toutes les secondes. Impossible d'en peindre deux pareils!
+@Genesis_Texte_Baigneur
+L'eau est bonne! Mais ne nage pas trop loin vers le sud: le courant t'emmène droit sur l'Épave.
+@Genesis_Texte_Marin
+Regarde sous le pont! Avec Surf, tu passes entre les piles sans même baisser la tête.
+@Genesis_Texte_Voyageur
+Je viens de Poivressel à pied par le Grand Pont. Mes jambes demandent grâce, mais quelle vue!
+@Genesis_Texte_Cliente
+Les Pokémon de la vallée changent selon l'heure. Le matin, la nuit… On croirait deux endroits différents.
+@Genesis_Texte_ClientBoutique
+Avant de grimper aux Crêtes d'Éole, achète des Potions. Crois-en mes chaussures usées!
+@Genesis_Texte_Herboriste
+Je cultive des Baies derrière la maison. Tiens, prends-en quelques-unes pour la route!
+@Genesis_Texte_HerboristeDeja
+Plante une Baie dans un carré de terre meuble et arrose-la. La patience fait le reste.
+@Genesis_Texte_Conteur
+Une étoile tombée, un moulin qui tourne sans vent, un phare qui s'allume seul…
+Chaque légende d'ici parle de la même nuit. Personne n'a jamais pensé à les raconter ensemble!
+@Genesis_Texte_Collectionneur
+Je note tous les Pokémon que j'aperçois depuis ma fenêtre. J'en suis à quarante-deux. Quarante-deux, tu te rends compte?
+@Genesis_Texte_FilsMeunier
+Papa a peur du grenier. Pas moi! Quelqu'un y rit, la nuit, et c'est un rire gentil.
+@Genesis_Texte_GardienPhare
+Cette lampe n'a plus d'huile depuis des années, et pourtant elle s'allume chaque soir.
+Je monte quand même la garde. On ne laisse pas une lumière toute seule.

@@ -1,0 +1,28 @@
+# État du projet
+
+**Mise à jour :** 29/12/2026 · **Phase :** 2, monde ouvert
+
+## Direction actuelle
+**Moteur 3D HD-2D (voie B, D31 à D33)**, exigence de l'utilisateur du 29/12/2026. La ROM 2D (voie A) est conservée et sert de noyau de jeu.
+
+## Prochaine étape précise
+1) `moteur3d/` : afficher en 3D Bourg-en-Vol, Route 101, Rosyères et la vallée (relief, eau, arbres, bâtiments, personnages, lumière, caméra) ; 2) intérieurs et combats en 3D ; 3) conversion automatique du reste de Hoenn ; 4) contenu de la vallée (intérieurs, quêtes, écosystèmes) ; 5) livraison en privé.
+
+## Reprise
+- Conteneur vivant : dossier de travail `G=/tmp/claude-0/s/968150303267/scratchpad/genesis`.
+- Conteneur neuf : attacher en lecture `rh-hideout/pokeemerald-expansion`, `pret/pokeemerald`, `pret/agbcc`, puis `outils/amorcer.sh <ZIP de la ROM> <G>` (la ROM doit être redonnée par l'utilisateur si `/root/.claude/uploads` est vide).
+- Compiler : `python3 outils/construire.py $G` (en arrière-plan, 5 à 50 s) · Point de contrôle : `outils/sauver.sh $G "message"`.
+- Tester : `banc/jeu.py` (`Jeu(G).nouvelle()`, `.aller('MAP_…', x, y)`, `.ordre('sauvage', 'SPECIES_…', niveau)`, `.vue()`, `.planche()`), servi par `src/genesis_banc.c` dans le jeu.
+
+## Avancement
+| Système | État |
+|---|---|
+| Audit de la ROM, sauvegarde, compilation reproductible | terminé, vérifié |
+| Banc d'essai sans écran (jeu réel, captures, mémoire, commandes) | terminé |
+| Français : textes, images et glyphes repris de la ROM fournie | terminé, vérifié en jeu (dialogues, combat, menus, Pokédex, PokéNav) |
+| Fonctions modernes activées : Pokémon visibles, suiveurs, cycle jour/nuit (24 h = 72 min), Navidex, CT réutilisables, plafond de niveau par badges | activées ; combat et menus vérifiés |
+| Hoenn ouvert, histoire découplée, niveaux adaptatifs | terminé ; 14 épisodes et la Ligue vérifiés au banc (`banc/campagne.py`) |
+| Vallée Genesis (première région inédite) : 3 cartes, Grand Pont, 8 intérieurs, Bourg-en-Vol, Route 101 et Rosyères redessinés | dans le jeu, vérifiée au banc en 2D ; quêtes et rencontres à faire |
+| Noyau du jeu en WebAssembly (0,54 ms par image) et liaison `genesis_3d.c` | compilés ; noyau vérifié |
+| Moteur 3D | **en cours** |
+| Visuels, animations, équilibrage, interface, quêtes | à faire |

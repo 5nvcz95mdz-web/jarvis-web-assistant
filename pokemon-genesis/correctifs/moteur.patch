@@ -1,0 +1,5162 @@
+diff --git a/data/event_scripts.s b/data/event_scripts.s
+index 08f571c8..c1fc3f1d 100644
+--- a/data/event_scripts.s
++++ b/data/event_scripts.s
+@@ -1737,2 +1737,3 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
+ 	.include "data/text/save.inc"
++	.include "data/text/genesis.inc"
+ 	.include "data/text/birch_speech.inc"
+@@ -1742,2 +1743,15 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
+ 	.include "data/scripts/wild_encounter.inc"
++	.include "data/maps/CretesEole/scripts.inc"
++	.include "data/maps/Valaurore/scripts.inc"
++	.include "data/maps/CoteEmbruns/scripts.inc"
++	.include "data/maps/GrandPont/scripts.inc"
++	.include "data/maps/Valaurore_CentrePokemon_RDC/scripts.inc"
++	.include "data/maps/Valaurore_CentrePokemon_Etage/scripts.inc"
++	.include "data/maps/Valaurore_Boutique/scripts.inc"
++	.include "data/maps/Valaurore_Maison1/scripts.inc"
++	.include "data/maps/Valaurore_Maison2/scripts.inc"
++	.include "data/maps/Valaurore_Maison3/scripts.inc"
++	.include "data/maps/Valaurore_Moulin/scripts.inc"
++	.include "data/maps/CoteEmbruns_Phare/scripts.inc"
++	.include "data/scripts/genesis.inc"
+ 	.include "data/scripts/bxpy.inc" 
+diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
+index 2b25587a..2cfbd2e1 100644
+--- a/data/layouts/layouts.json
++++ b/data/layouts/layouts.json
+@@ -9,3 +9,3 @@
+       "primary_tileset": "gTileset_General",
+-      "secondary_tileset": "gTileset_Petalburg",
++      "secondary_tileset": "gTileset_Genesis_Clementi",
+       "border_filepath": "data/layouts/PetalburgCity/border.bin",
+@@ -106,7 +106,7 @@
+       "width": 20,
+-      "height": 20,
++      "height": 28,
+       "primary_tileset": "gTileset_General",
+-      "secondary_tileset": "gTileset_Petalburg",
+-      "border_filepath": "data/layouts/LittlerootTown/border.bin",
+-      "blockdata_filepath": "data/layouts/LittlerootTown/map.bin",
++      "secondary_tileset": "gTileset_Genesis_BourgEnVol",
++      "border_filepath": "data/layouts/Genesis_BourgEnVol/border.bin",
++      "blockdata_filepath": "data/layouts/Genesis_BourgEnVol/map.bin",
+       "layout_version": "emerald"
+@@ -119,6 +119,8 @@
+       "primary_tileset": "gTileset_General",
+-      "secondary_tileset": "gTileset_Petalburg",
+-      "border_filepath": "data/layouts/OldaleTown/border.bin",
+-      "blockdata_filepath": "data/layouts/OldaleTown/map.bin",
+-      "layout_version": "emerald"
++      "secondary_tileset": "gTileset_Genesis_Rosyeres",
++      "border_filepath": "data/layouts/Genesis_Rosyeres/border.bin",
++      "blockdata_filepath": "data/layouts/Genesis_Rosyeres/map.bin",
++      "layout_version": "emerald",
++      "border_width": 3,
++      "border_height": 4
+     },
+@@ -185,6 +187,8 @@
+       "primary_tileset": "gTileset_General",
+-      "secondary_tileset": "gTileset_Petalburg",
+-      "border_filepath": "data/layouts/Route101/border.bin",
+-      "blockdata_filepath": "data/layouts/Route101/map.bin",
+-      "layout_version": "emerald"
++      "secondary_tileset": "gTileset_Genesis_Route101",
++      "border_filepath": "data/layouts/Genesis_Route101/border.bin",
++      "blockdata_filepath": "data/layouts/Genesis_Route101/map.bin",
++      "layout_version": "emerald",
++      "border_width": 3,
++      "border_height": 4
+     },
+@@ -196,3 +200,3 @@
+       "primary_tileset": "gTileset_General",
+-      "secondary_tileset": "gTileset_Petalburg",
++      "secondary_tileset": "gTileset_Genesis_Route102",
+       "border_filepath": "data/layouts/Route102/border.bin",
+@@ -207,3 +211,3 @@
+       "primary_tileset": "gTileset_General",
+-      "secondary_tileset": "gTileset_Petalburg",
++      "secondary_tileset": "gTileset_Genesis_Route103",
+       "border_filepath": "data/layouts/Route103/border.bin",
+@@ -9325,2 +9329,46 @@
+       "layout_version": "frlg"
++    },
++    {
++      "id": "LAYOUT_CRETES_EOLE",
++      "name": "CretesEole_Layout",
++      "width": 68,
++      "height": 42,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Genesis_Hauteurs",
++      "border_filepath": "data/layouts/Genesis_CretesEole/border.bin",
++      "blockdata_filepath": "data/layouts/Genesis_CretesEole/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_VALAURORE",
++      "name": "Valaurore_Layout",
++      "width": 68,
++      "height": 36,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Genesis_Valaurore",
++      "border_filepath": "data/layouts/Genesis_Valaurore/border.bin",
++      "blockdata_filepath": "data/layouts/Genesis_Valaurore/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_COTE_EMBRUNS",
++      "name": "CoteEmbruns_Layout",
++      "width": 60,
++      "height": 40,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Genesis_Cote",
++      "border_filepath": "data/layouts/Genesis_CoteEmbruns/border.bin",
++      "blockdata_filepath": "data/layouts/Genesis_CoteEmbruns/map.bin",
++      "layout_version": "emerald"
++    },
++    {
++      "id": "LAYOUT_GRAND_PONT",
++      "name": "GrandPont_Layout",
++      "width": 32,
++      "height": 24,
++      "primary_tileset": "gTileset_General",
++      "secondary_tileset": "gTileset_Slateport",
++      "border_filepath": "data/layouts/Genesis_GrandPont/border.bin",
++      "blockdata_filepath": "data/layouts/Genesis_GrandPont/map.bin",
++      "layout_version": "emerald"
+     }
+diff --git a/data/maps/AquaHideout_B2F/scripts.inc b/data/maps/AquaHideout_B2F/scripts.inc
+index dab7a4d5..759f67b0 100644
+--- a/data/maps/AquaHideout_B2F/scripts.inc
++++ b/data/maps/AquaHideout_B2F/scripts.inc
+@@ -49,2 +49,3 @@ AquaHideout_B2F_EventScript_SubmarineEscape::
+ 	setflag FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE
++	call Genesis_EventScript_Histoire_Espace
+ 	setflag FLAG_HIDE_LILYCOVE_CITY_AQUA_GRUNTS
+diff --git a/data/maps/DewfordTown_Gym/scripts.inc b/data/maps/DewfordTown_Gym/scripts.inc
+index c4258193..904dd118 100644
+--- a/data/maps/DewfordTown_Gym/scripts.inc
++++ b/data/maps/DewfordTown_Gym/scripts.inc
+@@ -151,4 +151,2 @@ DewfordTown_Gym_EventScript_BrawlyDefeated::
+ 	setflag FLAG_BADGE02_GET
+-	addvar VAR_PETALBURG_GYM_STATE, 1
+-	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
+ 	setvar VAR_0x8008, 2
+@@ -156,2 +154,4 @@ DewfordTown_Gym_EventScript_BrawlyDefeated::
+ 	call DewfordTown_Gym_EventScript_GiveBulkUp
++	call Genesis_EventScript_OutilFlash
++	closemessage
+ 	closemessage
+diff --git a/data/maps/EverGrandeCity_PokemonLeague_1F/scripts.inc b/data/maps/EverGrandeCity_PokemonLeague_1F/scripts.inc
+index 86c4dc93..6aa55000 100644
+--- a/data/maps/EverGrandeCity_PokemonLeague_1F/scripts.inc
++++ b/data/maps/EverGrandeCity_PokemonLeague_1F/scripts.inc
+@@ -56,3 +56,5 @@ EverGrandeCity_PokemonLeague_1F_EventScript_DoorGuard::
+ 	delay 120
+-	goto_if_unset FLAG_BADGE06_GET, EverGrandeCity_PokemonLeague_1F_EventScript_NotAllBadges
++	specialvar VAR_RESULT, Genesis_NombreBadges
++	goto_if_ne VAR_RESULT, NUM_BADGES, Genesis_EventScript_LigueManqueBadges
++	goto_if_lt VAR_GENESIS_HISTOIRE, HISTOIRE_LIGUE, Genesis_EventScript_LigueFermee
+ 	closemessage
+diff --git a/data/maps/FortreeCity_Gym/scripts.inc b/data/maps/FortreeCity_Gym/scripts.inc
+index 1c9a2756..ebf27285 100644
+--- a/data/maps/FortreeCity_Gym/scripts.inc
++++ b/data/maps/FortreeCity_Gym/scripts.inc
+@@ -38,2 +38,4 @@ FortreeCity_Gym_EventScript_WinonaDefeated::
+ 	call FortreeCity_Gym_EventScript_GiveAerialAce
++	call Genesis_EventScript_OutilVol
++	closemessage
+ 	closemessage
+diff --git a/data/maps/GraniteCave_StevensRoom/scripts.inc b/data/maps/GraniteCave_StevensRoom/scripts.inc
+index 68d8b829..cb1d233b 100644
+--- a/data/maps/GraniteCave_StevensRoom/scripts.inc
++++ b/data/maps/GraniteCave_StevensRoom/scripts.inc
+@@ -6,2 +6,4 @@ GraniteCave_StevensRoom_EventScript_Steven::
+ 	faceplayer
++	checkitem ITEM_LETTER
++	goto_if_eq VAR_RESULT, FALSE, Genesis_EventScript_PierreSansLettre
+ 	msgbox GraniteCave_StevensRoom_Text_ImStevenLetterForMe, MSGBOX_DEFAULT
+diff --git a/data/maps/LavaridgeTown_Gym_1F/scripts.inc b/data/maps/LavaridgeTown_Gym_1F/scripts.inc
+index 68615f6f..ab019c76 100644
+--- a/data/maps/LavaridgeTown_Gym_1F/scripts.inc
++++ b/data/maps/LavaridgeTown_Gym_1F/scripts.inc
+@@ -62,4 +62,2 @@ LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated::
+ 	setflag FLAG_BADGE04_GET
+-	addvar VAR_PETALBURG_GYM_STATE, 1
+-	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
+ 	setvar VAR_0x8008, 4
+@@ -69,2 +67,4 @@ LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated::
+ 	call LavaridgeTown_Gym_1F_EventScript_GiveOverheat
++	call Genesis_EventScript_OutilForce
++	closemessage
+ 	closemessage
+diff --git a/data/maps/LilycoveCity/scripts.inc b/data/maps/LilycoveCity/scripts.inc
+index 6ef95fcf..52fb0816 100644
+--- a/data/maps/LilycoveCity/scripts.inc
++++ b/data/maps/LilycoveCity/scripts.inc
+@@ -22,6 +22,2 @@ LilycoveCity_EventScript_SetWailmerMetatiles::
+ 	setmetatile 77, 13, METATILE_Lilycove_Wailmer3, TRUE
+-	setmetatile 76, 14, METATILE_Lilycove_Wailmer0_Alt, TRUE
+-	setmetatile 77, 14, METATILE_Lilycove_Wailmer1_Alt, TRUE
+-	setmetatile 76, 15, METATILE_Lilycove_Wailmer2, TRUE
+-	setmetatile 77, 15, METATILE_Lilycove_Wailmer3, TRUE
+ 	setmetatile 77, 16, METATILE_Lilycove_Wailmer0_Alt, TRUE
+@@ -57,3 +53,3 @@ LilycoveCity_EventScript_Girl::
+ 	faceplayer
+-	goto_if_set FLAG_BADGE07_GET, LilycoveCity_EventScript_GirlAquaGone
++	goto_if_ge VAR_GENESIS_HISTOIRE, HISTOIRE_ESPACE, LilycoveCity_EventScript_GirlAquaGone
+ 	msgbox LilycoveCity_Text_StrangeCaveInCove, MSGBOX_DEFAULT
+@@ -112,3 +108,3 @@ LilycoveCity_EventScript_ExpertM2::
+ 	faceplayer
+-	goto_if_set FLAG_BADGE07_GET, LilycoveCity_EventScript_ExpertM2AquaGone
++	goto_if_ge VAR_GENESIS_HISTOIRE, HISTOIRE_ESPACE, LilycoveCity_EventScript_ExpertM2AquaGone
+ 	msgbox LilycoveCity_Text_TeamAquaRenovatedCavern, MSGBOX_DEFAULT
+diff --git a/data/maps/LilycoveCity_CoveLilyMotel_1F/scripts.inc b/data/maps/LilycoveCity_CoveLilyMotel_1F/scripts.inc
+index a6ef6760..03994308 100644
+--- a/data/maps/LilycoveCity_CoveLilyMotel_1F/scripts.inc
++++ b/data/maps/LilycoveCity_CoveLilyMotel_1F/scripts.inc
+@@ -6,3 +6,3 @@ LilycoveCity_CoveLilyMotel_1F_EventScript_MotelOwner::
+ 	goto_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_CoveLilyMotel_1F_EventScript_GameClear
+-	goto_if_set FLAG_BADGE07_GET, LilycoveCity_CoveLilyMotel_1F_EventScript_AquaHideoutBusted
++	goto_if_ge VAR_GENESIS_HISTOIRE, HISTOIRE_ESPACE, LilycoveCity_CoveLilyMotel_1F_EventScript_AquaHideoutBusted
+ 	msgbox LilycoveCity_CoveLilyMotel_1F_Text_GuestsDoubledByMascot, MSGBOX_DEFAULT
+diff --git a/data/maps/LilycoveCity_PokemonCenter_1F/scripts.inc b/data/maps/LilycoveCity_PokemonCenter_1F/scripts.inc
+index 9273816d..f2726ce6 100644
+--- a/data/maps/LilycoveCity_PokemonCenter_1F/scripts.inc
++++ b/data/maps/LilycoveCity_PokemonCenter_1F/scripts.inc
+@@ -40,3 +40,3 @@ LilycoveCity_PokemonCenter_1F_EventScript_Maniac::
+ 	faceplayer
+-	goto_if_set FLAG_BADGE07_GET, LilycoveCity_PokemonCenter_1F_EventScript_ManiacBadTeamGone
++	goto_if_ge VAR_GENESIS_HISTOIRE, HISTOIRE_ESPACE, LilycoveCity_PokemonCenter_1F_EventScript_ManiacBadTeamGone
+ 	msgbox LilycoveCity_PokemonCenter_1F_Text_HeardAboutRottenScoundrels, MSGBOX_DEFAULT
+diff --git a/data/maps/LittlerootTown/map.json b/data/maps/LittlerootTown/map.json
+index 1e91f8cf..0310c64d 100644
+--- a/data/maps/LittlerootTown/map.json
++++ b/data/maps/LittlerootTown/map.json
+@@ -20,2 +20,12 @@
+       "direction": "up"
++    },
++    {
++      "map": "MAP_CRETES_EOLE",
++      "offset": -40,
++      "direction": "right"
++    },
++    {
++      "map": "MAP_VALAURORE",
++      "offset": 2,
++      "direction": "right"
+     }
+@@ -236,2 +246,38 @@
+       "script": "LittlerootTown_EventScript_GiveRunningShoesTrigger1"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 8,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 9,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 10,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 11,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
+     }
+diff --git a/data/maps/LittlerootTown/scripts.inc b/data/maps/LittlerootTown/scripts.inc
+index 6a2c6af4..7e134d41 100644
+--- a/data/maps/LittlerootTown/scripts.inc
++++ b/data/maps/LittlerootTown/scripts.inc
+@@ -39,3 +39,4 @@ LittlerootTown_OnTransition:
+ 	call Common_EventScript_SetupRivalGfxId
+-	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 2, LittlerootTown_EventScript_MoveMomToMaysDoor
++	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 1, Genesis_EventScript_PlacerMamanGarcon
++	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 2, Genesis_EventScript_PlacerMamanFille
+ 	call_if_unset FLAG_RESCUED_BIRCH, LittlerootTown_EventScript_SetTwinPos
+@@ -104,4 +105,4 @@ LittlerootTown_EventScript_SetMomInFrontOfDoorFemale::
+ LittlerootTown_OnFrame:
+-	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 1, LittlerootTown_EventScript_StepOffTruckMale
+-	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 2, LittlerootTown_EventScript_StepOffTruckFemale
++	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 1, Genesis_EventScript_DepartGarcon
++	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 2, Genesis_EventScript_DepartFille
+ 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1, LittlerootTown_EventScript_BeginDexUpgradeScene
+@@ -1016 +1017,14 @@ LittlerootTown_Text_BirchSomethingToShowYouAtLab:
+ 
++
++LittlerootTown_EventScript_SansPokemonEst::
++	lockall
++	msgbox Genesis_Texte_SansPokemonEst, MSGBOX_DEFAULT
++	closemessage
++	applymovement LOCALID_PLAYER, LittlerootTown_Movement_ReculerOuest
++	waitmovement 0
++	releaseall
++	end
++
++LittlerootTown_Movement_ReculerOuest:
++	walk_left
++	step_end
+diff --git a/data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc b/data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc
+index 76fda0f3..2f982f61 100644
+--- a/data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc
++++ b/data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc
+@@ -125,5 +125,3 @@ LittlerootTown_ProfessorBirchsLab_EventScript_NicknameStarter::
+ LittlerootTown_ProfessorBirchsLab_EventScript_GoSeeRival::
+-	msgbox LittlerootTown_ProfessorBirchsLab_Text_MightBeGoodIdeaToGoSeeRival, MSGBOX_YESNO
+-	goto_if_eq VAR_RESULT, YES, LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRival
+-	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_DeclineSeeingRival
++	goto Genesis_EventScript_SekoConfiePokedex
+ 	end
+diff --git a/data/maps/MagmaHideout_4F/scripts.inc b/data/maps/MagmaHideout_4F/scripts.inc
+index d534e7db..37696000 100644
+--- a/data/maps/MagmaHideout_4F/scripts.inc
++++ b/data/maps/MagmaHideout_4F/scripts.inc
+@@ -63,2 +63,3 @@ MagmaHideout_4F_EventScript_Maxie::
+ 	setvar VAR_SLATEPORT_HARBOR_STATE, 1
++	call Genesis_EventScript_Histoire_SousMarin
+ 	fadescreen FADE_TO_BLACK
+diff --git a/data/maps/MauvilleCity/scripts.inc b/data/maps/MauvilleCity/scripts.inc
+index 6f6ea027..ffb51c35 100644
+--- a/data/maps/MauvilleCity/scripts.inc
++++ b/data/maps/MauvilleCity/scripts.inc
+@@ -5,2 +5,4 @@ MauvilleCity_MapScripts::
+ MauvilleCity_OnTransition:
++	call Genesis_EventScript_TimmyALavandia
++	call Genesis_EventScript_VoltereEnVille
+ 	setflag FLAG_VISITED_MAUVILLE_CITY
+diff --git a/data/maps/MauvilleCity_Gym/scripts.inc b/data/maps/MauvilleCity_Gym/scripts.inc
+index 433c45bf..fc236b6c 100644
+--- a/data/maps/MauvilleCity_Gym/scripts.inc
++++ b/data/maps/MauvilleCity_Gym/scripts.inc
+@@ -94,4 +94,2 @@ MauvilleCity_Gym_EventScript_WattsonDefeated::
+ 	setflag FLAG_BADGE03_GET
+-	addvar VAR_PETALBURG_GYM_STATE, 1
+-	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
+ 	setvar VAR_0x8008, 3
+@@ -102,2 +100,4 @@ MauvilleCity_Gym_EventScript_WattsonDefeated::
+ 	call MauvilleCity_Gym_EventScript_GiveShockWave
++	call Genesis_EventScript_OutilEclateRoc
++	closemessage
+ 	closemessage
+diff --git a/data/maps/MeteorFalls_1F_1R/map.json b/data/maps/MeteorFalls_1F_1R/map.json
+index 8a2ce3cd..09af3991 100644
+--- a/data/maps/MeteorFalls_1F_1R/map.json
++++ b/data/maps/MeteorFalls_1F_1R/map.json
+@@ -203,4 +203,4 @@
+       "elevation": 4,
+-      "var": "VAR_METEOR_FALLS_STATE",
+-      "var_value": "0",
++      "var": "VAR_GENESIS_HISTOIRE",
++      "var_value": "HISTOIRE_METEORITE",
+       "script": "MeteorFalls_1F_1R_EventScript_MagmaStealsMeteoriteScene"
+diff --git a/data/maps/MeteorFalls_1F_1R/scripts.inc b/data/maps/MeteorFalls_1F_1R/scripts.inc
+index e41c6a63..e4fd9858 100644
+--- a/data/maps/MeteorFalls_1F_1R/scripts.inc
++++ b/data/maps/MeteorFalls_1F_1R/scripts.inc
+@@ -89,2 +89,3 @@ MeteorFalls_1F_1R_EventScript_MagmaStealsMeteoriteScene::
+ 	setvar VAR_METEOR_FALLS_STATE, 1
++	call Genesis_EventScript_Histoire_Chimnee
+ 	releaseall
+diff --git a/data/maps/MossdeepCity_Gym/scripts.inc b/data/maps/MossdeepCity_Gym/scripts.inc
+index 419bec2a..da3b6377 100644
+--- a/data/maps/MossdeepCity_Gym/scripts.inc
++++ b/data/maps/MossdeepCity_Gym/scripts.inc
+@@ -71,16 +71,7 @@ MossdeepCity_Gym_EventScript_TateAndLizaDefeated::
+ 	setflag FLAG_BADGE07_GET
+-	setflag FLAG_HIDE_AQUA_HIDEOUT_GRUNTS
+-	clearflag FLAG_HIDE_SLATEPORT_CITY_STERNS_SHIPYARD_MR_BRINEY
+-	clearflag FLAG_UNKNOWN_0x393
+ 	setvar VAR_0x8008, 7
+ 	call Common_EventScript_SetGymTrainers
+-	clearflag FLAG_HIDE_SLATEPORT_CITY_HARBOR_PATRONS
+-	clearflag FLAG_HIDE_MOSSDEEP_CITY_TEAM_MAGMA
+-	clearflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_TEAM_MAGMA
+-	clearflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_2F_TEAM_MAGMA
+-	clearflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_2F_STEVEN
+-	setvar VAR_MOSSDEEP_CITY_STATE, 1
+-	setflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_STEVEN
+-	setvar VAR_MOSSDEEP_SPACE_CENTER_STATE, 1
+ 	call MossdeepCity_Gym_EventScript_GiveCalmMind
++	call Genesis_EventScript_OutilPlongee
++	closemessage
+ 	closemessage
+diff --git a/data/maps/MossdeepCity_StevensHouse/scripts.inc b/data/maps/MossdeepCity_StevensHouse/scripts.inc
+index cf69bfe8..9b8361c3 100644
+--- a/data/maps/MossdeepCity_StevensHouse/scripts.inc
++++ b/data/maps/MossdeepCity_StevensHouse/scripts.inc
+@@ -39,4 +39,4 @@ MossdeepCity_StevensHouse_EventScript_StevenGivesDive::
+ 	msgbox MossdeepCity_StevensHouse_Text_YouveEarnedHMDive, MSGBOX_DEFAULT
+-	giveitem ITEM_HM_DIVE
+-	setflag FLAG_RECEIVED_HM_DIVE
++	call Genesis_EventScript_DonnerPlongee
++	call Genesis_EventScript_Histoire_Abysses
+ 	setflag FLAG_OMIT_DIVE_FROM_STEVEN_LETTER
+diff --git a/data/maps/MtChimney/scripts.inc b/data/maps/MtChimney/scripts.inc
+index cf0fde97..1488d3e2 100644
+--- a/data/maps/MtChimney/scripts.inc
++++ b/data/maps/MtChimney/scripts.inc
+@@ -69,2 +69,3 @@ MtChimney_EventScript_Maxie::
+ 	setflag FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY
++	call Genesis_EventScript_Histoire_Institut
+ 	clearflag FLAG_HIDE_FALLARBOR_HOUSE_PROF_COZMO
+diff --git a/data/maps/MtPyre_Summit/map.json b/data/maps/MtPyre_Summit/map.json
+index 798a3eeb..59c8da01 100644
+--- a/data/maps/MtPyre_Summit/map.json
++++ b/data/maps/MtPyre_Summit/map.json
+@@ -158,4 +158,4 @@
+       "elevation": 3,
+-      "var": "VAR_MT_PYRE_STATE",
+-      "var_value": "0",
++      "var": "VAR_GENESIS_HISTOIRE",
++      "var_value": "HISTOIRE_MEMORIA",
+       "script": "MtPyre_Summit_EventScript_TeamAquaTrigger0"
+@@ -167,4 +167,4 @@
+       "elevation": 3,
+-      "var": "VAR_MT_PYRE_STATE",
+-      "var_value": "0",
++      "var": "VAR_GENESIS_HISTOIRE",
++      "var_value": "HISTOIRE_MEMORIA",
+       "script": "MtPyre_Summit_EventScript_TeamAquaTrigger1"
+@@ -176,4 +176,4 @@
+       "elevation": 3,
+-      "var": "VAR_MT_PYRE_STATE",
+-      "var_value": "0",
++      "var": "VAR_GENESIS_HISTOIRE",
++      "var_value": "HISTOIRE_MEMORIA",
+       "script": "MtPyre_Summit_EventScript_TeamAquaTrigger2"
+diff --git a/data/maps/MtPyre_Summit/scripts.inc b/data/maps/MtPyre_Summit/scripts.inc
+index 33668483..8cdbdda0 100644
+--- a/data/maps/MtPyre_Summit/scripts.inc
++++ b/data/maps/MtPyre_Summit/scripts.inc
+@@ -62,2 +62,3 @@ MtPyre_Summit_EventScript_TeamAquaExits::
+ 	setflag FLAG_HIDE_JAGGED_PASS_MAGMA_GUARD
++	call Genesis_EventScript_Histoire_Magma
+ 	releaseall
+diff --git a/data/maps/OldaleTown/map.json b/data/maps/OldaleTown/map.json
+index 1c43428a..b95376c1 100644
+--- a/data/maps/OldaleTown/map.json
++++ b/data/maps/OldaleTown/map.json
+@@ -30,2 +30,7 @@
+       "direction": "left"
++    },
++    {
++      "map": "MAP_CRETES_EOLE",
++      "offset": 0,
++      "direction": "right"
+     }
+@@ -98,3 +103,3 @@
+     {
+-      "x": 15,
++      "x": 6,
+       "y": 16,
+@@ -105,3 +110,3 @@
+     {
+-      "x": 6,
++      "x": 14,
+       "y": 16,
+@@ -168,3 +173,3 @@
+       "type": "sign",
+-      "x": 7,
++      "x": 15,
+       "y": 16,
+@@ -184,3 +189,3 @@
+       "type": "sign",
+-      "x": 8,
++      "x": 16,
+       "y": 16,
+diff --git a/data/maps/PetalburgCity/map.json b/data/maps/PetalburgCity/map.json
+index ab8eade2..863a0f0e 100644
+--- a/data/maps/PetalburgCity/map.json
++++ b/data/maps/PetalburgCity/map.json
+@@ -196,38 +196,2 @@
+   "coord_events": [
+-    {
+-      "type": "trigger",
+-      "x": 8,
+-      "y": 10,
+-      "elevation": 3,
+-      "var": "VAR_PETALBURG_CITY_STATE",
+-      "var_value": "0",
+-      "script": "PetalburgCity_EventScript_ShowGymToPlayer0"
+-    },
+-    {
+-      "type": "trigger",
+-      "x": 8,
+-      "y": 11,
+-      "elevation": 3,
+-      "var": "VAR_PETALBURG_CITY_STATE",
+-      "var_value": "0",
+-      "script": "PetalburgCity_EventScript_ShowGymToPlayer1"
+-    },
+-    {
+-      "type": "trigger",
+-      "x": 8,
+-      "y": 12,
+-      "elevation": 3,
+-      "var": "VAR_PETALBURG_CITY_STATE",
+-      "var_value": "0",
+-      "script": "PetalburgCity_EventScript_ShowGymToPlayer2"
+-    },
+-    {
+-      "type": "trigger",
+-      "x": 8,
+-      "y": 13,
+-      "elevation": 3,
+-      "var": "VAR_PETALBURG_CITY_STATE",
+-      "var_value": "0",
+-      "script": "PetalburgCity_EventScript_ShowGymToPlayer3"
+-    },
+     {
+diff --git a/data/maps/PetalburgCity_Gym/scripts.inc b/data/maps/PetalburgCity_Gym/scripts.inc
+index 01daef2b..87640793 100644
+--- a/data/maps/PetalburgCity_Gym/scripts.inc
++++ b/data/maps/PetalburgCity_Gym/scripts.inc
+@@ -89,5 +89,3 @@ PetalburgCity_Gym_EventScript_ReturnFromWallyTutorial::
+ 	waitmovement 0
+-	msgbox PetalburgCity_Gym_Text_DadGoCollectBadges, MSGBOX_DEFAULT
+-	setvar VAR_PETALBURG_GYM_STATE, 2
+-	releaseall
++	goto Genesis_EventScript_ArenePapaOuverte
+ 	end
+@@ -371,3 +369,3 @@ PetalburgCity_Gym_EventScript_GiveEnigmaBerry::
+ PetalburgCity_Gym_EventScript_NormanBattle::
+-	msgbox PetalburgCity_Gym_Text_NormanIntro, MSGBOX_DEFAULT
++	msgbox Genesis_Texte_PapaDefi, MSGBOX_DEFAULT
+ 	trainerbattle_no_intro TRAINER_NORMAN_1, PetalburgCity_Gym_Text_NormanDefeat
+@@ -380,6 +378,2 @@ PetalburgCity_Gym_EventScript_NormanBattle::
+ 	setflag FLAG_BADGE05_GET
+-	special ResetHealLocationFromDewford
+-	call EventScript_HideMrBriney
+-	setflag FLAG_HIDE_MAUVILLE_GYM_WATTSON
+-	clearflag FLAG_HIDE_MAUVILLE_CITY_WATTSON
+ 	setvar VAR_0x8008, 5
+@@ -393,2 +387,3 @@ PetalburgCity_Gym_EventScript_NormanBattle::
+ 	closemessage
++	goto_if_set FLAG_RECEIVED_HM_SURF, Genesis_EventScript_PapaFin
+ 	delay 40
+diff --git a/data/maps/PetalburgCity_WallysHouse/scripts.inc b/data/maps/PetalburgCity_WallysHouse/scripts.inc
+index fd889606..a8e3089c 100644
+--- a/data/maps/PetalburgCity_WallysHouse/scripts.inc
++++ b/data/maps/PetalburgCity_WallysHouse/scripts.inc
+@@ -34,4 +34,6 @@ PetalburgCity_WallysHouse_EventScript_WallysDad::
+ 	goto_if_set FLAG_THANKED_FOR_PLAYING_WITH_WALLY, PetalburgCity_WallysHouse_EventScript_PlayedWithWally
++	goto_if_lt VAR_PETALBURG_CITY_STATE, 3, PetalburgCity_WallysHouse_EventScript_PlayedWithWally
+ 	msgbox PetalburgCity_WallysHouse_Text_ThanksForPlayingWithWally, MSGBOX_DEFAULT
+ 	setflag FLAG_THANKED_FOR_PLAYING_WITH_WALLY
++	goto Genesis_EventScript_PereDeTimmySurf
+ 	release
+diff --git a/data/maps/PetalburgWoods/scripts.inc b/data/maps/PetalburgWoods/scripts.inc
+index 14cf1aab..8054e377 100644
+--- a/data/maps/PetalburgWoods/scripts.inc
++++ b/data/maps/PetalburgWoods/scripts.inc
+@@ -111,2 +111,3 @@ PetalburgWoods_EventScript_RemoveDevonResearcher::
+ 	setvar VAR_PETALBURG_WOODS_STATE, 1
++	call_if_eq VAR_RUSTBORO_CITY_STATE, 0, Genesis_EventScript_Histoire_Vol
+ 	releaseall
+diff --git a/data/maps/Route101/map.json b/data/maps/Route101/map.json
+index 4fcd98d9..2b41cc15 100644
+--- a/data/maps/Route101/map.json
++++ b/data/maps/Route101/map.json
+@@ -25,2 +25,7 @@
+       "direction": "down"
++    },
++    {
++      "map": "MAP_CRETES_EOLE",
++      "offset": -20,
++      "direction": "right"
+     }
+diff --git a/data/maps/Route103/map.json b/data/maps/Route103/map.json
+index e3bd3354..77fc07e0 100644
+--- a/data/maps/Route103/map.json
++++ b/data/maps/Route103/map.json
+@@ -25,2 +25,7 @@
+       "direction": "right"
++    },
++    {
++      "map": "MAP_CRETES_EOLE",
++      "offset": 20,
++      "direction": "down"
+     }
+diff --git a/data/maps/Route103/scripts.inc b/data/maps/Route103/scripts.inc
+index 941d464c..9b5ab9e7 100644
+--- a/data/maps/Route103/scripts.inc
++++ b/data/maps/Route103/scripts.inc
+@@ -91,3 +91,3 @@ Route103_EventScript_StartBrendanBattleMudkip::
+ Route103_EventScript_AfterMayBattle::
+-	msgbox Route103_Text_MayTimeToHeadBack, MSGBOX_DEFAULT
++	msgbox Genesis_Texte_RivalRoute103, MSGBOX_DEFAULT
+ 	goto Route103_EventScript_RivalExit
+@@ -96,3 +96,3 @@ Route103_EventScript_AfterMayBattle::
+ Route103_EventScript_AfterBrendanBattle::
+-	msgbox Route103_Text_BrendanTimeToHeadBack, MSGBOX_DEFAULT
++	msgbox Genesis_Texte_RivalRoute103, MSGBOX_DEFAULT
+ 	goto Route103_EventScript_RivalExit
+@@ -140,7 +140,3 @@ Route103_EventScript_RivalEnd::
+ 	removeobject LOCALID_ROUTE103_RIVAL
+-	setvar VAR_BIRCH_LAB_STATE, 4
+-	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+ 	setflag FLAG_DEFEATED_RIVAL_ROUTE103
+-	setvar VAR_OLDALE_RIVAL_STATE, 1
+-	clearflag FLAG_HIDE_OLDALE_TOWN_RIVAL
+ 	savebgm MUS_DUMMY
+diff --git a/data/maps/Route108/map.json b/data/maps/Route108/map.json
+index dd52183e..f6ece67e 100644
+--- a/data/maps/Route108/map.json
++++ b/data/maps/Route108/map.json
+@@ -25,2 +25,7 @@
+       "direction": "right"
++    },
++    {
++      "map": "MAP_COTE_EMBRUNS",
++      "offset": 0,
++      "direction": "up"
+     }
+diff --git a/data/maps/Route109/map.json b/data/maps/Route109/map.json
+index a60aaf7d..91995275 100644
+--- a/data/maps/Route109/map.json
++++ b/data/maps/Route109/map.json
+@@ -25,2 +25,7 @@
+       "direction": "left"
++    },
++    {
++      "map": "MAP_COTE_EMBRUNS",
++      "offset": 0,
++      "direction": "left"
+     }
+diff --git a/data/maps/Route110_TrickHouseEntrance/scripts.inc b/data/maps/Route110_TrickHouseEntrance/scripts.inc
+index 93daa17b..33546a56 100644
+--- a/data/maps/Route110_TrickHouseEntrance/scripts.inc
++++ b/data/maps/Route110_TrickHouseEntrance/scripts.inc
+@@ -59,3 +59,4 @@ Route110_TrickHouseEntrance_EventScript_CheckReadyForNextPuzzle::
+ Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle2::
+-	call_if_unset FLAG_BADGE03_GET, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
++	specialvar VAR_RESULT, Genesis_NombreBadges
++	call_if_lt VAR_RESULT, 3, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
+ 	return
+@@ -63,3 +64,4 @@ Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle2::
+ Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle3::
+-	call_if_unset FLAG_BADGE04_GET, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
++	specialvar VAR_RESULT, Genesis_NombreBadges
++	call_if_lt VAR_RESULT, 4, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
+ 	return
+@@ -67,3 +69,4 @@ Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle3::
+ Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle4::
+-	call_if_unset FLAG_BADGE05_GET, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
++	specialvar VAR_RESULT, Genesis_NombreBadges
++	call_if_lt VAR_RESULT, 5, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
+ 	return
+@@ -71,3 +74,4 @@ Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle4::
+ Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle5::
+-	call_if_unset FLAG_BADGE06_GET, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
++	specialvar VAR_RESULT, Genesis_NombreBadges
++	call_if_lt VAR_RESULT, 6, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
+ 	return
+@@ -75,3 +79,4 @@ Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle5::
+ Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle6::
+-	call_if_unset FLAG_BADGE07_GET, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
++	specialvar VAR_RESULT, Genesis_NombreBadges
++	call_if_lt VAR_RESULT, 7, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
+ 	return
+@@ -79,3 +84,4 @@ Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle6::
+ Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle7::
+-	call_if_unset FLAG_BADGE08_GET, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
++	specialvar VAR_RESULT, Genesis_NombreBadges
++	call_if_lt VAR_RESULT, 8, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
+ 	return
+diff --git a/data/maps/Route119/map.json b/data/maps/Route119/map.json
+index 481302c5..89423ec1 100644
+--- a/data/maps/Route119/map.json
++++ b/data/maps/Route119/map.json
+@@ -317,4 +317,4 @@
+       "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
+-      "x": 13,
+-      "y": 33,
++      "x": 4,
++      "y": 34,
+       "elevation": 4,
+@@ -330,3 +330,3 @@
+       "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
+-      "x": 13,
++      "x": 8,
+       "y": 34,
+diff --git a/data/maps/Route119/scripts.inc b/data/maps/Route119/scripts.inc
+index d218fb60..78a0b607 100644
+--- a/data/maps/Route119/scripts.inc
++++ b/data/maps/Route119/scripts.inc
+@@ -130,4 +130,3 @@ Route119_EventScript_DefeatedBrendan::
+ Route119_EventScript_GiveFlyHM::
+-	giveitem ITEM_HM_FLY
+-	setflag FLAG_RECEIVED_HM_FLY
++	call Genesis_EventScript_DonnerVol
+ 	return
+diff --git a/data/maps/Route119_WeatherInstitute_2F/scripts.inc b/data/maps/Route119_WeatherInstitute_2F/scripts.inc
+index 5dd797ab..e321c472 100644
+--- a/data/maps/Route119_WeatherInstitute_2F/scripts.inc
++++ b/data/maps/Route119_WeatherInstitute_2F/scripts.inc
+@@ -62,2 +62,3 @@ Route119_WeatherInstitute_2F_EventScript_ShellyDefeated::
+ 	setvar VAR_WEATHER_INSTITUTE_STATE, 1
++	call Genesis_EventScript_Histoire_Memoria
+ 	clearflag FLAG_HIDE_WEATHER_INSTITUTE_2F_WORKERS
+diff --git a/data/maps/RustboroCity/scripts.inc b/data/maps/RustboroCity/scripts.inc
+index f156bfa5..564ff673 100644
+--- a/data/maps/RustboroCity/scripts.inc
++++ b/data/maps/RustboroCity/scripts.inc
+@@ -301,2 +301,3 @@ RustboroCity_EventScript_StolenGoodsScene::
+ 	setflag FLAG_DEVON_GOODS_STOLEN
++	call Genesis_EventScript_Histoire_Tunnel
+ 	setvar VAR_RUSTBORO_CITY_STATE, 2
+diff --git a/data/maps/RustboroCity_DevonCorp_3F/scripts.inc b/data/maps/RustboroCity_DevonCorp_3F/scripts.inc
+index 91b1ad52..0966bdd8 100644
+--- a/data/maps/RustboroCity_DevonCorp_3F/scripts.inc
++++ b/data/maps/RustboroCity_DevonCorp_3F/scripts.inc
+@@ -70,2 +70,3 @@ RustboroCity_DevonCorp_3F_EventScript_MeetPresident::
+ 	setvar VAR_RUSTBORO_CITY_STATE, 6
++	call Genesis_EventScript_Histoire_Livraison
+ 	releaseall
+diff --git a/data/maps/RustboroCity_Gym/scripts.inc b/data/maps/RustboroCity_Gym/scripts.inc
+index 53ed0b20..dc265861 100644
+--- a/data/maps/RustboroCity_Gym/scripts.inc
++++ b/data/maps/RustboroCity_Gym/scripts.inc
+@@ -19,7 +19,5 @@ RustboroCity_Gym_EventScript_RoxanneDefeated::
+ 	setflag FLAG_BADGE01_GET
+-	setvar VAR_RUSTBORO_CITY_STATE, 1
+-	addvar VAR_PETALBURG_GYM_STATE, 1
++	call_if_eq VAR_RUSTBORO_CITY_STATE, 0, Genesis_EventScript_Histoire_Vol
+ 	setvar VAR_0x8008, 1
+ 	call Common_EventScript_SetGymTrainers
+-	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
+ 	goto RustboroCity_Gym_EventScript_GiveRockTomb
+@@ -32,2 +30,3 @@ RustboroCity_Gym_EventScript_GiveRockTomb::
+ 	msgbox RustboroCity_Gym_Text_ExplainRockTomb, MSGBOX_DEFAULT
++	call Genesis_EventScript_OutilCoupe
+ 	release
+diff --git a/data/maps/RusturfTunnel/scripts.inc b/data/maps/RusturfTunnel/scripts.inc
+index 7340ab79..8f7f3570 100644
+--- a/data/maps/RusturfTunnel/scripts.inc
++++ b/data/maps/RusturfTunnel/scripts.inc
+@@ -57,4 +57,3 @@ RusturfTunnel_EventScript_ClearTunnelScene::
+ 	call_if_between VAR_TEMP_1, 2, 3, RusturfTunnel_EventScript_WandasBoyfriendApproachPlayer
+-	giveitem ITEM_HM_STRENGTH
+-	setflag FLAG_RECEIVED_HM_STRENGTH
++	call Genesis_EventScript_DonnerForce
+ 	msgbox RusturfTunnel_Text_ExplainStrength, MSGBOX_DEFAULT
+diff --git a/data/maps/SeafloorCavern_Room9/scripts.inc b/data/maps/SeafloorCavern_Room9/scripts.inc
+index 48cc55b0..d5944a7f 100644
+--- a/data/maps/SeafloorCavern_Room9/scripts.inc
++++ b/data/maps/SeafloorCavern_Room9/scripts.inc
+@@ -128,2 +128,3 @@ SeafloorCavern_Room9_EventScript_ArchieAwakenKyogre::
+ 	setflag FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN
++	call Genesis_EventScript_Histoire_Cieux
+ 	setflag FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_STEVEN
+diff --git a/data/maps/SlateportCity/map.json b/data/maps/SlateportCity/map.json
+index b199bbbf..27832d2e 100644
+--- a/data/maps/SlateportCity/map.json
++++ b/data/maps/SlateportCity/map.json
+@@ -30,2 +30,7 @@
+       "direction": "right"
++    },
++    {
++      "map": "MAP_GRAND_PONT",
++      "offset": 16,
++      "direction": "left"
+     }
+diff --git a/data/maps/SlateportCity/scripts.inc b/data/maps/SlateportCity/scripts.inc
+index 00f02b6c..6fc0d579 100644
+--- a/data/maps/SlateportCity/scripts.inc
++++ b/data/maps/SlateportCity/scripts.inc
+@@ -263,3 +263,3 @@ SlateportCity_EventScript_SternsShipyardSign::
+ 	goto_if_set FLAG_SYS_GAME_CLEAR, SlateportCity_EventScript_SternsShipyardFerryComplete
+-	goto_if_set FLAG_BADGE07_GET, SlateportCity_EventScript_SternsShipyardNearsCompletion
++	goto_if_ge VAR_GENESIS_HISTOIRE, HISTOIRE_ESPACE, SlateportCity_EventScript_SternsShipyardNearsCompletion
+ 	msgbox SlateportCity_Text_SternsShipyardWantedSign, MSGBOX_DEFAULT
+diff --git a/data/maps/SlateportCity_Harbor/scripts.inc b/data/maps/SlateportCity_Harbor/scripts.inc
+index 2d70cab5..3154a037 100644
+--- a/data/maps/SlateportCity_Harbor/scripts.inc
++++ b/data/maps/SlateportCity_Harbor/scripts.inc
+@@ -65,2 +65,3 @@ SlateportCity_Harbor_EventScript_AquaEscapeScene::
+ 	setflag FLAG_MET_TEAM_AQUA_HARBOR
++	call Genesis_EventScript_Histoire_Aqua
+ 	setflag FLAG_HIDE_LILYCOVE_MOTEL_SCOTT
+@@ -286,3 +287,3 @@ SlateportCity_Harbor_EventScript_CaptStern::
+ 	faceplayer
+-	goto_if_set FLAG_BADGE07_GET, SlateportCity_Harbor_EventScript_CaptSternFerryOrScannerComment
++	goto_if_ge VAR_GENESIS_HISTOIRE, HISTOIRE_ESPACE, SlateportCity_Harbor_EventScript_CaptSternFerryOrScannerComment
+ 	goto_if_set FLAG_EVIL_TEAM_ESCAPED_STERN_SPOKE, SlateportCity_Harbor_EventScript_NeedDive
+diff --git a/data/maps/SlateportCity_OceanicMuseum_2F/scripts.inc b/data/maps/SlateportCity_OceanicMuseum_2F/scripts.inc
+index c46099e3..cc2e5a40 100644
+--- a/data/maps/SlateportCity_OceanicMuseum_2F/scripts.inc
++++ b/data/maps/SlateportCity_OceanicMuseum_2F/scripts.inc
+@@ -81,2 +81,3 @@ SlateportCity_OceanicMuseum_2F_EventScript_CaptStern::
+ 	setflag FLAG_DELIVERED_DEVON_GOODS
++	call Genesis_EventScript_Histoire_Meteorite
+ 	clearflag FLAG_HIDE_ROUTE_116_DEVON_EMPLOYEE
+diff --git a/data/maps/SlateportCity_SternsShipyard_1F/scripts.inc b/data/maps/SlateportCity_SternsShipyard_1F/scripts.inc
+index cf2752fd..b06c43d4 100644
+--- a/data/maps/SlateportCity_SternsShipyard_1F/scripts.inc
++++ b/data/maps/SlateportCity_SternsShipyard_1F/scripts.inc
+@@ -6,5 +6,6 @@ SlateportCity_SternsShipyard_1F_EventScript_Dock::
+ 	goto_if_set FLAG_SYS_GAME_CLEAR, SlateportCity_SternsShipyard_1F_EventScript_FerryReady
+-	goto_if_set FLAG_BADGE07_GET, SlateportCity_SternsShipyard_1F_EventScript_BrineyJoined
++	goto_if_ge VAR_GENESIS_HISTOIRE, HISTOIRE_ESPACE, SlateportCity_SternsShipyard_1F_EventScript_BrineyJoined
+ 	goto_if_set FLAG_DELIVERED_DEVON_GOODS, SlateportCity_SternsShipyard_1F_EventScript_NeedVeteran
+ 	goto_if_set FLAG_DOCK_REJECTED_DEVON_GOODS, SlateportCity_SternsShipyard_1F_EventScript_GoFindStern
++	goto_if_lt VAR_GENESIS_HISTOIRE, HISTOIRE_LIVRAISON, Genesis_EventScript_DockSansColis
+ 	msgbox SlateportCity_SternsShipyard_1F_Text_CantMakeHeadsOrTails, MSGBOX_DEFAULT
+diff --git a/data/maps/SootopolisCity/scripts.inc b/data/maps/SootopolisCity/scripts.inc
+index 9c2cc184..3f4d5762 100644
+--- a/data/maps/SootopolisCity/scripts.inc
++++ b/data/maps/SootopolisCity/scripts.inc
+@@ -9,4 +9,4 @@ SootopolisCity_MapScripts::
+ SootopolisCity_OnLoad:
+-	call_if_unset FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE, SootopolisCity_EventScript_LockGymDoor
+ 	goto_if_unset FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN, SootopolisCity_EventScript_LegendariesNotArrived
++	call_if_unset FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE, SootopolisCity_EventScript_LockGymDoor
+ 	call_if_unset FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE, SootopolisCity_EventScript_LockHouseDoors
+@@ -1270,4 +1270,3 @@ SootopolisCity_EventScript_GiveWaterfall::
+ 	msgbox SootopolisCity_Text_ThankYouForHelpAcceptThis, MSGBOX_DEFAULT
+-	giveitem ITEM_HM_WATERFALL
+-	setflag FLAG_RECEIVED_HM_WATERFALL
++	call Genesis_EventScript_DonnerCascade
+ 	msgbox SootopolisCity_Text_ExplainWaterfallGoToGym, MSGBOX_DEFAULT
+@@ -1348,2 +1347,3 @@ SootopolisCity_EventScript_MaxieArchieLeave::
+ 	setflag FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE
++	call Genesis_EventScript_Histoire_Ligue
+ 	clearflag FLAG_HIDE_MT_PYRE_SUMMIT_MAXIE
+diff --git a/data/maps/SootopolisCity_Gym_1F/scripts.inc b/data/maps/SootopolisCity_Gym_1F/scripts.inc
+index 22fae592..e29a8405 100644
+--- a/data/maps/SootopolisCity_Gym_1F/scripts.inc
++++ b/data/maps/SootopolisCity_Gym_1F/scripts.inc
+@@ -86,3 +86,4 @@ SootopolisCity_Gym_1F_EventScript_Juan::
+ 	goto_if_unset FLAG_RECEIVED_TM_WATER_PULSE, SootopolisCity_Gym_1F_EventScript_GiveWaterPulse2
+-	goto_if_unset FLAG_BADGE06_GET, SootopolisCity_Gym_1F_EventScript_GoGetFortreeBadge
++	specialvar VAR_RESULT, Genesis_NombreBadges
++	goto_if_ne VAR_RESULT, NUM_BADGES, SootopolisCity_Gym_1F_EventScript_GoGetFortreeBadge
+ 	msgbox SootopolisCity_Gym_1F_Text_JuanPostBattle, MSGBOX_DEFAULT
+@@ -98,7 +99,3 @@ SootopolisCity_Gym_1F_EventScript_JuanDefeated::
+ 	setflag FLAG_BADGE08_GET
+-	setflag FLAG_HIDE_SOOTOPOLIS_CITY_RESIDENTS
+-	setflag FLAG_HIDE_SOOTOPOLIS_CITY_STEVEN
+-	setflag FLAG_HIDE_SOOTOPOLIS_CITY_WALLACE
+-	setvar VAR_SOOTOPOLIS_CITY_STATE, 6
+-	clearflag FLAG_HIDE_SOOTOPOLIS_CITY_MAN_1
++	call Genesis_EventScript_AtalanopolisApaisee
+ 	setvar VAR_0x8008, 8
+@@ -106,2 +103,4 @@ SootopolisCity_Gym_1F_EventScript_JuanDefeated::
+ 	call SootopolisCity_Gym_1F_EventScript_GiveWaterPulse
++	call Genesis_EventScript_OutilCascade
++	closemessage
+ 	closemessage
+@@ -133,3 +132,3 @@ SootopolisCity_Gym_1F_EventScript_GiveWaterPulse2::
+ SootopolisCity_Gym_1F_EventScript_GoGetFortreeBadge::
+-	msgbox SootopolisCity_Gym_1F_Text_GoGetFortreeBadge, MSGBOX_DEFAULT
++	msgbox Genesis_Texte_JuanAutresBadges, MSGBOX_DEFAULT
+ 	release
+diff --git a/data/maps/map_groups.json b/data/maps/map_groups.json
+index d6320f48..3eed886d 100644
+--- a/data/maps/map_groups.json
++++ b/data/maps/map_groups.json
+@@ -76,3 +76,5 @@
+     "gMapGroup_IndoorSixIslandRoute_Frlg",
+-    "gMapGroup_IndoorSevenIslandRoute_Frlg"
++    "gMapGroup_IndoorSevenIslandRoute_Frlg",
++    "gMapGroup_GenesisVallee",
++    "gMapGroup_GenesisValleeInterieurs"
+   ],
+@@ -1162,2 +1164,18 @@
+     "SevenIsland_SevaultCanyon_House_Frlg"
++  ],
++  "gMapGroup_GenesisVallee": [
++    "CretesEole",
++    "Valaurore",
++    "CoteEmbruns",
++    "GrandPont"
++  ],
++  "gMapGroup_GenesisValleeInterieurs": [
++    "Valaurore_CentrePokemon_RDC",
++    "Valaurore_CentrePokemon_Etage",
++    "Valaurore_Boutique",
++    "Valaurore_Maison1",
++    "Valaurore_Maison2",
++    "Valaurore_Maison3",
++    "Valaurore_Moulin",
++    "CoteEmbruns_Phare"
+   ]
+diff --git a/data/specials.inc b/data/specials.inc
+index 26c8453a..a9e003dd 100644
+--- a/data/specials.inc
++++ b/data/specials.inc
+@@ -20,2 +20,3 @@ gSpecials::
+ 	def_special HealPlayerParty
++	def_special Genesis_NombreBadges
+ 	def_special SetCableClubWarp
+diff --git a/graphics/battle_interface/battle_status_window_l.png b/graphics/battle_interface/battle_status_window_l.png
+index 3dfba150c963b3b68ee88d8ee6e504917d2550e4..ebab2667e94396a52064e8d35cfff8f5020e8989 100644
+GIT binary patch
+delta 239
+zcmV<L01*GA0=fc_7zqRe0001iRA<MLE<b<8Nkl<Zc$|%qJ&FQB5Jum8)3L}NpeY71
+z9+(Rld4Row*D^5oEP`I3X$DM;j0MXL)}OWm@q<bpU9YOCX0oP8_-#&y65Qs^_Qwj4
+zjsb(q2B2Mm9R;wV1+IGlQRRCu^d;!I?)J0`fB-PG0O9-u%}_Z?a{x$kMJ3q-$Xr_)
+zd%gC1y*X3@&y}<T?89FY*>TTgPawSWNX|r$(z7KRBe`%0;=flYX#^M_W2YSk!T_5P
+pIP|ZX>=yOqmSOgO+j`G$@&`7rGg_RRcNzcy002ovPDHLkV1kaPXXF3?
+
+delta 217
+zcmV;~04D#s0;B?v7#0Wv0000)q>9D>0004VQb$4nuFf3kks&{SqDe$SR5*>rlR*l_
+zFbG85eQ<E@f81hBf@y0*7oXaOwD@9X1VyNIP(-Mx!wChf3P2s`f4>wuhy+C9M0^6M
+zY6Z;0Ezc`pO9yXk-gl}40F9slXv+)GJ3N8@_?xy|!P?0MfW4}~0NUko|Ds{*f<ygq
+zVmP}PcVq60hA9p>SiqzKmkRNbT)6t-B((5_iw(ds&j7$G0PZGB+Uz~g=KtdWG^{9l
+TU3q#j00000NkvXXu0mjf;$L16
+
+diff --git a/graphics/battle_interface/battle_status_window_r.png b/graphics/battle_interface/battle_status_window_r.png
+index 4d0d1799fc342943518d46e0efb4b61849860138..d92ea2b4a7122a3fefa673cb2571497dbec5603e 100644
+GIT binary patch
+delta 248
+zcmV<U00;l30>c837zqRe0001iRA<MLE<b<HNkl<Zc$|%qF>1p=5JjK9wl*OLSO#HI
+z3v>ZjK0vOJYo&0Xvl!$HEQ`QRs?-LLQ$$kM8wma|Fg*VJ8JK4CPNDGHe4a{hducwN
+ztpMp9Ft{85+BdMX01mVRTt@)S-eW&E3mC=<{Bf)jK+lztb_Wmuh87@vt)LmIkuqc`
+z03^Ahl57DoSH^zbKG$7_O5nK)?Ew4d^h9>tGuaae?>v$-(WA7EL}MZs8G`teE0i<=
+yOv~D*4g+C;Z3vwDV(D>Le{LVP_rI<0d_>>YpEX+jX=Y#m0000<MNUMnLSTZh+GvCT
+
+delta 219
+zcmV<103`pz0;U3x7#0Wv0000)q>9D>0004VQb$4nuFf3kks&{Sq)9|UR5*>blTix9
+zFbG8bTX1mhf852G6m6P>vaC%=OI~$GP=vY;iU<|!a6$oF1)vV}uTKgcL;~VMwGcDV
+z)(-eR!v@gef-_*HgAX>JJJkVzM$iDX?Fr}|zJUJtN=MFM?au<hUS(hat$5Tg8jdbF
+z)DI_yyNgj9*I6_=T;hNNCJmS}#7lDF>W7oi!WS+M0GIa+09*yY(_~4Tz5Q(dKfYf%
+VD2KkeS_}XH002ovPDHLkV1ineS@i$_
+
+diff --git a/graphics/battle_interface/move_info_window_l.png b/graphics/battle_interface/move_info_window_l.png
+index d9933b7593ffdeea389734de3f1cfa1df66b2272..e1983eb9df4f27b28eb2a3bcbaa0974b82e15b34 100644
+GIT binary patch
+delta 257
+zcmV+c0sj8E0?Y!C7zqRe0001iRA<MLE<b+(bW%=J06^y0W&i*H%1J~)RCt_?k*y5^
+zK@f$%Wmk+sP{9d;zHki?1O?CnO{^TbMIi8}DFI0W4d5^+<b;GDad0e$fG5Aqy!R&K
+z`b#o}xjXH1a38sPP-Nh63>0u#0r&+J#~#264_tQuJv#ayRAmlIuG<}c0uTTy4-jq6
+zE%4P3Q&qEw659!bWYJO!L{SiZdngLo3V@_$#nt0H<F@&V4PX+*B#I?%Ktjbt-=@a1
+z%d4q0DUjOZ8bwUN)zfp9(O(DlWd^pB?&oG<`1#vz&wum)EqpdCAdNfi00000NkvXX
+Hu0mjfT)=4*
+
+delta 238
+zcmX@Zw3BIqgct`i0|SH0lCEPwim^Dz-HBn{IhmIe747Q<N`m}?8UCY!0|DL6K$WvS
+zT^vI!dXG-N&2>b9$K|t;j!MeE|Ha)OH*K5sYs;G(O{&K;-8wi-#a&ync5*FDn|IQO
+z`@%lE$y<bl1GxDg={KxOJ76JGx~}1VUV(6NeQ<okN1+mnIR}Ip9!X{wHWX`_H~U&Y
+z*n8rLV$6XXc~ut6Gz7Eyo^57OZhas8<=N@;#SdNtNP7asD;Q^7i)2hzGoGjBo%HQq
+d`seSv7%rYxx8LXCeh27I22WQ%mvv4FO#sd%Z4m$f
+
+diff --git a/graphics/battle_interface/move_info_window_r.png b/graphics/battle_interface/move_info_window_r.png
+index e7146540ecb4924645834fb1666c79bd2a985f8a..6e18c9ea51804a6d5cc70b6a8054678142af4b4d 100644
+GIT binary patch
+delta 271
+zcmV+q0r3920@?zQ7zqRe0001iRA<MLE<b+(bW%=J06^y0W&i*H*hxe|RCt_?ks)pa
+zF%U(c*9L<EdV&R2@Tz-(sGtYP6><r~fj&e*_~IU+Fw*7%Wg$U<qe@8%cH_7X$w$`H
+z%>UmSxA>$`Si9rC1lOe-UfKfu90D!;ZUOuT+Cu}d#rJR?0h)Ps*UgU`=*J2?Ok{gC
+z03ByW{0bld^d2CbGVp!1QhTVHMU<E)43b4l8Hl1FdiPKiiWLA!(~2A3%8bkRLu>$(
+zC?-)X=>!rgCVDqD<}SCUGNnMupPLjh0XMv#ij2iqVBZyBx2iAq5nlh_w(j|i{s7Hv
+VI4m93IvxN3002ovPDHLkV1gPcav=Z!
+
+delta 240
+zcmcb`w3}&ygct`i0|SH0lCEPwim^Dz-HBn{IhmIe747Q<N`m}?8UCY!0|DL6K$UYn
+zT^vI!dbdtK$i=M4<5Dci#X0l;|2s)n)`l%^zZ96L+JCc0Krl<Mi{omMsMA@S$uq?k
+z+>LAABFr4Xy-Ii^(?<UT@A=prmW#wN&W|e)F8&`R-%!Y5CFA!%njy(PyRe~H!{5AF
+z@<Uw8BLTgHn!KtV%QOVD`krlO@aMX}{KeVn^PeBMy3lOWmjd5Hh8fo)8I#qF@2Pnw
+geLJ`LXZ>ErKN0HQ9Y#HBK$kLjy85}Sb4q9e0CrPm%K!iX
+
+diff --git a/include/battle_setup.h b/include/battle_setup.h
+index 52d758ad..fa5d4c68 100644
+--- a/include/battle_setup.h
++++ b/include/battle_setup.h
+@@ -146,2 +146,3 @@ void BattleSetup_StartBXPYBattle(u32 battleType);
+ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer *trainer);
++void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum);
+ 
+diff --git a/include/config/caps.h b/include/config/caps.h
+index 2debe442..be4d5da1 100644
+--- a/include/config/caps.h
++++ b/include/config/caps.h
+@@ -13,7 +13,7 @@
+ // Level Cap Configs
+-#define B_EXP_CAP_TYPE                  EXP_CAP_NONE   // [EXP_CAP_NONE, EXP_CAP_HARD, EXP_CAP_SOFT] choose the type of level cap to apply
+-#define B_LEVEL_CAP_TYPE                LEVEL_CAP_NONE // [LEVEL_CAP_NONE, LEVEL_CAP_FLAG_LIST, LEVEL_CAP_VARIABLE] choose the method to derive the level cap
++#define B_EXP_CAP_TYPE                  EXP_CAP_SOFT   // [EXP_CAP_NONE, EXP_CAP_HARD, EXP_CAP_SOFT] choose the type of level cap to apply
++#define B_LEVEL_CAP_TYPE                LEVEL_CAP_FLAG_LIST // [LEVEL_CAP_NONE, LEVEL_CAP_FLAG_LIST, LEVEL_CAP_VARIABLE] choose the method to derive the level cap
+ #define B_LEVEL_CAP_VARIABLE            0 // event variable used to derive level cap if B_LEVEL_CAP_TYPE is set to LEVEL_CAP_VARIABLE
+ 
+-#define B_RARE_CANDY_CAP                FALSE // If set to true, Rare Candies can't be used to go over the level cap
++#define B_RARE_CANDY_CAP                TRUE // If set to true, Rare Candies can't be used to go over the level cap
+ #define B_LEVEL_CAP_EXP_UP              FALSE // If set to true, mons under level cap will receive more experience
+diff --git a/include/config/dexnav.h b/include/config/dexnav.h
+index 453f75ad..73092e08 100644
+--- a/include/config/dexnav.h
++++ b/include/config/dexnav.h
+@@ -3,3 +3,3 @@
+ 
+-#define DEXNAV_ENABLED                FALSE  // Whether or not DexNav is enabled. If TRUE, flags/vars below must all be non-zero
++#define DEXNAV_ENABLED                TRUE  // Whether or not DexNav is enabled. If TRUE, flags/vars below must all be non-zero
+ #define USE_DEXNAV_SEARCH_LEVELS      FALSE  /* WARNING: POSSIBLY EXCEEDS SAVEBLOCK SPACE! REQUIRES 1 BYTE PER SPECIES */
+@@ -7,7 +7,7 @@
+ // Flag/var defines
+-#define DN_FLAG_SEARCHING             0 // Searching for mon
+-#define DN_FLAG_DEXNAV_GET            0 // DexNav shows in start menu
+-#define DN_FLAG_DETECTOR_MODE         0 // Allow player to find hidden mons
+-#define DN_VAR_SPECIES                0 // Registered DexNav species
+-#define DN_VAR_STEP_COUNTER           0 // Steps for finding hidden Pokémon
++#define DN_FLAG_SEARCHING             FLAG_GENESIS_NAVIDEX_RECHERCHE // Searching for mon
++#define DN_FLAG_DEXNAV_GET            FLAG_GENESIS_NAVIDEX // DexNav shows in start menu
++#define DN_FLAG_DETECTOR_MODE         FLAG_GENESIS_NAVIDEX_DETECTEUR // Allow player to find hidden mons
++#define DN_VAR_SPECIES                VAR_GENESIS_NAVIDEX_ESPECE // Registered DexNav species
++#define DN_VAR_STEP_COUNTER           VAR_GENESIS_NAVIDEX_PAS // Steps for finding hidden Pokémon
+ 
+diff --git a/include/config/general.h b/include/config/general.h
+index ad075fbd..4ef22e5d 100644
+--- a/include/config/general.h
++++ b/include/config/general.h
+@@ -83,4 +83,4 @@
+ 
+-#define UNITS                        UNITS_IMPERIAL
+-#define CHAR_DEC_SEPARATOR           CHAR_PERIOD // CHAR_PERIOD is used as a decimal separator only in the UK and the US. The rest of the world uses CHAR_COMMA.
++#define UNITS                        UNITS_METRIC
++#define CHAR_DEC_SEPARATOR           CHAR_COMMA // CHAR_PERIOD is used as a decimal separator only in the UK and the US. The rest of the world uses CHAR_COMMA.
+ 
+diff --git a/include/config/item.h b/include/config/item.h
+index 654d1e3c..958ec448 100644
+--- a/include/config/item.h
++++ b/include/config/item.h
+@@ -13,3 +13,3 @@
+ #define I_GEM_BOOST_POWER               GEN_LATEST  // In Gen6+, the power multiplier of Gems is 1.3x instead of 1.5x.
+-#define I_USE_EVO_HELD_ITEMS_FROM_BAG   FALSE       // If set to TRUE, items such as the Electirizer can be used from the bag to evolve a Pokémon like in PLA.
++#define I_USE_EVO_HELD_ITEMS_FROM_BAG   TRUE       // If set to TRUE, items such as the Electirizer can be used from the bag to evolve a Pokémon like in PLA.
+ #define I_TYPE_BOOST_POWER              GEN_LATEST  // In Gen4+, type-enhancing held items increase the power of moves by 1.2x instead of 1.1x (1.05x in the case of Sea Incense).
+@@ -25,3 +25,3 @@
+ // TM config
+-#define I_REUSABLE_TMS          FALSE       // In Gens5-8, TMs are reusable. Setting this to TRUE will make all vanilla TMs reusable, though they can also be cherry-picked by setting their importance to 1.
++#define I_REUSABLE_TMS          TRUE       // In Gens5-8, TMs are reusable. Setting this to TRUE will make all vanilla TMs reusable, though they can also be cherry-picked by setting their importance to 1.
+ 
+@@ -30,4 +30,4 @@
+ // Eg: Replace with FLAG_UNUSED_0x264 so you can use that flag to toggle the feature.
+-#define I_EXP_SHARE_FLAG        0           // If this flag is set, every Pokémon in the party will gain experience, regardless if they participated in the battle or not.
+-#define I_EXP_SHARE_ITEM        GEN_5       // In Gen6+, the Exp. Share is a Key item that toggles the effect described above.
++#define I_EXP_SHARE_FLAG        FLAG_GENESIS_MULTI_EXP           // If this flag is set, every Pokémon in the party will gain experience, regardless if they participated in the battle or not.
++#define I_EXP_SHARE_ITEM        GEN_6       // In Gen6+, the Exp. Share is a Key item that toggles the effect described above.
+ 
+@@ -35,3 +35,3 @@
+ // These two settings are both independent and complementary.
+-#define I_VAR_LAST_REPEL_LURE_USED    0       // If this var has been assigned, the last Repel/Lure used will be saved and the player will be prompted with the vanilla repel YES/NO option, unless I_REPEL_LURE_MENU is set to TRUE.
++#define I_VAR_LAST_REPEL_LURE_USED    VAR_GENESIS_DERNIER_REPOUSSE       // If this var has been assigned, the last Repel/Lure used will be saved and the player will be prompted with the vanilla repel YES/NO option, unless I_REPEL_LURE_MENU is set to TRUE.
+ #define I_REPEL_LURE_MENU           TRUE    // If set to TRUE, the player is able to choose which Repel/Lure to use once the previous one runs out. Cursor position is saved by I_VAR_LAST_REPEL_LURE_USED if not 0.
+diff --git a/include/config/name_box.h b/include/config/name_box.h
+index 715b33ca..c0a5715a 100644
+--- a/include/config/name_box.h
++++ b/include/config/name_box.h
+@@ -7,3 +7,3 @@
+ #define OW_NAME_BOX_USE_DYNAMIC_WIDTH TRUE  // When TRUE, the namebox window can use different width depending on the length of the speaker's name.
+-#define OW_NAME_BOX_NPC_TRAINER       FALSE // When TRUE, any approaching NPC trainers will have a namebox shown automagically. The name will be taken from their trainer data.
++#define OW_NAME_BOX_NPC_TRAINER       TRUE // When TRUE, any approaching NPC trainers will have a namebox shown automagically. The name will be taken from their trainer data.
+ #define OW_NAME_BOX_DEFAULT_WIDTH     8     // Maximum width of what OW_NAME_BOX_USE_DYNAMIC_WIDTH can set. Also the default width when the config above is set to FALSE (or the dynamic width exceeds this value).
+diff --git a/include/config/overworld.h b/include/config/overworld.h
+index ba6dcea6..c68d3b2c 100644
+--- a/include/config/overworld.h
++++ b/include/config/overworld.h
+@@ -10,8 +10,8 @@
+ #define OW_DOUBLE_APPROACH_WITH_ONE_MON FALSE      // If enabled, you can be spotted by two trainers at the same time even if you only have one eligible Pokémon in your party.
+-#define OW_HIDE_REPEAT_MAP_POPUP        FALSE      // If enabled, map popups will not appear if entering a map with the same Map Section Id as the last.
++#define OW_HIDE_REPEAT_MAP_POPUP        TRUE      // If enabled, map popups will not appear if entering a map with the same Map Section Id as the last.
+ #define OW_WHITEOUT_CUTSCENE            GEN_LATEST // In Gen4+, whiting out shows an additional message and post whiteout event script cutscene with a healing NPC. (While this change was also in FRLG, for the sake of simplicity, setting this to GEN_3 will result in RSE behavior.)
+-#define OW_DEFOG_FIELD_MOVE             FALSE      // If enabled, Defog can be used as a Field Move as seen in DPPt.
+-#define OW_ROCK_CLIMB_FIELD_MOVE        FALSE      // If enabled, Rock Climb can be used as a Field Move as seen in DPPt.
++#define OW_DEFOG_FIELD_MOVE             TRUE      // If enabled, Defog can be used as a Field Move as seen in DPPt.
++#define OW_ROCK_CLIMB_FIELD_MOVE        TRUE      // If enabled, Rock Climb can be used as a Field Move as seen in DPPt.
+ #define OW_CHOOSE_FROM_PC_AND_PARTY     TRUE       // If enabled, NPCs like move tutors or trainers asking for trade will let you pick a Pokémon from your PC or party instead of just your party
+-#define OW_ROCK_SMASH_ITEMS             GEN_3      // From Gen4, using Rock Smash on rocks can yield items. From Gen6, using Rock Smash on rocks yields items with updated mechanics. Configure loot tables in src/data/rock_smash_items.h
++#define OW_ROCK_SMASH_ITEMS             GEN_4      // From Gen4, using Rock Smash on rocks can yield items. From Gen6, using Rock Smash on rocks yields items with updated mechanics. Configure loot tables in src/data/rock_smash_items.h
+ #define OW_ROCK_SMASH_ITEMS_USE_DEFAULT_CHANCE    10   // Only used when OW_ROCK_SMASH_ITEMS is set to GEN_4, assume the default value for rock smash item chance (0) means this number instead. Setting this config to 0 means no rock will give items unless given an explicit item chance
+@@ -23,3 +23,3 @@
+ #define OW_ITEM_DESCRIPTIONS_ALWAYS     2   // always show description
+-#define OW_SHOW_ITEM_DESCRIPTIONS       OW_ITEM_DESCRIPTIONS_OFF    // If enabled, item descriptions/images will be shown when finding items.
++#define OW_SHOW_ITEM_DESCRIPTIONS       OW_ITEM_DESCRIPTIONS_FIRST_TIME    // If enabled, item descriptions/images will be shown when finding items.
+ 
+@@ -68,3 +68,3 @@
+ // Follower Pokémon
+-#define OW_FOLLOWERS_ENABLED           FALSE      // Enables follower Pokémon, HGSS style. Requires OW_POKEMON_OBJECT_EVENTS. Note that additional scripting may be required for them to be fully supported!
++#define OW_FOLLOWERS_ENABLED           TRUE      // Enables follower Pokémon, HGSS style. Requires OW_POKEMON_OBJECT_EVENTS. Note that additional scripting may be required for them to be fully supported!
+ #define OW_FOLLOWERS_BOBBING           TRUE       // If TRUE, follower Pokémon will bob up and down during their idle & walking animations
+@@ -74,3 +74,3 @@
+ #define OW_BATTLE_ONLY_FORMS           TRUE       // If TRUE, loads overworld sprites for battle-only forms like Mega Evos. Requires OW_POKEMON_OBJECT_EVENTS.
+-#define B_FLAG_FOLLOWERS_DISABLED      0          // Enables / Disables followers by using a flag. Helpful to disable followers for a period of time.
++#define B_FLAG_FOLLOWERS_DISABLED      FLAG_GENESIS_SANS_SUIVEUR          // Enables / Disables followers by using a flag. Helpful to disable followers for a period of time.
+ #define OW_FOLLOWERS_SCRIPT_MOVEMENT   TRUE       // If TRUE, follower Pokémon only go back to their Poké Ball if a non-player collides with them by setting the FLAG_SAFE_FOLLOWER_MOVEMENT flag by default.
+@@ -100,5 +100,5 @@
+ #define OW_TIMES_OF_DAY                 GEN_LATEST   // Different generations have the times of day change at different times.
+-#define OW_USE_FAKE_RTC                 FALSE        // When TRUE, seconds on the in-game clock will only advance once every 60 playTimeVBlanks (every 60 frames).
++#define OW_USE_FAKE_RTC                 TRUE        // When TRUE, seconds on the in-game clock will only advance once every 60 playTimeVBlanks (every 60 frames).
+ #define OW_ALTERED_TIME_RATIO           GEN_LATEST   // In GEN_8_PLA, the time in game moves forward 60 seconds for every second in the RTC. In GEN_9, it is 20 seconds. TIME_DEBUG is 1:1, and meant for debugging purposes. This has no effect if OW_USE_FAKE_RTC is FALSE.
+-#define OW_TIME_OF_DAY_ENCOUNTERS       FALSE        // If TRUE, will allow the user to define and use different encounter tables based on the time of day.
++#define OW_TIME_OF_DAY_ENCOUNTERS       TRUE        // If TRUE, will allow the user to define and use different encounter tables based on the time of day.
+ #define OW_TIME_OF_DAY_DISABLE_FALLBACK FALSE        // If TRUE, if the encounter table for a specific map and time is empty, the area will have no encounters instead of falling back to the vanilla map and time.
+@@ -117,6 +117,6 @@
+ // Eg: Replace with FLAG_UNUSED_0x264 so you can use that flag to toggle the feature.
+-#define OW_FLAG_PAUSE_TIME          0  // If this flag is set and OW_USE_FAKE_RTC is enabled, seconds on the in-game clock will not advance.
++#define OW_FLAG_PAUSE_TIME          FLAG_GENESIS_HEURE_FIGEE  // If this flag is set and OW_USE_FAKE_RTC is enabled, seconds on the in-game clock will not advance.
+ #define OW_FLAG_NO_TRAINER_SEE      0  // If this flag is set, trainers will not battle the player unless they're talked to.
+ #define OW_FLAG_NO_COLLISION        0  // If this flag is set, the player will be able to walk over tiles with collision. Mainly intended for debugging purposes.
+-#define OW_FLAG_POKE_RIDER          0  // If this flag is set, the player will be able to use fly from the Pokenav Region Map and the Town Map key item by pressing 'R' on a city/location they are able to fly to.
++#define OW_FLAG_POKE_RIDER          FLAG_GENESIS_VOL_CARTE  // If this flag is set, the player will be able to use fly from the Pokenav Region Map and the Town Map key item by pressing 'R' on a city/location they are able to fly to.
+ 
+@@ -125,3 +125,3 @@
+ // Map pop-up config
+-#define OW_POPUP_GENERATION        GEN_3    // Different generations display location names in overworld pop-ups differently.
++#define OW_POPUP_GENERATION        GEN_5    // Different generations display location names in overworld pop-ups differently.
+                                             // Only choices are GEN_3 and GEN_5, all others will default to Gen3 pop-ups.
+@@ -141,3 +141,3 @@
+ #define OW_POPUP_BW_COLOR          OW_POPUP_BW_COLOR_BLACK  // B2W2 use different colors for their map pop-ups.
+-#define OW_POPUP_BW_TIME_MODE      OW_POPUP_BW_TIME_NONE    // Determines what type of time is shown.
++#define OW_POPUP_BW_TIME_MODE      OW_POPUP_BW_TIME_24_HR    // Determines what type of time is shown.
+ #define OW_POPUP_BW_ALPHA_BLEND    FALSE                    // Enables alpha blending/transparency for the pop-ups. Mainly intended to be used with the black color option.
+@@ -166,3 +166,3 @@
+ // Configuration
+-#define OW_AMBIENT_CRIES                OW_AMBIENT_CRIES_VANILLA // Selects how ambient cries are played, if at all. As in vanilla, no matter what is chosen, cries will not play if the player is not on a map with Land or Water encounter tables.
++#define OW_AMBIENT_CRIES                OW_AMBIENT_CRIES_OWE_PRIORITY // Selects how ambient cries are played, if at all. As in vanilla, no matter what is chosen, cries will not play if the player is not on a map with Land or Water encounter tables.
+ 
+diff --git a/include/config/pokedex_plus_hgss.h b/include/config/pokedex_plus_hgss.h
+index 15abb590..38379c50 100644
+--- a/include/config/pokedex_plus_hgss.h
++++ b/include/config/pokedex_plus_hgss.h
+@@ -4,3 +4,3 @@
+ #define POKEDEX_PLUS_HGSS                   FALSE // If TRUE, enables the custom HGSS style Pokedex.
+-#define HGSS_DECAPPED                       FALSE // If TRUE, uses decapped gfx and strings.
++#define HGSS_DECAPPED                       TRUE // If TRUE, uses decapped gfx and strings.
+ #define HGSS_DARK_MODE                      FALSE // If TRUE, enables dark mode.
+@@ -8,3 +8,3 @@
+ #define HGSS_HIDE_UNOWNED_EVOLUTION_METHODS FALSE // If TRUE, hides evolution methods.
+-#define HGSS_SORT_TMS_BY_NUM                FALSE // If TRUE, sorts the TMS in HGSS Dex by TM number, rather than alphabetically.
++#define HGSS_SORT_TMS_BY_NUM                TRUE // If TRUE, sorts the TMS in HGSS Dex by TM number, rather than alphabetically.
+ #define HGSS_SHOW_EGG_MOVES_FOR_EVOS        FALSE // If TRUE, shows Egg Moves for evolved Pokémon too.
+diff --git a/include/config/wild_encounter.h b/include/config/wild_encounter.h
+index cc1c01c4..6458583c 100644
+--- a/include/config/wild_encounter.h
++++ b/include/config/wild_encounter.h
+@@ -19,3 +19,3 @@
+ // Overworld Wild Encounters (OWEs)
+-#define WE_OW_ENCOUNTERS                        FALSE   // If TRUE, OW Pokémon can spawn as Overworld Wild Encounters on the current map. Requires OW_POKEMON_OBJECT_EVENTS.
++#define WE_OW_ENCOUNTERS                        TRUE   // If TRUE, OW Pokémon can spawn as Overworld Wild Encounters on the current map. Requires OW_POKEMON_OBJECT_EVENTS.
+                                                         // If WE_OW_ENCOUNTERS is TRUE, it is recommended that OW_GFX_COMPRESS be set to OGC_FAST or OGC_NONE to prevent VRAM issues.
+@@ -30,3 +30,3 @@
+ #define WE_OWE_FLEE_DESPAWN                     TRUE    // If TRUE, a fleeing OWE will despawn if it is unable to take a step for a short time.
+-#define WE_OWE_SHINY_SPARKLE                    FALSE   // If TRUE, shiny OWEs will spawn with a sparkle animation and play the shiny sound effect.
++#define WE_OWE_SHINY_SPARKLE                    TRUE   // If TRUE, shiny OWEs will spawn with a sparkle animation and play the shiny sound effect.
+ #define WE_OWE_FEEBAS_SPOTS                     FALSE   // If TRUE, any spot that could result in a Feebas fishing encounter can spawn a Feebas OWE.
+@@ -34,3 +34,3 @@
+ #define WE_OWE_APPROACH_FOR_BATTLE              TRUE    // If TRUE, OWEs will take steps to be right next to the player before the battle starts.
+-#define WE_OWE_PREVENT_SHINY_DESPAWN            FALSE   // If TRUE, shiny OWEs will not be despawned when off-screen if on the same map as the player, or be replaced if WE_OWE_SPAWN_REPLACEMENT is TRUE.
++#define WE_OWE_PREVENT_SHINY_DESPAWN            TRUE   // If TRUE, shiny OWEs will not be despawned when off-screen if on the same map as the player, or be replaced if WE_OWE_SPAWN_REPLACEMENT is TRUE.
+ #define WE_OWE_PREVENT_FEEBAS_DESPAWN           FALSE   // If TRUE, Feebas OWEs spawned from special Feebas fishing spots (when WE_OWE_FEEBAS_SPOTS is TRUE) will not be despawned when off-screen if on the same map as the player, or be replaced if WE_OWE_SPAWN_REPLACEMENT is TRUE.
+diff --git a/include/constants/flags.h b/include/constants/flags.h
+index e397fe7f..6818b6e5 100644
+--- a/include/constants/flags.h
++++ b/include/constants/flags.h
+@@ -2451,2 +2451,4 @@
+ 
++#include "constants/genesis.h"
++
+ #endif // GUARD_CONSTANTS_FLAGS_H
+diff --git a/include/constants/global.h b/include/constants/global.h
+index 60529fce..e079c2ae 100644
+--- a/include/constants/global.h
++++ b/include/constants/global.h
+@@ -196,3 +196,3 @@ enum ContestCategories
+ // string lengths
+-#define ITEM_NAME_LENGTH 20
++#define ITEM_NAME_LENGTH 22 // « Armures de la Fortune »
+ #define ITEM_NAME_PLURAL_LENGTH ITEM_NAME_LENGTH + 2 // 2 is used for the instance where a word's suffix becomes y->ies
+@@ -211,3 +211,3 @@ enum ContestCategories
+ #define WONDER_NEWS_BODY_TEXT_LINES 10
+-#define TYPE_NAME_LENGTH 8
++#define TYPE_NAME_LENGTH 10 // « Stellaire », « Électrik »
+ #define ABILITY_NAME_LENGTH 16
+diff --git a/include/constants/vars.h b/include/constants/vars.h
+index ca938c20..4612a66f 100644
+--- a/include/constants/vars.h
++++ b/include/constants/vars.h
+@@ -390,2 +390,4 @@
+ 
++#include "constants/genesis.h"
++
+ #endif // GUARD_CONSTANTS_VARS_H
+diff --git a/include/data.h b/include/data.h
+index 40aefb6a..90893bd4 100644
+--- a/include/data.h
++++ b/include/data.h
+@@ -151,3 +151,3 @@ struct TrainerClass
+ {
+-    u8 name[13];
++    u8 name[17]; // noms français plus longs
+     u8 money;
+@@ -159,3 +159,3 @@ struct TypeInfo
+     u8 name[TYPE_NAME_LENGTH + 1];
+-    u8 generic[17];
++    u8 generic[27];
+     u8 palette;
+diff --git a/include/field_move.h b/include/field_move.h
+index d73867ce..5305e29f 100644
+--- a/include/field_move.h
++++ b/include/field_move.h
+@@ -34,2 +34,4 @@ extern const struct FieldMoveUnlock gFieldMoveUnlocks[];
+ 
++u32 GetFieldMoveUser(enum FieldMove fieldMove);
++
+ static inline bool32 SetUpFieldMove(enum FieldMove fieldMove)
+diff --git a/include/global.fieldmap.h b/include/global.fieldmap.h
+index bc803956..ac7745e1 100644
+--- a/include/global.fieldmap.h
++++ b/include/global.fieldmap.h
+@@ -56,2 +56,3 @@ enum {
+     METATILE_LAYER_TYPE_SPLIT,   // Metatile uses bottom and top bg layers
++    METATILE_LAYER_TYPE_TRIPLE,  // Genesis : trois couches ; la plus haute est dans tileset->coucheHaute
+ };
+@@ -96,2 +97,11 @@ typedef void (*TilesetCB)(void);
+ 
++// Genesis : plage de tuiles animées (quatre images successives, séparées de « pas » demi-mots)
++struct AnimationTuiles
++{
++    const u16 *images;
++    u16 pas;
++    u16 tuile;
++    u16 nombre;
++};
++
+ struct Tileset
+@@ -108,2 +118,4 @@ struct Tileset
+     /*0x14*/ TilesetCB callback;
++    /*0x18*/ const u16 *coucheHaute; // Genesis : quatre entrées par métatuile de type TRIPLE
++    /*0x1C*/ const struct AnimationTuiles *animations; // Genesis : liste terminée par nombre = 0
+ };
+diff --git a/include/tileset_anims.h b/include/tileset_anims.h
+index f826c2e4..7765c1b5 100755
+--- a/include/tileset_anims.h
++++ b/include/tileset_anims.h
+@@ -9,2 +9,3 @@ void TransferTilesetAnimsBuffer(void);
+ void InitTilesetAnim_General(void);
++void InitTilesetAnim_Genesis(void);
+ void InitTilesetAnim_Petalburg(void);
+diff --git a/include/tilesets.h b/include/tilesets.h
+index a13a19cb..be018445 100644
+--- a/include/tilesets.h
++++ b/include/tilesets.h
+@@ -63,2 +63,4 @@ extern const struct Tileset gTileset_TrainerTower;
+ 
++#include "genesis_tilesets.h"
++
+ #endif //GUARD_tilesets_H
+diff --git a/src/battle_interface.c b/src/battle_interface.c
+index 1b12ad4a..dbe12510 100644
+--- a/src/battle_interface.c
++++ b/src/battle_interface.c
+@@ -2587,3 +2587,2 @@ static void PrintBattlerOnAbilityPopUp(enum BattlerId battler, u8 spriteId1, u8
+ {
+-    u32 totalChar = 0, lastChar;
+     struct Pokemon *illusionMon = GetIllusionMonPtr(battler);
+@@ -2595,10 +2594,2 @@ static void PrintBattlerOnAbilityPopUp(enum BattlerId battler, u8 spriteId1, u8
+ 
+-    while (gStringVar1[totalChar] != EOS)
+-        totalChar++;
+-
+-    lastChar = gStringVar1[totalChar - 1];
+-    StringAppend(gStringVar1, COMPOUND_STRING("'"));
+-    if (lastChar != CHAR_S && lastChar != CHAR_s)
+-        StringAppend(gStringVar1, COMPOUND_STRING("s"));
+-
+     u32 x;
+diff --git a/src/battle_message.c b/src/battle_message.c
+index d8822f3f..21477cd3 100644
+--- a/src/battle_message.c
++++ b/src/battle_message.c
+@@ -130,6 +130,4 @@ static const u8 sText_LinkTrainer1WithdrewPkmn[] = _("{B_LINK_OPPONENT1_NAME} wi
+ static const u8 sText_LinkTrainer2WithdrewPkmn[] = _("{B_LINK_OPPONENT2_NAME} withdrew {B_BUFF1}!");
+-static const u8 sText_WildPkmnPrefix[] = _("The wild ");
+-static const u8 sText_FoePkmnPrefix[] = _("The opposing ");
+-static const u8 sText_WildPkmnPrefixLower[] = _("the wild ");
+-static const u8 sText_FoePkmnPrefixLower[] = _("the opposing ");
++static const u8 sText_WildPkmnPrefix[] = _(" sauvage");
++static const u8 sText_FoePkmnPrefix[] = _(" ennemi");
+ static const u8 sText_EmptyString8[] = _("");
+@@ -214,3 +212,3 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
+     [STRINGID_PREVENTSESCAPE]                       = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} prevents escape with {B_SCR_ABILITY}!\p"),
+-    [STRINGID_HITXTIMES]                            = COMPOUND_STRING("The Pokémon was hit {B_BUFF1} time{B_BUFF2}!"),
++    [STRINGID_HITXTIMES]                            = COMPOUND_STRING("Touché {B_BUFF1} fois!"),
+     [STRINGID_PKMNFELLASLEEP]                       = COMPOUND_STRING("{B_EFF_NAME_WITH_PREFIX} fell asleep!"),
+@@ -1575,6 +1573,6 @@ static const u8 sText_LinkTrainerWantsToBattlePause[] = _("You are challenged by
+ static const u8 sText_TwoLinkTrainersWantToBattlePause[] = _("You are challenged by {B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME}!\p");
+-static const u8 sText_Your1[] = _("Your");
+-static const u8 sText_Opposing1[] = _("The opposing");
+-static const u8 sText_Your2[] = _("your");
+-static const u8 sText_Opposing2[] = _("the opposing");
++static const u8 sText_Your1[] = _("Votre équipe");
++static const u8 sText_Opposing1[] = _("L’équipe ennemie");
++static const u8 sText_Your2[] = _("votre équipe");
++static const u8 sText_Opposing2[] = _("l’équipe ennemie");
+ static const u8 sText_EmptyStatus[] = _("$$$$$$$");
+@@ -2879,35 +2877,15 @@ static void GetBattlerNick(enum BattlerId battler, u8 *dst)
+ 
++// En français, « sauvage » et « ennemi » suivent le nom du Pokémon.
++static const u8 *GetNickSuffix(void)
++{
++    return IsTrainerBattle() ? sText_FoePkmnPrefix : sText_WildPkmnPrefix;
++}
++
+ #define HANDLE_NICKNAME_STRING_CASE(battler)                            \
+-    if (!IsOnPlayerSide(battler))                                       \
+-    {                                                                   \
+-        if (IsTrainerBattle())                     \
+-            toCpy = sText_FoePkmnPrefix;                                \
+-        else                                                            \
+-            toCpy = sText_WildPkmnPrefix;                               \
+-        while (*toCpy != EOS)                                           \
+-        {                                                               \
+-            dst[dstID] = *toCpy;                                        \
+-            dstID++;                                                    \
+-            toCpy++;                                                    \
+-        }                                                               \
+-    }                                                                   \
+     GetBattlerNick(battler, text);                                      \
++    if (!IsOnPlayerSide(battler))                                       \
++        StringAppend(text, GetNickSuffix());                            \
+     toCpy = text;
+ 
+-#define HANDLE_NICKNAME_STRING_LOWERCASE(battler)                       \
+-    if (!IsOnPlayerSide(battler))                       \
+-    {                                                                   \
+-        if (IsTrainerBattle())                     \
+-            toCpy = sText_FoePkmnPrefixLower;                           \
+-        else                                                            \
+-            toCpy = sText_WildPkmnPrefixLower;                          \
+-        while (*toCpy != EOS)                                           \
+-        {                                                               \
+-            dst[dstID] = *toCpy;                                        \
+-            dstID++;                                                    \
+-            toCpy++;                                                    \
+-        }                                                               \
+-    }                                                                   \
+-    GetBattlerNick(battler, text);                                      \
+-    toCpy = text;
++#define HANDLE_NICKNAME_STRING_LOWERCASE(battler) HANDLE_NICKNAME_STRING_CASE(battler)
+ 
+@@ -3373,17 +3351,6 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
+             case B_TXT_26: // ?
+-                if (!IsOnPlayerSide(gBattleScripting.battler))
+-                {
+-                    if (IsTrainerBattle())
+-                        toCpy = sText_FoePkmnPrefix;
+-                    else
+-                        toCpy = sText_WildPkmnPrefix;
+-                    while (*toCpy != EOS)
+-                    {
+-                        dst[dstID] = *toCpy;
+-                        dstID++;
+-                        toCpy++;
+-                    }
+-                }
+                 GetMonData(&GetBattlerParty(gBattleScripting.battler)[gBattleStruct->scriptPartyIdx], MON_DATA_NICKNAME, text);
+                 StringGet_Nickname(text);
++                if (!IsOnPlayerSide(gBattleScripting.battler))
++                    StringAppend(text, GetNickSuffix());
+                 toCpy = text;
+@@ -3755,19 +3722,2 @@ void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
+         case B_BUFF_MON_NICK_WITH_PREFIX_LOWER: // poke nick with lowercase prefix
+-            if (!IsOnPlayerSide(src[srcID + 1]))
+-            {
+-                if (src[srcID] == B_BUFF_MON_NICK_WITH_PREFIX_LOWER)
+-                {
+-                    if (IsTrainerBattle())
+-                        StringAppend(dst, sText_FoePkmnPrefixLower);
+-                    else
+-                        StringAppend(dst, sText_WildPkmnPrefixLower);
+-                }
+-                else
+-                {
+-                    if (IsTrainerBattle())
+-                        StringAppend(dst, sText_FoePkmnPrefix);
+-                    else
+-                        StringAppend(dst, sText_WildPkmnPrefix);
+-                }
+-            }
+             GetMonData(&GetBattlerParty(src[srcID + 1])[src[srcID + 2]], MON_DATA_NICKNAME, nickname);
+@@ -3775,2 +3725,4 @@ void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
+             StringAppend(dst, nickname);
++            if (!IsOnPlayerSide(src[srcID + 1]))
++                StringAppend(dst, GetNickSuffix());
+             srcID += 3;
+diff --git a/src/battle_script_commands.c b/src/battle_script_commands.c
+index b6b1461f..7e4cda74 100644
+--- a/src/battle_script_commands.c
++++ b/src/battle_script_commands.c
+@@ -40,2 +40,3 @@
+ #include "event_data.h"
++#include "genesis_monde.h"
+ #include "pokemon_storage_system.h"
+@@ -3578,3 +3579,3 @@ static u32 GetTrainerMoneyToGive(u16 trainerId)
+             return 20;
+-        lastMonLevel = party[GetTrainerPartySizeFromId(trainerId) - 1].lvl;
++        lastMonLevel = Genesis_NiveauPourArgent(trainerId);
+         trainerMoney = gTrainerClasses[GetTrainerClassFromId(trainerId)].money ?: 5;
+diff --git a/src/battle_setup.c b/src/battle_setup.c
+index 3dc7de1f..ee3bbdbd 100644
+--- a/src/battle_setup.c
++++ b/src/battle_setup.c
+@@ -19,2 +19,3 @@
+ #include "field_message_box.h"
++#include "genesis_monde.h"
+ #include "field_player_avatar.h"
+@@ -98,3 +99,2 @@ static const u8 *GetIntroSpeechOfApproachingTrainer(void);
+ static const u8 *GetTrainerCantBattleSpeech(void);
+-static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum);
+ static void DoTrainerBattle(void);
+@@ -2255,4 +2255,8 @@ void BattleSetup_StartBXPYBattle(u32 battleFlags)
+ 
++// Numéro du Dresseur dont l'équipe est adaptée aux Badges ; 0 = équipe telle qu'elle est écrite.
++static EWRAM_DATA u16 sDresseurAdapte = 0;
++
+ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer *trainer)
+ {
++    s32 decalage = sDresseurAdapte ? Genesis_DecalageNiveauDresseur(sDresseurAdapte, trainer) : 0;
+     s32 i;
+@@ -2277,3 +2281,6 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
+         u32 monIndex = monIndices[i];
+-        GenerateMonFromTrainerMon(&party[i], &trainer->party[monIndex], trainerGen);
++        struct TrainerMon mon = trainer->party[monIndex];
++        if (sDresseurAdapte)
++            Genesis_AdapterPokemonDresseur(&mon, decalage, Genesis_EstChampion(sDresseurAdapte));
++        GenerateMonFromTrainerMon(&party[i], &mon, trainerGen);
+     }
+@@ -2282,3 +2289,3 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
+ 
+-static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
++void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
+ {
+@@ -2286,3 +2293,5 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
+     {
+-        CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum));
++        sDresseurAdapte = trainerNum;
++        CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(Genesis_EquipeSelonPalier(trainerNum)));
++        sDresseurAdapte = 0;
+         return;
+diff --git a/src/battle_util.c b/src/battle_util.c
+index a0eca444..a36d11d1 100644
+--- a/src/battle_util.c
++++ b/src/battle_util.c
+@@ -10,2 +10,3 @@
+ #include "battle_util.h"
++#include "caps.h"
+ #include "battle_controllers.h"
+@@ -5744,18 +5745,4 @@ enum Obedience GetAttackerObedienceForAction(void)
+ 
+-    obedienceLevel = 10;
+-
+-    if (FlagGet(FLAG_BADGE01_GET)) // Stone Badge
+-        obedienceLevel = 20;
+-    if (FlagGet(FLAG_BADGE02_GET)) // Knuckle Badge
+-        obedienceLevel = 30;
+-    if (FlagGet(FLAG_BADGE03_GET)) // Dynamo Badge
+-        obedienceLevel = 40;
+-    if (FlagGet(FLAG_BADGE04_GET)) // Heat Badge
+-        obedienceLevel = 50;
+-    if (FlagGet(FLAG_BADGE05_GET)) // Balance Badge
+-        obedienceLevel = 60;
+-    if (FlagGet(FLAG_BADGE06_GET)) // Feather Badge
+-        obedienceLevel = 70;
+-    if (FlagGet(FLAG_BADGE07_GET)) // Mind Badge
+-        obedienceLevel = 80;
++    // Monde ouvert : l'obéissance suit le nombre de badges, pas leur ordre.
++    obedienceLevel = GetCurrentLevelCap() + 6;
+ 
+diff --git a/src/caps.c b/src/caps.c
+index f8e171c8..f3cf58b1 100644
+--- a/src/caps.c
++++ b/src/caps.c
+@@ -7,27 +7,21 @@
+ 
+-u32 GetCurrentLevelCap(void)
++// Monde ouvert : le plafond suit le nombre de badges, quel que soit l'ordre des Arènes.
++static u32 GetOpenWorldLevelCap(void)
+ {
+-    static const u32 sLevelCapFlagMap[][2] =
+-    {
+-        {FLAG_BADGE01_GET, 15},
+-        {FLAG_BADGE02_GET, 19},
+-        {FLAG_BADGE03_GET, 24},
+-        {FLAG_BADGE04_GET, 29},
+-        {FLAG_BADGE05_GET, 31},
+-        {FLAG_BADGE06_GET, 33},
+-        {FLAG_BADGE07_GET, 42},
+-        {FLAG_BADGE08_GET, 46},
+-        {FLAG_IS_CHAMPION, 58},
+-    };
++    static const u8 sLevelCapByBadgeCount[NUM_BADGES + 1] = {16, 21, 26, 31, 36, 41, 46, 51, 62};
++    u32 badges = 0;
++
++    if (FlagGet(FLAG_IS_CHAMPION))
++        return MAX_LEVEL;
+ 
+-    u32 i;
++    for (u32 i = 0; i < NUM_BADGES; i++)
++        badges += FlagGet(FLAG_BADGE01_GET + i);
+ 
++    return sLevelCapByBadgeCount[badges];
++}
++
++u32 GetCurrentLevelCap(void)
++{
+     if (B_LEVEL_CAP_TYPE == LEVEL_CAP_FLAG_LIST)
+-    {
+-        for (i = 0; i < ARRAY_COUNT(sLevelCapFlagMap); i++)
+-        {
+-            if (!FlagGet(sLevelCapFlagMap[i][0]))
+-                return sLevelCapFlagMap[i][1];
+-        }
+-    }
++        return GetOpenWorldLevelCap();
+     else if (B_LEVEL_CAP_TYPE == LEVEL_CAP_VARIABLE)
+@@ -63,2 +57,8 @@ u32 GetSoftLevelCapExpValue(u32 level, u32 expValue)
+         {
++            // Rattrapage : un Pokémon capturé plus tôt (ou plus loin) rejoint vite l'équipe.
++            levelDifference = currentLevelCap - level;
++            if (levelDifference >= 12)
++                return expValue + expValue / 2;
++            if (levelDifference >= 6)
++                return expValue + expValue / 4;
+             return expValue;
+diff --git a/src/data/abilities.h b/src/data/abilities.h
+index 36604353..59cf0cb0 100644
+--- a/src/data/abilities.h
++++ b/src/data/abilities.h
+@@ -99,7 +99,3 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
+         .description = COMPOUND_STRING(
+-        #if B_OBLIVIOUS_TAUNT >= GEN_6
+-            "Blocks Attract and Taunt."),
+-        #else
+-            "Prevents attraction."),
+-        #endif
++            "Ni amour, ni Provoc."),
+         .aiRating = 2,
+@@ -249,7 +245,3 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
+         .description = COMPOUND_STRING(
+-        #if B_REDIRECT_ABILITY_IMMUNITY >= GEN_4
+-            "Draws Electr. to up Sp. Atk."),
+-        #else
+-            "Draws Electric moves."),
+-        #endif
++            "Attire la foudre: A.Sp. +."),
+         .aiRating = 7,
+@@ -327,7 +319,3 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
+         .description = COMPOUND_STRING(
+-        #if B_USE_FROSTBITE
+-            "Prevents frostbite."),
+-        #else
+-            "Prevents freezing."),
+-        #endif
++            "Ne peut pas geler."),
+         .aiRating = 1,
+@@ -646,9 +634,3 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
+         .description = COMPOUND_STRING(
+-        #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_HAIL
+-            "Boosts evasion in hail."),
+-        #elif B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_SNOW
+-            "Boosts evasion in snow."),
+-        #else
+-            "Ups evasion in hail or snow."),
+-        #endif
++            "Grêle ou neige: esquive +."),
+         .aiRating = 3,
+@@ -891,7 +873,3 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
+         .description = COMPOUND_STRING(
+-        #if B_REDIRECT_ABILITY_IMMUNITY >= GEN_4
+-            "Draws Water to up Sp. Atk."),
+-        #else
+-            "Draws Water-type moves."),
+-        #endif
++            "Attire l’eau: A.Sp. +."),
+         .aiRating = 7,
+@@ -904,9 +882,3 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
+         .description = COMPOUND_STRING(
+-        #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_HAIL
+-            "Slight HP recovery in hail."),
+-        #elif B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_SNOW
+-            "Slight HP recovery in snow."),
+-        #else
+-            "HP recovery in hail or snow."),
+-        #endif
++            "Grêle ou neige: rend des PV."),
+         .aiRating = 3,
+@@ -1120,7 +1092,3 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
+         .description = COMPOUND_STRING(
+-        #if B_POWDER_OVERCOAT >= GEN_6
+-            "Blocks weather and powder."),
+-        #else
+-            "Prevents weather damage."),
+-        #endif
++            "Bloque climat et poudres."),
+         .aiRating = 5,
+@@ -1583,9 +1551,3 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
+         .description = COMPOUND_STRING(
+-        #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_HAIL
+-            "Boosts Speed in hail."),
+-        #elif B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_SNOW
+-            "Boosts Speed in snow."),
+-        #else
+-            "Ups Speed in hail or snow."),
+-        #endif
++            "Grêle ou neige: Vitesse x2."),
+         .aiRating = 5,
+@@ -1857,7 +1819,3 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
+         .description = COMPOUND_STRING(
+-        #if B_INTREPID_SWORD >= GEN_9
+-            "Ups Attack on entry once."),
+-        #else
+-            "Raises Attack on entry."),
+-        #endif
++            "Attaque + en entrant."),
+         .aiRating = 3,
+@@ -1869,7 +1827,3 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
+         .description = COMPOUND_STRING(
+-        #if B_DAUNTLESS_SHIELD >= GEN_9
+-            "Ups Defense on entry once."),
+-        #else
+-            "Raises Defense on entry."),
+-        #endif
++            "Défense + en entrant."),
+         .aiRating = 3,
+@@ -1973,9 +1927,3 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
+         .description = COMPOUND_STRING(
+-        #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_HAIL
+-            "Hail renews one free hit."),
+-        #elif B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_SNOW
+-            "Snow renews one free hit."),
+-        #else
+-            "Hail & snow renew free hit."),
+-        #endif
++            "Le froid refait son masque."),
+         .aiRating = 4,
+diff --git a/src/data/heal_locations.json b/src/data/heal_locations.json
+index ad1e5f1d..942e2a35 100644
+--- a/src/data/heal_locations.json
++++ b/src/data/heal_locations.json
+@@ -117,3 +117,3 @@
+       "map": "MAP_OLDALE_TOWN",
+-      "x": 6,
++      "x": 14,
+       "y": 17,
+@@ -351,2 +351,10 @@
+       "respawn_npc": "LOCALID_SIX_ISLAND_NURSE"
++    },
++    {
++      "id": "HEAL_LOCATION_VALAURORE",
++      "map": "MAP_VALAURORE",
++      "x": 32,
++      "y": 6,
++      "respawn_map": "MAP_VALAURORE_CENTRE_POKEMON_RDC",
++      "respawn_npc": "LOCALID_VALAURORE_INFIRMIERE"
+     }
+diff --git a/src/data/items.h b/src/data/items.h
+index c51a5acf..a4721ae6 100644
+--- a/src/data/items.h
++++ b/src/data/items.h
+@@ -187,9 +187,5 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-            "A Ball that works\n"
+-            "better on Pokémon\n"
+-        #if B_DIVE_BALL_MODIFIER >= GEN_4
+-            "in the water."),
+-        #else
+-            "on the ocean floor."),
+-        #endif
++            "Ball très efficace\n"
++            "sur les Pokémon\n"
++            "aquatiques."),
+         .pocket = POCKET_POKE_BALLS,
+@@ -399,11 +395,5 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-        #if B_DREAM_BALL_MODIFIER >= GEN_8
+-            "A Ball that works\n"
+-            "better on Pokémon\n"
+-            "that are alseep."),
+-        #else
+-            "A special Ball that\n"
+-            "appears in the\n"
+-            "Entree Forest."),
+-        #endif
++            "Ball très efficace\n"
++            "sur les Pokémon\n"
++            "endormis."),
+         .pocket = POCKET_POKE_BALLS,
+@@ -523,9 +513,4 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-            "Restores the HP of\n"
+-            "a Pokémon by\n"
+-        #if I_HEALTH_RECOVERY >= GEN_7
+-            "60 points."),
+-        #else
+-            "50 points."),
+-        #endif
++            "Restaure 60 PV à un\n"
++            "Pokémon."),
+         .pocket = POCKET_ITEMS,
+@@ -547,9 +532,4 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-            "Restores the HP of\n"
+-            "a Pokémon by\n"
+-        #if I_HEALTH_RECOVERY >= GEN_7
+-            "120 points."),
+-        #else
+-            "200 points."),
+-        #endif
++            "Restaure 120 PV à\n"
++            "un Pokémon."),
+         .pocket = POCKET_ITEMS,
+@@ -648,9 +628,4 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-            "A mineral water\n"
+-            "that restores HP\n"
+-        #if I_HEALTH_RECOVERY >= GEN_7
+-            "by 30 points."),
+-        #else
+-            "by 50 points."),
+-        #endif
++            "Une eau minérale qui\n"
++            "restaure 30 PV."),
+         .pocket = POCKET_ITEMS,
+@@ -672,9 +647,4 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-            "A fizzy soda drink\n"
+-            "that restores HP\n"
+-        #if I_HEALTH_RECOVERY >= GEN_7
+-            "by 50 points."),
+-        #else
+-            "by 60 points."),
+-        #endif
++            "Un soda pétillant\n"
++            "qui restaure 50 PV."),
+         .pocket = POCKET_ITEMS,
+@@ -696,9 +666,4 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-            "A very sweet drink\n"
+-            "that restores HP\n"
+-        #if I_HEALTH_RECOVERY >= GEN_7
+-            "by 70 points."),
+-        #else
+-            "by 80 points."),
+-        #endif
++            "Une boisson sucrée\n"
++            "qui restaure 70 PV."),
+         .pocket = POCKET_ITEMS,
+@@ -739,9 +704,4 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-            "A bitter powder\n"
+-            "that restores HP\n"
+-        #if I_HEALTH_RECOVERY >= GEN_7
+-            "by 60 points."),
+-        #else
+-            "by 50 points."),
+-        #endif
++            "Une poudre amère\n"
++            "qui restaure 60 PV."),
+         .pocket = POCKET_ITEMS,
+@@ -762,9 +722,4 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-            "A bitter root\n"
+-            "that restores HP\n"
+-        #if I_HEALTH_RECOVERY >= GEN_7
+-            "by 120 points."),
+-        #else
+-            "by 200 points."),
+-        #endif
++            "Une racine amère qui\n"
++            "restaure 120 PV."),
+         .pocket = POCKET_ITEMS,
+@@ -889,9 +844,4 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-        #if B_USE_FROSTBITE
+-            "Heals Pokémon\n"
+-            "of frostbite."),
+-        #else
+-            "Defrosts a frozen\n"
+-            "Pokémon."),
+-        #endif
++            "Dégèle un Pokémon\n"
++            "gelé."),
+         .pocket = POCKET_ITEMS,
+@@ -2334,11 +2284,5 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-        #if B_X_ITEMS_BUFF >= GEN_7
+-            "Sharply raises the\n"
+-            "Attack stat\n"
+-            "during one battle."),
+-        #else
+-            "Raises the stat\n"
+-            "Attack during one\n"
+-            "battle."),
+-        #endif
++            "Monte beaucoup\n"
++            "l’Attaque pour un\n"
++            "combat."),
+         .pocket = POCKET_ITEMS,
+@@ -2360,11 +2304,5 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-        #if B_X_ITEMS_BUFF >= GEN_7
+-            "Sharply raises the\n"
+-            "Defense stat\n"
+-            "during one battle."),
+-        #else
+-            "Raises the stat\n"
+-            "Defense during one\n"
+-            "battle."),
+-        #endif
++            "Monte beaucoup la\n"
++            "Défense pour un\n"
++            "combat."),
+         .pocket = POCKET_ITEMS,
+@@ -2386,11 +2324,5 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-        #if B_X_ITEMS_BUFF >= GEN_7
+-            "Sharply raises the\n"
+-            "Sp. Atk stat\n"
+-            "during one battle."),
+-        #else
+-            "Raises the stat\n"
+-            "Sp. Atk during one\n"
+-            "battle."),
+-        #endif
++            "Monte beaucoup\n"
++            "l’A.Sp. pour un\n"
++            "combat."),
+         .pocket = POCKET_ITEMS,
+@@ -2412,11 +2344,5 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-        #if B_X_ITEMS_BUFF >= GEN_7
+-            "Sharply raises the\n"
+-            "Sp. Def stat\n"
+-            "during one battle."),
+-        #else
+-            "Raises the stat\n"
+-            "Sp. Def during one\n"
+-            "battle."),
+-        #endif
++            "Monte beaucoup la\n"
++            "D.Sp. pour un\n"
++            "combat."),
+         .pocket = POCKET_ITEMS,
+@@ -2438,11 +2364,5 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-        #if B_X_ITEMS_BUFF >= GEN_7
+-            "Sharply raises the\n"
+-            "Speed stat\n"
+-            "during one battle."),
+-        #else
+-            "Raises the stat\n"
+-            "Speed during one\n"
+-            "battle."),
+-        #endif
++            "Monte beaucoup la\n"
++            "Vitesse pour un\n"
++            "combat."),
+         .pocket = POCKET_ITEMS,
+@@ -2465,11 +2385,5 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-        #if B_X_ITEMS_BUFF >= GEN_7
+-            "Sharply raises\n"
+-            "accuracy during\n"
+-            "one battle."),
+-        #else
+-            "Raises accuracy\n"
+-            "of moves\n"
+-            "during one battle."),
+-        #endif
++            "Monte beaucoup la\n"
++            "précision pour un\n"
++            "combat."),
+         .pocket = POCKET_ITEMS,
+@@ -8300,10 +8214,5 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-            "A held item that\n"
+-        #if B_LIGHT_BALL_ATTACK_BOOST
+-            "boosts the Atk and\n"
+-            "Sp. Atk of Pikachu."),
+-        #else
+-            "boosts the Sp. Atk\n"
+-            "of Pikachu."),
+-        #endif
++            "Objet à tenir. Monte\n"
++            "l’Atq et l’A.Sp. de\n"
++            "Pikachu."),
+         .pocket = POCKET_ITEMS,
+@@ -8323,11 +8232,3 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-        #if P_GALARIAN_FORMS
+-            "Raises Farfetch'd\n"
+-            "or Sirfetch'd's\n"
+-            "critical-hit ratio."),
+-        #else
+-            "A held item that\n"
+-            "raises Farfetch'd's\n"
+-            "critical-hit ratio."),
+-        #endif
++            "À tenir. Canarticho fait plus de critiques."),
+         .pocket = POCKET_ITEMS,
+@@ -8460,11 +8361,5 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-        #if B_SOUL_DEW_BOOST >= GEN_7
+-            "Boosts Latios or\n"
+-            "Latias' Psychic- &\n"
+-            "Dragon-type moves."),
+-        #else
+-            "Held item: boosts\n"
+-            "Sp. Atk & Sp. Def of\n"
+-            "Latios & Latias."),
+-        #endif
++            "Renforce Psy et\n"
++            "Dragon de Latios et\n"
++            "Latias."),
+         .pocket = POCKET_ITEMS,
+@@ -9882,11 +9777,5 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-        #if B_MENTAL_HERB >= GEN_5
+-            "Snaps Pokémon out\n"
+-            "of move-binding\n"
+-            "effects once."),
+-        #else
+-            "A held item that\n"
+-            "snaps Pokémon out\n"
+-            "of attraction once."),
+-        #endif
++            "Libère une fois\n"
++            "d’une emprise\n"
++            "mentale."),
+         .pocket = POCKET_ITEMS,
+@@ -11127,9 +11016,4 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-            "A held item that\n"
+-        #if B_USE_FROSTBITE
+-            "heals frostbite\n"
+-        #else
+-            "defrosts Pokémon\n"
+-        #endif
+-            "in battle."),
++            "À tenir. Dégèle le\n"
++            "Pokémon en combat."),
+         .pocket = POCKET_BERRIES,
+@@ -12414,11 +12298,5 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-        #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_SNOW
+-            "Boosts the\n"
+-            "Defense of Ice-\n"
+-            "types for 5 turns."),
+-        #else
+-            "Damages all\n"
+-            "types except Ice\n"
+-            "for 5 turns."),
+-        #endif
++            "Blesse tous les\n"
++            "types sauf Glace\n"
++            "pendant 5 tours."),
+         .importance = I_REUSABLE_TMS,
+@@ -12490,11 +12368,5 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-            "The foe can only\n"
+-            "use attack moves\n"
+-        #if B_TAUNT_TURNS >= GEN_5
+-            "for 3 turns."),
+-        #elif B_TAUNT_TURNS == GEN_4
+-            "for 2 to 4 turns."),
+-        #else
+-            "for 2 turns."),
+-        #endif
++            "L’ennemi ne peut\n"
++            "plus qu’attaquer\n"
++            "pendant 3 tours."),
+         .importance = I_REUSABLE_TMS,
+@@ -12510,9 +12382,4 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-            "Fires an icy cold\n"
+-            "beam that may\n"
+-        #if B_USE_FROSTBITE
+-            "cause frostbite."),
+-        #else
+-            "freeze the foe."),
+-        #endif
++            "Un rayon glacial qui\n"
++            "peut geler l’ennemi."),
+         .importance = I_REUSABLE_TMS,
+@@ -12528,11 +12395,5 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-        #if B_USE_FROSTBITE
+-            "A snow-and-wind\n"
+-            "attack that may\n"
+-            "cause frostbite."),
+-        #else
+-            "A brutal snow-and-\n"
+-            "wind attack that\n"
+-            "may freeze the foe."),
+-        #endif
++            "Un terrible blizzard\n"
++            "qui peut geler les\n"
++            "ennemis."),
+         .importance = I_REUSABLE_TMS,
+@@ -12548,11 +12409,5 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-        #if B_SKIP_RECHARGE != GEN_1
+-            "Powerful, but needs\n"
+-            "recharging the\n"
+-            "next turn."),
+-        #else
+-            "Needs recharging if\n"
+-            "it doesn't knock\n"
+-            "out the target."),
+-        #endif
++            "Puissant, mais\n"
++            "oblige à se reposer\n"
++            "au tour suivant."),
+         .importance = I_REUSABLE_TMS,
+@@ -13636,9 +13491,5 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-            "Creates a huge\n"
+-            "wave, then crashes\n"
+-        #if B_UPDATED_MOVE_DATA >= GEN_4
+-            "it on all others."),
+-        #else
+-            "it down on foes."),
+-        #endif
++            "Une énorme vague\n"
++            "qui s’abat sur tous\n"
++            "les autres."),
+         .importance = 1,
+@@ -13696,11 +13547,3 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-        #if B_UPDATED_MOVE_DATA >= GEN_4
+-            "Attacks with power\n"
+-            "to climb waterfalls.\n"
+-            "May flinch."),
+-        #else
+-            "Attacks the foe\n"
+-            "with enough power\n"
+-            "to climb waterfalls."),
+-        #endif
++            "Une charge qui remonte les cascades."),
+         .importance = 1,
+@@ -15906,9 +15749,4 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-            "A bitter powder\n"
+-            "that restores HP\n"
+-        #if I_HEALTH_RECOVERY >= GEN_7
+-            "by 60 points."),
+-        #else
+-            "by 50 points."),
+-        #endif
++            "Une poudre amère\n"
++            "qui restaure 60 PV."),
+         .pocket = POCKET_ITEMS,
+@@ -15930,9 +15768,4 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-            "A bitter powder\n"
+-            "that restores HP\n"
+-        #if I_HEALTH_RECOVERY >= GEN_7
+-            "by 120 points."),
+-        #else
+-            "by 200 points."),
+-        #endif
++            "Une poudre amère\n"
++            "qui restaure 120 PV."),
+         .pocket = POCKET_ITEMS,
+@@ -15954,10 +15787,5 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-        #if B_X_ITEMS_BUFF >= GEN_7
+-            "Sharply raises\n"
+-            "evasiveness\n"
+-            "during one battle."),
+-        #else
+-            "Raises evasiveness\n"
+-            "during one battle."),
+-        #endif
++            "Monte beaucoup\n"
++            "l’esquive pour un\n"
++            "combat."),
+         .pocket = POCKET_ITEMS,
+@@ -15977,11 +15805,5 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-        #if B_X_ITEMS_BUFF >= GEN_7
+-            "Sharply raises\n"
+-            "defensive stats\n"
+-            "during one battle."),
+-        #else
+-            "Raises Defense\n"
+-            "and Sp. Def\n"
+-            "during one battle."),
+-        #endif
++            "Monte beaucoup les\n"
++            "défenses pour un\n"
++            "combat."),
+         .pocket = POCKET_ITEMS,
+@@ -16001,11 +15823,5 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-        #if B_X_ITEMS_BUFF >= GEN_7
+-            "Sharply raises\n"
+-            "offensive stats\n"
+-            "during one battle."),
+-        #else
+-            "Raises Attack\n"
+-            "and Sp. Atk\n"
+-            "during one battle."),
+-        #endif
++            "Monte beaucoup les\n"
++            "attaques pour un\n"
++            "combat."),
+         .pocket = POCKET_ITEMS,
+@@ -16025,11 +15841,5 @@ const struct ItemInfo gItemsInfo[] =
+         .description = COMPOUND_STRING(
+-        #if B_X_ITEMS_BUFF >= GEN_7
+-            "Sharply raises\n"
+-            "offense & defense\n"
+-            "during one battle."),
+-        #else
+-            "Raises offenses\n"
+-            "and defenses\n"
+-            "during one battle."),
+-        #endif
++            "Monte beaucoup\n"
++            "attaques et\n"
++            "défenses."),
+         .pocket = POCKET_ITEMS,
+diff --git a/src/data/moves_info.h b/src/data/moves_info.h
+index 9968c9d7..b82d3da9 100644
+--- a/src/data/moves_info.h
++++ b/src/data/moves_info.h
+@@ -17,5 +17,5 @@
+ #if B_BINDING_TURNS >= GEN_5
+-    #define BINDING_TURNS "4 or 5"
++    #define BINDING_TURNS "4 à 5"
+ #else
+-    #define BINDING_TURNS "2 to 5"
++    #define BINDING_TURNS "2 à 5"
+ #endif
+@@ -222,8 +222,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-            "An icy punch that may\n"
+-        #if B_USE_FROSTBITE
+-            "leave the foe with frostbite."),
+-        #else
+-            "freeze the foe."),
+-        #endif
++            "Un poing de glace qui peut\n"
++            "geler l’ennemi."),
+         .effect = EFFECT_HIT,
+@@ -349,9 +345,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_UPDATED_MOVE_DATA == GEN_3 || B_UPDATED_MOVE_DATA == GEN_1
+-            "A 2-turn move that strikes\n"
+-            "the foe on the 2nd turn."),
+-        #else
+-            "A 2-turn move with a\n"
+-            "high critical-hit ratio."),
+-        #endif
++            "Agit en 2 tours. Taux de\n"
++            "critiques élevé."),
+         .effect = EFFECT_TWO_TURNS_ATTACK,
+@@ -1413,8 +1404,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-            "Sprays a hide-melting acid.\n"
+-        #if B_UPDATED_MOVE_DATA >= GEN_4
+-            "May lower Sp. Def."),
+-        #else
+-            "May lower Defense."),
+-        #endif
++            "Un acide qui fait fondre.\n"
++            "Peut baisser la D.Sp."),
+         .effect = EFFECT_HIT,
+@@ -1567,8 +1554,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-            "Creates a huge wave, then\n"
+-        #if B_UPDATED_MOVE_DATA >= GEN_4
+-            "crashes it on all others."),
+-        #else
+-            "crashes it down on the foes."),
+-        #endif
++            "Une énorme vague qui s’abat\n"
++            "sur tous les autres."),
+         .effect = EFFECT_HIT,
+@@ -1595,8 +1578,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-            "Blasts the foe with an icy\n"
+-        #if B_USE_FROSTBITE
+-            "beam. May cause frostbite."),
+-        #else
+-            "beam that may freeze it."),
+-        #endif
++            "Un rayon de glace qui peut\n"
++            "geler l’ennemi."),
+         .effect = EFFECT_HIT,
+@@ -1627,8 +1606,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-            "Hits the foes with an icy\n"
+-        #if B_USE_FROSTBITE
+-            "storm. May cause frostbite."),
+-        #else
+-            "storm that may freeze."),
+-        #endif
++            "Une tempête de neige qui\n"
++            "peut geler les ennemis."),
+         .effect = EFFECT_HIT,
+@@ -1737,9 +1712,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_SKIP_RECHARGE != GEN_1
+-            "Powerful, but leaves the\n"
+-            "user immobile the next turn."),
+-        #else
+-            "Leaves the user immobile if\n"
+-            "it doesn't KO the target."),
+-        #endif
++            "Puissant, mais oblige à se\n"
++            "reposer au tour suivant."),
+         .effect = EFFECT_HIT,
+@@ -1838,13 +1808,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+             .description = COMPOUND_STRING(
+-    #if B_UPDATED_MOVE_DATA >= GEN_3
+-            "A kick that inflicts more\n"
+-            "damage on heavier foes."),
+-    #else
+-            "A low, tripping kick that\n"
+-            "may cause flinching."),
+-        .additionalEffects = ADDITIONAL_EFFECTS({
+-            .moveEffect = MOVE_EFFECT_FLINCH,
+-            .chance = 30,
+-        }),
+-    #endif
++                "Un coup de pied plus fort\n"
++                "sur les ennemis lourds."),
+         .effect = B_UPDATED_MOVE_DATA >= GEN_3 ? EFFECT_LOW_KICK : EFFECT_HIT,
+@@ -2033,9 +1994,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_GROWTH_STAT_RAISE >= GEN_5
+-            "Forces the body to grow and\n"
+-            "raises Attack and Sp. Atk."),
+-        #else
+-            "Forces the body to grow\n"
+-            "and raises Sp. Atk."),
+-        #endif
++            "Fait grandir et monte\n"
++            "l’Attaque et l’A.Sp."),
+         .effect = EFFECT_GROWTH,
+@@ -2240,8 +2196,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-            "Binds the foe with string\n"
+-        #if B_UPDATED_MOVE_DATA >= GEN_6
+-            "to harshly lower its Speed."),
+-        #else
+-            "to lower its Speed."),
+-        #endif
++            "Enroule de soie et baisse\n"
++            "beaucoup la Vitesse."),
+         .effect = EFFECT_STAT_CHANGE,
+@@ -2752,9 +2704,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_TELEPORT_BEHAVIOR >= GEN_8
+-            "The user switches places\n"
+-            "with another party Pokémon."),
+-        #else
+-            "A psychic move for fleeing\n"
+-            "from battle instantly."),
+-        #endif
++            "Change de place avec un\n"
++            "Pokémon de l’équipe."),
+         .effect = EFFECT_TELEPORT,
+@@ -2964,8 +2911,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-            "Minimizes the user's size\n"
+-        #if B_MINIMIZE_EVASION >= GEN_5
+-            "to sharply raise evasion."),
+-        #else
+-            "to raise evasiveness."),
+-        #endif
++            "Rapetisse et monte\n"
++            "beaucoup l’esquive."),
+         .effect = EFFECT_MINIMIZE,
+@@ -3874,8 +3817,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_UPDATED_MOVE_DATA >= GEN_5
+-            "Envelops the foes in a toxic\n"
+-        #else
+-            "Envelops the foe in a toxic\n"
+-        #endif
+-            "gas that poisons."),
++            "Un gaz toxique qui\n"
++            "empoisonne les ennemis."),
+     #if B_UPDATED_MOVE_DATA >= GEN_6
+@@ -4479,8 +4418,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-            "Changes the user's type into\n"
+-        #if B_UPDATED_CONVERSION >= GEN_6
+-            "the first known move's type."),
+-        #else
+-            "a known move's type."),
+-        #endif
++            "Prend le type de sa première\n"
++            "capacité."),
+         .effect = EFFECT_CONVERSION,
+@@ -5013,8 +4948,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_UPDATED_MOVE_DATA >= GEN_6
+-            "Spores cling to the foes,\n"
+-        #else
+-            "Spores cling to the foe,\n"
+-        #endif
+-            "harshly lowering Speed."),
++            "Du coton collant qui baisse\n"
++            "beaucoup la Vitesse."),
+         .effect = EFFECT_STAT_CHANGE,
+@@ -5069,8 +5000,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-            "Spitefully cuts the PP of\n"
+-        #if B_PP_REDUCED_BY_SPITE >= GEN_4
+-            "the foe's last move by 4."),
+-        #else
+-            "the foe's last move by 2-5."),
+-        #endif
++            "Retire 4 PP à la dernière\n"
++            "capacité ennemie."),
+         .effect = EFFECT_SPITE,
+@@ -5101,8 +5028,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-            "Blasts the foes with a snowy\n"
+-        #if B_USE_FROSTBITE
+-            "gust. May cause frostbite."),
+-        #else
+-            "gust. May cause freezing."),
+-        #endif
++            "Une rafale de poudreuse qui\n"
++            "peut geler."),
+         .effect = EFFECT_HIT,
+@@ -6395,12 +6318,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_ENCORE_TURNS >= GEN_5
+-            "Makes the foe repeat its\n"
+-            "last move over 3 turns."),
+-        #elif B_ENCORE_TURNS >= GEN_4
+-            "Makes the foe repeat its\n"
+-            "last move over 3-7 turns."),
+-        #else
+-            "Makes the foe repeat its\n"
+-            "last move over 2-6 turns."),
+-        #endif
++            "L’ennemi répète 3 tours sa\n"
++            "dernière capacité."),
+         .effect = EFFECT_ENCORE,
+@@ -6491,9 +6406,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_UPDATED_MOVE_DATA >= GEN_6
+-            "Allures the foes to harshly\n"
+-            "lower evasiveness."),
+-        #else
+-            "Allures the foes to lower\n"
+-            "evasiveness."),
+-        #endif
++            "Un parfum qui baisse\n"
++            "beaucoup l’esquive."),
+         .effect = EFFECT_STAT_CHANGE,
+@@ -6830,8 +6740,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-            "Crunches with sharp fangs.\n"
+-        #if B_UPDATED_MOVE_DATA >= GEN_4
+-            "May lower Defense."),
+-        #else
+-            "May lower Sp. Def."),
+-        #endif
++            "Des crocs acérés qui\n"
++            "broient. Peut baisser la Déf."),
+         .effect = EFFECT_HIT,
+@@ -7150,8 +7056,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_UPROAR_TURNS >= GEN_5
+-            "Causes an uproar for 3\n"
+-        #else
+-            "Causes an uproar for 2 to 5\n"
+-        #endif
+-            "turns and prevents sleep."),
++            "Un brouhaha de 3 tours qui\n"
++            "empêche de dormir."),
+         .effect = EFFECT_HIT,
+@@ -7185,8 +7087,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-            "Charges up power for up to\n"
+-        #if B_STOCKPILE_RAISES_DEFS >= GEN_4
+-            "3 turns. Raises defenses."),
+-        #else
+-            "3 turns."),
+-        #endif
++            "Stocke de l’énergie (3 fois\n"
++            "max). Monte les défenses."),
+         .effect = EFFECT_STOCKPILE,
+@@ -7301,9 +7199,3 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_SNOW
+-            "Boosts the Defense of Ice-\n"
+-            "type Pokémon for 5 turns."),
+-        #else
+-            "Summons a hailstorm that\n"
+-            "strikes every turn."),
+-        #endif
++            "La grêle frappe chaque tour pendant 5 tours."),
+         .effect = EFFECT_WEATHER,
+@@ -7639,10 +7531,3 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-            "The foe can use only attack\n"
+-        #if B_TAUNT_TURNS >= GEN_5
+-            "moves for 3 turns."),
+-        #elif B_TAUNT_TURNS == GEN_4
+-            "moves for 2 to 4 turns."),
+-        #else
+-            "moves for 2 turns."),
+-        #endif
++            "L’ennemi ne peut qu’attaquer pendant 3 tours."),
+         .effect = EFFECT_TAUNT,
+@@ -8020,9 +7905,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_KNOCK_OFF_DMG >= GEN_6 && B_KNOCK_OFF_REMOVAL >= GEN_5
+-            "Deals more damage to a foe\n"
+-            "with an item and removes it."),
+-        #else
+-            "Knocks down the foe's held\n"
+-            "item to prevent its use."),
+-        #endif
++            "Fait tomber l’objet ennemi.\n"
++            "Plus fort s’il en a un."),
+         .effect = EFFECT_KNOCK_OFF,
+@@ -8350,9 +8230,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_UPDATED_MOVE_DATA >= GEN_5
+-            "Flashes a light that\n"
+-            "drastically raises Sp. Atk."),
+-        #else
+-            "Flashes a light that sharply\n"
+-            "raises Sp. Atk."),
+-        #endif
++            "Une lumière qui monte\n"
++            "énormément l’A.Sp."),
+         .effect = EFFECT_STAT_CHANGE,
+@@ -8524,9 +8399,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_UPDATED_MOVE_DATA >= GEN_6
+-            "Mud weakens Electric-\n"
+-            "type moves for 5 turns."),
+-        #else
+-            "Covers the user in mud to\n"
+-            "weaken all Electric moves."),
+-        #endif
++            "La boue affaiblit l’Électrik\n"
++            "pendant 5 tours."),
+         .effect = EFFECT_MUD_SPORT,
+@@ -8723,9 +8593,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_SKIP_RECHARGE != GEN_1
+-            "Powerful, but leaves the\n"
+-            "user immobile the next turn."),
+-        #else
+-            "Leaves the user immobile if\n"
+-            "it doesn't KO the target."),
+-        #endif
++            "Puissant, mais oblige à se\n"
++            "reposer au tour suivant."),
+         .effect = EFFECT_HIT,
+@@ -8754,9 +8619,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_SKIP_RECHARGE != GEN_1
+-            "Powerful, but leaves the\n"
+-            "user immobile the next turn."),
+-        #else
+-            "Leaves the user immobile if\n"
+-            "it doesn't KO the target."),
+-        #endif
++            "Puissant, mais oblige à se\n"
++            "reposer au tour suivant."),
+         .effect = EFFECT_HIT,
+@@ -9337,9 +9197,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_SHEER_COLD_ACC >= GEN_7
+-            "Causes fainting. Unlikely to\n"
+-            "hit if user isn't Ice-type."),
+-        #else
+-            "A chilling attack that\n"
+-            "causes fainting if it hits."),
+-        #endif
++            "Met K.O. Rate souvent si le\n"
++            "lanceur n’est pas Glace."),
+         .effect = EFFECT_OHKO,
+@@ -9521,9 +9376,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_UPDATED_MOVE_DATA >= GEN_8
+-            "Howls to raise the spirit\n"
+-            "and raises allies' Attack."),
+-        #else
+-            "Howls to raise the spirit\n"
+-            "and raises Attack."),
+-        #endif
++            "Un hurlement qui monte\n"
++            "l’Attaque de l’équipe."),
+         .power = 0,
+@@ -9582,9 +9432,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_SKIP_RECHARGE != GEN_1
+-            "Powerful, but leaves the\n"
+-            "user immobile the next turn."),
+-        #else
+-            "Leaves the user immobile if\n"
+-            "it doesn't KO the target."),
+-        #endif
++            "Puissant, mais oblige à se\n"
++            "reposer au tour suivant."),
+         .effect = EFFECT_HIT,
+@@ -9814,9 +9659,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_UPDATED_MOVE_DATA >= GEN_6
+-            "Water weakens Fire-\n"
+-            "type moves for 5 turns."),
+-        #else
+-            "The user becomes soaked to\n"
+-            "weaken all Fire-type moves."),
+-        #endif
++            "L’eau affaiblit le Feu\n"
++            "pendant 5 tours."),
+         .effect = EFFECT_WATER_SPORT,
+@@ -10345,8 +10185,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-            "Whips up a wind that boosts\n"
+-        #if B_TAILWIND_TURNS >= GEN_5
+-            "allies' Speed for 4 turns."),
+-        #else
+-            "allies' Speed for 3 turns."),
+-        #endif
++            "Un vent qui double la\n"
++            "Vitesse alliée 4 tours."),
+         .effect = EFFECT_TAILWIND,
+@@ -11636,9 +11472,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_SKIP_RECHARGE != GEN_1
+-            "Powerful, but leaves the\n"
+-            "user immobile the next turn."),
+-        #else
+-            "Leaves the user immobile if\n"
+-            "it doesn't KO the target."),
+-        #endif
++            "Puissant, mais oblige à se\n"
++            "reposer au tour suivant."),
+         .effect = EFFECT_HIT,
+@@ -11817,8 +11648,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-            "May cause flinching or\n"
+-        #if B_USE_FROSTBITE
+-            "leave the foe with frostbite."),
+-        #else
+-            "leave the foe frozen."),
+-        #endif
++            "Peut apeurer ou geler\n"
++            "l’ennemi."),
+         .effect = EFFECT_HIT,
+@@ -12238,9 +12065,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_SKIP_RECHARGE != GEN_1
+-            "Powerful, but leaves the\n"
+-            "user immobile the next turn."),
+-        #else
+-            "Leaves the user immobile if\n"
+-            "it doesn't KO the target."),
+-        #endif
++            "Puissant, mais oblige à se\n"
++            "reposer au tour suivant."),
+         .effect = EFFECT_HIT,
+@@ -12759,9 +12581,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_SKIP_RECHARGE != GEN_1
+-            "Powerful, but leaves the\n"
+-            "user immobile the next turn."),
+-        #else
+-            "Leaves the user immobile if\n"
+-            "it doesn't KO the target."),
+-        #endif
++            "Puissant, mais oblige à se\n"
++            "reposer au tour suivant."),
+         .effect = EFFECT_HIT,
+@@ -14107,8 +13924,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_INCINERATE_GEMS >= GEN_6
+-            "Burns up certain items,\n"
+-        #else
+-            "Burns up Berries,\n"
+-        #endif
+-            "making them unusable."),
++            "Brûle les Baies et les\n"
++            "Joyaux de l’ennemi."),
+         .effect = EFFECT_HIT,
+@@ -15544,8 +15357,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-            "If the foe is KO'd, Attack\n"
+-        #if B_FELL_STINGER_STAT_RAISE >= GEN_7
+-            "is drastically raised."),
+-        #else
+-            "is sharply raised."),
+-        #endif
++            "S’il met K.O., l’Attaque monte\n"
++            "énormément."),
+         .effect = EFFECT_FELL_STINGER,
+@@ -15764,8 +15573,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-            "Super effective on Water-\n"
+-            #if B_USE_FROSTBITE == TRUE
+-                "types. May cause frostbite."),
+-            #else
+-                "types. May cause freezing."),
+-            #endif
++            "Super efficace sur l’Eau.\n"
++            "Peut geler."),
+         #else
+@@ -16173,8 +15978,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_KINGS_SHIELD_LOWER_ATK >= GEN_8
+-            "Evades damage and\n"
+-        #else
+-            "Evades damage and harshly\n"
+-        #endif
+-            "lowers Attack on contact."),
++            "Protège. Le contact baisse\n"
++            "l’Attaque."),
+         .effect = EFFECT_PROTECT,
+@@ -18033,12 +17834,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_SNOW
+-            "Weakens all attacks, but\n"
+-            "only usable with snow."),
+-        #elif B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_BOTH
+-            "Weakens all attacks if\n"
+-            "used in hail or snow."),
+-        #else
+-            "Weakens all attacks, but\n"
+-            "only usable with hail."),
+-        #endif
++            "Affaiblit les attaques sous\n"
++            "la grêle ou la neige."),
+         .effect = EFFECT_AURORA_VEIL,
+@@ -18523,9 +18316,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_UPDATED_MOVE_DATA >= GEN_8
+-            "Electric bursts always go\n"
+-            "first and raise evasion."),
+-        #else
+-            "Electric bursts always go\n"
+-            "first and land a critical hit."),
+-        #endif
++            "Un éclair qui agit en premier\n"
++            "et monte l’esquive."),
+         .effect = EFFECT_HIT,
+@@ -18624,8 +18412,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-            "Shoots bubbles that absorb\n"
+-        #if B_UPDATED_MOVE_DATA >= GEN_8
+-            "all the damage inflicted."),
+-        #else
+-            "half the damage inflicted."),
+-        #endif
++            "Des bulles qui absorbent\n"
++            "tous les dégâts infligés."),
+         .effect = EFFECT_HIT,
+@@ -20397,8 +20181,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-            "Shoots psychic power from\n"
+-        #if B_USE_FROSTBITE
+-            "the eyes. May frostbite."),
+-        #else
+-            "the eyes. May freeze the foe."),
+-        #endif
++            "Un regard psychique qui\n"
++            "peut geler l’ennemi."),
+         .power = 90,
+@@ -21750,9 +21530,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-        #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_HAIL
+-            "Bad joke summons hailstorm.\n"
+-            "The user also switches out."),
+-        #else
+-            "Bad joke summons snowstorm.\n"
+-            "The user also switches out."),
+-        #endif
++            "Une blague qui jette un\n"
++            "froid: neige et repli."),
+         .effect = EFFECT_WEATHER_AND_SWITCH,
+@@ -21805,9 +21580,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+             .description = COMPOUND_STRING(
+-        #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_HAIL
+-            "Summons a hailstorm that\n"
+-            "strikes every turn."),
+-        #else
+-            "Boosts the Defense of Ice-\n"
+-            "type Pokémon for 5 turns."),
+-        #endif
++                "Neige 5 tours: monte la\n"
++                "Défense des Pokémon Glace."),
+         .effect = EFFECT_WEATHER,
+@@ -23458,8 +23228,4 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
+         .description = COMPOUND_STRING(
+-            "Ice Dynamax attack.\n"
+-        #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_SNOW
+-            "Summons a snowstorm."),
+-        #else
+-            "Summons a hailstorm."),
+-        #endif
++            "Attaque Dynamax Glace. Fait\n"
++            "tomber la grêle."),
+         .effect = EFFECT_MAX_MOVE,
+diff --git a/src/data/region_map/region_map_sections.json b/src/data/region_map/region_map_sections.json
+index e1703383..5c41ee2c 100644
+--- a/src/data/region_map/region_map_sections.json
++++ b/src/data/region_map/region_map_sections.json
+@@ -1632,2 +1632,34 @@
+       "height": 1
++    },
++    {
++      "id": "MAPSEC_CRETES_EOLE",
++      "name": "Crêtes d'Éole",
++      "x": 5,
++      "y": 9,
++      "width": 2,
++      "height": 2
++    },
++    {
++      "id": "MAPSEC_VALAURORE",
++      "name": "Valaurore",
++      "x": 6,
++      "y": 11,
++      "width": 1,
++      "height": 1
++    },
++    {
++      "id": "MAPSEC_COTE_EMBRUNS",
++      "name": "Côte des Embruns",
++      "x": 5,
++      "y": 12,
++      "width": 2,
++      "height": 2
++    },
++    {
++      "id": "MAPSEC_GRAND_PONT",
++      "name": "Grand Pont",
++      "x": 7,
++      "y": 11,
++      "width": 1,
++      "height": 1
+     }
+diff --git a/src/data/trainers.party b/src/data/trainers.party
+index 72691940..aa3ae4c3 100644
+--- a/src/data/trainers.party
++++ b/src/data/trainers.party
+@@ -4800,3 +4800,3 @@ Items: Potion / Potion
+ Double Battle: No
+-AI: Basic Trainer
++AI: Basic Trainer / Ace Pokemon
+ 
+@@ -4804,15 +4804,15 @@ Geodude
+ Level: 12
+-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+-- Tackle
+-- Defense Curl
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ - Rock Throw
+-- Rock Tomb
+-
+-Geodude
+-Level: 12
+-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+ - Tackle
+ - Defense Curl
+-- Rock Throw
+-- Rock Tomb
++- Bulldoze
++
++Roggenrola
++Level: 13
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Smack Down
++- Headbutt
++- Sand Attack
++- Harden
+ 
+@@ -4820,7 +4820,7 @@ Nosepass @ Oran Berry
+ Level: 15
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+-- Block
+-- Harden
+-- Tackle
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ - Rock Tomb
++- Tackle
++- Thunder Wave
++- Harden
+ 
+@@ -4832,28 +4832,28 @@ Gender: Male
+ Music: Male
+-Items: Super Potion / Super Potion
++Items: Potion / Potion
+ Double Battle: No
+-AI: Basic Trainer
++AI: Basic Trainer / Ace Pokemon
+ 
+ Machop
+-Level: 16
+-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+-- Karate Chop
++Level: 12
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ - Low Kick
+-- Seismic Toss
+-- Bulk Up
++- Rock Smash
++- Leer
++- Focus Energy
+ 
+ Meditite
+-Level: 16
+-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+-- Focus Punch
+-- Light Screen
+-- Reflect
+-- Bulk Up
++Level: 13
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Confusion
++- Force Palm
++- Detect
++- Swift
+ 
+-Makuhita @ Sitrus Berry
+-Level: 19
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
++Makuhita @ Oran Berry
++Level: 15
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ - Arm Thrust
+-- Vital Throw
+-- Reversal
++- Fake Out
++- Sand Attack
+ - Bulk Up
+@@ -4866,37 +4866,29 @@ Gender: Male
+ Music: Male
+-Items: Super Potion / Super Potion
++Items: Potion / Potion
+ Double Battle: No
+-AI: Basic Trainer
++AI: Basic Trainer / Ace Pokemon
+ 
+ Voltorb
+-Level: 20
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+-- Rollout
++Level: 12
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ - Spark
+-- Self Destruct
+-- Shock Wave
++- Swift
++- Screech
++- Tackle
+ 
+ Electrike
+-Level: 20
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
++Level: 13
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ - Shock Wave
+-- Leer
+ - Quick Attack
+ - Howl
++- Leer
+ 
+-Magneton
+-Level: 22
+-IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+-- Supersonic
++Magnemite @ Oran Berry
++Level: 15
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ - Shock Wave
++- Tackle
++- Supersonic
+ - Thunder Wave
+-- Sonic Boom
+-
+-Manectric @ Sitrus Berry
+-Level: 24
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Quick Attack
+-- Thunder Wave
+-- Shock Wave
+-- Howl
+ 
+@@ -4908,37 +4900,29 @@ Gender: Female
+ Music: Female
+-Items: Hyper Potion / Hyper Potion
++Items: Potion / Potion
+ Double Battle: No
+-AI: Basic Trainer
++AI: Basic Trainer / Ace Pokemon
+ 
+ Numel
+-Level: 24
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+-- Overheat
+-- Take Down
+-- Magnitude
+-- Sunny Day
++Level: 12
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Ember
++- Mud-Slap
++- Focus Energy
++- Tackle
+ 
+ Slugma
+-Level: 24
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+-- Overheat
+-- Smog
+-- Light Screen
+-- Sunny Day
+-
+-Camerupt
+-Level: 26
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Overheat
+-- Tackle
+-- Sunny Day
+-- Attract
++Level: 13
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Ember
++- Rock Throw
++- Yawn
++- Harden
+ 
+-Torkoal @ White Herb
+-Level: 29
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Overheat
+-- Sunny Day
+-- Body Slam
+-- Attract
++Torkoal @ Oran Berry
++Level: 15
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Ember
++- Smog
++- Rapid Spin
++- Curse
+ 
+@@ -4950,37 +4934,29 @@ Gender: Male
+ Music: Male
+-Items: Hyper Potion / Hyper Potion
++Items: Potion / Potion
+ Double Battle: No
+-AI: Basic Trainer
++AI: Basic Trainer / Ace Pokemon
+ 
+ Spinda
+-Level: 27
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+-- Teeter Dance
++Level: 12
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ - Psybeam
+-- Facade
+-- Encore
++- Tackle
++- Copycat
++- Teeter Dance
+ 
+-Vigoroth
+-Level: 27
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+-- Slash
+-- Facade
++Slakoth
++Level: 13
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Yawn
+ - Encore
+-- Feint Attack
+-
+-Linoone
+-Level: 29
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+-- Slash
+-- Belly Drum
+-- Facade
+-- Headbutt
++- Scratch
++- Slack Off
+ 
+-Slaking @ Sitrus Berry
+-Level: 31
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Counter
+-- Yawn
+-- Facade
+-- Feint Attack
++Zangoose @ Oran Berry
++Level: 15
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Quick Attack
++- Fury Cutter
++- Swords Dance
++- Scratch
+ 
+@@ -4992,45 +4968,29 @@ Gender: Female
+ Music: Female
+-Items: Hyper Potion / Hyper Potion
++Items: Potion / Potion
+ Double Battle: No
+-AI: Basic Trainer / Risky
++AI: Basic Trainer / Ace Pokemon
+ 
+ Swablu
+-Level: 29
+-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+-- Perish Song
+-- Mirror Move
+-- Safeguard
+-- Aerial Ace
+-
+-Tropius
+-Level: 29
+-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+-- Sunny Day
+-- Aerial Ace
+-- Solar Beam
+-- Synthesis
++Level: 12
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Peck
++- Disarming Voice
++- Sing
++- Fury Attack
+ 
+-Pelipper
+-Level: 30
+-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++Wingull
++Level: 13
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ - Water Gun
++- Wing Attack
+ - Supersonic
+-- Protect
+-- Aerial Ace
+-
+-Skarmory
+-Level: 31
+-IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+-- Sand Attack
+-- Fury Attack
+-- Steel Wing
+-- Aerial Ace
++- Quick Attack
+ 
+-Altaria @ Oran Berry
+-Level: 33
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Earthquake
+-- Dragon Breath
+-- Dragon Dance
++Tropius @ Oran Berry
++Level: 15
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ - Aerial Ace
++- Razor Leaf
++- Growth
++- Gust
+ 
+@@ -5042,3 +5002,3 @@ Gender: Male
+ Music: Female
+-Items: Hyper Potion / Hyper Potion / Hyper Potion / Hyper Potion
++Items: Potion / Potion
+ Double Battle: Yes
+@@ -5046,33 +5006,25 @@ AI: Basic Trainer
+ 
+-Claydol
+-Level: 41
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Earthquake
+-- Ancient Power
+-- Psychic
+-- Light Screen
+-
+-Xatu
+-Level: 41
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Psychic
+-- Sunny Day
+-- Confuse Ray
+-- Calm Mind
++Baltoy
++Level: 13
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Psybeam
++- Mud-Slap
++- Rapid Spin
++- Rock Tomb
+ 
+-Lunatone @ Sitrus Berry
+-Level: 42
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Light Screen
+-- Psychic
++Lunatone
++Level: 15
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Confusion
++- Rock Throw
+ - Hypnosis
+-- Calm Mind
++- Harden
+ 
+-Solrock @ Sitrus Berry
+-Level: 42
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
++Solrock @ Oran Berry
++Level: 15
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Confusion
++- Rock Throw
+ - Sunny Day
+-- Solar Beam
+-- Psychic
+-- Flamethrower
++- Harden
+ 
+@@ -5084,46 +5036,30 @@ Gender: Male
+ Music: Male
+-Items: Hyper Potion / Hyper Potion
++Items: Potion / Potion
+ Double Battle: No
+-AI: Basic Trainer
++AI: Basic Trainer / Ace Pokemon
+ 
+ Luvdisc
+-Level: 41
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+-- Water Pulse
+-- Attract
+-- Sweet Kiss
+-- Flail
+-
+-Whiscash
+-Level: 41
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+-- Rain Dance
+-- Water Pulse
+-- Amnesia
+-- Earthquake
++Level: 12
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Water Gun
++- Charm
++- Agility
++- Tackle
+ 
+-Sealeo
+-Level: 43
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
++Spheal
++Level: 13
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
++- Powder Snow
+ - Encore
+-- Body Slam
+-- Aurora Beam
+-- Water Pulse
++- Water Gun
++- Defense Curl
+ 
+-Crawdaunt
+-Level: 43
+-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
++Horsea @ Oran Berry
++Level: 15
++IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+ - Water Pulse
+-- Crabhammer
+-- Taunt
++- Twister
++- Smokescreen
+ - Leer
+ 
+-Kingdra @ Chesto Berry
+-Level: 46
+-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+-- Water Pulse
+-- Double Team
+-- Ice Beam
+-- Rest
+-
+ === TRAINER_JERRY_1 ===
+@@ -14167,37 +14103,45 @@ Gender: Female
+ Music: Female
+-Items: Full Restore / Full Restore / Full Restore
++Items: Super Potion / Super Potion
+ Double Battle: Yes
+-AI: Basic Trainer
++AI: Basic Trainer / Smart Mon Choices / Ace Pokemon
+ 
+-Golem
+-Level: 32
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Protect
++Graveler
++Level: 27
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Stealth Rock
++- Rock Blast
++- Bulldoze
+ - Rollout
+-- Magnitude
+-- Explosion
+ 
+-Kabuto @ Sitrus Berry
+-Level: 35
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Swords Dance
+-- Ice Beam
+-- Surf
+-- Rock Slide
++Relicanth
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Ancient Power
++- Water Pulse
++- Yawn
++- Take Down
+ 
+-Onix
+-Level: 35
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Iron Tail
+-- Explosion
+-- Roar
+-- Rock Slide
++Lileep
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Giga Drain
++- Ancient Power
++- Confuse Ray
++- Ingrain
+ 
+-Nosepass @ Sitrus Berry
+-Level: 37
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Double Team
+-- Explosion
+-- Protect
+-- Rock Slide
++Boldore
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Power Gem
++- Iron Defense
++- Mud-Slap
++- Headbutt
++
++Probopass @ Sitrus Berry
++Level: 30
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Rock Tomb
++- Spark
++- Body Slam
++- Thunder Wave
+ 
+@@ -14209,45 +14153,54 @@ Gender: Female
+ Music: Female
+-Items: Full Restore / Full Restore / Full Restore
++Items: Hyper Potion / Hyper Potion
+ Double Battle: Yes
+-AI: Basic Trainer
+-
+-Omanyte
+-Level: 37
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Protect
+-- Ice Beam
+-- Rock Slide
+-- Surf
++AI: Basic Trainer / Smart Switching / Ace Pokemon
+ 
+ Golem
+-Level: 37
++Ability: Sturdy
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Protect
+-- Rollout
+-- Magnitude
++- Stealth Rock
++- Earthquake
++- Rock Blast
+ - Explosion
+ 
+-Kabutops @ Sitrus Berry
+-Level: 40
++Aerodactyl
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Swords Dance
+-- Ice Beam
+-- Surf
+ - Rock Slide
++- Crunch
++- Wing Attack
++- Tailwind
+ 
+-Onix
+-Level: 40
++Cradily @ Leftovers
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Iron Tail
+-- Explosion
+-- Roar
++- Giga Drain
++- Ancient Power
++- Recover
++- Confuse Ray
++
++Armaldo
++Level: 44
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- X Scissor
+ - Rock Slide
++- Aqua Jet
++- Swords Dance
+ 
+-Nosepass @ Sitrus Berry
+-Level: 42
++Tyrantrum
++Level: 44
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Double Team
+-- Explosion
+-- Protect
++- Dragon Claw
+ - Rock Slide
++- Crunch
++- Dragon Dance
++
++Probopass @ Sitrus Berry
++Level: 45
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Power Gem
++- Earth Power
++- Discharge
++- Thunder Wave
+ 
+@@ -14367,37 +14320,45 @@ Gender: Male
+ Music: Male
+-Items: Full Restore / Full Restore / Full Restore
++Items: Super Potion / Super Potion
+ Double Battle: Yes
+-AI: Basic Trainer
++AI: Basic Trainer / Smart Mon Choices / Ace Pokemon
+ 
+-Machamp @ Sitrus Berry
+-Level: 33
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Karate Chop
+-- Rock Slide
+-- Focus Punch
++Machoke
++Level: 27
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Vital Throw
++- Low Sweep
++- Rock Tomb
+ - Bulk Up
+ 
+-Meditite
+-Level: 33
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Psychic
+-- Light Screen
+-- Reflect
+-- Focus Punch
+-
+ Hitmontop
+-Level: 35
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Pursuit
+-- Counter
+-- Protect
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+ - Triple Kick
++- Quick Attack
++- Rapid Spin
++- Counter
++
++Medicham
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Force Palm
++- Psychic
++- Fire Punch
++- Detect
++
++Breloom
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Mach Punch
++- Mega Drain
++- Stun Spore
++- Headbutt
+ 
+ Hariyama @ Sitrus Berry
+-Level: 37
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++Level: 30
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Force Palm
++- Knock Off
+ - Fake Out
+-- Focus Punch
+-- Belly Drum
+-- Earthquake
++- Bulk Up
+ 
+@@ -14409,37 +14370,54 @@ Gender: Male
+ Music: Male
+-Items: Full Restore / Full Restore / Full Restore
++Items: Hyper Potion / Hyper Potion
+ Double Battle: Yes
+-AI: Basic Trainer
++AI: Basic Trainer / Smart Switching / Ace Pokemon
+ 
+-Machamp @ Sitrus Berry
+-Level: 38
++Heracross
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Karate Chop
++- Megahorn
++- Close Combat
+ - Rock Slide
+-- Focus Punch
+-- Bulk Up
++- Earthquake
+ 
+ Medicham
+-Level: 38
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- High Jump Kick
+ - Psychic
+-- Light Screen
+-- Reflect
+-- Focus Punch
++- Fake Out
++- Thunder Punch
+ 
+-Hitmontop
+-Level: 40
++Toxicroak
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Pursuit
+-- Counter
+-- Protect
+-- Triple Kick
++- Poison Jab
++- Drain Punch
++- Sucker Punch
++- Swords Dance
++
++Breloom
++Level: 44
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Spore
++- Mach Punch
++- Seed Bomb
++- Swords Dance
++
++Lucario
++Level: 44
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Close Combat
++- Meteor Mash
++- Extreme Speed
++- Swords Dance
+ 
+ Hariyama @ Sitrus Berry
+-Level: 42
++Ability: Thick Fat
++Level: 45
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Fake Out
+-- Focus Punch
+-- Belly Drum
+-- Earthquake
++- Close Combat
++- Knock Off
++- Bullet Punch
++- Bulk Up
+ 
+@@ -14559,37 +14537,45 @@ Gender: Male
+ Music: Male
+-Items: Full Restore / Full Restore / Full Restore
++Items: Super Potion / Super Potion
+ Double Battle: Yes
+-AI: Basic Trainer
++AI: Basic Trainer / Smart Mon Choices / Ace Pokemon
+ 
+-Mareep
+-Level: 36
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Thunder
+-- Protect
+-- Thunder Wave
++Electrode
++Level: 27
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Shock Wave
+ - Light Screen
++- Swift
++- Self Destruct
+ 
+-Electrode
+-Level: 36
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Rollout
+-- Thunder
+-- Explosion
+-- Rain Dance
++Flaaffy
++Level: 27
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Shock Wave
++- Cotton Spore
++- Power Gem
++- Confuse Ray
+ 
+-Magneton @ Sitrus Berry
+-Level: 38
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Supersonic
+-- Protect
+-- Thunder
+-- Rain Dance
++Lanturn
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Bubble Beam
++- Shock Wave
++- Confuse Ray
++- Take Down
+ 
+-Manectric @ Sitrus Berry
+-Level: 40
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++Manectric
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Shock Wave
+ - Bite
++- Quick Attack
++- Howl
++
++Magneton @ Sitrus Berry
++Level: 30
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Shock Wave
++- Tri Attack
++- Flash Cannon
+ - Thunder Wave
+-- Thunder
+-- Protect
+ 
+@@ -14601,45 +14587,57 @@ Gender: Male
+ Music: Male
+-Items: Full Restore / Full Restore / Full Restore
++Items: Hyper Potion / Hyper Potion
+ Double Battle: Yes
+-AI: Basic Trainer
++AI: Basic Trainer / Smart Switching / Ace Pokemon
+ 
+-Pikachu
+-Level: 39
++Electrode
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Thunder
+-- Slam
+-- Rain Dance
+-- Shock Wave
++- Thunderbolt
++- Light Screen
++- Thunder Wave
++- Explosion
+ 
+-Flaaffy
+-Level: 41
++Lanturn
++Ability: Volt Absorb
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Thunder
+-- Protect
+-- Thunder Wave
+-- Light Screen
++- Surf
++- Thunderbolt
++- Ice Beam
++- Confuse Ray
+ 
+-Electrode
+-Level: 41
++Ampharos
++Level: 44
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Rollout
+-- Thunder
+-- Explosion
+-- Rain Dance
++- Thunderbolt
++- Power Gem
++- Cotton Guard
++- Confuse Ray
+ 
+-Magneton @ Sitrus Berry
+-Level: 43
++Electivire
++Ability: Motor Drive
++Level: 44
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Supersonic
+-- Protect
+-- Thunder
+-- Rain Dance
++- Thunder Punch
++- Ice Punch
++- Low Kick
++- Quick Attack
+ 
+-Manectric @ Sitrus Berry
++Manectric
++Ability: Lightning Rod
++Level: 44
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Thunderbolt
++- Overheat
++- Crunch
++- Quick Attack
++
++Magnezone @ Air Balloon
++Ability: Sturdy
+ Level: 45
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Bite
++- Thunderbolt
++- Flash Cannon
++- Tri Attack
+ - Thunder Wave
+-- Thunder
+-- Protect
+ 
+@@ -14759,37 +14757,45 @@ Gender: Female
+ Music: Female
+-Items: Full Restore / Full Restore / Full Restore
++Items: Super Potion / Super Potion
+ Double Battle: Yes
+-AI: Basic Trainer
++AI: Basic Trainer / Smart Mon Choices / Ace Pokemon
+ 
+-Magcargo @ White Herb
+-Level: 38
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Overheat
+-- Attract
+-- Light Screen
+-- Rock Slide
++Slugma
++Level: 27
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Lava Plume
++- Ancient Power
++- Yawn
++- Recover
+ 
+-Ponyta
+-Level: 36
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Flamethrower
+-- Attract
+-- Solar Beam
+-- Bounce
++Ninetales
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Will O Wisp
++- Fire Spin
++- Confuse Ray
++- Extrasensory
+ 
+-Camerupt @ White Herb
+-Level: 38
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Overheat
+-- Sunny Day
+-- Earthquake
+-- Attract
++Houndoom
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Fire Fang
++- Bite
++- Smog
++- Howl
++
++Camerupt
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Lava Plume
++- Rock Slide
++- Take Down
++- Amnesia
+ 
+ Torkoal @ White Herb
+-Level: 40
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++Level: 30
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+ - Overheat
+-- Sunny Day
+-- Explosion
+-- Attract
++- Body Slam
++- Yawn
++- Protect
+ 
+@@ -14801,37 +14807,48 @@ Gender: Female
+ Music: Female
+-Items: Full Restore / Full Restore / Full Restore
++Items: Hyper Potion / Hyper Potion
+ Double Battle: Yes
+-AI: Basic Trainer
++AI: Basic Trainer / Smart Switching / Ace Pokemon
+ 
+-Growlithe
+-Level: 41
++Ninetales @ Heat Rock
++Ability: Drought
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Helping Hand
+ - Flamethrower
+-- Roar
+-- Sunny Day
++- Solar Beam
++- Will O Wisp
++- Confuse Ray
+ 
+-Magcargo @ White Herb
++Camerupt
++Ability: Solid Rock
+ Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Overheat
+-- Attract
+-- Light Screen
++- Earth Power
++- Lava Plume
+ - Rock Slide
++- Yawn
+ 
+-Ponyta
+-Level: 41
++Arcanine
++Ability: Intimidate
++Level: 44
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Flare Blitz
++- Extreme Speed
++- Crunch
++- Close Combat
++
++Houndoom
++Level: 44
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+ - Flamethrower
+-- Attract
++- Foul Play
+ - Solar Beam
+-- Bounce
++- Nasty Plot
+ 
+-Camerupt @ White Herb
+-Level: 43
++Chandelure
++Level: 44
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Overheat
+-- Sunny Day
+-- Earthquake
+-- Attract
++- Shadow Ball
++- Flamethrower
++- Solar Beam
++- Confuse Ray
+ 
+@@ -14841,5 +14858,5 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+ - Overheat
+-- Sunny Day
+-- Explosion
+-- Attract
++- Shell Smash
++- Solar Beam
++- Body Slam
+ 
+@@ -14967,37 +14984,45 @@ Gender: Male
+ Music: Male
+-Items: Full Restore / Full Restore / Full Restore
++Items: Super Potion / Super Potion
+ Double Battle: Yes
+-AI: Basic Trainer
++AI: Basic Trainer / Smart Mon Choices / Ace Pokemon
+ 
+-Chansey
+-Level: 42
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Light Screen
+-- Sing
+-- Skill Swap
+-- Focus Punch
++Vigoroth
++Level: 27
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Slash
++- Encore
++- Facade
++- Focus Energy
+ 
+-Slaking @ Sitrus Berry
+-Level: 42
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Blizzard
+-- Shadow Ball
+-- Double Edge
+-- Fire Blast
++Linoone
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Headbutt
++- Belly Drum
++- Facade
++- Sand Attack
+ 
+-Spinda
+-Level: 43
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Teeter Dance
+-- Skill Swap
++Kecleon
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Psybeam
++- Shadow Claw
++- Fury Swipes
++- Thief
++
++Zangoose
++Level: 29
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Crush Claw
+ - Facade
+-- Hypnosis
++- X Scissor
++- Swords Dance
+ 
+ Slaking @ Sitrus Berry
+-Level: 45
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Hyper Beam
+-- Flamethrower
+-- Thunderbolt
+-- Shadow Ball
++Level: 30
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Facade
++- Yawn
++- Counter
++- Slash
+ 
+@@ -15009,45 +15034,56 @@ Gender: Male
+ Music: Male
+-Items: Full Restore / Full Restore / Full Restore
++Items: Hyper Potion / Hyper Potion
+ Double Battle: Yes
+-AI: Basic Trainer
++AI: Basic Trainer / Smart Switching / Ace Pokemon
+ 
+-Slaking @ Sitrus Berry
+-Level: 47
++Swellow @ Flame Orb
++Ability: Guts
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Blizzard
+-- Shadow Ball
+-- Double Edge
+-- Fire Blast
++- Facade
++- Brave Bird
++- Quick Attack
++- Steel Wing
+ 
+-Chansey
+-Level: 47
++Exploud
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Light Screen
+-- Sing
+-- Skill Swap
+-- Focus Punch
++- Hyper Voice
++- Flamethrower
++- Ice Beam
++- Crunch
+ 
+-Kangaskhan
+-Level: 45
++Porygon2 @ Eviolite
++Level: 44
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Fake Out
+-- Dizzy Punch
+-- Endure
+-- Reversal
++- Tri Attack
++- Thunderbolt
++- Ice Beam
++- Recover
+ 
+-Spinda
+-Level: 48
++Zangoose @ Toxic Orb
++Ability: Toxic Boost
++Level: 44
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Teeter Dance
+-- Skill Swap
+ - Facade
+-- Hypnosis
++- Close Combat
++- Night Slash
++- Swords Dance
++
++Snorlax @ Leftovers
++Ability: Thick Fat
++Level: 44
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Body Slam
++- Crunch
++- Curse
++- Rest
+ 
+ Slaking @ Sitrus Berry
+-Level: 50
++Level: 45
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Hyper Beam
+-- Flamethrower
+-- Thunderbolt
+-- Shadow Ball
++- Facade
++- Earthquake
++- Night Slash
++- Slack Off
+ 
+@@ -15167,45 +15203,45 @@ Gender: Female
+ Music: Female
+-Items: Full Restore / Full Restore / Full Restore
++Items: Super Potion / Super Potion
+ Double Battle: Yes
+-AI: Basic Trainer / Risky
+-
+-Dratini @ Sitrus Berry
+-Level: 40
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Thunder Wave
+-- Thunderbolt
+-- Protect
+-- Ice Beam
++AI: Basic Trainer / Smart Mon Choices / Ace Pokemon
+ 
+-Tropius
+-Level: 38
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Sunny Day
++Swellow
++Level: 27
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+ - Aerial Ace
+-- Solar Beam
+-- Earthquake
++- Quick Attack
++- Double Team
++- Endeavor
+ 
+ Pelipper
+-Level: 41
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Surf
+-- Supersonic
+-- Protect
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Water Pulse
+ - Aerial Ace
++- Protect
++- Supersonic
+ 
+ Skarmory
+-Level: 43
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Whirlwind
+-- Spikes
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+ - Steel Wing
+ - Aerial Ace
++- Spikes
++- Sand Attack
+ 
+-Altaria @ Chesto Berry
+-Level: 45
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++Tropius
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Magical Leaf
+ - Aerial Ace
+-- Rest
+-- Dragon Dance
+-- Earthquake
++- Sunny Day
++- Synthesis
++
++Altaria @ Sitrus Berry
++Level: 30
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Dragon Breath
++- Aerial Ace
++- Cotton Guard
++- Sing
+ 
+@@ -15216,54 +15252,58 @@ Pic: Leader Winona
+ Gender: Female
+-Music: Female
+-Items: Full Restore / Full Restore / Full Restore
+-Double Battle: Yes
+-AI: Basic Trainer / Risky
+-
+-Hoothoot
+-Level: 43
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Hypnosis
+-- Psychic
+-- Reflect
+-- Dream Eater
+-
+-Tropius
+-Level: 43
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Sunny Day
+-- Aerial Ace
+-- Solar Beam
+-- Earthquake
+-
+-Dragonair @ Sitrus Berry
+-Level: 45
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Thunder Wave
+-- Thunderbolt
+-- Protect
+-- Ice Beam
++Music: Female
++Items: Hyper Potion / Hyper Potion
++Double Battle: Yes
++AI: Basic Trainer / Smart Switching / Ace Pokemon
+ 
+-Pelipper
+-Level: 46
++Pelipper @ Damp Rock
++Ability: Drizzle
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Hurricane
+ - Surf
+-- Supersonic
+-- Protect
+-- Aerial Ace
++- Roost
++- Tailwind
+ 
+ Skarmory
+-Level: 48
++Ability: Sturdy
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Whirlwind
+ - Spikes
++- Drill Peck
+ - Steel Wing
+-- Aerial Ace
++- Whirlwind
+ 
+-Altaria @ Chesto Berry
+-Level: 50
++Crobat
++Level: 44
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Aerial Ace
+-- Rest
+-- Dragon Dance
+-- Earthquake
++- Cross Poison
++- Brave Bird
++- Confuse Ray
++- Giga Drain
++
++Noivern
++Level: 44
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Hurricane
++- Dragon Pulse
++- Super Fang
++- Roost
++
++Swellow @ Life Orb
++Ability: Scrappy
++Level: 44
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Boomburst
++- Air Slash
++- Hurricane
++- Quick Attack
++
++Altaria @ Sitrus Berry
++Ability: Natural Cure
++Level: 45
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Dragon Pulse
++- Moonblast
++- Ice Beam
++- Cotton Guard
+ 
+@@ -15391,36 +15431,28 @@ Gender: Male
+ Music: Female
+-Items: Full Restore / Full Restore / Full Restore
++Items: Super Potion / Super Potion
+ Double Battle: Yes
+-AI: Basic Trainer
+-
+-Slowpoke
+-Level: 48
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Yawn
+-- Psychic
+-- Calm Mind
+-- Protect
+-
+-Claydol
+-Level: 49
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Earthquake
+-- Ancient Power
+-- Psychic
+-- Light Screen
++AI: Basic Trainer / Smart Mon Choices / Double Ace Pokemon
+ 
+-Xatu @ Chesto Berry
+-Level: 49
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++Xatu
++Level: 27
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Tailwind
+ - Psychic
+-- Rest
++- Night Shade
+ - Confuse Ray
++
++Girafarig
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Psybeam
++- Stomp
++- Agility
+ - Calm Mind
+ 
+-Lunatone @ Chesto Berry
+-Level: 50
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Earthquake
++Lunatone @ Sitrus Berry
++Level: 30
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+ - Psychic
+-- Rest
++- Rock Tomb
++- Hypnosis
+ - Calm Mind
+@@ -15428,8 +15460,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+ Solrock @ Sitrus Berry
+-Level: 50
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Sunny Day
+-- Solar Beam
++Level: 30
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+ - Psychic
+-- Flamethrower
++- Rock Slide
++- Reflect
++- Sunny Day
+ 
+@@ -15441,53 +15473,59 @@ Gender: Male
+ Music: Female
+-Items: Full Restore / Full Restore / Full Restore
++Items: Hyper Potion / Hyper Potion
+ Double Battle: Yes
+-AI: Basic Trainer
+-
+-Drowzee
+-Level: 53
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Hypnosis
+-- Dream Eater
+-- Headbutt
+-- Protect
+-
+-Slowpoke
+-Level: 53
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Yawn
+-- Psychic
+-- Calm Mind
+-- Protect
++AI: Basic Trainer / Smart Switching / Double Ace Pokemon
+ 
+-Claydol
+-Level: 54
++Claydol @ Light Clay
++Ability: Levitate
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+ - Earthquake
+-- Explosion
+ - Psychic
++- Reflect
+ - Light Screen
+ 
+-Xatu @ Chesto Berry
+-Level: 54
++Xatu
++Ability: Magic Bounce
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Tailwind
+ - Psychic
+-- Rest
++- Drill Peck
+ - Confuse Ray
+-- Calm Mind
+ 
+-Lunatone @ Chesto Berry
+-Level: 55
++Chimecho @ Leftovers
++Ability: Levitate
++Level: 43
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Extrasensory
++- Yawn
++- Heal Pulse
++- Safeguard
++
++Bronzong
++Ability: Levitate
++Level: 44
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+ - Earthquake
++- Gyro Ball
++- Hypnosis
++- Extrasensory
++
++Lunatone @ Sitrus Berry
++Ability: Levitate
++Level: 45
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+ - Psychic
+-- Rest
++- Ice Beam
+ - Calm Mind
++- Hypnosis
+ 
+ Solrock @ Sitrus Berry
+-Level: 55
++Ability: Levitate
++Level: 45
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Sunny Day
+-- Solar Beam
++- Rock Slide
+ - Psychic
+ - Flamethrower
++- Earthquake
+ 
+@@ -15615,44 +15653,44 @@ Gender: Male
+ Music: Male
+-Items: Full Restore / Full Restore / Full Restore
++Items: Super Potion / Super Potion
+ Double Battle: Yes
+-AI: Basic Trainer
++AI: Basic Trainer / Smart Mon Choices / Ace Pokemon
+ 
+-Poliwag
+-Level: 46
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Hypnosis
+-- Rain Dance
+-- Protect
+-- Hydro Pump
++Luvdisc
++Level: 27
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Water Pulse
++- Sweet Kiss
++- Take Down
++- Agility
+ 
+-Whiscash
+-Level: 46
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Rain Dance
++Quagsire
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+ - Water Pulse
+-- Double Team
+-- Fissure
++- Mud Shot
++- Yawn
++- Amnesia
+ 
+-Walrein
+-Level: 48
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++Lombre
++Level: 28
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+ - Water Pulse
+-- Body Slam
+-- Protect
+-- Ice Beam
++- Mega Drain
++- Fake Out
++- Fury Swipes
+ 
+-Crawdaunt @ Chesto Berry
+-Level: 48
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Rest
+-- Crabhammer
+-- Taunt
+-- Double Team
++Starmie
++Level: 29
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
++- Water Pulse
++- Psychic
++- Recover
++- Swift
+ 
+ Kingdra @ Chesto Berry
+-Level: 51
+-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++Level: 30
++IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+ - Water Pulse
+-- Double Team
+-- Ice Beam
++- Dragon Breath
++- Smokescreen
+ - Rest
+@@ -15665,45 +15703,57 @@ Gender: Male
+ Music: Male
+-Items: Full Restore / Full Restore / Full Restore
++Items: Hyper Potion / Hyper Potion
+ Double Battle: Yes
+-AI: Basic Trainer
++AI: Basic Trainer / Smart Switching / Ace Pokemon
+ 
+-Poliwhirl
+-Level: 50
++Politoed @ Damp Rock
++Ability: Drizzle
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Surf
+ - Hypnosis
+-- Rain Dance
+-- Protect
+-- Hydro Pump
++- Ice Beam
++- Body Slam
++
++Ludicolo
++Ability: Swift Swim
++Level: 43
++IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
++- Giga Drain
++- Surf
++- Fake Out
++- Ice Beam
+ 
+ Whiscash
+-Level: 51
++Level: 43
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Rain Dance
+-- Water Pulse
+-- Double Team
+-- Fissure
++- Earthquake
++- Waterfall
++- Dragon Dance
++- Zen Headbutt
+ 
+ Walrein
+-Level: 53
++Ability: Thick Fat
++Level: 44
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Water Pulse
+-- Body Slam
+-- Protect
+ - Ice Beam
++- Surf
++- Encore
++- Body Slam
+ 
+-Crawdaunt @ Chesto Berry
+-Level: 53
++Milotic @ Leftovers
++Level: 44
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Rest
+-- Guillotine
+-- Taunt
+-- Double Team
++- Surf
++- Ice Beam
++- Recover
++- Dragon Pulse
+ 
+-Kingdra @ Chesto Berry
+-Level: 56
++Kingdra @ Mystic Water
++Ability: Swift Swim
++Level: 45
+ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+-- Water Pulse
+-- Double Team
++- Surf
++- Dragon Pulse
+ - Ice Beam
+-- Rest
++- Focus Energy
+ 
+diff --git a/src/field_camera.c b/src/field_camera.c
+index 0e54b506..ba49a0d1 100644
+--- a/src/field_camera.c
++++ b/src/field_camera.c
+@@ -122,2 +122,18 @@ static void DrawWholeMapViewInternal(int x, int y, const struct MapLayout *mapLa
+ 
++// Genesis : en entrant sur une carte dont le jeu de tuiles secondaire est différent, les cases dessinées d'avance hors de
++// l'écran ont été traduites avec l'ancien jeu : on les retraduit toutes. La colonne qui sort de l'écran est gardée telle quelle.
++static void RedessinerApresPassage(int deltaX)
++{
++    u32 colonnes = (deltaX > 0) ? 15 : 16;
++
++    for (u32 i = 0; i < 16; i++)
++    {
++        u32 ligne = ((sFieldCameraOffset.yTileOffset + i * 2) % 32) * 32;
++
++        for (u32 j = 0; j < colonnes; j++)
++            DrawMetatileAt(gMapHeader.mapLayout, ligne + (sFieldCameraOffset.xTileOffset + j * 2) % 32, gSaveBlock1Ptr->pos.x + j, gSaveBlock1Ptr->pos.y + i);
++    }
++    sFieldCameraOffset.copyBGToVRAM = TRUE;
++}
++
+ static void RedrawMapSlicesForCameraUpdate(struct FieldCameraOffset *cameraOffset, int x, int y)
+@@ -228,3 +244,4 @@ static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x,
+     u16 metatileId = MapGridGetMetatileIdAt(x, y);
+-    const u16 *metatiles;
++    const struct Tileset *tileset;
++    u32 layerType;
+ 
+@@ -234,3 +251,3 @@ static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x,
+     {
+-        metatiles = mapLayout->primaryTileset->metatiles;
++        tileset = mapLayout->primaryTileset;
+     }
+@@ -238,6 +255,22 @@ static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x,
+     {
+-        metatiles = mapLayout->secondaryTileset->metatiles;
++        tileset = mapLayout->secondaryTileset;
+         metatileId -= GetNumMetatilesInPrimary(mapLayout);
+     }
+-    DrawMetatile(MapGridGetMetatileLayerTypeAt(x, y), metatiles + metatileId * NUM_TILES_PER_METATILE, offset);
++    layerType = MapGridGetMetatileLayerTypeAt(x, y);
++    if (layerType == METATILE_LAYER_TYPE_TRIPLE)
++    {
++        // Sol et objet comme une métatuile COVERED, puis feuillage au-dessus des personnages.
++        DrawMetatile(METATILE_LAYER_TYPE_COVERED, tileset->metatiles + metatileId * NUM_TILES_PER_METATILE, offset);
++        if (tileset->coucheHaute != NULL)
++        {
++            const u16 *haut = tileset->coucheHaute + metatileId * 4;
++
++            gOverworldTilemapBuffer_Bg1[offset] = haut[0];
++            gOverworldTilemapBuffer_Bg1[offset + 1] = haut[1];
++            gOverworldTilemapBuffer_Bg1[offset + 0x20] = haut[2];
++            gOverworldTilemapBuffer_Bg1[offset + 0x21] = haut[3];
++        }
++        return;
++    }
++    DrawMetatile(layerType, tileset->metatiles + metatileId * NUM_TILES_PER_METATILE, offset);
+ }
+@@ -414,5 +447,10 @@ void CameraUpdateNoObjectRefresh(void)
+     {
++        const struct Tileset *avant = gMapHeader.mapLayout->secondaryTileset;
++
+         CameraMove(deltaX, deltaY);
+         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+-        RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
++        if (avant != gMapHeader.mapLayout->secondaryTileset)
++            RedessinerApresPassage(deltaX);
++        else
++            RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+     }
+@@ -477,3 +515,5 @@ void CameraUpdate(void)
+     {
++        const struct Tileset *avant = gMapHeader.mapLayout->secondaryTileset;
+         bool8 crossedConnection = CameraMove(deltaX, deltaY);
++
+         UpdateObjectEventsForCameraUpdate(deltaX, deltaY);
+@@ -482,3 +522,6 @@ void CameraUpdate(void)
+         AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+-        RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
++        if (avant != gMapHeader.mapLayout->secondaryTileset)
++            RedessinerApresPassage(deltaX);
++        else
++            RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+         if (crossedConnection)
+diff --git a/src/field_door.c b/src/field_door.c
+index 1358374a..5849e49b 100644
+--- a/src/field_door.c
++++ b/src/field_door.c
+@@ -1,2 +1,3 @@
+ #include "global.h"
++#include "genesis_3d.h"
+ #include "event_data.h"
+@@ -351,4 +352,7 @@ static const u8 sDoorAnimPalettes_TrainerTowerRoofElevator[] = {11, 11, 2, 2, 2,
+ 
++#include "data/genesis_portes.h"
++
+ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
+ {
++    PORTES_GENESIS
+ #if !IS_FRLG
+@@ -1316,2 +1320,3 @@ void FieldSetDoorOpened(u32 x, u32 y)
+ {
++    Genesis3D_Porte(x, y, 2);
+     if (MetatileBehavior_IsDoor(MapGridGetMetatileBehaviorAt(x, y)))
+@@ -1322,2 +1327,3 @@ void FieldSetDoorClosed(u32 x, u32 y)
+ {
++    Genesis3D_Porte(x, y, 0);
+     if (MetatileBehavior_IsDoor(MapGridGetMetatileBehaviorAt(x, y)))
+@@ -1328,2 +1334,3 @@ s8 FieldAnimateDoorClose(u32 x, u32 y)
+ {
++    Genesis3D_Porte(x, y, 3);
+     if (!MetatileBehavior_IsDoor(MapGridGetMetatileBehaviorAt(x, y)))
+@@ -1336,2 +1343,3 @@ s8 FieldAnimateDoorOpen(u32 x, u32 y)
+ {
++    Genesis3D_Porte(x, y, 1);
+     if (!MetatileBehavior_IsDoor(MapGridGetMetatileBehaviorAt(x, y)))
+diff --git a/src/field_move.c b/src/field_move.c
+index a8faf4d9..241a9a87 100644
+--- a/src/field_move.c
++++ b/src/field_move.c
+@@ -5,2 +5,4 @@
+ #include "fldeff_misc.h"
++#include "item.h"
++#include "pokemon.h"
+ #include "party_menu.h"
+@@ -8,2 +10,3 @@
+ #include "constants/field_move.h"
++#include "constants/items.h"
+ #include "constants/moves.h"
+@@ -21,5 +24,48 @@ static bool32 IsAlwaysTrue(enum FieldMove fieldMove)
+ 
+-static bool32 HasBadgeForFieldMove(enum FieldMove fieldMove)
++// Monde ouvert : aucun badge n'est exigé. Posséder l'outil (la CS) suffit,
++// et n'importe quel Pokémon compatible de l'équipe s'en charge sans oublier d'attaque.
++static enum Item GetFieldMoveTool(enum FieldMove fieldMove)
+ {
+-    return FlagGet(gFieldMoveInfo[fieldMove].arg + FLAG_BADGE01_GET);
++    switch (fieldMove)
++    {
++    case FIELD_MOVE_CUT:        return ITEM_HM_CUT;
++    case FIELD_MOVE_FLASH:      return ITEM_HM_FLASH;
++    case FIELD_MOVE_ROCK_SMASH: return ITEM_HM_ROCK_SMASH;
++    case FIELD_MOVE_STRENGTH:   return ITEM_HM_STRENGTH;
++    case FIELD_MOVE_SURF:       return ITEM_HM_SURF;
++    case FIELD_MOVE_FLY:        return ITEM_HM_FLY;
++    case FIELD_MOVE_DIVE:       return ITEM_HM_DIVE;
++    case FIELD_MOVE_WATERFALL:  return ITEM_HM_WATERFALL;
++    default:                    return ITEM_NONE;
++    }
++}
++
++// Renvoie l'emplacement du Pokémon qui utilisera la capacité, ou PARTY_SIZE.
++u32 GetFieldMoveUser(enum FieldMove fieldMove)
++{
++    enum Move move = FieldMove_GetMoveId(fieldMove);
++    enum Item tool = GetFieldMoveTool(fieldMove);
++    u32 compatible = PARTY_SIZE;
++    bool32 hasTool = (tool != ITEM_NONE && CheckBagHasItem(tool, 1));
++
++    for (u32 i = 0; i < PARTY_SIZE; i++)
++    {
++        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
++        enum Species species = GetMonData(mon, MON_DATA_SPECIES);
++
++        if (species == SPECIES_NONE)
++            break;
++        if (GetMonData(mon, MON_DATA_IS_EGG))
++            continue;
++        if (MonKnowsMove(mon, move))
++            return i;
++        if (hasTool && compatible == PARTY_SIZE && CanLearnTeachableMove(species, move))
++            compatible = i;
++    }
++    return compatible;
++}
++
++static bool32 HasToolForFieldMove(enum FieldMove fieldMove)
++{
++    return GetFieldMoveUser(fieldMove) != PARTY_SIZE;
+ }
+@@ -40,3 +86,3 @@ const struct FieldMoveUnlock gFieldMoveUnlocks[FIELD_MOVE_UNLOCK_COUNT] =
+     {
+-        .isUnlockedFunc = HasBadgeForFieldMove,
++        .isUnlockedFunc = HasToolForFieldMove,
+         .lockedMessage = gText_CantUseUntilNewBadge,
+diff --git a/src/field_player_avatar.c b/src/field_player_avatar.c
+index 215eba1e..dc867a5c 100644
+--- a/src/field_player_avatar.c
++++ b/src/field_player_avatar.c
+@@ -10,2 +10,3 @@
+ #include "field_screen_effect.h"
++#include "field_move.h"
+ #include "field_player_avatar.h"
+@@ -106,2 +107,3 @@ static enum Collision CheckForPlayerAvatarStaticCollision(enum Direction);
+ static enum Collision CheckForObjectEventStaticCollision(struct ObjectEvent *, s16, s16, enum Direction, u8);
++static bool32 EstAltitudeDeRive(u32 altitude);
+ static bool8 CanStopSurfing(s16, s16, enum Direction);
+@@ -1004,6 +1006,8 @@ static bool8 CanStopSurfing(s16 x, s16 y, enum Direction direction)
+ {
++    u32 altitude = MapGridGetElevationAt(x, y);
++
+     if ((gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING)
+-     && MapGridGetElevationAt(x, y) == ELEVATION_DEFAULT
+-     && (GetObjectEventIdByPosition(x, y, ELEVATION_DEFAULT) == OBJECT_EVENTS_COUNT
+-     || GetObjectEventIdByPosition(x, y, ELEVATION_DEFAULT) == GetFollowerNPCObjectId()
++     && EstAltitudeDeRive(altitude)
++     && (GetObjectEventIdByPosition(x, y, altitude) == OBJECT_EVENTS_COUNT
++     || GetObjectEventIdByPosition(x, y, altitude) == GetFollowerNPCObjectId()
+      ))
+@@ -1618,15 +1622,5 @@ bool8 PartyHasMonWithSurf(void)
+ {
+-    u8 i;
+-
+-    if (!TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
+-    {
+-        for (i = 0; i < PARTY_SIZE; i++)
+-        {
+-            if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) == SPECIES_NONE)
+-                break;
+-            if (MonKnowsMove(&gParties[B_TRAINER_PLAYER][i], MOVE_SURF))
+-                return TRUE;
+-        }
+-    }
+-    return FALSE;
++    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
++        return FALSE;
++    return GetFieldMoveUser(FIELD_MOVE_SURF) != PARTY_SIZE;
+ }
+@@ -1641,2 +1635,10 @@ bool8 IsPlayerSurfingNorth(void)
+ 
++// Genesis : les cartes à trois couches ont des lacs d'altitude ; leurs rives sont aux altitudes impaires (3, 5, 7…).
++static bool32 EstAltitudeDeRive(u32 altitude)
++{
++    if (altitude == ELEVATION_DEFAULT)
++        return TRUE;
++    return gMapHeader.mapLayout->secondaryTileset->coucheHaute != NULL && (altitude & 1) && altitude > ELEVATION_DEFAULT && altitude < 15;
++}
++
+ bool8 IsPlayerFacingSurfableFishableWater(void)
+@@ -1649,3 +1651,3 @@ bool8 IsPlayerFacingSurfableFishableWater(void)
+     if (GetCollisionAtCoords(playerObjEvent, x, y, playerObjEvent->facingDirection) == COLLISION_ELEVATION_MISMATCH
+-     && PlayerGetElevation() == ELEVATION_DEFAULT
++     && EstAltitudeDeRive(PlayerGetElevation())
+      && MetatileBehavior_IsSurfableFishableWater(MapGridGetMetatileBehaviorAt(x, y)))
+diff --git a/src/fieldmap.c b/src/fieldmap.c
+index b3451193..9ada225a 100644
+--- a/src/fieldmap.c
++++ b/src/fieldmap.c
+@@ -72,2 +72,11 @@ static inline u16 GetBorderBlockAt(int x, int y)
+ 
++    // Genesis : bordure de dimensions libres (motif de forêt de 3 × 4 cases, par exemple)
++    if (mapLayout->borderWidth != 0)
++    {
++        s32 bx = (x - MAP_OFFSET + 16 * mapLayout->borderWidth) % mapLayout->borderWidth;
++        s32 by = (y - MAP_OFFSET + 16 * mapLayout->borderHeight) % mapLayout->borderHeight;
++
++        return mapLayout->border[bx + by * mapLayout->borderWidth] | MAPGRID_IMPASSABLE;
++    }
++
+     int i = (x + 1) & 1;
+diff --git a/src/fonts.c b/src/fonts.c
+index cc8fdedd..13a703de 100644
+--- a/src/fonts.c
++++ b/src/fonts.c
+@@ -9,4 +9,4 @@ ALIGNED(4) const u8 gFontSmallNarrowLatinGlyphWidths[] = {
+     3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,
+-    5,  5,  3,  8,  8,  8,  8,  8,  8,  8,  4,  5,  4,  4,  3,  3,
+-    3,  3,  3,  3,  3,  3,  3,  3,  5,  3,  3,  3,  3,  3,  3,  4,
++    5,  5,  3,  8,  8,  8,  8,  8,  8,  4,  4,  5,  4,  4,  3,  3,
++    3,  3,  3,  3,  12,  3,  3,  3,  5,  3,  3,  3,  3,  3,  3,  4,
+     3,  3,  3,  3,  3,  3,  3,  5,  3,  8,  8,  8,  8,  1,  2,  3,
+@@ -45,4 +45,4 @@ ALIGNED(4) const u8 gFontSmallLatinGlyphWidths[] = {
+     3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,
+-    5,  5,  5,  8,  8,  8,  8,  8,  8,  8,  4,  7,  5,  5,  3,  3,
+-    3,  3,  3,  3,  3,  3,  3,  3,  5,  3,  3,  3,  3,  3,  3,  4,
++    5,  5,  5,  8,  8,  8,  8,  8,  8,  4,  4,  7,  5,  5,  3,  3,
++    3,  3,  3,  3,  12,  3,  3,  3,  5,  3,  3,  3,  3,  3,  3,  4,
+     3,  3,  3,  3,  3,  3,  3,  5,  3,  8,  8,  8,  8,  1,  2,  3,
+@@ -82,3 +82,3 @@ ALIGNED(4) const u8 gFontNarrowLatinGlyphWidths[] = {
+     5,  5,  4,  8,  8,  8,  7,  8,  8,  4,  4,  6,  4,  4,  3,  3,
+-    3,  3,  3,  3,  3,  3,  3,  3,  5,  3,  3,  3,  3,  3,  3,  4,
++    3,  3,  3,  3,  12,  3,  3,  3,  5,  3,  3,  3,  3,  3,  3,  4,
+     3,  3,  3,  3,  3,  3,  3,  5,  3,  7,  7,  7,  7,  1,  2,  3,
+@@ -92,3 +92,3 @@ ALIGNED(4) const u8 gFontNarrowLatinGlyphWidths[] = {
+     3,  5,  5,  5,  5,  5,  5,  3,  3,  3,  3,  8,  3,  3,  3,  3,
+-    10, 10, 10, 10,  8,  8, 10,  8, 10, 10, 10, 10, 10, 10, 10, 10,
++    10, 10, 10, 10,  8,  10, 10,  8, 10, 10, 10, 10, 10, 10, 10, 10,
+     10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,  3,  3,  3,  3,  3,
+@@ -118,3 +118,3 @@ ALIGNED(4) const u8 gFontShortLatinGlyphWidths[] = {
+     6,  6,  6,  8,  8,  8,  8,  8,  8,  4,  6,  8,  5,  5,  3,  3,
+-    3,  3,  3,  3,  3,  3,  3,  3,  6,  3,  3,  3,  3,  3,  3,  6,
++    3,  3,  3,  3,  12,  3,  3,  3,  6,  3,  3,  3,  3,  3,  3,  6,
+     3,  3,  3,  3,  3,  3,  3,  6,  3, 12, 12, 12, 12,  1,  2,  3,
+@@ -151,6 +151,6 @@ ALIGNED(4) const u8 gFontNormalLatinGlyphWidths[] = {
+     6,  6,  6,  6,  6,  8,  6,  6,  6,  6,  6,  6,  9,  7,  6,  3,
+-    3,  3,  3,  3, 10,  8,  3,  3,  7,  3,  3,  3,  3,  3,  3,  3,
++    3,  3,  3,  3, 8,  8,  3,  3,  7,  3,  3,  3,  3,  3,  3,  3,
+     3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,
+     6,  6,  4,  8,  8,  8,  7,  8,  8,  4,  6,  6,  4,  4,  3,  3,
+-    3,  3,  3,  3,  3,  3,  3,  3,  6,  3,  3,  3,  3,  3,  3,  6,
++    3,  3,  3,  3,  12,  3,  3,  3,  6,  3,  3,  3,  3,  3,  3,  6,
+     3,  3,  3,  3,  3,  3,  3,  6,  3,  7,  7,  7,  7,  1,  2,  3,
+@@ -190,3 +190,3 @@ ALIGNED(4) const u8 gFontNarrowerLatinGlyphWidths[] = {
+     5,  4,  2,  8,  8,  8,  7,  8,  8,  4,  4,  6,  4,  4,  3,  3,
+-    3,  3,  3,  3,  3,  3,  3,  3,  4,  3,  3,  3,  3,  3,  3,  4,
++    3,  3,  3,  3,  12,  3,  3,  3,  4,  3,  3,  3,  3,  3,  3,  4,
+     3,  3,  3,  3,  3,  3,  3,  5,  3,  7,  7,  7,  7,  0,  0,  3,
+@@ -195,3 +195,3 @@ ALIGNED(4) const u8 gFontNarrowerLatinGlyphWidths[] = {
+     7,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  2,  4,  2,  4,  2,
+-    4,  4,  4,  2,  2,  4,  4,  6,  2,  5,  4,  4,  4,  4,  4,  4,
++    4,  5,  5,  2,  2,  4,  4,  6,  2,  5,  4,  4,  4,  4,  4,  4,
+     4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,
+@@ -200,3 +200,3 @@ ALIGNED(4) const u8 gFontNarrowerLatinGlyphWidths[] = {
+     2,  4,  4,  4,  4,  4,  4,  3,  3,  3,  3,  8,  3,  3,  3,  3,
+-    10, 10, 10, 10,  8,  8, 10,  8, 10, 10, 10, 10, 10, 10, 10, 10,
++    10, 10, 10, 10,  8,  10, 10,  8, 10, 10, 10, 10, 10, 10, 10, 10,
+     10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,  3,  3,  3,  3,  3,
+@@ -225,4 +225,4 @@ ALIGNED(4) const u8 gFontSmallNarrowerLatinGlyphWidths[] = {
+     3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,
+-    5,  4,  2,  7,  7,  7,  8,  8,  8,  8,  4,  7,  5,  5,  3,  3,
+-    3,  3,  3,  3,  3,  3,  3,  3,  4,  3,  3,  3,  3,  3,  3,  4,
++    5,  4,  2,  7,  7,  7,  8,  8,  8,  4,  4,  7,  5,  5,  3,  3,
++    3,  3,  3,  3,  12,  3,  3,  3,  4,  3,  3,  3,  3,  3,  3,  4,
+     3,  3,  3,  3,  3,  3,  3,  5,  3,  8,  8,  8,  8,  0,  0,  3,
+@@ -231,3 +231,3 @@ ALIGNED(4) const u8 gFontSmallNarrowerLatinGlyphWidths[] = {
+     7,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  2,  4,  2,  4,  2,
+-    4,  4,  4,  2,  2,  4,  4,  8,  2,  8,  4,  4,  4,  4,  4,  4,
++    4,  5,  5,  2,  2,  4,  4,  8,  2,  8,  4,  4,  4,  4,  4,  4,
+     4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,
+@@ -236,3 +236,3 @@ ALIGNED(4) const u8 gFontSmallNarrowerLatinGlyphWidths[] = {
+     2,  4,  4,  4,  4,  4,  4,  3,  3,  3,  3,  8,  3,  3,  3,  3,
+-    8,  8,  8,  8,  8,  7,  8,  7,  8,  8,  8,  8,  8,  8,  8,  8,
++    8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,
+     8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  3,  3,  3,  3,  3,
+@@ -259,6 +259,6 @@ ALIGNED(4) const u8 gFontShortNarrowLatinGlyphWidths[] = {
+     4,  4,  5,  5,  5,  8,  5,  5,  5,  5,  6,  6,  9,  6,  6,  3,
+-    3,  3,  3,  3, 10,  8,  5,  3,  7,  3,  3,  3,  3,  3,  3,  3,
++    3,  3,  3,  3, 8,  8,  5,  3,  7,  3,  3,  3,  3,  3,  3,  3,
+     3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,
+     6,  6,  6,  8,  8,  8,  8,  8,  8,  4,  6,  8,  5,  5,  3,  3,
+-    3,  3,  3,  3,  3,  3,  3,  3,  5,  3,  3,  3,  3,  3,  3,  6,
++    3,  3,  3,  3,  12,  3,  3,  3,  5,  3,  3,  3,  3,  3,  3,  6,
+     3,  3,  3,  3,  3,  3,  3,  6,  3, 12, 12, 12, 12,  0,  0,  3,
+@@ -267,3 +267,3 @@ ALIGNED(4) const u8 gFontShortNarrowLatinGlyphWidths[] = {
+     8,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  6,  6,  5,  5,  5,
+-    6,  6,  6,  3,  3,  6,  6,  8,  5,  9,  6,  5,  5,  5,  5,  5,
++    6,  5,  5,  3,  3,  6,  6,  8,  5,  9,  6,  5,  5,  5,  5,  5,
+     5,  5,  5,  4,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  4,  5,
+@@ -272,3 +272,3 @@ ALIGNED(4) const u8 gFontShortNarrowLatinGlyphWidths[] = {
+     5,  5,  5,  5,  5,  5,  5,  3,  3,  3,  3,  8,  3,  3,  3,  3,
+-    12, 12, 12, 12,  8, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,
++    12, 12, 12, 12,  8, 10, 10, 8, 10, 10, 10, 10, 10, 10, 10, 10,
+     10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,  3,  3,  3,  3,  3,
+@@ -295,6 +295,6 @@ ALIGNED(4) const u8 gFontShortNarrowerLatinGlyphWidths[] = {
+     4,  4,  4,  4,  4,  6,  4,  4,  4,  5,  4,  5,  8,  6,  6,  3,
+-    3,  3,  3,  3, 10,  8,  5,  5,  5,  3,  3,  3,  3,  3,  3,  3,
++    3,  3,  3,  3, 8,  8,  5,  5,  5,  3,  3,  3,  3,  3,  3,  3,
+     3,  3,  3,  3,  3,  3,  3,  3,  7,  3,  3,  3,  3,  3,  3,  3,
+     6,  6,  6,  8,  8,  8,  8,  8,  8,  4,  6,  8,  5,  5,  3,  3,
+-    3,  3,  3,  3,  3,  3,  3,  3,  4,  3,  3,  3,  3,  3,  3,  4,
++    3,  3,  3,  3,  12,  3,  3,  3,  4,  3,  3,  3,  3,  3,  3,  4,
+     3,  3,  3,  3,  3,  3,  3,  5,  3,  7,  7,  7,  7,  0,  0,  3,
+@@ -303,3 +303,3 @@ ALIGNED(4) const u8 gFontShortNarrowerLatinGlyphWidths[] = {
+     7,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  6,  6,  5,  4,  5,
+-    6,  6,  6,  3,  3,  6,  6,  8,  3,  9,  6,  4,  4,  4,  4,  4,
++    6,  5,  5,  3,  3,  6,  6,  8,  3,  9,  6,  4,  4,  4,  4,  4,
+     4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,
+@@ -308,3 +308,3 @@ ALIGNED(4) const u8 gFontShortNarrowerLatinGlyphWidths[] = {
+     5,  4,  4,  4,  4,  4,  4,  3,  3,  3,  3,  3,  3,  3,  3,  3,
+-    10, 10, 10, 10,  8,  8, 10,  8, 10, 10, 10, 10, 10, 10, 10, 10,
++    10, 10, 10, 10,  8,  10, 10,  8, 10, 10, 10, 10, 10, 10, 10, 10,
+     10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,  3,  3,  3,  3,  3,
+diff --git a/src/international_string_util.c b/src/international_string_util.c
+index 46c3d2ea..b4b846d3 100644
+--- a/src/international_string_util.c
++++ b/src/international_string_util.c
+@@ -86,5 +86,6 @@ void CopyMonCategoryText(enum Species species, u8 *dest)
+ {
+-    u8 *str = StringCopy(dest, GetSpeciesCategory(species));
+-    *str = CHAR_SPACE;
+-    StringCopy(str + 1, gText_Pokemon);
++    // Ordre français : « Pokémon Graine »
++    u8 *str = StringCopy(dest, gText_Pokemon);
++    *str++ = CHAR_SPACE;
++    StringCopy(str, GetSpeciesCategory(species));
+ }
+diff --git a/src/line_break.c b/src/line_break.c
+index 1031b9b9..7153ba42 100644
+--- a/src/line_break.c
++++ b/src/line_break.c
+@@ -269,3 +269,3 @@ void BreakSubStringAutomatic(u8 *src, u32 maxWidth, u32 screenLines, u8 fontId,
+                 currLineWidth += SCROLL_PROMPT_WIDTH;
+-            if (currLineWidth + allWords[currWordIndex].length > maxWidth)
++            if (currLineWidth + allWords[currWordIndex].width > maxWidth)
+             {
+@@ -285,2 +285,3 @@ void BreakSubStringAutomatic(u8 *src, u32 maxWidth, u32 screenLines, u8 fontId,
+         struct StringLine *stringLines;
++        u32 usedLines; // lignes réellement remplies : l'estimation peut en compter trop
+         do
+@@ -345,5 +346,6 @@ void BreakSubStringAutomatic(u8 *src, u32 maxWidth, u32 screenLines, u8 fontId,
+             }
++            usedLines = currLineIndex + 1;
+         } while (shouldTryAgain);
+         //u32 currBadness = GetStringBadness(stringLines, totalLines, maxWidth);
+-        BuildNewString(stringLines, totalLines, screenLines, src, toggleScrollPrompt);
++        BuildNewString(stringLines, usedLines, screenLines, src, toggleScrollPrompt);
+         Free(stringLines);
+diff --git a/src/naming_screen.c b/src/naming_screen.c
+index e889c625..154b5a21 100644
+--- a/src/naming_screen.c
++++ b/src/naming_screen.c
+@@ -1745,2 +1745,17 @@ static void DrawNormalTextEntryBox(void)
+ 
++// Élision : « d'Évoli », « d'Hypotrempe », mais « de Hariyama »
++static bool32 IsVowelSound(const u8 *name)
++{
++    static const u8 sVowels[] = _("AEIOUYÀÂÉÈÊÎÔÙÛŒaeiouy");
++
++    if (name[0] == CHAR_H)
++        return name[1] == CHAR_y || name[1] == CHAR_e_ACUTE || name[1] == CHAR_e || name[1] == CHAR_i;
++    for (u32 i = 0; sVowels[i] != EOS; i++)
++    {
++        if (sVowels[i] == name[0])
++            return TRUE;
++    }
++    return FALSE;
++}
++
+ static void DrawMonTextEntryBox(void)
+@@ -1749,5 +1764,7 @@ static void DrawMonTextEntryBox(void)
+ 
+-    u8 *end = StringCopy(buffer, GetSpeciesName(sNamingScreen->monSpecies));
+-    WrapFontIdToFit(buffer, end, FONT_NORMAL, 128 - 64);
+-    StringAppendN(end, sNamingScreen->template->title, 15);
++    const u8 *name = GetSpeciesName(sNamingScreen->monSpecies);
++    u8 *end = StringCopy(buffer, IsVowelSound(name) ? COMPOUND_STRING("Surnom d’") : COMPOUND_STRING("Surnom de "));
++    end = StringCopy(end, name);
++    end = StringCopy(end, COMPOUND_STRING("?"));
++    WrapFontIdToFit(buffer, end, FONT_NORMAL, 128);
+     FillWindowPixelBuffer(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], PIXEL_FILL(1));
+@@ -2034,2 +2051,4 @@ static void CB2_NamingScreen(void)
+     RunTasks();
++    if (sNamingScreen == NULL) // l'écran vient d'être refermé : ses éléments ne doivent plus être animés
++        return;
+     AnimateSprites();
+diff --git a/src/new_game.c b/src/new_game.c
+index 89a2bf4c..750b18d4 100644
+--- a/src/new_game.c
++++ b/src/new_game.c
+@@ -21,2 +21,3 @@
+ #include "event_data.h"
++#include "fake_rtc.h"
+ #include "money.h"
+@@ -57,2 +58,3 @@ extern const u8 EventScript_ResetAllMapFlags[];
+ extern const u8 EventScript_ResetAllMapFlagsFrlg[];
++extern const u8 EventScript_GenesisNouvellePartie[];
+ 
+@@ -102,3 +104,3 @@ static void SetDefaultOptions(void)
+ {
+-    gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_MID;
++    gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;
+     gSaveBlock2Ptr->optionsWindowFrameType = 0;
+@@ -139,4 +141,4 @@ static void WarpToTruck(void)
+         SetWarpDestination(MAP_GROUP(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), MAP_NUM(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), WARP_ID_NONE, 6, 6);
+-    else
+-        SetWarpDestination(MAP_GROUP(MAP_INSIDE_OF_TRUCK), MAP_NUM(MAP_INSIDE_OF_TRUCK), WARP_ID_NONE, -1, -1);
++    else // Genesis : l'aventure commence directement devant la maison familiale
++        SetWarpDestination(MAP_GROUP(MAP_LITTLEROOT_TOWN), MAP_NUM(MAP_LITTLEROOT_TOWN), WARP_ID_NONE, gSaveBlock2Ptr->playerGender == MALE ? 5 : 14, 10);
+     WarpIntoMap();
+@@ -218,2 +220,5 @@ void NewGameInitData(void)
+         RunScriptImmediately(EventScript_ResetAllMapFlags);
++    RunScriptImmediately(EventScript_GenesisNouvellePartie);
++    if (OW_USE_FAKE_RTC)
++        FakeRtc_ManuallySetTime(1, 9, 0, 0); // il est neuf heures du matin
+ #if IS_FRLG
+diff --git a/src/overworld.c b/src/overworld.c
+index 728bc8a1..eb4408e4 100644
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -15,2 +15,3 @@
+ #include "fake_rtc.h"
++#include "genesis_banc.h"
+ #include "field_camera.h"
+@@ -20,2 +21,3 @@
+ #include "field_message_box.h"
++#include "field_move.h"
+ #include "field_player_avatar.h"
+@@ -1116,3 +1118,3 @@ void SetDefaultFlashLevel(void)
+         gSaveBlock1Ptr->flashLevel = 0;
+-    else if (FlagGet(FLAG_SYS_USE_FLASH))
++    else if (FlagGet(FLAG_SYS_USE_FLASH) || GetFieldMoveUser(FIELD_MOVE_FLASH) != PARTY_SIZE) // la grotte s'éclaire dès l'entrée
+         gSaveBlock1Ptr->flashLevel = 1;
+@@ -1685,3 +1687,6 @@ void CB1_Overworld(void)
+     if (gMain.callback2 == CB2_Overworld)
++    {
++        GenesisBanc_Executer();
+         DoCB1_Overworld(gMain.newKeys, gMain.heldKeys);
++    }
+ }
+@@ -1943,6 +1948,3 @@ void CB2_NewGame(void)
+     UnlockPlayerFieldControls();
+-    if (IS_FRLG)
+-        gFieldCallback = FieldCB_WarpExitFadeFromBlack;
+-    else
+-        gFieldCallback = ExecuteTruckSequence;
++    gFieldCallback = FieldCB_WarpExitFadeFromBlack; // Genesis : plus de trajet en camion, on arrive devant la maison
+     gFieldCallback2 = NULL;
+diff --git a/src/pokedex.c b/src/pokedex.c
+index 4df68cca..b1d62cfe 100644
+--- a/src/pokedex.c
++++ b/src/pokedex.c
+@@ -4491,2 +4491,6 @@ s8 GetSetPokedexFlag(enum NationalDexOrder nationalDexNo, u8 caseID)
+ 
++    // Une ligne vide du Pokédex porte le numéro 0 : sans ce contrôle, le jeu lit (ou écrit) hors de la sauvegarde.
++    if (nationalDexNo == NATIONAL_DEX_NONE || nationalDexNo > NATIONAL_DEX_COUNT)
++        return 0;
++
+     nationalDexNo--;
+diff --git a/src/scrcmd.c b/src/scrcmd.c
+index 2227354a..9daffbcf 100644
+--- a/src/scrcmd.c
++++ b/src/scrcmd.c
+@@ -2313,3 +2313,2 @@ bool8 ScrCmd_checkfieldmove(struct ScriptContext *ctx)
+     bool32 doUnlockedCheck = ScriptReadByte(ctx);
+-    enum Move move;
+ 
+@@ -2321,15 +2320,5 @@ bool8 ScrCmd_checkfieldmove(struct ScriptContext *ctx)
+ 
+-    move = FieldMove_GetMoveId(fieldMove);
+-    for (enum PartySlot i = PARTY_SLOT_0; i < PARTY_SIZE; i++)
+-    {
+-        enum Species species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES);
+-        if (!species)
+-            break;
+-        if (!GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG) && MonKnowsMove(&gParties[B_TRAINER_PLAYER][i], move) == TRUE)
+-        {
+-            gSpecialVar_Result = i;
+-            gSpecialVar_0x8004 = species;
+-            break;
+-        }
+-    }
++    gSpecialVar_Result = GetFieldMoveUser(fieldMove);
++    if (gSpecialVar_Result != PARTY_SIZE)
++        gSpecialVar_0x8004 = GetMonData(&gParties[B_TRAINER_PLAYER][gSpecialVar_Result], MON_DATA_SPECIES);
+ 
+diff --git a/src/shop.c b/src/shop.c
+index 8b9818bc..a2a22823 100644
+--- a/src/shop.c
++++ b/src/shop.c
+@@ -851,2 +851,3 @@ static void BuyMenuDrawMapMetatile(s16 x, s16 y, const u16 *src, u8 metatileLaye
+         break;
++    case METATILE_LAYER_TYPE_TRIPLE:
+     case METATILE_LAYER_TYPE_COVERED:
+@@ -960,3 +961,3 @@ static bool8 BuyMenuCheckIfObjectEventOverlapsMenuBg(s16 *object)
+ {
+-    if (!BuyMenuCheckForOverlapWithMenuBg(object[X_COORD], object[Y_COORD] + 2) && object[LAYER_TYPE] != METATILE_LAYER_TYPE_COVERED)
++    if (!BuyMenuCheckForOverlapWithMenuBg(object[X_COORD], object[Y_COORD] + 2) && object[LAYER_TYPE] != METATILE_LAYER_TYPE_COVERED && object[LAYER_TYPE] != METATILE_LAYER_TYPE_TRIPLE)
+         return TRUE;
+diff --git a/src/sprite.c b/src/sprite.c
+index 002bbb21..6fb0d1b0 100644
+--- a/src/sprite.c
++++ b/src/sprite.c
+@@ -2,2 +2,3 @@
+ #include "sprite.h"
++#include "genesis_3d.h"
+ #include "main.h"
+@@ -390,5 +391,10 @@ void BuildOamBuffer(void)
+ 
++    Genesis3D_Debuter();
+     for (i = 0, oamIndex = 0; i < toSort; i++)
+     {
+-        if (AddSpriteToOamBuffer(&gSprites[spritePriorities[i] & 0xFF], &oamIndex))
++        u32 premier = oamIndex;
++        bool32 plein = AddSpriteToOamBuffer(&gSprites[spritePriorities[i] & 0xFF], &oamIndex);
++
++        Genesis3D_Noter(spritePriorities[i] & 0xFF, premier, oamIndex);
++        if (plein)
+             break;
+@@ -609,3 +615,6 @@ void LoadOam(void)
+     if (!gMain.oamLoadDisabled)
++    {
+         CpuCopy32(gMain.oamBuffer, (void *)OAM, sizeof(gMain.oamBuffer));
++        Genesis3D_Publier();
++    }
+ }
+diff --git a/src/tileset_anims.c b/src/tileset_anims.c
+index bee91512..2e360d71 100644
+--- a/src/tileset_anims.c
++++ b/src/tileset_anims.c
+@@ -675,2 +675,21 @@ static void QueueAnimTiles_General_Waterfall(u16 timer)
+ 
++// Genesis : les tuiles animées de chaque jeu (fleurs, vagues, cascades) sont décrites par tileset->animations.
++static void TilesetAnim_Genesis(u16 timer)
++{
++    if (timer % 16 == 8)
++    {
++        const struct AnimationTuiles *anim = gMapHeader.mapLayout->secondaryTileset->animations;
++
++        for (; anim != NULL && anim->nombre != 0; anim++)
++            AppendTilesetAnimToBuffer(anim->images + (timer / 16) % 4 * anim->pas, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(anim->tuile)), anim->nombre * TILE_SIZE_4BPP);
++    }
++}
++
++void InitTilesetAnim_Genesis(void)
++{
++    sSecondaryTilesetAnimCounter = 0;
++    sSecondaryTilesetAnimCounterMax = 256;
++    sSecondaryTilesetAnimCallback = TilesetAnim_Genesis;
++}
++
+ void InitTilesetAnim_Petalburg(void)
+diff --git a/src/tilesets.c b/src/tilesets.c
+index 2cc1da81..9e491dfb 100644
+--- a/src/tilesets.c
++++ b/src/tilesets.c
+@@ -7 +7,2 @@
+ #include "data/tilesets/headers.h"
++#include "data/tilesets/genesis.h"
+diff --git a/src/wild_encounter.c b/src/wild_encounter.c
+index ca6a6555..3a9e00b7 100644
+--- a/src/wild_encounter.c
++++ b/src/wild_encounter.c
+@@ -8,2 +8,3 @@
+ #include "fishing.h"
++#include "genesis_monde.h"
+ #include "follower_npc.h"
+@@ -373,3 +374,3 @@ static u32 ChooseWildMonIndex_Fishing(u8 rod)
+ 
+-u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, enum WildPokemonArea area)
++static u8 ChooseWildMonBaseLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, enum WildPokemonArea area)
+ {
+@@ -422,2 +423,7 @@ u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, en
+ 
++u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, enum WildPokemonArea area)
++{
++    return Genesis_NiveauSauvage(ChooseWildMonBaseLevel(wildPokemon, wildMonIndex, area));
++}
++
+ u16 GetCurrentMapWildMonHeaderId(void)
+@@ -566,3 +572,5 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
+ 
+-    CreateWildMon(wildMonInfo->wildPokemon[wildMonIndex].species, level);
++    // Un niveau relevé par les Badges peut révéler une forme évoluée, un niveau abaissé rend sa jeunesse au Pokémon.
++    CreateWildMon(Genesis_EspecePourNiveau(wildMonInfo->wildPokemon[wildMonIndex].species, level,
++                                           level > wildMonInfo->wildPokemon[wildMonIndex].maxLevel ? 40 : 0), level);
+     return TRUE;
+diff --git a/tools/mapjson/mapjson.cpp b/tools/mapjson/mapjson.cpp
+index ce4b1f5c..d7e159c0 100644
+--- a/tools/mapjson/mapjson.cpp
++++ b/tools/mapjson/mapjson.cpp
+@@ -826,3 +826,4 @@ string generate_layout_headers_text(Json layouts_data) {
+ 
+-        if (layout_version == "frlg")
++        // Genesis : une carte peut avoir une bordure de dimensions libres.
++        if (layout_version == "frlg" || layout.object_items().count("border_width") != 0)
+         {

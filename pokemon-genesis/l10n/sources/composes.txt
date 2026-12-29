@@ -1,0 +1,94 @@
+MOVE_ICE_PUNCH|Un poing de glace qui peut geler l’ennemi.
+MOVE_RAZOR_WIND|Agit en 2 tours. Taux de critiques élevé.
+MOVE_ACID|Un acide qui fait fondre. Peut baisser la D.Sp.
+MOVE_SURF|Une énorme vague qui s’abat sur tous les autres.
+MOVE_ICE_BEAM|Un rayon de glace qui peut geler l’ennemi.
+MOVE_BLIZZARD|Une tempête de neige qui peut geler les ennemis.
+MOVE_HYPER_BEAM|Puissant, mais oblige à se reposer au tour suivant.
+MOVE_LOW_KICK|Un coup de pied plus fort sur les ennemis lourds.
+MOVE_GROWTH|Fait grandir et monte l’Attaque et l’A.Sp.
+MOVE_STRING_SHOT|Enroule de soie et baisse beaucoup la Vitesse.
+MOVE_TELEPORT|Change de place avec un Pokémon de l’équipe.
+MOVE_MINIMIZE|Rapetisse et monte beaucoup l’esquive.
+MOVE_POISON_GAS|Un gaz toxique qui empoisonne les ennemis.
+MOVE_CONVERSION|Prend le type de sa première capacité.
+MOVE_COTTON_SPORE|Du coton collant qui baisse beaucoup la Vitesse.
+MOVE_SPITE|Retire 4 PP à la dernière capacité ennemie.
+MOVE_POWDER_SNOW|Une rafale de poudreuse qui peut geler.
+MOVE_ENCORE|L’ennemi répète 3 tours sa dernière capacité.
+MOVE_SWEET_SCENT|Un parfum qui baisse beaucoup l’esquive.
+MOVE_CRUNCH|Des crocs acérés qui broient. Peut baisser la Déf.
+MOVE_UPROAR|Un brouhaha de 3 tours qui empêche de dormir.
+MOVE_STOCKPILE|Stocke de l’énergie (3 fois max). Monte les défenses.
+MOVE_HAIL|Une grêle qui frappe à chaque tour pendant 5 tours.
+MOVE_TAUNT|L’ennemi ne peut plus qu’attaquer pendant 3 tours.
+MOVE_KNOCK_OFF|Fait tomber l’objet ennemi. Plus fort s’il en a un.
+MOVE_TAIL_GLOW|Une lumière qui monte énormément l’A.Sp.
+MOVE_MUD_SPORT|La boue affaiblit l’Électrik pendant 5 tours.
+MOVE_BLAST_BURN|Puissant, mais oblige à se reposer au tour suivant.
+MOVE_HYDRO_CANNON|Puissant, mais oblige à se reposer au tour suivant.
+MOVE_SHEER_COLD|Met K.O. Rate souvent si le lanceur n’est pas Glace.
+MOVE_HOWL|Un hurlement qui monte l’Attaque de l’équipe.
+MOVE_FRENZY_PLANT|Puissant, mais oblige à se reposer au tour suivant.
+MOVE_WATER_SPORT|L’eau affaiblit le Feu pendant 5 tours.
+MOVE_TAILWIND|Un vent qui double la Vitesse alliée 4 tours.
+MOVE_GIGA_IMPACT|Puissant, mais oblige à se reposer au tour suivant.
+MOVE_ICE_FANG|Peut apeurer ou geler l’ennemi.
+MOVE_ROCK_WRECKER|Puissant, mais oblige à se reposer au tour suivant.
+MOVE_ROAR_OF_TIME|Puissant, mais oblige à se reposer au tour suivant.
+MOVE_INCINERATE|Brûle les Baies et les Joyaux de l’ennemi.
+MOVE_FELL_STINGER|S’il met K.O., l’Attaque monte énormément.
+MOVE_FREEZE_DRY|Super efficace sur l’Eau. Peut geler.
+MOVE_KINGS_SHIELD|Protège. Le contact baisse l’Attaque.
+MOVE_AURORA_VEIL|Affaiblit les attaques sous la grêle ou la neige.
+MOVE_ZIPPY_ZAP|Un éclair qui agit en premier et monte l’esquive.
+MOVE_BOUNCY_BUBBLE|Des bulles qui absorbent tous les dégâts infligés.
+MOVE_FREEZING_GLARE|Un regard psychique qui peut geler l’ennemi.
+MOVE_CHILLY_RECEPTION|Une blague qui jette un froid: neige et repli.
+MOVE_SNOWSCAPE|Neige 5 tours: monte la Défense des Pokémon Glace.
+MOVE_MAX_HAILSTORM|Attaque Dynamax Glace. Fait tomber la grêle.
+ITEM_DIVE_BALL|Ball très efficace sur les Pokémon aquatiques.
+ITEM_DREAM_BALL|Ball très efficace sur les Pokémon endormis.
+ITEM_SUPER_POTION|Restaure 60 PV à un Pokémon.
+ITEM_HYPER_POTION|Restaure 120 PV à un Pokémon.
+ITEM_FRESH_WATER|Une eau minérale qui restaure 30 PV.
+ITEM_SODA_POP|Un soda pétillant qui restaure 50 PV.
+ITEM_LEMONADE|Une boisson sucrée qui restaure 70 PV.
+ITEM_ENERGY_POWDER|Une poudre amère qui restaure 60 PV.
+ITEM_ENERGY_ROOT|Une racine amère qui restaure 120 PV.
+ITEM_ICE_HEAL|Dégèle un Pokémon gelé.
+ITEM_X_ATTACK|Monte beaucoup l’Attaque pour un combat.
+ITEM_X_DEFENSE|Monte beaucoup la Défense pour un combat.
+ITEM_X_SP_ATK|Monte beaucoup l’A.Sp. pour un combat.
+ITEM_X_SP_DEF|Monte beaucoup la D.Sp. pour un combat.
+ITEM_X_SPEED|Monte beaucoup la Vitesse pour un combat.
+ITEM_X_ACCURACY|Monte beaucoup la précision pour un combat.
+ITEM_LIGHT_BALL|Objet à tenir. Monte l’Atq et l’A.Sp. de Pikachu.
+ITEM_LEEK|Monte le taux de critiques de Canarticho et Palarticho.
+ITEM_SOUL_DEW|Renforce Psy et Dragon de Latios et Latias.
+ITEM_MENTAL_HERB|Libère une fois d’une emprise mentale.
+ITEM_ASPEAR_BERRY|À tenir. Dégèle le Pokémon en combat.
+ITEM_TM_HAIL|Blesse tous les types sauf Glace pendant 5 tours.
+ITEM_TM_TAUNT|L’ennemi ne peut plus qu’attaquer pendant 3 tours.
+ITEM_TM_ICE_BEAM|Un rayon glacial qui peut geler l’ennemi.
+ITEM_TM_BLIZZARD|Un terrible blizzard qui peut geler les ennemis.
+ITEM_TM_HYPER_BEAM|Puissant, mais oblige à se reposer au tour suivant.
+ITEM_HM_SURF|Une énorme vague qui s’abat sur tous les autres.
+ITEM_HM_WATERFALL|Une charge qui remonte les cascades. Peut apeurer.
+ITEM_FINE_REMEDY|Une poudre amère qui restaure 60 PV.
+ITEM_SUPERB_REMEDY|Une poudre amère qui restaure 120 PV.
+ITEM_AUX_EVASION|Monte beaucoup l’esquive pour un combat.
+ITEM_AUX_GUARD|Monte beaucoup les défenses pour un combat.
+ITEM_AUX_POWER|Monte beaucoup les attaques pour un combat.
+ITEM_AUX_POWERGUARD|Monte beaucoup attaques et défenses.
+ABILITY_OBLIVIOUS|Ni amour, ni Provoc.
+ABILITY_LIGHTNING_ROD|Attire la foudre: A.Sp. +.
+ABILITY_MAGMA_ARMOR|Ne peut pas geler.
+ABILITY_SNOW_CLOAK|Grêle ou neige: esquive +.
+ABILITY_STORM_DRAIN|Attire l’eau: A.Sp. +.
+ABILITY_ICE_BODY|Grêle ou neige: rend des PV.
+ABILITY_OVERCOAT|Bloque climat et poudres.
+ABILITY_SLUSH_RUSH|Grêle ou neige: Vitesse x2.
+ABILITY_INTREPID_SWORD|Attaque + en entrant.
+ABILITY_DAUNTLESS_SHIELD|Défense + en entrant.
+ABILITY_ICE_FACE|Le froid refait son masque.
