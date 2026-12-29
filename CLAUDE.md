@@ -9,8 +9,10 @@ Cette branche contient, dans `pokemon-genesis/`, le projet **Pokémon Genesis �
 4. `pokemon-genesis/TECHNICAL_ARCHITECTURE.md` : au besoin
 
 Règles permanentes :
+- **Un seul projet officiel : la version HD hybride 2D/3D** (page 3D `pokemon-genesis/moteur3d/` qui exécute notre jeu comme noyau). Ne plus développer ni livrer de version 2D, ne jamais créer de version parallèle, ne plus demander de choisir.
+- Ordre imposé : réparer, stabiliser, audit, direction artistique, environnements, animation, monde ouvert, Pokédex, équilibrage, contenu, finition, essais, livraison (`TODO.md`).
 - Tout est en **français** : jeu, documentation, rapports, messages à l'utilisateur. L'anglais ne subsiste que dans le code.
 - Ne pas refaire une tâche terminée ni revenir sur une décision sans raison technique.
-- Après chaque étape importante : mettre à jour les fichiers de mémoire puis `pokemon-genesis/outils/sauver.sh <dossier de travail> "message"`.
+- Après chaque étape importante : mettre à jour les fichiers de mémoire (dont `TEST_REPORT.md` et `ASSET_CATALOG.md`) puis `pokemon-genesis/outils/sauver.sh <dossier de travail> "message"`.
 - Le dépôt est public : jamais de ROM, de ROM compilée, de texte extrait de la ROM ni de ressources d'origine.
 - Développement autonome : ne pas demander de validation pour les décisions mineures ; ne jamais déclarer fait ce qui n'est pas vérifié en jeu.

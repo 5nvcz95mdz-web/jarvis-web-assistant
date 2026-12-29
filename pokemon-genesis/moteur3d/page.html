@@ -1,14 +1,32 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<title>Pokémon Genesis ∞</title>
+<!--TETE-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#14212b">
-<title>Pokémon Genesis ∞</title>
+<style>
+body{margin:0;background:#0f1c26;color:#fdf6e3;font:17px/1.5 ui-rounded,"Segoe UI",system-ui,sans-serif}
+#secours{max-width:34em;margin:0 auto;padding:12vh 24px 24px}#secours h1{margin:0 0 4px;font-size:30px}#secours a{color:#f3b562;overflow-wrap:anywhere}
+#secours .aide{animation:aide .4s 7s backwards}@keyframes aide{from{opacity:0}}#cause{font-size:13px;opacity:.75;overflow-wrap:anywhere}
+</style>
+<noscript><style>#secours .aide{animation:none}#secours .attente{display:none}</style></noscript>
 </head>
 <body>
+<div id="secours">
+<h1>Pokémon Genesis ∞</h1>
+<p class="attente">Ouverture du jeu…</p>
+<div class="aide">
+<p><b>Rien ne démarre ?</b> Cette page est un jeu, et l’aperçu où elle est ouverte ne fait pas tourner les jeux.</p>
+<!--LIEN-->
+<p>Sur ordinateur : enregistre le fichier, puis ouvre-le avec Chrome, Edge, Firefox ou Safari.</p>
+<p id="cause"></p>
+</div>
+</div>
 <div id="jeu"></div>
-<!--JEU-->
+<script>window.onerror=function(m){var e=document.getElementById('cause');if(e&&!e.textContent)e.textContent='Détail : '+m+' ('+navigator.userAgent+')'}</script>
 <script>/*PROGRAMME*/</script>
+<!--JEU-->
 </body>
 </html>

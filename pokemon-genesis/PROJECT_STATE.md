@@ -1,31 +1,31 @@
 # État du projet
 
-**Mise à jour :** 29/12/2026 · **Phase :** 2, monde ouvert
+**Mise à jour :** 29/12/2026 · **Version :** 0.2.0 · **Étape :** 2, stabiliser
 
-## Direction actuelle
-**Moteur 3D HD-2D (voie B, D31 à D33)**, exigence de l'utilisateur du 29/12/2026. La ROM 2D (voie A) est conservée et sert de noyau de jeu.
+## Un seul projet
+**La version HD hybride 2D/3D** (D43, directive du 29/12/2026) : une page web en 3D (`moteur3d/`) qui exécute notre jeu compilé comme noyau (règles, combats, textes, cartes). Les sources du jeu font partie de ce projet et ne changent que pour le servir. Plus aucun travail de présentation 2D, plus de `.gba` livré, aucune autre version.
+
+## Ordre imposé
+1 réparer ✔ · **2 stabiliser** · 3 audit · 4 direction artistique · 5 environnements · 6 animation · 7 monde ouvert · 8 Pokédex · 9 équilibrage · 10 contenu · 11 finition · 12 essais · 13 livraison. Détail dans `TODO.md`.
 
 ## Prochaine étape précise
-**Première version envoyée à l'utilisateur en privé le 29/12/2026** (page 3D tout en un et ROM 2D, version de distribution). Ensuite : 1) **en cours** : combats en 3D (arène, Pokémon dressés, caméra) ; 2) grottes, marges boisées, repli en découpes dressées pour tout objet inconnu ; 3) contenu de la vallée (rencontres, Dresseurs, quêtes) ; 4) `MIGRATION_3D.md` ; 5) deuxième envoi.
+Mode allégé pour les appareils sans accélération graphique (mesuré : 300 ms par image en rendu logiciel, dont ombres 90, sol 100, géométrie le reste), puis audit écrit des faiblesses, puis combats en 3D (conception dans `DESIGN_DECISIONS.md`, D45).
 
 ## Reprise
-- Conteneur vivant : dossier de travail `G=/tmp/claude-0/s/968150303267/scratchpad/genesis`.
-- Conteneur neuf : attacher en lecture `rh-hideout/pokeemerald-expansion`, `pret/pokeemerald`, `pret/agbcc`, puis `outils/amorcer.sh <ZIP de la ROM> <G>` (la ROM doit être redonnée par l'utilisateur si `/root/.claude/uploads` est vide).
-- Compiler : `python3 outils/construire.py $G` (en arrière-plan, 5 à 50 s) ; version à distribuer : `--livraison` → `work/build/pokeemerald-release.gba`, sans banc d'essai ni menus de mise au point (le banc en a besoin : garder l'autre pour les essais) · Point de contrôle : `outils/sauver.sh $G "message"`.
-- Tester : `banc/jeu.py` (`Jeu(G).nouvelle()`, `.aller('MAP_…', x, y)`, `.ordre('sauvage', 'SPECIES_…', niveau)`, `.vue()`, `.planche()`), servi par `src/genesis_banc.c` dans le jeu.
+- Dossier de travail `G=/tmp/claude-0/s/968150303267/scratchpad/genesis` (conteneur vivant). Conteneur neuf : attacher en lecture `rh-hideout/pokeemerald-expansion`, `pret/pokeemerald`, `pret/agbcc`, puis `outils/amorcer.sh <ZIP de la ROM> <G>` (jamais essayé ; la ROM doit être redonnée si `/root/.claude/uploads` est vide).
+- Jeu : `python3 outils/construire.py $G` (≈ 50 s, avec banc d'essai) ; `--livraison` (≈ 75 s) → `work/build/pokeemerald-release.gba`.
+- Page : `cd moteur3d && NODE_PATH=<dossier de three et esbuild>/node_modules node construire.mjs <sortie>` avec `--rom jeu.gba` (complète et privée, `Pokemon-Genesis.html`), `--ligne` (sans le jeu, à héberger), `--essai` ; `--lien <adresse>` dans les deux premières.
+- Page en ligne : artefact privé `b7a95da1-a910-44c1-ad18-066b7f85c422`, https://claude.ai/artifact/PgQDc9wCM3TATFnQd4AY7K (jamais le jeu dedans).
+- Enregistrer : `outils/sauver.sh $G "message"`.
 
 ## Avancement
 | Système | État |
 |---|---|
-| Audit de la ROM, sauvegarde, compilation reproductible | terminé, vérifié |
-| Banc d'essai sans écran (jeu réel, captures, mémoire, commandes) | terminé |
-| Français : textes, images et glyphes repris de la ROM fournie | terminé, vérifié en jeu (dialogues, combat, menus, Pokédex, PokéNav) |
-| Fonctions modernes activées : Pokémon visibles, suiveurs, cycle jour/nuit (24 h = 72 min), Navidex, CT réutilisables, plafond de niveau par badges | activées ; combat et menus vérifiés |
-| Hoenn ouvert, histoire découplée, niveaux adaptatifs | terminé ; 14 épisodes et la Ligue vérifiés au banc (`banc/campagne.py`) |
-| Vallée Genesis (première région inédite) : 3 cartes, Grand Pont, 8 intérieurs, Bourg-en-Vol, Route 101 et Rosyères redessinés | dans le jeu, vérifiée au banc en 2D ; quêtes et rencontres à faire |
-| Noyau du jeu en WebAssembly (0,54 ms par image) et liaison `genesis_3d.c` | terminés, vérifiés (0 faute mémoire) |
-| Moteur 3D : Bourg-en-Vol, Route 101, Rosyères et la vallée (relief, eau, forêts, bâtiments, personnages, lumière, heure, météo, caméra) | affichés depuis le vrai jeu ; partie en temps réel essayée : départ, marche entre 9 cartes sans rupture, portes, combats, dialogues, son, sauvegarde, reprise, tactile |
-| Moteur 3D : intérieurs (232 pièces) en maquette, passages de porte | terminés, une trentaine de pièces regardées, dialogue et menu vérifiés |
-| Moteur 3D : reste de Hoenn | 72 cartes extérieures converties à l'exécution (0 erreur) : relief en terrasses, forêts, plages, mer, 171 bâtiments originaux, clôtures, murets, mobilier, ponts, viaduc, passerelles et radeaux |
-| Moteur 3D : combats | entrée en combat en 3D faite ; le combat lui-même est encore l'écran 2D net sur le monde flouté |
-| Visuels, animations, équilibrage, interface, quêtes | à faire |
+| Ouverture de la page | **réparée** : 14 situations sur 17 (les 3 autres sont impossibles et l'expliquent), Chromium, Firefox, moteur de Safari ; jamais essayée sur un vrai téléphone ni une vraie carte graphique (`TEST_REPORT.md`) |
+| Sauvegarde | du jeu, instantanée, export et import ; une même sauvegarde pour toutes les versions ; vérifiée |
+| Français | textes, images et glyphes repris de la ROM fournie ; vérifié en jeu ; restes dans `TODO.md` |
+| Hoenn ouvert, histoire découplée, niveaux adaptatifs | terminé, 14 épisodes et la Ligue vérifiés au banc |
+| Monde en 3D | 72 cartes de Hoenn converties à l'exécution, la vallée (région inédite), 232 pièces en maquette ; grottes encore en 2D |
+| Combats | entrée en 3D ; le combat lui-même est encore l'écran 2D net sur le monde flouté |
+| Vallée | 3 cartes, Grand Pont, 8 intérieurs ; ni rencontres, ni Dresseurs, ni quêtes |
+| Animation, équilibrage, quêtes, interface HD | à faire |

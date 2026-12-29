@@ -1,6 +1,0 @@
-// Page d'essai du décor seul : ?x=&z=&h=&vue=&q=&lacet=&zoom=
-import * as T from 'three';
-import { Moteur } from './moteur.js';
-import sols from '../ressources/sols.png'; import reliefs from '../ressources/reliefs.png'; import feuilles from '../ressources/feuilles.png'; import fleurs from '../ressources/fleurs.png'; import scenes from '../ressources/vallee.json';
-const toile = document.querySelector('canvas'); window.pret = 0;
-(async () => { const m = await Moteur.creer(toile, { sols, reliefs, feuilles, fleurs }, new URLSearchParams(location.search).get('q') || 'haute'); window.m = m; scenes.slice().reverse().forEach(s => m.monde.ajouterScene(s)); window.vue = (x, z, h = 10, vue = 'hd2d', lacet = 0, zoom = 1, t = 3) => { m.h = h; m.cam.changer(vue); m.cam.butLacet = lacet; m.cam.zoom = zoom; const a = performance.now(); const y = m.monde.champ.hauteur(x, z); m.dessiner(t, new T.Vector3(x, y, z), { tout: true, sec: true }); const g = m.r.getContext(); g.finish(); const p = new Uint8Array(4); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, p); return { ms: Math.round(performance.now() - a), appels: m.r.info.render.calls, triangles: m.r.info.render.triangles, tr: m.monde.tr.size }; }; window.pret = 1; })().catch(e => { window.erreur = String(e.stack || e); console.error(e); });

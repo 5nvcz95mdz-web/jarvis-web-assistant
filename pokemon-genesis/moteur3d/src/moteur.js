@@ -16,7 +16,9 @@ export class Moteur {
   }
   regler(nom) { // change de qualité en cours de partie
     this.q = { ...QUALITES[nom] }; this.ombres.regler(this.q.ombres); this.monde.rayon = this.q.rayon; this.post.q = this.q; this.taille(this.lw, this.lh); }
-  taille(w, h) { this.lw = w; this.lh = h; const e = this.q.echelle * Math.min(1.5, globalThis.devicePixelRatio || 1) ** .5; this.r.setPixelRatio(1); this.r.setSize(Math.round(w * e), Math.round(h * e), false); this.cam.c.aspect = w / h; this.post.taille(Math.round(w * e), Math.round(h * e)); this.rtM.setSize(Math.max(2, w * e / 2 | 0), Math.max(2, h * e / 2 | 0)); UE.uEcran.value.set(Math.round(w * e), Math.round(h * e)); }
+  eclaire() { // au moins un point de l'image qui vient d'être dessinée n'est pas noir (à appeler juste après le dessin)
+    const g = this.r.getContext(), c = this.r.domElement, o = new Uint8Array(4); g.bindFramebuffer(g.FRAMEBUFFER, null); let n = 0; for (let y = 1; y < 6; y++) for (let x = 1; x < 6; x++) { g.readPixels(c.width * x / 6 | 0, c.height * y / 6 | 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, o); if (o[0] + o[1] + o[2] > 18) n++; } this.r.resetState(); return n > 1; }
+  taille(w, h) { this.lw = w; this.lh = h; const e = Math.min(this.q.echelle * Math.min(1.5, globalThis.devicePixelRatio || 1) ** .5, this.r.capabilities.maxTextureSize / Math.max(w, h, 1)); this.r.setPixelRatio(1); this.r.setSize(Math.round(w * e), Math.round(h * e), false); w = Math.max(1, w); h = Math.max(1, h); this.cam.c.aspect = w / h; this.post.taille(Math.round(w * e), Math.round(h * e)); this.rtM.setSize(Math.max(2, w * e / 2 | 0), Math.max(2, h * e / 2 | 0)); UE.uEcran.value.set(Math.round(w * e), Math.round(h * e)); }
   reflet(c, y) { // la scène vue de sous l'eau
     const m = this.miroir; m.fov = c.fov; m.aspect = c.aspect; m.near = c.near; m.far = c.far; m.updateProjectionMatrix(); const p = c.position, f = new T.Vector3(); c.getWorldDirection(f); m.position.set(p.x, 2 * y - p.y, p.z); m.up.set(0, 1, 0); m.lookAt(p.x + f.x, 2 * y - p.y - f.y, p.z + f.z); m.updateMatrixWorld(); m.projectionMatrix.elements[5] *= 1;
     // plan de coupe oblique au ras de l'eau

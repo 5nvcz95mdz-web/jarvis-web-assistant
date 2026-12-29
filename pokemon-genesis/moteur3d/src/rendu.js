@@ -1,5 +1,5 @@
 // Rendu commun : uniformes partagés, lumière, ombres, brume, fabrique de matériaux.
-import * as T from 'three';
+import * as T from 'three'; import { png } from './degonfler.js';
 export const NL = 12;                                   // lampes prises en compte à la fois
 const vide = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); vide.needsUpdate = true;
 export const U = {
@@ -56,8 +56,7 @@ export function materiau({ sommet, pixel, uniformes = {}, ...o }) {
   return new T.ShaderMaterial({ glslVersion: T.GLSL3, vertexShader: SOMMET + sommet, fragmentShader: PIXEL + pixel, uniforms: { ...U, ...uniformes }, ...o });
 }
 // ---- textures ----
-export function chargerImage(url) { return new Promise((ok, non) => { const i = new Image(); i.onload = () => ok(i); i.onerror = non; i.src = url; }); }
-export async function pixels(url) { const i = await chargerImage(url), c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(i, 0, 0); return x.getImageData(0, 0, i.width, i.height); }
+export const pixels = png; // octets du PNG → { width, height, data } : décodé ici, sans passer par le navigateur (images interdites, pixels brouillés par l'anti-pistage)
 export function pile(im, n) { // image en colonne -> tableau de textures raccordables
   const h = im.height / n, t = new T.DataArrayTexture(new Uint8Array(im.data.buffer), im.width, h, n); t.format = T.RGBAFormat; t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true; return t;
 }

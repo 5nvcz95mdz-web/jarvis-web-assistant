@@ -5,11 +5,13 @@ import { CHEMIN, SABLE, DALLES, ROCHER, CENDRE, GRES, NEIGE, PLANCHER, PAVES, LI
 export const TR = 16, P = 4, S = 1 / P;                  // tronçon de 16 cases, 4 points par case
 const SPECIAL = { [ROCHER]: 19, [CENDRE]: 17, [GRES]: 18, [NEIGE]: 16, [PLANCHER]: 9, [PAVES]: 21, [LISSE]: 22, [BRIQUES]: 23 };
 export const matSol = () => materiau({
-  sommet: /* glsl */`in vec4 aM, aA, aS, aL; in vec3 aH, aT, aR; out vec3 vP, vN, vH, vT, vR; out vec4 vM, vA, vS; flat out vec4 vL; void main(){ vP = position; vN = normal; vM = aM; vA = aA; vS = aS; vL = aL; vH = aH; vT = aT; vR = aR; gl_Position = projectionMatrix*viewMatrix*vec4(position, 1.); }`,
+  sommet: /* glsl */`in vec4 aM, aA, aS, aL; in vec3 aH, aT, aR; out vec4 vPN, vHN; out vec3 vT, vR; out vec4 vM, vA, vS; flat out float vLL; void main(){ vPN = vec4(position, normal.x); vHN = vec4(aH, normal.z); vM = aM; vA = aA; vS = aS; vLL = dot(aL, vec4(1., 32., 1024., 32768.)); vT = aT; vR = aR; gl_Position = projectionMatrix*viewMatrix*vec4(position, 1.); }`,
   pixel: /* glsl */`
-in vec3 vP, vN, vH, vT, vR; in vec4 vM, vA, vS; flat in vec4 vL;
+in vec4 vPN, vHN; in vec3 vT, vR; in vec4 vM, vA, vS; flat in float vLL; // sept vecteurs et gl_FragCoord : le minimum que garantissent toutes les cartes
+#define vP vPN.xyz
+#define vH vHN.xyz
 void main(){
-  vec3 n = normalize(vN); vec2 p = vP.xz, px = dFdx(p), py = dFdy(p), q = (floor(p*32.)+.5)/32., d = q-p; float det = px.x*py.y-px.y*py.x; det = abs(det) < 1e-9 ? 1e-9 : det;
+  vec4 vL = mod(floor(vLL/vec4(1., 32., 1024., 32768.)), 32.); vec3 n = normalize(vec3(vPN.w, sqrt(max(0., 1.-vPN.w*vPN.w-vHN.w*vHN.w)), vHN.w)); vec2 p = vP.xz, px = dFdx(p), py = dFdy(p), q = (floor(p*32.)+.5)/32., d = q-p; float det = px.x*py.y-px.y*py.x; det = abs(det) < 1e-9 ? 1e-9 : det;
   float a = clamp((d.x*py.y-d.y*py.x)/det, -5., 5.), b = clamp((d.y*px.x-d.x*px.y)/det, -5., 5.); vec4 m = vM+a*dFdx(vM)+b*dFdy(vM); vec4 e = vA+a*dFdx(vA)+b*dFdy(vA); vec4 s = vS+a*dFdx(vS)+b*dFdy(vS);
   vec4 br = texture(uBruitT, q*.125); float g = (br.r-.5)*.34+(alea(floor(p*32.))-.5)*.05; vec3 ton = vec3(1.); float c, cote = 0.;
   float fb = m.w+g*1.3; float macro = texture(uBruitT, p*.017+.3).g, fin = texture(uBruitT, p*.06).b;

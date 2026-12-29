@@ -31,4 +31,6 @@ compiler() { o=obj/$(echo "$1" | tr '/' '_').o; [ "$o" -nt "$1" ] || emcc -O3 -s
 export -f compiler; export D
 echo $K | tr ' ' '\n' | xargs -P 4 -I{} bash -c 'compiler {}'
 emcc -O3 $(for c in $K; do echo obj/$(echo "$c" | tr '/' '_').o; done) -o noyau.js -s MODULARIZE=1 -s EXPORT_NAME=creerNoyau -s EXPORT_ES6=1 -s ENVIRONMENT=web -s SINGLE_FILE=0 -s ALLOW_MEMORY_GROWTH=1 -s INITIAL_MEMORY=100663296 -s FILESYSTEM=0 -s EXPORTED_FUNCTIONS=_malloc,_free -s EXPORTED_RUNTIME_METHODS=UTF8ToString --no-entry
-ls -la noyau.js noyau.wasm
+# noyau de secours : le même en JavaScript pur, pour les aperçus qui interdisent WebAssembly
+emcc -O3 $(for c in $K; do echo obj/$(echo "$c" | tr '/' '_').o; done) -o noyau_secours.js -s WASM=0 -s MODULARIZE=1 -s EXPORT_NAME=creerNoyau -s EXPORT_ES6=1 -s ENVIRONMENT=web -s ALLOW_MEMORY_GROWTH=1 -s INITIAL_MEMORY=100663296 -s FILESYSTEM=0 -s EXPORTED_FUNCTIONS=_malloc,_free -s EXPORTED_RUNTIME_METHODS=UTF8ToString --memory-init-file 0 --no-entry
+ls -la noyau.js noyau.wasm noyau_secours.js

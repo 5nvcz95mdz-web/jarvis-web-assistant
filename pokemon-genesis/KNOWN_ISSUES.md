@@ -18,5 +18,10 @@
 | Scène du port de Poivressel | Archie absent si l'on entre au port sans parler au Capt. Poupe | Impossible en jeu : il se tient devant la porte ; vérifié |
 | « Fichier de sauvegarde effacé » après reprise | La page copiait la sauvegarde pendant que le jeu l'écrivait | Copie seulement quand la mémoire n'a pas bougé depuis 75 images (`sauvegarde.js`) |
 | Carte 2D visible à l'entrée en combat | Le jeu dessine sa transition sur sa propre carte | Transition 3D propre (`assaut` dans `principal.js`) tant que `transition` est vrai |
-| Vitesse sur une vraie carte graphique | Jamais mesurée : ce conteneur n'a qu'un rendu logiciel (15 à 40 images/s) | Réglage automatique de la qualité ; demander le retour de l'utilisateur |
 | Route 121, est | Le marcheur d'essai ne trouve pas de chemin en (41,10) | À éclaircir (jumelles sur le passage ou altitude) |
+| **La page ne s'ouvrait pas chez l'utilisateur** | Causes trouvées par essai de 17 environnements : WebAssembly interdit, images intégrées interdites, `DecompressionStream` absent, base de données muette, aperçu sans programme ; toutes finissaient en page vide ou en faux message « WebGL 2 » | Réparé (D44) ; l'appareil exact reste inconnu : la page affiche désormais la vraie cause et un détail à copier |
+| Impossible à contourner | Aperçu de fichiers qui n'exécute rien (iPhone, messageries) ; WebGL 2 absent | Message clair et lien vers la page en ligne |
+| Sol absent dans Firefox « anti-pistage renforcé », Tor, LibreWolf | Sept vecteurs entre sommets et pixels au plus | Sol ramené à sept vecteurs ; ne pas en ajouter |
+| Recherche du jeu dans le fichier choisi | Le programme contient lui-même la marque cherchée : « fichier incomplet » | La marque doit être suivie de « H4sI » |
+| Vitesse sur une vraie carte graphique | Jamais mesurée : ce conteneur n'a qu'un rendu logiciel (3 à 10 images/s) | Qualité réglée toute seule ; sur un appareil lent le jeu garde sa vitesse, des images sautent |
+| Décors sans modèle | Lampe `lanterne:colonne` (Zone de Combat Ouest) ; cratère d'Autéquia ; lave et câbles de Vermilava ; aires d'Algatia ; quai de Mérouville ; piliers d'Éternara ; mares de Cimetronelle ; portes de grotte noires | À faire à l'étape 5 |

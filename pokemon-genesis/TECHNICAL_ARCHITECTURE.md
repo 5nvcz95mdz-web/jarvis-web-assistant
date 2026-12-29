@@ -1,30 +1,41 @@
 # Architecture technique
 
-## Source fournie
-Pokémon Version Émeraude (France), 16 Mio, code `BPEF`, v1.0, SHA-1 `ca666651374d89ca439007bed54d839eb7bd14d0`, sauvegarde Flash 1 Mbit, horloge RTC, moteur sonore MP2K. L'archive ne contient que la ROM (aucune source). Copie de sécurité en lecture seule : `original/source.zip`.
+## Nature du projet
+Jeu hybride 2D/3D dans une page web : **Three.js 0.188 (WebGL 2)** pour le monde, **noyau GBA (libmgba 0.10.2)** pour le jeu lui-même. Le noyau exécute notre version du jeu (base `pokeemerald-expansion` 1.18.0) ; la page lit son état à chaque image et dessine le monde. Ce n'est donc pas une ROM GBA en 3D : aucune console ne l'exécute.
 
-## Chaîne de fabrication
-1. `amorcer.sh` : paquets, sources publiques épinglées, compilation de l'original à l'identique (`make compare`), alignement.
-2. `align_fr.py` : compare fonctions et pointeurs entre l'original recompilé et la ROM française → adresse française de 48 053 symboles.
-3. `fr_dict.py` : décode les textes (`gen3text.py`) → `align/fr_dict.json` (`by_label`, `by_us`) et `align/fr_tables.json` (espèces, attaques, objets, Dresseurs…).
-4. `typo_fr.py` : accents, casse moderne, anciens noms → noms officiels actuels.
-5. `construire.py` : `work/genesis` (sources) → injection → `work/build` → `make`.
-6. `sauver.sh` : exporte `correctifs/moteur.patch` (fichiers modifiés) et `ajouts/` (fichiers créés), contrôle de publication, commit, push.
+```
+sources du jeu (work/genesis) ─ construire.py + français de la ROM fournie ─► jeu compilé
+jeu compilé ─► noyau (WebAssembly, ou JavaScript de secours) ─► annuaire + cliché (genesis_3d.c) ─► page 3D
+```
 
-## Moteur
-- `pokeemerald-expansion` commit `11a7f5518c92964cc3b6151d7b080c2e19b31882`, compilateur `arm-none-eabi-gcc` 13.2.
-- Mémoire au départ : ROM 27,1 Mo sur 32 (environ 5 Mo libres), EWRAM 86,6 %, IWRAM 85,4 %.
-- Carte : (largeur+15)×(hauteur+14) ≤ 10 240 métatuiles.
-- Longueurs maximales : espèce 12, attaque 16, talent 16, objet 20, Dresseur 10, joueur 7, type 8.
-- Réglages : `include/config/*.h` (`overworld.h`, `wild_encounter.h`, `general.h`, `caps.h`, `name_box.h`, `dexnav.h`…).
-- Jour/nuit : palettes teintées par l'heure ; lampes = objets `OBJ_EVENT_GFX_LIGHT_SPRITE` avec type de lumière ; `.pla` = couleurs éclairées la nuit ; `SWAP_PAL(n)` = palettes de nuit.
-- Pokémon visibles : comportement par espèce `.overworldEncounterBehavior`, rencontres manuelles `TRAINER_TYPE_OW_WILD_ENCOUNTER`.
+## Page (`moteur3d/src/`)
+| Rôle | Modules |
+|---|---|
+| Démarrage, causes d'échec, fichier du jeu, sauvegardes | `demarrage.js`, `degonfler.js`, `sauvegarde.js`, `interface.js` |
+| Boucle, modes, réglages, son, commandes | `principal.js`, `entrees.js`, `son.js`, `camera.js` |
+| Liaison avec le jeu | `jeu.js` (annuaire, cliché, sprites, calques), `tuiles.js` |
+| Rendu | `moteur.js`, `rendu.js` (matériaux, ombres), `post.js`, `ciel.js`, `particules.js` |
+| Monde | `cartes.js` (géographie), `zone.js` (tronçons), `champ.js`, `terrain.js`, `relief.js`, `eau.js`, `ponts.js`, `plantes.js` |
+| Hoenn converti à l'exécution | `convertir.js`, `hoenn_*.js`, `decorer.js` |
+| Bâtiments et objets originaux | `modele.js`, `chantier.js`, `gabarits.js`, `batiments.js`, `monuments.js`, `frontiere.js`, `objets.js`, `decors.js` |
+| Intérieurs, personnages | `interieur.js`, `personnages.js` |
 
-## Banc d'essai (`banc/`)
-`runner.c` pilote mGBA sans écran (environ 3 800 images/s). `emu.py` : `Emu(rom, elf)`, `run`, `tap`, `r8/r16/r32/rb`, `w8…`, `save_state/load_state`, `rtc`, `shot`, `faults`, planche `sheet`.
+Repère : 1 case = 1 unité = 16 px ; X est, Z sud, Y haut ; un niveau d'altitude = 1 unité. Tronçons de 16 cases.
 
-## Voie A et voie B
-| | A : GBA natif (choisie) | B : refonte moderne |
-|---|---|---|
-| Atouts | combat complet déjà testé, jouable partout, 100 % vérifiable ici | vraie haute définition, éclairage libre, sons modernes |
-| Limites | 240×160, 16 palettes de 16 couleurs, 32 Mo, 4 plans | tout à recréer (combat, 9 générations, cartes), des mois de travail |
+## Liaison jeu ↔ page
+`src/genesis_3d.c` publie un **annuaire** d'adresses (marque « GENESIS3D », 48 places, 32 prises) et un **cliché** par image (caméra, carte, joueur, météo, fondu, portes, 72 sprites). N'ajouter qu'en fin de table, des deux côtés (`AD`, `ME` dans `jeu.js`).
+
+## Noyau (`moteur3d/noyau/`)
+`construire.sh <dossier>` → `noyau.wasm`, `noyau.js` et `noyau_secours.js` (même code compilé en JavaScript, images identiques au bit près, deux fois plus lent).
+
+## Fabrication du jeu
+1. `amorcer.sh` : paquets, sources publiques épinglées, original recompilé à l'identique, alignement.
+2. `align_fr.py`, `fr_dict.py`, `typo_fr.py` : textes français de la ROM fournie (SHA-1 `ca666651374d89ca439007bed54d839eb7bd14d0`), accents et noms actuels.
+3. `construire.py` : `work/genesis` → injection → `work/build` → `make`. Un texte nouveau ou modifié porte une étiquette `Genesis_Texte_*`.
+4. `sauver.sh` : exporte `correctifs/moteur.patch` et `ajouts/`, contrôle de publication, enregistrement.
+
+Limites du moteur du jeu : carte (largeur+15)×(hauteur+14) ≤ 10 240 cases ; ROM 81 % de 32 Mo, EWRAM 87,5 %, IWRAM 85,4 %.
+
+## Bancs d'essai
+- `banc/` : jeu sans écran (3 800 images/s) ; `jeu.py`, `campagne.py`, `outils.py`, `dresseurs.py`.
+- `moteur3d/essais/` : `ouverture.cjs` (17 environnements), `firefox.py`, `webkit.py`, `partie.cjs`, `parcours.cjs` (marcheur automatique).
