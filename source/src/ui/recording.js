@@ -1,10 +1,10 @@
 // Enregistrement du cours et réécoute. Pendant la réécoute, ce qui n'était pas encore écrit est estompé, et toucher un trait ramène au moment où il a été écrit.
-import { html, raw, $, icon, toast, plural, slug } from './dom.js'; import { actions } from './registry.js'; import * as store from '../core/store.js'; import * as rec from '../notebook/recorder.js'; import * as books from '../notebook/books.js'; import { file } from '../notebook/pages.js';
+import { L } from '../core/locale.js'; import { html, raw, $, icon, toast, plural, slug } from './dom.js'; import { actions } from './registry.js'; import * as store from '../core/store.js'; import * as rec from '../notebook/recorder.js'; import * as books from '../notebook/books.js'; import { file } from '../notebook/pages.js';
 import { ask, confirmBox, menu, deliver } from './overlay.js'; import { clock } from '../organize/timer.js'; import { go } from './app.js';
 function toCourse(f, nb) { close(); go('ajouter'); setTimeout(() => { const t = $('#add-title,[name=title]'); if (t && !t.value) { t.value = nameOfFile(f); t.dispatchEvent(new Event('input', { bubbles: true })); } actions.files({ files: [f], value: '' }); }, 120); } const nameOfFile = f => f.name.replace(/\.\w+$/, '');
 let P = null, where = () => null; export const connect = f => { where = f; }; // P : réécoute en cours ; where() : cahier ouvert à l'écran
 const box = () => $('#rec'), SPEEDS = [1, 1.25, 1.5, 2, .75], num = x => String(x).replace('.', ',');
-const nameOf = r => r.title || 'Cours du ' + new Date(r.t0).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+const nameOf = r => r.title || 'Cours du ' + new Date(r.t0).toLocaleString(L.tag, { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 const span = s => clock(s * 1000);
 
 function draw() {

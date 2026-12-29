@@ -1,5 +1,28 @@
 # Historique
 
+## 8.0.0, 29 décembre 2026
+**Un nouveau visage, « Aube », et quatre langues.** Les cours, cahiers, cartes et réponses des versions précédentes sont gardés.
+
+**Nouveau**
+* **Identité visuelle** : blanc cassé, lavande et indigo, nuit indigo en sombre, une seule couleur d'action, couvertures de cours dessinées selon la matière, illustrations. Tous les écrans recomposés, vidéo animée comprise.
+* **Fond vivant** qui répond au doigt et à la souris, à l'arrêt dès qu'on ne touche plus. Réglable : vivant, fixe ou uni.
+* **Un seul moteur d'animations** : changements d'écran, carte qui se retourne, correction qui s'ouvre, traits qui se dessinent.
+* **Carte de tes connaissances** : toutes les notions, leurs liens, les ponts entre deux cours, et la raison de chaque état. Une seule bonne réponse ne suffit jamais à conclure.
+* **Préparer un contrôle** : sept assistants se passent le travail, disent ce qu'ils ont trouvé et ce dont ils doutent, puis donnent un plan jour par jour.
+* **Français, anglais, espagnol, arabe** (de droite à gauche), sans internet. L'interface change, pas les cours.
+* **Tes créations** : l'historique du Studio, pour rouvrir, refaire, renommer, supprimer et annuler.
+* **Cours supprimés** : récupérables en entier pendant 30 jours.
+* **Le calcul, pas à pas** : une formule se construit une opération à la fois.
+* **Envoyer un cours à un camarade** : un fichier sans résultats, sans notes et sans information personnelle repérée ([étude](COMMUNITY_STUDY.md)).
+
+**Corrigé**
+* « Envoyer le cahier modifiable » joignait aussi les réglages, le niveau et les notions marquées de l'élève.
+* « Nom : … » en tête d'une copie devenait une notion à apprendre.
+* Dans une formule, π collé à une lettre (« 2πr ») était pris pour une valeur à régler, et le résultat était faux.
+* Pendant une conversation à voix haute, un appui sur le grand bouton pouvait tomber à côté.
+* Un passage ouvert depuis une réponse s'affichait parfois au mauvais endroit.
+* À chaque changement d'écran, toute la page était recalculée à chaque image pour changer de teinte.
+
 ## 7.0.0, 28 décembre 2026
 **Plus simple à prendre en main, et on sait toujours qui répond.** Les cours, cahiers, cartes et conversations des versions précédentes sont gardés.
 

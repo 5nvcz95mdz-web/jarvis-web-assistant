@@ -1,6 +1,6 @@
 // Analyse d'un cours : chapitres, notions, définitions, exemples, relations. Chaque élément garde sa provenance {doc, block}.
 import { stems, key, sentences, cap, words, strip, numbers, near, bare } from '../core/text.js';
-import { uid } from '../core/util.js';
+import { uid } from '../core/util.js'; import { header } from '../core/personal.js';
 
 const ART = `(?:l['’]|les?\\s+|la\\s+|une?\\s+|des\\s+)`;
 const TERM = `([^.:;!?()]{2,70}?)`;
@@ -44,7 +44,9 @@ export function toBlocks(text, page) {
       const last = out.at(-1); if (last?.type === 'table') last.rows.push(cells); else out.push({ type: 'table', rows: [cells] }); return;
     }
     const next = lines.slice(i + 1).find(l => l.trim())?.trim();
-    if (!para.length && !/ = /.test(t) && isHeading(t, next)) { flush(); return out.push({ type: 'h', level: headLevel(t), text: cleanHead(t) }); }
+    // Un titre collé sous une phrase finie, sans ligne vide : court, puis une ligne bien plus longue, ou une ligne qui reprend ses mots.
+    const fresh = !para.length || /[.!?]$/.test(para.at(-1)) && !!next && t.length < 60 && (strip(next).startsWith(strip(t) + ' ') || t.length < .6 * next.length);
+    if (fresh && !/ = /.test(t) && isHeading(t, next)) { flush(); return out.push({ type: 'h', level: headLevel(t), text: cleanHead(t) }); }
     if (/^(?:[-•*▪◦–‣]|\d{1,2}[.)])\s+/.test(t)) { flush(); return out.push({ type: 'li', text: t.replace(/^(?:[-•*▪◦–‣]|\d{1,2}[.)])\s+/, '') }); }
     if (!para.length && COLON.test(t) && t.length < 260 && (/[.;]$/.test(t) || !next || COLON.test(next) || !/^[a-zà-ÿ]/.test(next))) return out.push({ type: 'p', text: t });
     if (FORMULA.test(t) && t.length < 80 && !/[.]$/.test(t)) { flush(); return out.push({ type: 'formula', text: t }); }
@@ -88,12 +90,13 @@ export function analyze(docs, { subject = '', level = 'tle' } = {}) {
   const addFormula = (text, src, about) => {
     formulas.push({ text, src, chapterId: chap.id, about });
     const m = text.match(/^([^=]{1,40}?)\s*=\s*[^=]{2,}$/); if (!m || words(m[1]).length > 4 || !words(m[1]).length || BAD_TERM.test(m[1])) return;
-    const n = addNotion(m[1], { src, def: text }); if (n && n.defs[0].text === cap(text)) { n.formula = true; n.title = m[1].trim(); n.defs[0].text = text; }
+    const n = addNotion(m[1], { src, def: text }); if (n && n.defs[0].text === cap(text)) { n.formula = true; n.title = m[1].trim().replace(/^(.{3,}?)\s*:\s*(\S{1,6})$/, '$1 ($2)'); n.defs[0].text = text; }
   };
   for (const doc of docs) {
     let li = null;
     doc.blocks.forEach((b, bi) => {
       const src = { doc: doc.id, block: b.id, page: b.page };
+      if (header(b.text)) return;
       if (b.type === 'h') {
         if (li?.items.length) li = null;
         if (!chap || b.level <= 2) newChap(b.text, src); else sub = { title: b.text, src };

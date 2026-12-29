@@ -95,6 +95,10 @@ export const GUIDES = [
     ['Ouvre Réglages, puis Sauvegarde. Un mot de passe est possible : le fichier devient illisible pour les autres.', 'sauvegarde'],
     ['Range le fichier ailleurs que sur cet appareil : une clé, un ordinateur, un espace en ligne à toi.'],
     ['Recommence de temps en temps. L’accueil te le rappelle au bout d’une semaine.']], ok: 'La date de la dernière sauvegarde s’affiche.', no: [['J’ai oublié le mot de passe', 'Personne ne peut l’ouvrir sans lui, même nous. Refais une sauvegarde depuis l’appareil d’origine.']], go: ['Ouvrir Sauvegarde', 'reglages--sauvegarde'] },
+  { id: 'envoyer-cours', g: 5, s: 'range', i: 'share', t: 'Envoyer un cours à un camarade', d: 'Un fichier que tu envoies toi-même, sans compte', steps: [
+    ['Ouvre le cours, touche « … », puis « Envoyer ce cours à un camarade ». Si le texte contient un nom, un téléphone ou une adresse e-mail, l’app te le montre et propose de le cacher.', 'cours'],
+    ['Envoie le fichier comme tu veux : AirDrop, message, clé USB.'],
+    ['Ton camarade ouvre « Ajouter un cours » et choisit le fichier. Il voit ce qu’il contient avant de l’accepter.', 'ajouter']], ok: 'Le cours apparaît chez lui, avec ses propres fiches et ses propres cartes.', no: [['Est-ce qu’il voit mes résultats ?', 'Non. Seuls partent le titre, la matière et le texte. Tes réponses, tes notes et ton agenda restent chez toi.'], ['Le cours reçu contient une erreur', 'C’est possible : il vient de quelqu’un d’autre. Compare-le avec ton cahier, puis corrige-le dans l’onglet Texte.']], go: ['Ouvrir Mes cours', 'cours'] },
   { id: 'exporter', g: 5, s: 'range', i: 'share', t: 'Exporter ou imprimer', d: 'PDF d’un cahier, fiche, calendrier', steps: [
     ['Un cahier : ouvre-le, touche « … », puis « Exporter en PDF ». Tu choisis d’imprimer ou non les lignes du papier.'],
     ['Une fiche : ouvre le cours, puis touche « Imprimer » sous la fiche. Le partage de l’appareil permet aussi d’en faire un PDF.'],

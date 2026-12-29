@@ -1,6 +1,6 @@
 // État de l'application et règles de mise à jour. L'interface n'écrit jamais directement dans la base.
 import * as db from './db.js';
-import { uid, DAY, startOfDay } from './util.js';
+import { uid, DAY, startOfDay, dayKey } from './util.js';
 import { analyze } from '../document/analyze.js';
 import { makeCards } from '../learning/cards.js';
 import { mastery } from '../pedagogy/mastery.js';
@@ -15,7 +15,7 @@ export const blank = () => ({
   profile: { level: null, minutes: 30, fatigue: 0, fatigueDay: null, theme: 'auto', big: false, spaced: false, solid: false, voice: null, rate: 1, tips: [], start: 'on', clock: null, mode: 'simple' },
   courses: {}, cards: {}, evidence: [], sessions: [], stats: {}, taught: {}, exams: [], chats: {}, practice: {},
   // Learning OS 3 : cahiers, organisation, concentration
-  folders: {}, notebooks: {}, tasks: {}, lessons: {}, subjects: {}, gone: {}, plates: {}, banks: {}, episodes: {}, marks: {},
+  folders: {}, notebooks: {}, tasks: {}, lessons: {}, subjects: {}, gone: {}, plates: {}, banks: {}, episodes: {}, marks: {}, bin: {},
   focus: { work: 25, short: 5, long: 15, every: 4, auto: false, sound: true, notify: false, ambient: 'aucun', goal: 50 }, focusLog: [], timer: null,
   board: null, ink: null, ai: null, tour: null, device: null, lastBackup: null, startedAt: null,
 });
@@ -37,7 +37,7 @@ export function migrate(s) {
   const b = blank(), out = { ...b, ...s, profile: { ...b.profile, ...s?.profile }, focus: { ...b.focus, ...s?.focus }, v: VERSION };
   // Le menu simple est pour les nouveaux : celui qui avait déjà ses habitudes garde le menu complet.
   if (s?.profile?.level && !s.profile.mode) out.profile.mode = 'complet';
-  for (const k of ['folders', 'notebooks', 'tasks', 'lessons', 'subjects', 'gone', 'plates', 'banks', 'episodes', 'marks']) out[k] ||= {};
+  for (const k of ['folders', 'notebooks', 'tasks', 'lessons', 'subjects', 'gone', 'plates', 'banks', 'episodes', 'marks', 'bin']) out[k] ||= {};
   // Jusqu'à la 3.1, une tâche créée par le formulaire était rangée sans identifiant : la suivante l'écrasait et on ne pouvait pas la cocher.
   for (const [k, t] of Object.entries(out.tasks)) if (!t.id || t.id !== k) { delete out.tasks[k]; t.id = 't' + (t.createdAt || 0).toString(36) + 'r'; out.tasks[t.id] = t; const c = out.courses[t.courseId]; if (c && (t.type === 'controle' || t.type === 'examen') && c.examDate === t.date) c.examTask = t.id; }
   return out;
@@ -115,7 +115,9 @@ export function gradeCard(card, grade, o = {}) {
 }
 export function today(horizon = 14) {
   const recent = Object.fromEntries(Object.entries(state.taught).map(([k, v]) => [k, v.recent || []]));
-  return plan({ courses: courses().filter(c => c.kind !== 'lecture'), cards: Object.values(state.cards), info, profile: state.profile, stats: state.stats, recent, horizon });
+  // Un contrôle préparé et pas encore passé fixe l'ordre des notions de son cours.
+  const focus = Object.fromEntries(courses().filter(c => c.kit?.order?.length && (c.examDate == null || c.examDate >= dayKey())).map(c => [c.id, c.kit.order]));
+  return plan({ courses: courses().filter(c => c.kind !== 'lecture'), cards: Object.values(state.cards), info, profile: state.profile, stats: state.stats, recent, horizon, focus });
 }
 
 // Fusion de deux états (autre onglet, autre appareil). Rien n'est effacé, sauf ce qui a été supprimé volontairement (state.gone).
@@ -140,6 +142,7 @@ export function mergeState(o) {
     state.notebooks[id] = { ...a, ...(recs.length || a.recs ? { recs } : {}), pages, bin: [...bin, ...(b.bin || []).filter(p => !have.has(p.id))].filter(p => !gone[p.id] && !kept.has(p.id)) };
   }
   for (const id of Object.keys(gone)) for (const k of ['courses', 'cards', 'tasks', 'lessons', 'folders', 'notebooks', 'plates', 'banks', 'episodes']) if (state[k][id] && !alive(id, state[k][id].updatedAt)) delete state[k][id];
+  for (const [id, b] of Object.entries(o.bin || {})) if (!state.courses[id] && !gone['bin:' + id]) state.bin[id] ??= b;
   state.tour ||= o.tour || null; if (!state.profile.level && o.profile.level) state.profile = { ...o.profile };
 }
 export function merge(o) { mergeState(o); changed(); }

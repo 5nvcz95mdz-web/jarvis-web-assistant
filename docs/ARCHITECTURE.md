@@ -11,7 +11,8 @@ notebook/ : encre, pages, papiers, PDF, éditeur, lecture de l'écriture, son
 organize/ : tâches, dates en français, emploi du temps, calendriers .ics, minuteur
 ai/       : prof et ses neuf rôles, leçon guidée, recherche dans les sources ;
             registre des services, adaptateurs, clés, choix de l'IA
-ui/       : écrans, un registre de vues et d'actions, visites guidées, guides et leurs images
+i18n/     : table des traductions et moteur, qui travaille sur la page dessinée
+ui/       : écrans, moteur d'animations, fond vivant, un registre de vues et d'actions, visites guidées, guides et leurs images
 pwa/      : hors ligne, inventaire, mise à jour
 ```
 
@@ -42,6 +43,13 @@ pwa/      : hors ligne, inventaire, mise à jour
 * Les rôles du prof (`ai/roles.js`) sont des règles : ce que chacun dit, demande et refuse de dire. Ils marchent sans IA ; avec une IA, chacun a sa consigne.
 * Les images de l'aide (`ui/guides.json`) sont prises par `build/captures.mjs` dans la vraie application, avec des données inventées. Les icônes viennent de `build/icones.mjs`.
 * Un message d'erreur passe par `core/errors.js`, qui remplace tout texte technique par la cause et la solution.
+
+## Assistants, langues, partage
+* **Préparer un contrôle** (`learning/prepare.js`) enchaîne sept assistants : chacun lit un dossier commun, y ajoute son résultat, ce qu'il a trouvé et ce dont il doute. Ce sont des calculs, pas des IA. On en remplace un sans toucher aux autres.
+* **Carte des connaissances** (`learning/brain.js`) : un lien vient d'une phrase du cours, un état vient des réponses. Rien n'est supposé.
+* **Langues** : une table par texte plutôt qu'une clé par endroit du code. Le français reste lisible dans le code, et un texte non traduit s'affiche en français au lieu d'une clé.
+* **Partage** (`core/share.js`) : un fichier de texte, relu champ par champ à l'arrivée. L'analyse est refaite sur l'appareil qui reçoit.
+* **Corbeille des cours** (`core/bin.js`) : le cours, ses cartes et ses réponses sont rangés ensemble, et reviennent ensemble.
 
 ## Données
 * **État** : profil, cours, cartes, cahiers (sommaire), tâches, heures de cours et un journal de réponses `{notion, dimension, réussite, confiance, indices, durée, méthode, erreur, délai}`. Tout état de maîtrise est recalculé depuis ce journal. Cinq dimensions sont suivies séparément ; une notion n'est « maîtrisée » que si elle a été réussie un autre jour.

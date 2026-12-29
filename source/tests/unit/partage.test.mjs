@@ -1,0 +1,21 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { personal, pack, unpack, isCourse, wordsIn } from '../../src/core/share.js'; import { header } from '../../src/core/personal.js'; import { analyze } from '../../src/document/analyze.js';
+const b = (text, o = {}) => ({ id: 'x', type: 'p', text, page: 3, ...o }), course = { id: 'c1', title: 'La cellule', subject: 'SVT', level: '6e', examDate: '2030-01-02', createdAt: 5, analysis: { notions: [] }, docs: [{ id: 'd1', name: 'Devoir de Martin Exemple.pdf', kind: 'pdf', addedAt: 1, blocks: [b('Nom : Martin Exemple'), b('Classe : 6e B'), b('La cellule est l’unité du vivant.'), b('Écris à prof.svt@exemple.fr ou au 06 12 34 56 78.'), { id: 't', type: 'table', text: 'a | b', rows: [['Organite', 'Rôle'], ['Noyau', 'contient l’ADN']] }] }] };
+test('Un cours envoyé ne contient que son titre, sa matière, sa classe visée et son texte', async () => {
+  const text = await pack(course).text(), j = JSON.parse(text); assert.deepEqual(Object.keys(j), ['app', 'kind', 'v', 'title', 'subject', 'level', 'docs']); assert.deepEqual(Object.keys(j.docs[0]), ['name', 'blocks']);
+  for (const x of ['Martin', 'exemple.fr', '06 12', '6e B', '2030', 'd1', 'c1']) assert.ok(!text.includes(x), x); assert.ok(text.includes('unité du vivant')); assert.ok(isCourse(text));
+});
+test('Les informations personnelles sont montrées, et le contenu du cours n’en fait pas partie', () => {
+  assert.deepEqual(personal(course), ['Martin Exemple', '6e B', 'prof.svt@exemple.fr', '06 12 34 56 78']);
+  const safe = { docs: [{ blocks: ['Classe : Mammifères', 'Nom : mot qui désigne une chose', 'En 1789, le roi convoque les états généraux.', 'La vitesse de la lumière est 299 792 458 m/s.', 'Le nombre 0,123 456 789 est décimal.', 'Louis XIV est le roi de France.', 'Adresse : identifiant unique d’une machine sur un réseau'].map(t => b(t)) }] }; assert.deepEqual(personal(safe), []);
+});
+test('Sans masquer, le texte part tel quel', async () => { assert.ok((await pack(course, { mask: false }).text()).includes('Martin Exemple')); });
+test('Un cours reçu est relu champ par champ : rien d’inconnu n’entre, les tailles sont bornées', async () => {
+  const c = unpack(await pack(course).text(), ['6e']); assert.equal(c.level, '6e'); assert.equal(c.docs[0].blocks.at(-1).rows[1][0], 'Noyau'); assert.equal(c.docs[0].blocks.at(-1).text, 'Organite | Rôle\nNoyau | contient l’ADN'); assert.ok(wordsIn(c.docs) > 10); assert.notEqual(c.docs[0].id, 'd1');
+  const bad = { app: 'learning-os', kind: 'cours', title: 'x'.repeat(999), subject: { a: 1 }, level: 'zz', profile: { level: 'x' }, docs: [{ name: 5, extra: 1, blocks: [{ type: 'script', text: 'non' }, { type: 'p', text: 'oui\u202e', onclick: 'x', level: 99 }, null, { type: 'h', text: 'Titre', level: 2 }] }, 'texte'] }, r = unpack(JSON.stringify(bad), ['6e']);
+  assert.equal(r.title.length, 120); assert.equal(r.subject, ''); assert.equal(r.level, null); assert.deepEqual(r.docs.length, 1); assert.deepEqual(r.docs[0].blocks.map(({ id, ...x }) => x), [{ type: 'p', text: 'oui' }, { type: 'h', text: 'Titre', level: 2 }]); assert.deepEqual(Object.keys(r), ['title', 'subject', 'level', 'docs']);
+  for (const t of ['', '{', '{"app":"autre"}', '{"app":"learning-os","kind":"cours"}', '{"app":"learning-os","kind":"cours","docs":[]}', '{"app":"learning-os","kind":"cours","docs":[{"blocks":[{"type":"p","text":"  "}]}]}']) assert.throws(() => unpack(t), /pas un cours|vide/); assert.throws(() => unpack(' '.repeat(6e6 + 1)), /trop gros/);
+});
+test('L’en-tête d’une copie n’est pas une notion', () => {
+  for (const t of ['Nom : Martin Exemple', 'Prénom : ……', 'Classe : 4e B', 'Date : 12/03/2026', 'Date : mardi 3 mars 2026', 'Note :', 'Nom : [masqué]']) assert.ok(header(t), t); for (const t of ['Nom : mot qui désigne une chose ou un être', 'Adresse : identifiant unique d’une machine sur un réseau', 'Classe : groupe d’animaux proches', 'Date : jour précis d’un événement', 'Note : son d’une hauteur précise']) assert.ok(!header(t), t);
+  const a = analyze([{ id: 'd', name: 'x', blocks: [b('Nom : Martin Exemple', { id: '1' }), b('Classe : 4e B', { id: '2' }), b('La photosynthèse est le processus par lequel les plantes fabriquent leur matière.', { id: '3' })] }], { title: 'x' }); assert.deepEqual(a.notions.map(n => n.title), ['Photosynthèse']);
+});

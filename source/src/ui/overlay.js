@@ -1,5 +1,5 @@
 // Fenêtres, menus et livraison de fichiers. Un menu devient une feuille en bas de l'écran sur téléphone.
-import { html, raw, $, icon, toast } from './dom.js'; import { explain } from '../core/errors.js';
+import { html, raw, $, icon, toast } from './dom.js'; import { explain } from '../core/errors.js'; import { vanish } from './motion.js';
 const dlg = () => $('#dialog');
 // L'événement « close » arrive en différé : celui de la fenêtre précédente ne doit pas fermer la suivante, déjà ouverte.
 export const closed = (d, f) => { d.onclose = () => { if (!d.open) { d.onclose = null; f(); } }; };
@@ -13,11 +13,12 @@ export const show = (body, cls = '') => { const d = dlg(); d.className = cls; d.
 export const close = v => dlg().close(v);
 
 let pop = null, back = null;
-export function closePop(focus = true) { if (!pop) return; pop.remove(); pop = null; document.removeEventListener('pointerdown', outside, true); if (focus && back?.isConnected) back.focus({ preventScroll: true }); back?.setAttribute('aria-expanded', 'false'); back = null; }
+export function closePop(focus = true) { if (!pop) return; const p = pop, low = p.classList.contains('sheet'); pop = null; vanish(p, low ? [{}, { opacity: 0, transform: 'translateY(40%)' }] : [{}, { opacity: 0, transform: 'scale(.9)' }]); document.removeEventListener('pointerdown', outside, true); if (focus && back?.isConnected) back.focus({ preventScroll: true }); back?.setAttribute('aria-expanded', 'false'); back = null; }
 const outside = e => { if (pop && !pop.contains(e.target)) { const same = back?.contains(e.target); closePop(false); if (same) { e.preventDefault(); e.stopPropagation(); addEventListener('click', x => { x.stopPropagation(); x.preventDefault(); }, { capture: true, once: true }); } } };
 export function popover(anchor, body, { cls = '', label = 'Options' } = {}) {
   closePop(false); back = anchor; pop = document.createElement('div'); pop.className = 'pop ink-ui ' + cls; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', label); pop.innerHTML = String(body); document.body.append(pop); anchor.setAttribute('aria-expanded', 'true');
-  if (innerWidth > 640) { const a = anchor.getBoundingClientRect(), p = pop.getBoundingClientRect(), x = Math.max(8, Math.min(innerWidth - p.width - 8, a.left + a.width / 2 - p.width / 2)), under = a.bottom + 8 + p.height <= innerHeight; pop.style.left = x + 'px'; pop.style.top = (under ? a.bottom + 8 : Math.max(8, a.top - p.height - 8)) + 'px'; } else pop.classList.add('sheet');
+  // La taille finale, pas celle du début de l'animation : un menu mesuré trop petit s'ouvrirait hors de l'écran.
+  if (innerWidth > 640) { const a = anchor.getBoundingClientRect(), p = { width: pop.offsetWidth, height: pop.offsetHeight }, x = Math.max(8, Math.min(innerWidth - p.width - 8, a.left + a.width / 2 - p.width / 2)), under = a.bottom + 8 + p.height <= innerHeight; pop.style.setProperty('--ox', a.left + a.width / 2 - x + 'px'); pop.style.setProperty('--oy', under ? '0' : '100%'); pop.style.left = x + 'px'; pop.style.top = (under ? a.bottom + 8 : Math.max(8, a.top - p.height - 8)) + 'px'; } else pop.classList.add('sheet');
   setTimeout(() => document.addEventListener('pointerdown', outside, true)); pop.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); closePop(); } if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const l = [...pop.querySelectorAll('button:not(:disabled),a')], i = l.indexOf(document.activeElement); if (i >= 0) { e.preventDefault(); l[(i + (e.key === 'ArrowDown' ? 1 : l.length - 1)) % l.length].focus(); } } });
   pop.querySelector('button,input,select,a')?.focus({ preventScroll: true }); return pop;
 }

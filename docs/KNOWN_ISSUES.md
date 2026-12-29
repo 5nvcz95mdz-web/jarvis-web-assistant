@@ -5,6 +5,9 @@
 | Haute | Jamais lancé par nous sur un vrai iPad ou iPhone : un problème propre à Safari peut exister | dire ce qui se passe, sauvegarder |
 | Haute | La vitesse de la voix naturelle et de l'écoute n'a jamais été mesurée sur un vrai iPhone ou iPad. Sur un appareil lent, la voix peut attendre entre deux phrases | choisir la voix de l'appareil dans Réglages, Voix |
 | Haute | Aucune IA en ligne, ni Ollama, ni LM Studio n'a été essayée pour de vrai : leurs réponses sont imitées d'après leur documentation | un message d'erreur en français dit quoi faire ; le professeur intégré répond toujours |
+| Moyenne | Les traductions anglaise, espagnole et arabe ont été écrites par une IA et jamais relues par une personne dont c'est la langue | revenir au français dans Réglages, Affichage ; signaler la phrase |
+| Moyenne | Le professeur, l'analyse des cours, l'agenda en phrases, la voix et l'écoute ne comprennent que le français, quelle que soit la langue choisie. Guides, visites et textes scientifiques restent en français | l'application le dit dans les réglages |
+| Moyenne | Le fond vivant et les animations n'ont été vus que dans Chromium. Leur fluidité sur iPhone et iPad est inconnue | Réglages, Affichage ; l'application les coupe seule si l'image ralentit |
 | Moyenne | L'écoute se trompe sur les noms propres, les mots rares et les mots savants (« stomates » entendu « tomates »). Elle n'a été essayée que sur des voix de synthèse, sans bruit | vérifier les mots signalés, corriger le passage, ou écrire sa réponse |
 | Moyenne | Certains mots mal entendus ne sont pas signalés | relire le texte en entier avant d'en faire des cartes |
 | Moyenne | Pendant que le prof parle, il ne s'arrête pas au son de la voix : il faut toucher l'écran | toucher le grand bouton |
@@ -26,6 +29,10 @@
 | Moyenne | Une légende manuscrite, très petite ou pivotée n'est pas repérée sur un schéma | tracer la zone et écrire le nom à la main |
 | Moyenne | Un sujet d'annales à la mise en page inhabituelle (deux colonnes, tableaux) peut être mal découpé | corriger le texte, l'épreuve se met à jour |
 | Moyenne | Les données de Safari et celles de l'app installée sont séparées sur iPhone et iPad | sauvegarde enregistrée dans Safari, ouverte dans l'app |
+| Faible | La version 8 démarre un peu moins vite que la 7 sur un processeur ralenti 4 fois : environ 0,56 s au lieu de 0,46 s | aucun geste nécessaire |
+| Faible | La recherche d'informations personnelles avant l'envoi d'un cours ne voit pas un nom au milieu d'une phrase | relire avant d'envoyer |
+| Faible | Le calcul pas à pas ne lit pas « mv » comme « m × v » : il croit à une seule grandeur | écrire le signe × dans le cours |
+| Faible | Les cartes écrites par l'élève ne partent pas avec un cours envoyé | |
 | Faible | Dans le PDF exporté, une formule est une image, donc introuvable par la recherche. Sur Safari, si l'image est refusée, elle est écrite en LaTeX | exporter depuis un ordinateur |
 | Faible | L'icône d'une application déjà installée peut rester l'ancienne | la supprimer puis la réinstaller change l'icône mais efface ses données : sauvegarder d'abord, ou garder l'ancienne icône |
 | Faible | Le double toucher de l'Apple Pencil n'est pas transmis aux applications web | changer d'outil dans la barre |

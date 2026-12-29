@@ -1,35 +1,32 @@
 # État du projet
 
-Mis à jour le 28 décembre 2026. Ce fichier dit ce qui est vrai maintenant et comment reprendre. Il ne répète pas les autres : l'historique est dans CHANGELOG.md, les défauts dans KNOWN_ISSUES.md, la suite dans NEXT_TASKS.md.
+Mis à jour le 29 décembre 2026. Ce fichier dit ce qui est vrai maintenant et comment reprendre. Il ne répète pas les autres : l'historique est dans CHANGELOG.md, les défauts dans KNOWN_ISSUES.md, la suite dans NEXT_TASKS.md, les pièges du code dans TECHNICAL_NOTES.md.
 
 ## Phase actuelle
-**Version 7.0.0, cycle 7, « Project Ascension ».** Terminé : audit, conception, code, tests automatiques. **Pas commencé : l'essai par de vrais élèves et sur de vrais appareils.** Rien n'est donc « validé ».
+**Version 8.0.0, cycle 8, « Genesis ∞ » et « Visual Identity Genesis ».** Terminé : audit, identité, code, tests automatiques. **Pas commencé : l'essai par de vrais élèves et sur de vrais appareils.** Rien n'est donc « validé ».
 
 ## Objectif du cycle
-Une application simple en surface et complète à l'intérieur : un débutant sait quoi faire sans aide, comprend qui lui répond, et sait ce qui marche sans internet.
+Une identité que l'on reconnaît, calme et vivante ; des outils qui relient les notions entre elles et préparent un vrai contrôle ; une application lisible en quatre langues.
 
-## Tâches terminées
+## Tâches
 
-| Priorité | Travail | Où |
-|---|---|---|
-| P0 | Audit de la 6.0 : cinq grands problèmes, mesures avant et après | UX_AUDIT.md |
-| P0 | Menu simple ou complet, page « Tous les outils », accueil allégé | `ui/app.js`, `ui/home.js` |
-| P0 | Dix visites guidées qui constatent les vrais gestes | ONBOARDING.md |
-| P1 | Centre de connexions IA : six services possibles, états honnêtes, clés protégées | AI_PROVIDERS.md, SECURITY.md |
-| P1 | Prof réglable, entraîneur d'exercices, mémoire de l'élève visible et modifiable | `ui/memory.js`, `ai/style.js` |
-| P2 | Choix automatique de l'IA, expliqué ; budgets ; aucun changement sans geste | AI_ROUTER.md |
-| P2 | Centre hors ligne : contrôle fichier par fichier et réparation | OFFLINE_ARCHITECTURE.md |
-| P3 | Studio : garder une création dans un cahier, la modifier, la réutiliser | `ui/keep.js` |
-| P3 | Aide et page d'un cours allégées, petits iPhone corrigés | UX_AUDIT.md |
+| Priorité de la mission | Travail | État | Où |
+|---|---|---|---|
+| 1, 2 | Défauts trouvés en chemin : cahier envoyé avec des données en trop, π mal lu, en-tête de copie pris pour une notion, bouton de l'oral | Vérifiée | CHANGELOG.md |
+| 6 | Identité « Aube », clair et sombre, tous les écrans recomposés | Vérifiée dans Chromium | DESIGN_SYSTEM.md |
+| 6 | Fond vivant réglable | Vérifiée dans Chromium | `ui/fond.js` |
+| 6 | Moteur d'animations unique | Vérifiée | `ui/motion.js` |
+| 7 | Carte des connaissances | Vérifiée | `learning/brain.js`, `ui/brain.js` |
+| 7 | Préparer un contrôle : sept assistants | Vérifiée | `learning/prepare.js` |
+| 7 | Formule pas à pas | Vérifiée | `learning/simulate.js` |
+| 3 | Studio : historique, annuler ; corbeille des cours | Vérifiée | `ui/made.js`, `core/bin.js` |
+| 9 | Anglais, espagnol, arabe | Vérifiée pour l'affichage ; relecture humaine à faire | `src/i18n` |
+| 9 | Travail à plusieurs : étude, envoi d'un cours | Vérifiée | COMMUNITY_STUDY.md |
+| 8 | Vitesse mesurée, une lenteur corrigée | Vérifiée | TEST_REPORT.md |
+| 9 | IA en ligne pour de vrai, synchronisation, rappels | Bloquée | tableau ci-dessous |
 
-## Tâches restantes
-Dans l'ordre, dans NEXT_TASKS.md. La première : le retour d'un vrai iPhone ou d'un vrai iPad.
-
-## Fichiers modifiés
-68 fichiers de code et de tests, dont 22 nouveaux. Nouveaux modules : `ai/` catalog, adapters, router, keys, style ; `core/ready.js` ; `notebook/from-dom.js` ; `ui/` connections, offline, memory, keep, tour, tours, demo. L'application compte 129 modules. Point de retour : version 6.0.0, commit `90a45fc`.
-
-## Tests effectués et résultats
-Tous réussis, sauf un scénario non exécuté (IA locale, son modèle n'est pas sur la machine de test). Détail, niveaux de validation et liste de ce qui n'a **pas** été testé : TEST_REPORT.md.
+## Reprendre
+Lire NEXT_TASKS.md, puis TECHNICAL_NOTES.md. Point de retour : version 7.0.0, commit `5383c49`. Résultats des tests et liste de ce qui n'a **pas** été testé : TEST_REPORT.md.
 
 ## Blocages
 | Blocage | Ce qu'il faut |
@@ -57,7 +54,10 @@ Lire NEXT_TASKS.md, tâche 1.
 | Hors ligne, mise à jour, sauvegarde, fusion, contrôle des fichiers | fonctionnelle et testée | mode avion sur un vrai appareil |
 | Lecture de l'écriture | fonctionnelle, insuffisamment testée | de vraies pages d'élèves |
 | Voix naturelle, écoute, oral, podcasts | fonctionnelle, insuffisamment testée | un vrai iPhone, de vraies voix, un cours d'une heure |
-| Style iOS 26 | fonctionnelle, insuffisamment testée | Safari |
+| Identité « Aube », fond vivant, animations | fonctionnelle, insuffisamment testée | Safari, un vrai iPad |
+| Carte des connaissances, préparation d'un contrôle, formule pas à pas | fonctionnelle et testée | des élèves |
+| Langues | fonctionnelle, insuffisamment testée | une relecture par langue |
+| Envoi d'un cours ou d'un cahier | fonctionnelle et testée | un vrai envoi entre deux iPhone |
 | IA sur l'appareil | fonctionnelle, insuffisamment testée | un seul petit modèle essayé, avant la 7.0 |
 | Ollama, LM Studio, Claude, OpenAI, OpenRouter, autre service | partiellement vérifiée : code complet, essayé avec des services imités | un vrai serveur, une vraie clé |
 | Synchronisation automatique, rappels application fermée | bloquée par une dépendance externe | un serveur |

@@ -4,3 +4,9 @@ const T = ['# Le cœur\n\nLe cœur est un muscle creux qui propulse le sang dans
 const c = { id: 'v', title: 'Notes', docs: [{ id: 'd', name: 'Notes', blocks: T.flatMap((t, i) => toBlocks(t, i + 1)) }] }; c.analysis = analyze(c.docs, c);
 test('le résumé ne contient que des phrases des notes, dans l’ordre, avec leur page', () => { const r = summarize(c, .5); assert.ok(r.length >= 2 && r.length <= 5); const all = T.join(' '); for (const x of r) { assert.ok(all.includes(x.text), x.text); assert.ok(x.src.page); } assert.ok(!r.some(x => /stylo/.test(x.text))); assert.deepEqual(r.map(x => x.src.page), [...r.map(x => x.src.page)].sort()); });
 test('le titre d’une page vient de son premier titre, sinon de sa notion', () => { assert.equal(titleOf(toBlocks(T[0])), 'Le cœur'); assert.ok(['Sang', 'Artère', 'Veine'].includes(titleOf(toBlocks(T[1]), c.analysis.notions))); assert.equal(titleOf([]), ''); });
+test('un titre collé sous une phrase finie devient un titre, pas le début d’une notion', async () => {
+  const { toBlocks, analyze } = await import('../../src/document/analyze.js'), d = [{ id: 'd', name: 'x', blocks: toBlocks("La photosynthèse est le processus par lequel les plantes fabriquent du glucose grâce à la lumière.\nLa sève brute\nLa sève brute est le liquide qui transporte l'eau et les sels minéraux des racines vers les feuilles.") }], a = analyze(d, {});
+  assert(d[0].blocks.some(b => b.type === 'h' && /sève brute/i.test(b.text))); assert.deepEqual(a.notions.map(n => n.title).filter(t => /sève/i.test(t)), ['Sève brute']);
+  // Un paragraphe coupé en lignes par un PDF n'est pas découpé en titres.
+  const p = toBlocks('Le sang circule dans des vaisseaux. Les artères partent du cœur.\nLes veines ramènent le sang au cœur après son passage dans les\norganes, et les capillaires relient les deux réseaux entre eux.'); assert.equal(p.filter(b => b.type === 'h').length, 0); assert.equal(p.length, 1);
+});

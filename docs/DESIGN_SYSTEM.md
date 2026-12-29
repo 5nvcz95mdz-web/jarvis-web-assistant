@@ -1,79 +1,103 @@
-# Système de design
+# Système de design : « Aube »
 
-Adopté dans la version 5, complété dans la version 7 (états, menu simple, petits écrans) : le style d'iOS 26, demandé pour toute l'application.
+Identité adoptée dans la version 8. Elle garde les principes de verre d'iOS 26, demandés depuis la version 5, et leur donne un visage propre à Learning OS : la lumière du matin, des compositions claires, une seule couleur d'action.
 
-## Ce que l'on reprend d'iOS 26, et ce que l'on ne peut pas reprendre
-Apple sépare l'écran en deux couches : le contenu, opaque et calme, et les commandes, en verre, qui flottent dessus. Tout le reste en découle.
+## L'idée
+Trois couches, du fond vers le doigt :
+1. **Le fond**, signature de l'application : des halos lavande, violets, bleus, une orbite très fine, deux billes de verre. Il change de teinte selon l'endroit et répond au toucher.
+2. **Le contenu**, opaque et calme : des cartes, des illustrations, du texte lisible.
+3. **Les commandes**, en verre, qui flottent : menu, onglets, fenêtres, menus, retour.
 
-Le verre d'Apple (« Liquid Glass ») est dessiné par le système et n'est pas offert aux applications web. Ici, il est imité avec ce que les navigateurs savent faire : flou de l'arrière-plan, couleurs ravivées, reflet fin sur le bord. La déformation de l'image au bord du verre est absente, car Safari ne sait pas l'appliquer à un arrière-plan. C'est donc un style proche d'iOS 26, pas le composant d'Apple.
+Le verre d'Apple (« Liquid Glass ») n'est pas offert aux applications web. Ici, il est imité avec le flou, la saturation et un reflet fin sur le bord ; la déformation de l'image au bord est absente. C'est un style inspiré d'iOS 26, pas le composant d'Apple. Aucune icône, police ou image d'Apple, de Pinterest ou d'une autre marque n'est copiée.
 
-**Sources** : [Apple, « Get to know the new design system », WWDC25](https://developer.apple.com/videos/play/wwdc2025/356/) pour les règles ; [Learn UI Design](https://learnui.design/blog/ios-design-guidelines-templates.html), saglitz.com et le dépôt applecn pour des mesures et des couleurs relevées par des tiers, à prendre comme des ordres de grandeur ; [défaut WebKit 301108](https://bugs.webkit.org/show_bug.cgi?id=301108) pour les limites de Safari.
+**Sources** : [Apple, « Get to know the new design system », WWDC25](https://developer.apple.com/videos/play/wwdc2025/356/) pour les règles ; [défaut WebKit 301108](https://bugs.webkit.org/show_bug.cgi?id=301108) pour les limites de Safari.
 
 ## Règles
-1. **Le verre est réservé aux commandes** : menu, barre d'onglets, outils du cahier, bouton retour, menus, fenêtres, petit titre au défilement. Jamais une fiche, une liste ou un texte à lire.
-2. **Jamais de verre sur du verre.** Dans une barre en verre, l'élément choisi est une pastille pleine.
-3. **Le contenu passe dessous.** La page défile derrière les barres et s'efface en douceur contre leur bord.
-4. **Une couleur par espace**, pour l'action principale, l'icône et la lueur du haut de page. Aide, Progrès et Réglages sont gris, avec des boutons bleus.
-5. **Un bouton principal par écran.** Les autres sont gris clair.
-6. **Les formes s'emboîtent** : un objet dans un autre a un rayon plus petit, égal au grand moins la marge.
-7. **On peut tout rendre opaque** : « Réduire la transparence » dans Réglages, Affichage. Le même réglage de l'appareil, et « Augmenter le contraste », sont suivis tout seuls quand le navigateur les transmet.
+1. **Le verre est réservé aux commandes.** Jamais une fiche, une liste ou un texte à lire. Jamais de verre sur du verre.
+2. **Une seule couleur d'action**, l'indigo. La couleur d'un espace teinte le fond, les pastilles et les illustrations, jamais un bouton principal.
+3. **Un bouton principal par écran.**
+4. **Composer, pas empiler** : une grande carte qui invite, puis des cartes plus petites de tailles différentes, avec de l'air. Pas de mur de tuiles identiques.
+5. **Une illustration dit quelque chose** : la couverture d'un cours vient de sa matière, un écran vide montre ce qui viendra.
+6. **Les formes s'emboîtent** : un objet dans un autre a un rayon plus petit.
+7. **Tout effet se règle** : fond vivant, fixe ou uni ; animations réduites ; transparence réduite. Les mêmes réglages de l'appareil sont suivis tout seuls.
 
 ## Couleurs
+Toutes sont des jetons, en tête de `ui/styles.css`.
+
 | Jeton | Clair | Sombre | Rôle |
 |---|---|---|---|
-| `--page` | `#F2F2F7` | `#000000` | fond groupé |
-| `--tint`, `--bg` | `#FFFFFF` | `#1C1C1E` | fiches, listes |
-| `--well` | `#F2F2F7` | `#2C2C2E` | bloc dans une fiche |
-| `--tint2` | `#767680` à 12 % | `#767680` à 28 % | boutons secondaires, fonds de choix |
-| `--ink`, `--soft` | `#000000`, `#5E5E64` | `#FFFFFF`, `#A9A9B1` | texte, texte secondaire |
-| `--line`, `--field` | `#3C3C43` à 17 %, `#8A8A8F` | `#545458` à 60 %, `#8E8E93` | filets, bords des champs |
-| `--glass`, `--thick` | blanc à 72 %, 92 % | `#26262A` à 70 %, `#242428` à 94 % | verre des barres, verre des fenêtres |
-| `--ok`, `--mid`, `--bad` | `#00702A`, `#8A4300`, `#C40D2C` | `#5FDC7C`, `#FFC46B`, `#FF8A91` | juste, à revoir, faux, toujours avec un mot |
+| `--page` | `#F5F4FB` | `#0E0D17` | blanc cassé lavande, nuit indigo |
+| `--tint` | `#FFFFFF` | `#1B1A28` | cartes, listes |
+| `--well` | `#F4F3FA` | `#272539` | bloc dans une carte |
+| `--ink`, `--soft` | `#1C1B29`, `#5D5B72` | `#F3F2FB`, `#AEABC3` | anthracite, texte secondaire |
+| `--marque` | `#5B50D6` | `#6257DD` | boutons principaux, sélection |
+| `--marque-t` | `#5146C9` | `#B9B1FF` | liens et texte d'action |
+| `--ok`, `--mid`, `--bad` | `#0B6B45`, `#7D4300`, `#B3243F` | `#74DCAE`, `#FFC883`, `#FF9FB0` | juste, à revoir, faux, toujours avec un mot |
 
-| Espace | Pleine, porte du blanc | Texte, clair | Texte, sombre |
-|---|---|---|---|
-| Accueil | `#1E6EF4` | `#1862DC` | `#5CB8FF` |
-| Cahiers | `#C55300` | `#B04A00` | `#FFA056` |
-| Cours | `#008198` | `#007388` | `#3BDDEC` |
-| Réviser | `#008932` | `#007A2D` | `#4AD968` |
-| Prof | `#B02FC2` | `#A02AB1` | `#EA8DFF` |
-| Agenda | `#E9152D` | `#CF1228` | `#FF8A91` |
-| Concentration | `#564ADE` | `#564ADE` | `#A7AAFF` |
-| Progrès, Aide, Réglages | `#6C6C70`, boutons `#1E6EF4` | `#5E5E64` | `#A9A9B1` |
+| Espace | Teinte | Voisine, pour les dégradés |
+|---|---|---|
+| Accueil | `#5B50D6` | `#8FB4F2` |
+| Cours | `#2B6CC4` | `#8FD6E8` |
+| Prof | `#8748C9` | `#F0A6D6` |
+| Réviser | `#127A80` | `#A5B8FF` |
+| Cahiers | `#A05823` | `#E9A7C4` |
+| Agenda | `#B93C63` | `#B9A4F5` |
+| Concentration | `#3F59C9` | `#B3A1F7` |
+| Aide, Réglages | `#67657C` | `#A9B6E6` |
 
-Ce sont les variantes à fort contraste des couleurs d'iOS : le blanc y reste lisible (rapport de 4,5 au moins, contrôlé par axe-core). Les teintes vives d'iOS ne servent qu'aux petites tuiles des icônes. Dans le code : `--space`, `--acc` (texte), `--main` (bouton), `--vif` (tuile).
+État d'une notion : maîtrisée vert `#2FB48A`, en cours bleu `#5F8DF0`, à réactiver orange `#F0A04B`, fragile rose `#EA5D7E`, à découvrir gris. Toujours accompagné du mot ou d'une forme. Le contraste est contrôlé par axe-core sur tous les écrans, en clair et en sombre.
 
 ## Caractères
-Sur un appareil Apple, l'application prend la police du système (San Francisco), sans la copier. Ailleurs : Radio Canada Big pour les titres, Atkinson Hyperlegible Next pour le texte. Avec « Lettres espacées », Atkinson partout.
+**Titres** : Radio Canada Big, partout, y compris sur les appareils Apple : c'est la voix de l'application. **Texte** : la police du système sur un appareil Apple, sinon Atkinson Hyperlegible Next, dessinée pour les personnes malvoyantes. Avec « Lettres espacées », Atkinson partout. En arabe, la police du système prend le relais.
 
-Grand titre 34 px gras, titre 22, sous-titre 17, texte 16, note 14, petit titre des barres 17 demi-gras. Sur iPhone et iPad, la taille suit celle des réglages de l'appareil. Lignes de 68 caractères au plus.
+Grand titre 34 px, titre 22, sous-titre 17, texte 16, note 14. Sur iPhone et iPad, la taille suit celle des réglages de l'appareil. Lignes de 68 caractères au plus.
 
 ## Formes, espaces, profondeur
-* Rayons : 10 petite pièce, 14 champ, 26 fiche, 34 fenêtre et menu, capsule pour tout bouton.
-* Marges : 4, 8, 12, 16, 20, 24, 32, 48 px. Cible de 44 px au doigt, 40 px à la souris.
-* Barre d'onglets : capsule de 62 px, posée juste au-dessus du bord de l'écran, pastille qui glisse ; la recherche est un rond séparé, à droite.
-* Menu de l'iPad et de l'ordinateur : panneau de verre détaché du bord, icônes en tuiles de couleur.
-* Interrupteur de 63 sur 28 px, à droite de sa ligne.
-* Ombre seulement sous ce qui flotte.
+* Rayons : 10 petite pièce, 16 champ, 26 carte, 34 grande carte et fenêtre, capsule pour tout bouton.
+* Marges : 4, 8, 12, 16, 20, 24, 32, 48 px. Cible de 44 px au doigt.
+* Ombre indigo, douce et large, sous ce qui flotte ; presque rien sous une carte ; aucune en sombre.
+
+## Le fond vivant
+`ui/fond.js`. Trois plans qui bougent à des vitesses différentes, un halo sous le doigt, une onde au toucher, une dérive au changement d'écran.
+
+| Règle | Comment |
+|---|---|
+| Ne jamais gêner | il n'écoute que, ne retient aucun geste, reste derrière le contenu ; le stylet, la saisie et le dessin ne le réveillent pas |
+| Discret | déplacement de 46 px au plus ; réduit de moitié pendant une séance |
+| Économe | à l'arrêt dès que tout est posé ; immobile sur un appareil modeste, ou si l'image ralentit |
+| Souris | il suit le pointeur de loin, puis se repose |
+| Réglage | Réglages, Affichage : vivant, fixe, uni |
 
 ## Mouvement
-Appuyer grossit ou enfonce légèrement ; la pastille des onglets glisse avec un petit rebond ; une fenêtre monte du bas au téléphone et s'ouvre au centre ailleurs ; le petit titre apparaît quand le grand sort de l'écran. Rien ne bouge seul. Tout s'arrête si l'appareil demande moins d'animations.
+Un seul moteur, `ui/motion.js`, nourri par les jetons `--m-…`.
+
+| Jeton | Durée | Pour |
+|---|---|---|
+| `tap`, `quick` | 0,12 et 0,2 s | appui, départ |
+| `move`, `page` | 0,36 et 0,48 s | arrivée, changement d'écran |
+| `show`, `calm` | 0,72 et 1,5 s | tracé, onde |
+
+Courbes `out`, `in`, `both` ; ressorts `soft` et `spring`, sans gros rebond. Règle : **un mouvement répond à un geste ou montre d'où vient quelque chose.** Rien ne tourne en permanence.
+
+Animations qui enseignent : carte qui se retourne, correction qui s'ouvre, étapes et frise une à une, liens de la carte des connaissances qui se tracent, formule qui se calcule morceau par morceau, score d'examen qui se dessine. Avec « réduire les animations », tout s'affiche d'un coup et rien ne manque.
 
 ## Pièces
 | Pièce | Règle |
 |---|---|
-| `.btn.main`, `.btn.sun` | action principale, capsule pleine, une par écran |
+| `.btn.main` | action principale, capsule indigo, une par écran |
 | `.btn`, `.link`, `.ib` | secondaire, discret, icône seule de 44 px avec un nom |
-| `.seg`, `.subtabs` | choix exclusif, pastille blanche qui se déplace |
+| `.seg`, `.subtabs` | choix exclusif, pastille qui glisse |
 | `.chip` | filtre combinable |
-| `.panel`, `.list`, `.rows` | fiche ou liste blanche, filets fins, jamais de verre |
-| `.set`, `.switch` | ligne de réglage : nom à gauche, commande à droite |
-| `.hero` | dégradé vertical de la couleur de l'espace, bouton blanc, un par écran |
-| Fenêtre | verre épais, coins de 34 px, poignée au téléphone |
-| `.isle` | îlot de verre du cahier : retour et titre, outils, pages |
+| `.hero` | grande carte à l'aurore de l'espace, une par écran |
+| `.panel`, `.list`, `.rows` | carte ou liste opaque |
+| `.set`, `.switch` | ligne de réglage |
 | `.empty`, `.trouble`, `.wait`, `.tip` | pourquoi c'est vide, quoi faire, ce qui est en cours, une astuce |
+| Couvertures, `ui/covers.js` ; illustrations, `ui/art.js` | dessinées en code, dans les couleurs de l'espace |
 
 Icônes : trait de 1,8 px, bouts ronds, grille de 24. Pas d'émoji.
+
+## De droite à gauche
+En arabe, toute la page se retourne : menu à droite, flèches et mouvements inversés. Restent dans leur sens : les formules, les nombres, les schémas, l'écriture dans un cahier et le contenu d'un cours français.
 
 ## États
 | État | Ce qui s'affiche |
@@ -109,4 +133,4 @@ La feuille occupe tout l'écran et passe sous les îlots. Outils en haut sur iPa
 | Cahier | outils en bas | outils en haut | outils en haut, pages à côté |
 
 ## À ne pas faire
-Verre sur une fiche, texte long sur du verre, deux boutons principaux, couleur d'un espace dans un autre, étiquette en capitales, flèche dans un bouton, texte gris sur couleur, animation sans geste, copie d'une icône ou d'une police d'Apple.
+Verre sur une fiche, texte long sur du verre, deux boutons principaux, bouton de la couleur d'un espace, néon, particules, fond qui bouge seul, étiquette en capitales, flèche dans un bouton, texte gris sur couleur, animation sans geste, copie d'une icône ou d'une police d'Apple.

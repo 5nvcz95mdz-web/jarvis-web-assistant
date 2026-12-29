@@ -1,0 +1,36 @@
+// Illustration d'un cours : la matière donne les couleurs et le motif, les vraies notions du cours sont posées dessus. Une notion solide brille, une notion à découvrir n'est qu'un petit point.
+import { raw, esc } from './dom.js'; import * as store from '../core/store.js'; import { place, links, seed } from '../learning/graph.js'; import { strip } from '../core/text.js';
+const KIND = [
+  [/math|algebre|geometr|statist|analyse/, 'courbe', '#4f63d8', '#8fd0f0'], [/physi(?!olog)|chimi|optique|electr|mecan/, 'orbite', '#2f7ac6', '#a9b4ff'],
+  [/svt|biolog|ecolog|botan|geolog|vivant|science/, 'cellule', '#23877f', '#b7e0a8'], [/anatom|physiolog|pharma|medec|patholog|cardio|nephro|neuro|infirm|sante|semiolog|histolog/, 'pouls', '#b54c80', '#f6bccb'],
+  [/hist|geograph|emc|geopolit/, 'reliefs', '#a4682f', '#f3cf9f'], [/franc|litter|philo|lettres|theatre|lecture|gramm/, 'pages', '#7a4fc4', '#f2b8d8'],
+  [/angl|espagn|allem|ital|arabe|latin|chinois|portug|langue|vocab/, 'bulles', '#b8486c', '#f8c79d'], [/ses|econom|droit|gestion|compta|manag|commerce|social/, 'arches', '#44618f', '#b9cfeb'],
+  [/info|program|numer|nsi|techno|algo|reseau|code/, 'grille', '#3c53b8', '#93e2da'], [/music|art|dessin|sport|eps/, 'vagues', '#c0567f', '#f9d08f'],
+];
+const REST = [['#5b50d6', '#a5c6f7'], ['#2b7fae', '#b3e3e4'], ['#8a55c0', '#f3bfd8'], ['#3f8a7a', '#c4e2b4'], ['#a05a6e', '#f5cfae']];
+export function palette(c) { const t = strip(`${c.subject || ''}`), k = KIND.find(x => x[0].test(t)) || KIND.find(x => x[0].test(strip(c.title || ''))); if (k) return { motif: k[1], c1: k[2], c2: k[3] }; const [c1, c2] = REST[seed(c.subject || c.title || 'x') % REST.length]; return { motif: 'vagues', c1, c2 }; }
+const P = (d, c) => `<path class="${c}" d="${d}"/>`, C = (x, y, r, c) => `<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`, E = (x, y, a, b, r, c) => `<ellipse class="${c}" cx="${x}" cy="${y}" rx="${a}" ry="${b}" transform="rotate(${r} ${x} ${y})"/>`, R = (x, y, w, h, q, c, t = 0) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}"${t ? ` transform="rotate(${t} ${x + w / 2} ${y + h / 2})"` : ''}/>`;
+// Dessins dans un cadre de 320 sur 180. « v » (de 0 à 1) décale chaque composition : deux cours de la même matière se ressemblent sans être identiques.
+const MOTIF = {
+  courbe: v => C(238 + v * 30, 44, 62, 's2') + P(`M-10 ${128 - v * 20}C50 ${40 + v * 20} 92 ${36 + v * 14} 140 104S238 190 330 ${70 + v * 30}V190H-10Z`, 's1') + P(`M-10 ${128 - v * 20}C50 ${40 + v * 20} 92 ${36 + v * 14} 140 104S238 190 330 ${70 + v * 30}`, 'l1') + P('M0 128H320M58 0V180', 'l2'),
+  orbite: v => C(210 - v * 40, 92, 34, 's3') + C(210 - v * 40, 92, 70, 's2') + [0, 60, 120].map(a => E(210 - v * 40, 92, 128, 40, a + v * 30, 'l1')).join('') + C(60 + v * 40, 156, 46, 's1'),
+  cellule: v => E(236, 70 + v * 20, 96, 74, 18, 's1') + E(250, 74 + v * 20, 40, 32, 18, 's2') + E(70 + v * 20, 140, 62, 46, -14, 's2') + C(74 + v * 20, 138, 17, 's3') + P(`M20 40C70 ${10 + v * 30} 110 60 104 96C60 100 26 82 20 40ZM20 40C54 56 80 76 104 96`, 'l1'),
+  pouls: v => C(244, 60 + v * 20, 86, 's2') + C(60 + v * 24, 168, 74, 's1') + P(`M-6 104H${70 + v * 20}l12-22 16 58 18-92 18 78 12-22H330`, 'l1') + C(250, 150, 22, 's3'),
+  reliefs: v => C(236 - v * 90, 58, 34, 's3') + P(`M-10 120C40 ${76 + v * 20} 84 84 132 108S236 128 330 ${74 + v * 22}V190H-10Z`, 's2') + P('M-10 150C60 112 122 138 176 146S272 122 330 134V190H-10Z', 's1') + P('M-10 166C70 138 130 158 190 164S280 146 330 154', 'l1'),
+  pages: v => R(44 + v * 20, 34, 104, 130, 10, 's2', -9) + R(160 + v * 10, 22, 112, 142, 10, 's1', 7) + [0, 1, 2, 3].map(i => P(`M${182 + v * 10} ${62 + i * 20}h${[66, 58, 70, 40][i]}`, 'l1')).join('') + C(76, 40, 22, 's3'),
+  bulles: v => R(26 + v * 14, 30, 150, 74, 34, 's2') + P(`M${60 + v * 14} 100l-6 28 32-26Z`, 's2') + R(140, 82 + v * 10, 154, 74, 34, 's1') + P(`M${168} ${112 + v * 10}h72M168 ${128 + v * 10}h48`, 'l1') + C(286, 40, 18, 's3'),
+  arches: v => [0, 1, 2].map(i => P(`M${26 + i * 96} 190V${98 - i * 18 * (v > .5 ? 1 : -1) - 10}a38 38 0 0 1 76 0V190Z`, i % 2 ? 's2' : 's1')).join('') + P('M-6 156H326', 'l1') + C(284 - v * 40, 42, 24, 's3'),
+  grille: v => R(28, 26 + v * 16, 92, 92, 20, 's1') + R(134, 62 - v * 20, 72, 72, 18, 's2') + R(222, 30 + v * 40, 84, 84, 20, 's1') + P(`M120 ${72 + v * 16}h14M206 98h16M74 ${118 + v * 16}v44h146`, 'l1') + C(220, 162, 6, 's3'),
+  vagues: v => C(242 - v * 60, 52, 48, 's3') + P(`M-10 ${92 + v * 20}C60 ${54 + v * 20} 110 130 180 106S280 66 330 96V190H-10Z`, 's2') + P('M-10 138C70 104 130 164 200 146S290 116 330 134V190H-10Z', 's1') + P(`M-10 ${92 + v * 20}C60 ${54 + v * 20} 110 130 180 106S280 66 330 96`, 'l1'),
+};
+const memo = new Map(), RANK = { maitrisee: 4, encours: 3, oubliee: 2.4, fragile: 2.4, nouvelle: 1.7 };
+// Les étoiles : quatorze notions au plus, les principales d'abord.
+function stars(c) {
+  const ns = [...(c.analysis?.notions || [])].sort((a, b) => (b.main || 0) - (a.main || 0) || b.prereq.length + b.related.length - a.prereq.length - a.related.length).slice(0, 14); if (ns.length < 2) return '';
+  const ids = ns.map(n => n.id), key = c.id + ids.join('').length + ':' + ids.length; let g = memo.get(key); if (!g || g.ids !== ids.join()) { const e = links(c).filter(l => ids.includes(l.a) && ids.includes(l.b)).slice(0, 18); g = { ids: ids.join(), e, p: place(ids, e.map(l => [l.a, l.b]), { ratio: 1.9 }) }; memo.set(key, g); if (memo.size > 60) memo.delete(memo.keys().next().value); }
+  const xy = id => { const [x, y] = g.p.get(id); return [34 + x * 252, 28 + y * 124]; };
+  return `<g class="net">${g.e.map(l => { const [a, b] = xy(l.a), [x, y] = xy(l.b); return `<path d="M${a.toFixed(1)} ${b.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}"/>`; }).join('')}</g><g class="pts">${ns.map(n => { const [x, y] = xy(n.id), s = store.info(n).status, r = RANK[s]; return `${s === 'maitrisee' ? `<circle class="glow" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9"/>` : ''}<circle class="${s}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`; }).join('')}</g>`;
+}
+export function covArt(c, { cls = '', net = true } = {}) { const p = palette(c), v = (seed(c.id) % 100) / 100; return raw(`<span class="cov ${cls}" data-m="cov-${esc(c.id)}" style="--c1:${p.c1};--c2:${p.c2}" aria-hidden="true"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">${MOTIF[p.motif](v)}${net ? stars(c) : ''}</svg></span>`); }
+// Le chemin du jour : une étoile par étape de la séance, reliées dans l'ordre. La première attend, les autres suivent.
+export const trail = k => { const n = Math.max(2, Math.min(7, k)), p = [...Array(n)].map((_, i) => { const t = i / (n - 1); return [26 + t * 208, 122 - Math.sin(t * 2.5 + .25) * 66 - t * 26 + (i % 2 ? 9 : -5)]; }), f = a => a.map(v => v.toFixed(1)).join(' '); return raw(`<svg class="trail" viewBox="0 0 260 150" aria-hidden="true"><path d="M${f(p[0])}${p.slice(1).map((q, i) => { const o = p[i], m = (o[0] + q[0]) / 2; return `C${f([m, o[1]])} ${f([m, q[1]])} ${f(q)}`; }).join('')}"/>${p.map((q, i) => `<circle class="ha" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${i ? 9 : 19}"/><circle class="st" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${i ? 3.6 : 7.5}"/>`).join('')}</svg>`); };

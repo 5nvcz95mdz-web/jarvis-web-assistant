@@ -6,6 +6,10 @@ Les mêmes explications, avec des images et des visites guidées, sont dans l'ap
 
 **Menu simple ou complet** : le menu simple montre l'essentiel. Le reste est dans « Tous les outils ». Tu changes quand tu veux, rien n'est perdu.
 
+**Langue** : Réglages, Affichage. Français, anglais, espagnol ou arabe. Tes cours ne sont pas traduits, et le professeur répond en français.
+
+**Fond et animations** : Réglages, Affichage. Fond vivant, fixe ou uni ; animations et transparence réduites.
+
 ## Prendre des notes
 1. **Cahiers**, puis « Nouveau cahier ». Choisis la couverture et le papier.
 2. Écris avec le stylet, le doigt ou la souris. Dès qu'un stylet touche l'écran, le doigt sert à déplacer la page. Deux doigts zooment et déplacent. Toucher à deux doigts annule, à trois doigts rétablit.
@@ -24,6 +28,9 @@ Les mêmes explications, avec des images et des visites guidées, sont dans l'ap
 4. **Reviens le lendemain.** La réussite du jour même ne prouve pas que c'est mémorisé.
 
 * **Schéma à légender** : dans Réviser, « Schémas à légender », puis « Nouveau schéma ». Choisis une image, une photo ou une page de PDF. Vérifie les légendes trouvées, ajoute celles qui manquent, puis joue : montrer l'endroit, ou écrire le nom.
+* **Préparer un contrôle** : dans Réviser. Choisis le cours et la date. L'application relit le cours, repère tes notions fragiles et te donne un plan jour par jour. Elle dit aussi ce dont elle n'est pas sûre.
+* **Carte de tes connaissances** : dans Progrès. Touche une notion pour voir ce qui la soutient et pourquoi elle a cette couleur.
+* **Formule** : ouvre la notion. Fais varier les valeurs, puis touche « Étape suivante » en cherchant d'abord l'opération.
 * **Frises** : dans Réviser, remets les dates d'un cours dans l'ordre.
 * **Annales** : dans Réviser, « Examens et annales », « Ajouter un sujet ». Colle le sujet, ou donne le PDF ou la photo. Si le corrigé manque, tu coches les bonnes réponses une seule fois.
 * **Leçon** : chez le prof, touche « Fais-moi une leçon ». Il te demande ce que tu sais, explique, vérifie, et change d'explication si tu bloques.
@@ -52,6 +59,12 @@ Une seule fois, avec le wifi : Réglages, Voix, puis « Installer » pour la voi
 * **Agenda** : écris « DM de maths vendredi » ou « Contrôle de SVT dans 5 jours ». Dans Semaine, ajoute tes heures de cours, ou importe le calendrier de ton école : « … », « Importer un calendrier ». « Envoyer vers mon calendrier » envoie les dates dans l'agenda de ton téléphone, qui te préviendra même application fermée.
 * **Concentration** : choisis la durée. L'écran reste allumé pendant le bloc.
 * **Rechercher** : la loupe, ou Ctrl K. Elle cherche dans les cahiers, les cours et les devoirs, et ouvre les écrans.
+
+## Envoyer un cours à un camarade
+Ouvre le cours, « … », « Envoyer ce cours à un camarade ». Tu vois ce qui part et ce qui reste chez toi, puis tu envoies le fichier comme tu veux. Ton camarade l'ouvre dans « Ajouter un cours ».
+
+## Retrouver ce qui a été supprimé
+Un cours supprimé attend 30 jours dans Mes cours, « Cours supprimés ». Une création supprimée s'annule tout de suite. Les pages et les cahiers ont leur corbeille.
 
 ## Garder ses données
 Réglages, Sauvegarde, « Enregistrer une sauvegarde ». Ouvre ce fichier sur un autre appareil : tout est ajouté et fusionné, rien n'est effacé. Si la même page a changé des deux côtés, les deux versions sont gardées.

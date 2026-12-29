@@ -1,6 +1,6 @@
 // Examens : QCM, réponses multiples, trous, questions ouvertes, « pourquoi », cas. Les propositions fausses viennent du même cours.
 import { withArticle } from '../document/analyze.js';
-import { mask } from './cards.js';
+import { mask, POINTER } from './cards.js';
 import { shuffle, pick, uid } from '../core/util.js';
 import { strip, cut, stems, near, cap } from '../core/text.js';
 import { assess } from '../pedagogy/feedback.js';
@@ -22,8 +22,8 @@ export function buildExam(course, { count = 10, types = ['qcm', 'ouverte'], choi
       if (!ok || ok === options.length) { const f = options[0]; f.ok = !f.ok; f.t = `${cap(withArticle(pool[0]))} : ${cut(bare(f.ok ? pool[0] : wrong(pool[0], 1)[0]), 130)}`; }
       return { type: 'qrm', dim: 'reconnaissance', notionId: n.id, q: 'Quelles associations sont exactes ? (une ou plusieurs réponses)', options: shuffle(options, rand), expected: options.filter(o => o.ok).map(o => o.t).join(' / '), explain: pool.map(x => `${x.title} : ${x.def.text}`).join('\n'), src: n.def?.src || pool[0].def.src }; },
     ouverte: n => { const e = n.def?.text || n.sentences[0]?.text; return e && { type: 'ouverte', dim: 'comprehension', notionId: n.id, q: `Explique avec tes mots : ${withArticle(n)}.`, expected: e, explain: e, src: (n.def || n.sentences[0]).src }; },
-    trou: n => { const c = cards.find(c => c.notionId === n.id && c.type === 'trou' && !used.has('trou' + strip(c.front))); if (c) return { type: 'trou', dim: 'rappel', notionId: n.id, q: c.front, expected: c.back, explain: c.front.replace('Complète : ', '').replace('_____', c.back), src: c.src };
-      const s = n.sentences.find(s => s.text.includes(n.title) || s.text.includes(n.title.toLowerCase())); if (!s) return; const t = s.text.includes(n.title) ? n.title : n.title.toLowerCase(); return { type: 'trou', dim: 'rappel', notionId: n.id, q: `Complète : ${mask(s.text, t)}`, expected: t, explain: s.text, src: s.src }; },
+    trou: n => { const c = cards.find(c => c.notionId === n.id && c.type === 'trou' && !used.has('trou' + strip(c.front))); if (c) return { type: 'trou', dim: 'rappel', notionId: n.id, q: c.front, expected: c.back, explain: c.front.replace(/^Complète(?: \([^)]*\))? : /, '').replace('_____', c.back), src: c.src };
+      const s = n.sentences.find(s => !POINTER.test(s.text) && (s.text.includes(n.title) || s.text.includes(n.title.toLowerCase()))); if (!s) return; const t = s.text.includes(n.title) ? n.title : n.title.toLowerCase(); return { type: 'trou', dim: 'rappel', notionId: n.id, q: `Complète : ${mask(s.text, t)}`, expected: t, explain: s.text, src: s.src }; },
     pourquoi: n => { const c = a.causes.find(c => c.chapterId === n.chapterId && !used.has('pourquoi' + strip(`Explique pourquoi : ${c.claim}.`))); return c && { type: 'pourquoi', dim: 'raisonnement', notionId: n.id, q: `Explique pourquoi : ${c.claim}.`, expected: c.why, explain: `${c.claim}, ${c.why}`, src: c.src }; },
     cas: n => { const r = a.relations.find(r => (r.a === n.id || r.b === n.id) && !used.has('cas' + r.text)); if (!r) return; const A = a.notions.find(x => x.id === r.a), B = a.notions.find(x => x.id === r.b); used.add('cas' + r.text); return { type: 'cas', dim: 'raisonnement', notionId: n.id, q: `Quel est le lien entre « ${A.title} » et « ${B.title} » ? Justifie.`, expected: r.text, explain: r.text, src: r.src }; },
   };

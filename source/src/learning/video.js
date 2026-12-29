@@ -3,7 +3,7 @@ import { Muxer, ArrayBufferTarget } from 'mp4-muxer';
 import { renderAudio } from './voice.js';
 import { withArticle } from '../document/analyze.js';
 import { cap, cut } from '../core/text.js';
-export const W = 1280, H = 720, FPS = 24, INK = '#171a45', SKY = '#9fd2ff', YEL = '#ffd60a', PAPER = '#ffffff';
+export const W = 1280, H = 720, FPS = 24, INK = '#1c1b29', DEEP = '#3a2fa0', MARK = '#5b50d6';
 export function scenes(course, chapterId = null, max = 6) {
   const a = course.analysis, pool = a.notions.filter(n => n.def && (!chapterId || n.chapterId === chapterId)), ns = [...pool.filter(n => n.main), ...pool.filter(n => !n.main)].slice(0, max), S = [], stop = s => s.replace(/\s*[.;:,]?\s*$/, '.'), chap = a.chapters.find(c => c.id === chapterId);
   ns.sort((x, y) => a.notions.indexOf(x) - a.notions.indexOf(y));
@@ -16,17 +16,37 @@ export function scenes(course, chapterId = null, max = 6) {
   });
   S.push({ kind: 'fin', title: 'À redire sans regarder', items: ns.map(n => n.title), say: 'Voilà les notions à redire sans regarder. Reteste-toi demain.', pause: 1.2 }); return ns.length ? S : [];
 }
-const F = (w, s) => `${w} ${s}px "Atkinson Hyperlegible Next", system-ui, sans-serif`;
-function lines(x, text, w) { const o = []; let l = ''; for (const q of text.split(/\s+/)) { if (l && x.measureText(l + ' ' + q).width > w) { o.push(l); l = q; } else l = l ? l + ' ' + q : q; } if (l) o.push(l); return o; }
+const F = (w, s) => `${w} ${s}px "Atkinson Hyperlegible Next", system-ui, sans-serif`, TITLE = (w, s) => `${w} ${s}px "Radio Canada Big", "Atkinson Hyperlegible Next", system-ui, sans-serif`;
+function lines(x, text, w) { const o = []; let l = ''; for (const q of text.replace(/ (?=[?!:;»])/g, '\u00a0').replace(/« /g, '«\u00a0').split(/[ \n\t]+/)) { if (l && x.measureText(l + ' ' + q).width > w) { o.push(l); l = q; } else l = l ? l + ' ' + q : q; } if (l) o.push(l); return o; }
 const ease = t => 1 - (1 - Math.min(1, Math.max(0, t))) ** 3;
-function fit(x, text, w, h, size, weight) { let s = size, l; do { x.font = F(weight, s); l = lines(x, text, w); s -= 3; } while (l.length * (s + 3) * 1.25 > h && s > 24); return { l, s: s + 3 }; }
+function fit(x, text, w, h, size, weight, face = F) { let s = size, l; do { x.font = face(weight, s); l = lines(x, text, w); s -= 3; } while (l.length * (s + 3) * 1.25 > h && s > 24); return { l, s: s + 3 }; }
+// Le même ciel que l'application : un dégradé calme et deux halos qui dérivent très lentement. Les textes sont toujours sur une surface unie.
+const glow = (x, cx, cy, r, c) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, c); g.addColorStop(1, c.replace(/[\d.]+\)$/, '0)')); x.fillStyle = g; x.fillRect(cx - r, cy - r, 2 * r, 2 * r); };
+function sky(x, deep, t) {
+  const g = x.createLinearGradient(0, 0, W, H); for (const [k, c] of deep ? [[0, '#2f2689'], [.55, '#4a3fc0'], [1, '#3d63c9']] : [[0, '#f4f1ff'], [.5, '#e9edff'], [1, '#e2f1fb']]) g.addColorStop(k, c); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const d = Math.sin(t / 5) * 40; glow(x, 1090 + d, 90, 420, deep ? 'rgba(168,150,255,.55)' : 'rgba(178,164,255,.5)'); glow(x, 120 - d, 700, 460, deep ? 'rgba(92,170,255,.42)' : 'rgba(150,205,255,.5)');
+  x.strokeStyle = deep ? 'rgba(255,255,255,.14)' : 'rgba(91,80,214,.13)'; x.lineWidth = 2; for (const r of [210, 300]) { x.beginPath(); x.arc(1130 + d / 3, 110, r, 0, 7); x.stroke(); }
+}
+const slab = (x, px, py, w, h, r, c, lift = true) => { x.save(); if (lift) { x.shadowColor = 'rgba(58,47,160,.16)'; x.shadowBlur = 34; x.shadowOffsetY = 12; } x.fillStyle = c; x.beginPath(); x.roundRect(px, py, w, h, r); x.fill(); x.restore(); };
+const pile = (x, f, px, py, k = 1.14) => f.l.forEach((l, i) => x.fillText(l, px, py + i * f.s * k));
 export function draw(x, s, t, dur, voiceDur = dur) {
-  const dark = s.kind === 'titre' || s.kind === 'question'; x.fillStyle = s.kind === 'question' ? YEL : dark ? INK : PAPER; x.fillRect(0, 0, W, H); x.textBaseline = 'alphabetic'; x.textAlign = 'left'; const e = ease(t / .5);
-  if (s.kind === 'titre') { x.fillStyle = SKY; x.fillRect(0, H - 190 * e, W, 190); x.fillStyle = '#fff'; const f = fit(x, s.title, 1040, 330, 92, 750); f.l.forEach((l, i) => x.fillText(l, 100, 200 + i * f.s * 1.12)); x.fillStyle = INK; x.font = F(500, 38); x.fillText(s.sub, 100, H - 80); }
-  if (s.kind === 'def') { x.fillStyle = SKY; x.fillRect(0, 0, W * e, 190); x.fillStyle = INK; const h = fit(x, s.title, 1060, 130, 68, 750); h.l.forEach((l, i) => x.fillText(l, 100, 120 + i * h.s * 1.05 - (h.l.length - 1) * h.s * .5)); const f = fit(x, s.text, 1060, 390, 50, 450), total = s.text.split(/\s+/).length, shown = Math.ceil(total * Math.min(1, t / (voiceDur * .85))); let k = 0; f.l.forEach((l, i) => { let px = 100; for (const w of l.split(' ')) { x.fillStyle = k++ < shown ? INK : '#c6c9dd'; x.fillText(w, px, 285 + i * f.s * 1.28); px += x.measureText(w + ' ').width; } }); x.fillStyle = '#e3e5f1'; x.fillRect(100, 670, 1080, 8); x.fillStyle = INK; x.fillRect(100, 670, 1080 * (s.i + 1) / s.n, 8); }
-  if (s.kind === 'lien') { const box = (px, label, k) => { x.globalAlpha = k; x.fillStyle = px < 600 ? INK : SKY; x.beginPath(); x.roundRect(px, 260, 400, 190, 22); x.fill(); x.fillStyle = px < 600 ? '#fff' : INK; x.textAlign = 'center'; const f = fit(x, label, 350, 150, 46, 650); f.l.forEach((l, i) => x.fillText(l, px + 200, 370 + (i - (f.l.length - 1) / 2) * f.s * 1.1)); x.globalAlpha = 1; }; box(90, s.a, e); const p = ease((t - .5) / .8); x.strokeStyle = INK; x.lineWidth = 6; x.beginPath(); x.moveTo(505, 355); x.lineTo(505 + 255 * p, 355); x.stroke(); if (p > .98) { x.fillStyle = INK; x.beginPath(); x.moveTo(778, 355); x.lineTo(752, 340); x.lineTo(752, 370); x.fill(); } x.globalAlpha = p; x.fillStyle = INK; x.textAlign = 'center'; x.font = F(600, 34); x.fillText(s.verb, 640, 325); x.globalAlpha = 1; box(790, s.b, ease((t - 1.1) / .5)); }
-  if (s.kind === 'question') { x.fillStyle = INK; const f = fit(x, s.title, 1040, 330, 78, 750); f.l.forEach((l, i) => x.fillText(l, 100, 230 + i * f.s * 1.12)); const left = Math.max(0, dur - Math.max(t, voiceDur)), k = left / Math.max(.1, dur - voiceDur); x.fillStyle = INK; x.fillRect(100, 600, 1080 * k, 14); x.font = F(500, 34); x.fillText(t < voiceDur ? 'Réponds à voix haute' : `${Math.ceil(left)} s pour répondre`, 100, 570); }
-  if (s.kind === 'fin') { x.fillStyle = INK; x.fillRect(0, 0, 420, H); x.fillStyle = '#fff'; fit(x, s.title, 320, 400, 60, 750).l.forEach((l, i) => x.fillText(l, 60, 180 + i * 66)); s.items.forEach((n, i) => { x.globalAlpha = ease(t * 2 - i * .5); x.fillStyle = INK; x.font = F(550, 42); x.fillText(cut(n, 34), 490, 130 + i * 86); x.globalAlpha = 1; }); }
+  const deep = s.kind === 'titre' || s.kind === 'question', e = ease(t / .5); sky(x, deep, t); x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+  if (s.kind === 'titre') { x.fillStyle = '#fff'; const f = fit(x, s.title, 980, 340, 96, 700, TITLE), top = 330 - (f.l.length - 1) * f.s * .57; x.globalAlpha = e; pile(x, f, 100, top + 24 * (1 - e)); x.globalAlpha = ease((t - .25) / .5); x.font = F(550, 34); const w = x.measureText(s.sub).width; slab(x, 100, 560, w + 60, 70, 35, 'rgba(255,255,255,.18)', false); x.fillStyle = '#fff'; x.fillText(s.sub, 130, 606); x.globalAlpha = 1; }
+  if (s.kind === 'def') {
+    x.globalAlpha = e; x.fillStyle = DEEP; const h = fit(x, s.title, 1060, 120, 68, 700, TITLE); pile(x, h, 90, 136 - (h.l.length - 1) * h.s * .52, 1.05); x.globalAlpha = 1; slab(x, 70, 200 + 26 * (1 - e), 1140, 420, 34, '#fff');
+    const f = fit(x, s.text, 1040, 350, 50, 450), total = f.l.join(' ').split(' ').length, shown = Math.ceil(total * Math.min(1, t / (voiceDur * .85))), top = 410 - (f.l.length - 1) * f.s * .64 + f.s * .34; let k = 0;
+    f.l.forEach((l, i) => { let px = 120; for (const w of l.split(' ')) { x.fillStyle = k++ < shown ? INK : '#c9c7dc'; x.fillText(w, px, top + i * f.s * 1.28); px += x.measureText(w + ' ').width; } }); slab(x, 70, 664, 1140, 10, 5, 'rgba(91,80,214,.16)', false); slab(x, 70, 664, 1140 * (s.i + 1) / s.n, 10, 5, MARK, false);
+  }
+  if (s.kind === 'lien') {
+    const box = (px, label, k) => { x.globalAlpha = k; const d = px < 600; slab(x, px, 250 + 20 * (1 - k), 400, 210, 34, d ? MARK : '#fff'); x.fillStyle = d ? '#fff' : DEEP; x.textAlign = 'center'; const f = fit(x, label, 340, 160, 48, 700, TITLE); f.l.forEach((l, i) => x.fillText(l, px + 200, 372 + (i - (f.l.length - 1) / 2) * f.s * 1.1)); x.globalAlpha = 1; };
+    box(80, s.a, e); const p = ease((t - .5) / .8); x.strokeStyle = MARK; x.lineWidth = 6; x.lineCap = 'round'; x.beginPath(); x.moveTo(500, 355); x.lineTo(500 + 268 * p, 355); x.stroke(); if (p > .98) { x.fillStyle = MARK; x.beginPath(); x.moveTo(788, 355); x.lineTo(760, 339); x.lineTo(760, 371); x.fill(); }
+    x.globalAlpha = p; x.fillStyle = INK; x.textAlign = 'center'; x.font = F(650, 34); x.fillText(s.verb, 640, 322); x.globalAlpha = 1; box(800, s.b, ease((t - 1.1) / .5));
+  }
+  if (s.kind === 'question') {
+    x.fillStyle = '#fff'; const f = fit(x, s.title, 1060, 330, 78, 700, TITLE); pile(x, f, 100, 220); const left = Math.max(0, dur - Math.max(t, voiceDur)), k = left / Math.max(.1, dur - voiceDur); x.font = F(550, 34); x.fillText(t < voiceDur ? 'Réponds à voix haute' : 'Réponds sans regarder', 250, 596);
+    x.lineWidth = 12; x.lineCap = 'round'; x.strokeStyle = 'rgba(255,255,255,.22)'; x.beginPath(); x.arc(160, 584, 54, 0, 7); x.stroke(); x.strokeStyle = '#fff'; x.beginPath(); x.arc(160, 584, 54, -Math.PI / 2, -Math.PI / 2 + 6.283 * Math.max(.0001, k)); x.stroke(); x.textAlign = 'center'; x.font = TITLE(700, 46); x.fillText(Math.ceil(left), 160, 600); x.textAlign = 'left';
+  }
+  if (s.kind === 'fin') { x.fillStyle = DEEP; pile(x, fit(x, s.title, 330, 400, 62, 700, TITLE), 80, 190, 1.1); s.items.forEach((n, i) => { const k = ease(t * 2 - i * .5); x.globalAlpha = k; const y = 70 + i * 98; slab(x, 480 + 24 * (1 - k), y, 720, 78, 26, '#fff'); x.fillStyle = MARK; x.beginPath(); x.arc(526, y + 39, 9, 0, 7); x.fill(); x.fillStyle = INK; x.font = F(600, 38); x.fillText(cut(n, 34), 560, y + 52); x.globalAlpha = 1; }); }
 }
 export async function prepare(S, onProgress, signal, profile) { const a = await renderAudio(S.map(s => ({ text: s.say, pause: s.pause })), onProgress, signal, profile); let t = 0; const tl = S.map((s, i) => { const end = i + 1 < S.length ? a.marks[i + 1].start : a.duration, o = { s, t0: t, dur: end - t, voice: a.marks[i].end - a.marks[i].start }; t = end; return o; }); return { ...a, tl }; }
 export const frame = (x, p, t) => { const k = p.tl.findLast(k => t >= k.t0) || p.tl[0]; draw(x, k.s, t - k.t0, k.dur, k.voice); };

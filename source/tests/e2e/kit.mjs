@@ -12,6 +12,8 @@ export async function open({ url = FILE, offline = true, level = '3e', opt = {},
   ctx ??= await (await browser()).newContext({ viewport: { width: 1200, height: 850 }, acceptDownloads: true, ...opt }); ctx.setDefaultTimeout(+process.env.LOS_DELAI || 30000); if (prep) await prep(ctx); if (offline) await ctx.setOffline(true); const p = watch(await ctx.newPage());
   await p.goto(url + hash); await p.waitForSelector('body[data-ready]'); if (level && await p.locator(`[data-id="${level}"][data-act=set-level]`).count()) await p.click(`[data-id="${level}"][data-act=set-level]`); return p;
 }
+// L'écran est posé : plus rien ne glisse. À attendre avant de mesurer une largeur ou un contraste.
+export const still = p => p.waitForFunction(() => !document.querySelector('#view.enter'));
 export const nav = async (p, h) => { await p.evaluate(h => { location.hash = h; }, h); await p.waitForTimeout(80); }, st = (p, f, a) => p.evaluate(`(${f})(LOS.store.state, ${JSON.stringify(a ?? null)})`);
 export async function addText(p, text, title, subject = '', exam) { await nav(p, 'ajouter'); for (const d of await p.locator('.paste summary').all()) await d.click(); await p.fill('#add-text', text); await p.fill('#add-title', title); await p.fill('#add-subject', subject); if (exam) await p.fill('#add-examDate', exam); await p.click('#add-go'); await p.waitForSelector('.report'); return st(p, 's => Object.keys(s.courses).at(-1)'); }
 // Un schéma (deux caches, un point, un repère sans nom) et un sujet d'annales (une réponse absente), posés directement dans la base.

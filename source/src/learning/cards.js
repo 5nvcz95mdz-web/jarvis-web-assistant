@@ -11,6 +11,9 @@ export function mask(sentence, target) {
   const i = sentence.indexOf(target); if (i < 0) return null;
   return sentence.slice(0, i) + '_____' + sentence.slice(i + target.length);
 }
+// « Elle se déroule dans les… » : sans savoir de qui on parle, la question est injuste. On nomme la notion, ou on ne pose pas la question.
+export const POINTER = /^(il|elle|ils|elles|cela|ceci|ce|cet|cette|ces|celui|celle|c['’]est)\b/i;
+const lead = (text, n) => !POINTER.test(text) ? 'Complète : ' : n?.sentences.some(x => x.text === text) ? `Complète (${n.title}) : ` : null;
 export function makeCards(course) {
   const a = course.analysis, out = [], seen = new Set();
   const add = (type, notionId, front, back, src) => {
@@ -34,7 +37,7 @@ export function makeCards(course) {
   for (const f of a.facts) {
     if (a.formulas.some(x => x.text === f.text)) continue;
     const m = f.text.match(/\b\d{1,2}\s(?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\s\d{4}\b|\b\d+(?:[  ]\d{3})*(?:[.,]\d+)?(?:\s?(?:%|°C|km|cm|mm|kg|mg|mmol\/L|g\/L|mL|m|L|ans?|jours?|heures?|h|min|bpm|mmHg|Hz|V|A|W|J|N|Pa))?(?![\w])/);
-    const n = near(f); if (m && n && !/^\d$/.test(m[0]) ) add('trou', n.id, `Complète : ${mask(f.text, m[0])}`, m[0], f.src);
+    const n = m && (a.notions.find(n => n.sentences.some(x => x.text === f.text)) || near(f)), l = n && lead(f.text, n); if (l && !/^\d$/.test(m[0])) add('trou', n.id, l + mask(f.text, m[0]), m[0], f.src);
   }
   for (const t of a.tables) {
     const [h, ...rows] = t.rows; if (!rows.length || h.length < 3) continue;
@@ -45,7 +48,7 @@ export function makeCards(course) {
     if (out.filter(c => c.notionId === n.id).length > 1) continue;
     const s = n.sentences.find(x => x.text.length < 220 && x.text !== n.def?.text); if (!s) continue;
     const w = [...s.text.matchAll(/(?:\b(?:les?|la|du|des?|une?|aux?)\s|l['’]|d['’])([\p{L}-]{6,})/giu)].map(m => m[1]).filter(x => !n.k.includes(strip(x).slice(0, 5))).sort((x, y) => y.length - x.length)[0];
-    if (w) add('trou', n.id, `Complète : ${mask(s.text, w)}`, w, s.src);
+    if (w) add('trou', n.id, lead(s.text, n) + mask(s.text, w), w, s.src);
   }
   return out;
 }

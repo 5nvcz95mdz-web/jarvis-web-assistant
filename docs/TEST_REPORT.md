@@ -1,17 +1,19 @@
-# Rapport de tests, version 7.0.0
+# Rapport de tests, version 8.0.0
 
-Exécutés le 28 décembre 2026 sous Linux, 4 cœurs, sans carte graphique, dans Chromium (Playwright). Sauf mention, le navigateur est mis hors ligne **avant** l'ouverture.
+Exécutés le 29 décembre 2026 sous Linux, 4 cœurs, sans carte graphique, dans Chromium (Playwright). Sauf mention, le navigateur est mis hors ligne **avant** l'ouverture.
 
 ## Résultat par niveau
 
 | Niveau | Réussis | Échoués | Non exécutés |
 |---|---|---|---|
-| Unitaires et intégration des moteurs (`npm test`) | 139 | 0 | 0 |
-| Navigateur, scénarios de bout en bout (`npm run test:e2e`) | 147 | 0 | 1 : l'IA locale, son modèle n'est pas sur la machine de test |
-| Clics au hasard sur tous les écrans | 10 859 actions, onze parcours | 0 erreur | |
+| Unitaires et intégration des moteurs (`npm test`) | 181 | 0 | 0 |
+| Navigateur, scénarios de bout en bout (`npm run test:e2e`) | 174 | 0 | 1 : l'IA locale, son modèle n'est pas sur la machine de test |
+| Clics au hasard sur tous les écrans | 2 570 actions sur la 8.0, trois parcours | 0 erreur | moins que pour la 7.0 (10 859 actions) |
 | Hors ligne : installé, réseau coupé, relancé | réussi | 0 | mode avion d'un vrai appareil |
-| Mise à jour depuis la 6.0.0 publiée | réussi | 0 | |
+| Mise à jour depuis la 7.0.0 publiée | réussi | 0 | |
 | Sécurité : envois forcés, clés, texte piégé | réussi | 0 | audit indépendant |
+| Vitesse, processeur ralenti 4 fois | mesurée, tableau plus bas | | un vrai iPhone, un vieil iPad |
+| **Traductions** | affichage vérifié | | **relecture** par une personne dont c'est la langue |
 | **Vrai appareil** | | | **tout** : aucun iPhone, iPad, Android ni Safari accessible ici |
 | **Vrai service d'IA en ligne** | | | **tout** : il faut un compte, une clé et une dépense |
 | **Vrais élèves** | | | **tout** |
@@ -29,6 +31,19 @@ Un robot touche seulement ce qui est visible, au doigt, du début à la fin (`pa
 | D. Hors ligne | réussi | réseau coupé dans le navigateur. Pas de serveur, donc pas de synchronisation à essayer : les données se retrouvent par la sauvegarde |
 | E. iPad | réussi | iPad simulé : taille, doigt, rotation et clavier à l'écran imités |
 
+## Vitesse, comparée à la version 7
+Même machine, écran d'iPad, processeur ralenti 4 fois, valeur du milieu de cinq à neuf mesures. Un vrai appareil donnera d'autres valeurs.
+
+| Mesure | 7.0 | 8.0 |
+|---|---|---|
+| Application prête, premier jour | 0,46 s | 0,56 s |
+| Changer d'écran : accueil, cours, réviser, progrès, réglages | 56, 47, 48, 48, 39 ms | 72, 53, 70, 55, 48 ms |
+| Travail du processeur au repos, accueil ouvert | 3 à 4 % | 3 à 4 % |
+| Mémoire de l'interface | 5 Mo | 6 Mo |
+| Programme et styles à charger | 1,15 Mo | 1,35 Mo |
+
+La version 8 montre plus de choses et reste un peu plus lente au démarrage. **Une lenteur a été trouvée et corrigée** : à chaque changement d'écran, la teinte glissait sur toute la page, et chaque élément était recalculé à chaque image pendant une demi-seconde. Elle ne glisse plus que dans le fond.
+
 ## Détail
 
 | Fichier | Ce qui est vérifié | Résultats notables |
@@ -38,7 +53,7 @@ Un robot touche seulement ce qui est visible, au doigt, du début à la fin (`pa
 | `son` (7) | cours enregistré, son décodé et comparé à la durée, réécoute, pages qui suivent, navigateur arrêté, deux fenêtres, sauvegarde, micro absent | 8 s gardées sur 9,3 s après un arrêt brutal. **Micro simulé** |
 | `application` (19) | hors ligne, reprise des données de la version 1, sauvegardes, deux versions d'une page, effacement, mise à jour, mode connecté, serveur éteint, réseau, installation et état hors ligne, agenda, formulaire de l'agenda, réponse lente du prof et changement de cours, minuteur, recherche, stockage plein, fermeture immédiate, corbeille | 0 perte sur 120 fermetures dans l'instant qui suit un trait et une tâche. Stockage plein **simulé** |
 | `fichiers` (4) | page d'erreur d'un site enregistrée comme PDF, neuf refus en français, dix sortes de documents lus sans les fonctions récentes que Safari n'a pas (page et tâches de fond), PDF avec des pages en image | |
-| `nouveautes` (10) | premier lancement jusqu'au premier trait, neuf rôles du prof et leurs conversations, « Réviser ces notes » sans toucher aux pages, calendrier .ics importé deux fois, semaines A et B, heure de cours, frise, deviner, réglages, tous les guides avec leurs images et leurs boutons, style iOS 26 (verre sur les barres, opaque sur demande, repère des onglets, feuille sous les outils) | 10 sur 10 |
+| `nouveautes` (11) | formule pas à pas, premier lancement jusqu'au premier trait, neuf rôles du prof et leurs conversations, « Réviser ces notes » sans toucher aux pages, calendrier .ics importé deux fois, semaines A et B, heure de cours, frise, deviner, réglages, tous les guides avec leurs images et leurs boutons, style iOS 26 (verre sur les barres, opaque sur demande, repère des onglets, feuille sous les outils) | 10 sur 10 |
 | `ecrans` (14) | tous les écrans en six tailles sans débordement, règles WCAG 2.1 A et AA (axe-core) en clair et en sombre, clavier seul, zoom 200 %, clavier à l'écran simulé, fonctions récentes retirées comme dans un Safari plus ancien | 0 violation automatique. Cela ne remplace pas un essai avec un lecteur d'écran |
 | `schemas` (8) | légendes repérées, montrer, nommer, dessiner les zones, doigt à côté d'une petite zone, séance, sauvegarde, page de PDF, lecteur d'images partagé | 8 légendes sur 8 sur l'image nette, la photo inclinée et le PDF, tous fabriqués pour l'essai |
 | `annales` (5) | sujet collé, PDF, photo, réponses absentes, épreuve notée, dossier progressif verrouillé, schéma à pointer | 3 questions sur 3 lues depuis le PDF et la photo, corrigé en fin de sujet compris |
@@ -49,8 +64,13 @@ Un robot touche seulement ce qui est visible, au doigt, du début à la fin (`pa
 | `visite` (14) | les dix visites, en faisant vraiment chaque geste, sur téléphone et tablette ; pause, fermeture, reprise ; étape passée jamais comptée comme faite ; menu simple ou complet | |
 | `horsligne` (5) | fichier du programme retiré, image et page effacées, morceau d'écoute abîmé, réseau coupé, fichier unique | chaque manque est nommé, puis réparé |
 | `prof` (4) | rôles du menu simple, réglages qui changent la réponse, entraîneur, mémoire corrigée et effacée | |
+| `mouvement` (8) | fond qui suit le doigt puis s'arrête, clics et défilement jamais gênés, réglages des effets, changement d'écran, carte des connaissances au doigt et au clavier, passage ouvert, menu dans l'écran | aucune image dessinée au repos |
+| `langues` (6) | choisir l'anglais et revenir, espagnol dès le premier écran, arabe sur iPhone et iPad, cours gardé en français, langue sans réseau | 664 textes traduits sur 707 affichés en arabe ; le reste : titres de cours, références, noms propres |
+| `preparer` (4) | plan complet, refaire et arrêter, contrôle aujourd'hui ou sans date, plan qui suit les réponses | sept étapes dans l'ordre, un examen blanc prévu, agenda et accueil au courant ; un test unitaire retrouve chaque phrase citée dans le cours |
+| `creations` (2) | historique du Studio, annuler ; corbeille des cours, tout revient | |
+| `partage` (3) | cours envoyé d'un navigateur à un autre ; fichier abîmé refusé ; cahier envoyé seul | aucun nom, note ni réglage dans le fichier |
 | `parcours` (5) | les cinq parcours ci-dessus | |
-| `hasard` | clics au hasard sur tous les écrans, graine fixe ; aucun objet rangé sous un mauvais identifiant | 7 700 actions sur la 4.0, 2 200 sur la 4.1, 2 183 sur la 5.0, 4 559 sur la 6.0 et 10 859 sur la 7.0, sans erreur ; six défauts trouvés depuis la 3.0, tous corrigés |
+| `hasard` | clics au hasard sur tous les écrans, graine fixe ; aucun objet rangé sous un mauvais identifiant | 2 570 actions sur la 8.0, 7 700 sur la 4.0, 2 200 sur la 4.1, 2 183 sur la 5.0, 4 559 sur la 6.0 et 10 859 sur la 7.0, sans erreur ; six défauts trouvés depuis la 3.0, tous corrigés |
 | `boutons` (unitaire) | chaque bouton écrit dans le code mène à une action, chaque lien à un écran | aucun bouton sans effet |
 | `styles` (unitaire) | une classe de style et une action n'ont qu'une définition | ajouté après une collision qui avait abîmé la page d'un cours |
 
@@ -64,7 +84,11 @@ Un robot touche seulement ce qui est visible, au doigt, du début à la fin (`pa
 
 **Trouvé au dernier passage** : le mot « chlorophylle », entendu « chlorophyle » pendant l'oral, faisait commencer une autre leçon, et redemander la bonne leçon était pris pour une réponse fausse. Les deux sont corrigés, avec un test unitaire chacun ; l'oral a ensuite réussi trois fois sur trois. Les scénarios qui passent par le prof ont été relancés, pas les autres.
 
+**Trouvé pendant la version 8** : la dictée échouait une fois sur trois. Le test attendait « servent », et l'écoute écrit parfois « sert », qui se prononce de la même façon. Le test accepte maintenant les deux ; l'erreur d'écoute, elle, reste possible. Les fautes sur « stomates » (« estomac ») sont toujours là.
+
 **Défaut du test lui-même, corrigé en 7.0** : la mesure des débordements comparait la page à sa propre largeur, qui grandit quand elle déborde. Elle utilise maintenant la largeur de l'appareil, ce qui a révélé trois écrans trop larges sur petit iPhone.
+
+**Relecture en images, version 8.0** : tous les écrans sur iPad et iPhone, en clair et en sombre, puis l'essentiel en anglais et en arabe ; premier jour, examen et correction, podcast, vidéo, connexions, formule, envoi d'un cours. C'est ainsi qu'ont été trouvés les écrans restés à l'ancien style et des textes non traduits.
 
 **Relecture en images, version 7.0** : accueil, menu, visites, connexions, sans internet, prof, mémoire, Studio, aide, sur téléphone et iPad.
 

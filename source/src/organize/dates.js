@@ -1,5 +1,5 @@
 // Comprend les dates écrites en français : « contrôle de maths vendredi à 10h », « rendre le DM le 12 mars », « dans 3 jours ».
-import { dayKey, addDays, startOfDay, parseDay } from '../core/util.js'; import { strip } from '../core/text.js';
+import { L } from '../core/locale.js'; import { dayKey, addDays, startOfDay, parseDay } from '../core/util.js'; import { strip } from '../core/text.js';
 const DAYS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'], MONTHS = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre'];
 export const TYPES = { devoir: 'Devoir', controle: 'Contrôle', examen: 'Examen', objectif: 'Objectif', evenement: 'Événement' };
 const KIND = [['examen', /\b(examen|exam|partiel|concours|bac|brevet|epreuve|oral)\b/], ['controle', /\b(controle|interro|interrogation|ds|test|evaluation|eval|colle|khole|qcm)\b/], ['objectif', /\b(objectif|but)\b/], ['evenement', /\b(rendez[ -]vous|rdv|reunion|sortie|tp|cours de|conference|voyage)\b/], ['devoir', /\b(devoir|dm|exo|exercices?|rendre|lire|apprendre|reviser|expose|dissertation|redaction|faire)\b/]];
@@ -27,4 +27,4 @@ export function parseEntry(input, now = Date.now(), subjects = []) {
   const title = text.replace(/\s+([,.;])/g, '$1').replace(/^(?:pour|le|a|à)\s+/i, '').replace(/[\s,;]+(?:pour|le|à|de|du)?$/i, '').trim();
   return { title: title ? title[0].toUpperCase() + title.slice(1) : TYPES[type], date, time, type, subject };
 }
-export const when = (date, now = Date.now()) => { if (!date) return 'sans date'; const d = Math.round((parseDay(date) - startOfDay(now)) / 864e5); return d === 0 ? 'aujourd’hui' : d === 1 ? 'demain' : d === -1 ? 'hier' : d < 0 ? `en retard de ${-d} jours` : d < 7 ? new Date(parseDay(date)).toLocaleDateString('fr-FR', { weekday: 'long' }) : new Date(parseDay(date)).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }); };
+export const when = (date, now = Date.now()) => { if (!date) return 'sans date'; const d = Math.round((parseDay(date) - startOfDay(now)) / 864e5); return d === 0 ? 'aujourd’hui' : d === 1 ? 'demain' : d === -1 ? 'hier' : d < 0 ? `en retard de ${-d} jours` : d < 7 ? new Date(parseDay(date)).toLocaleDateString(L.tag, { weekday: 'long' }) : new Date(parseDay(date)).toLocaleDateString(L.tag, { day: 'numeric', month: 'long' }); };

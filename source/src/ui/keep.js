@@ -7,7 +7,7 @@ actions['keep-page'] = async el => {
   if (going) return; going = true; try {
     const c = store.state.courses[el.dataset.id], from = el.dataset.pick === 'bulle' ? [el.closest('li')] : [$(el.dataset.pick)]; if (!c || !from[0]) return; const title = el.dataset.t.slice(0, 80), doc = toDoc(title, ...from);
     const nb = keptBook(c.id) || Object.assign(await books.create({ title: `Fiches : ${c.title}`.slice(0, 80), kind: 'text', color: 'turquoise', subject: c.subject || '', courseId: c.id, first: false }), { keeps: c.id });
-    const p = await books.addPage(nb.id, { page: { ...blankPage('text', A4), doc } }), m = nb.pages.find(x => x.id === p.id); m.title = title; books.changed(nb);
+    const p = await books.addPage(nb.id, { page: { ...blankPage('text', A4), doc } }), m = nb.pages.find(x => x.id === p.id); m.title = title; m.t = Date.now(); books.changed(nb);
     toast('Rangé dans ton cahier de fiches', () => go(`cahier--${nb.id}--${p.id}`), 'Ouvrir');
   } finally { going = false; }
 };

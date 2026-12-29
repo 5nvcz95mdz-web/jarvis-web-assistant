@@ -1,0 +1,22 @@
+// L'historique du Studio : retrouver, refaire, renommer, supprimer, et surtout annuler. Puis la corbeille des cours.
+import assert from 'node:assert/strict'; import { open, nav, addText, simple, run, still, st, IPAD, IPHONE } from './kit.mjs';
+const pickMenu = (p, t) => p.click(`dialog button:has-text("${t}"), [role=menu] button:has-text("${t}"), [role=menuitem]:has-text("${t}")`);
+await run({
+  async 'historique-du-studio'() {
+    const p = await open({ opt: IPAD }); await addText(p, simple, 'Plantes', 'SVT'); const id = await st(p, 's => Object.keys(s.courses)[0]'); await nav(p, `c--${id}--studio`); await still(p); assert.equal(await p.locator('.made2').count(), 0, 'rien n’est inventé avant la première création');
+    await p.click('[data-act=quiz-on][data-k=quiz]'); await p.waitForSelector('.qnav button'); const n = await p.locator('.qnav button').count(); await p.click(`.qnav button >> nth=${n - 1}`); await p.click('[data-act=end-exam]'); await p.waitForFunction(() => location.hash.startsWith('#resultat'));
+    await nav(p, `c--${id}--podcast`); await p.click('[data-submit=ep-make] .btn.main'); await p.waitForFunction(() => location.hash.startsWith('#episode')); await nav(p, `c--${id}--synthese`); await p.click('[data-act=keep-page]'); await p.waitForFunction(() => Object.keys(LOS.store.state.notebooks).length === 1);
+    await nav(p, 'studio'); await p.waitForSelector('.made2'); await still(p); assert.equal(await p.locator('.made2 .rows li').count(), 3); assert.match(await p.innerText('.made2'), /Série de questions[\s\S]*sur 20, aujourd’hui/);
+    const more = k => p.click(`.made2 [data-act=made-more][data-k=${k}]`); await more('serie'); await pickMenu(p, 'Renommer'); await p.fill('dialog [name=t]', 'Mon quiz'); await p.click('dialog .btn.main'); await p.waitForFunction(() => /Mon quiz/.test(document.querySelector('.made2').innerText));
+    await more('serie'); await pickMenu(p, 'Supprimer'); await p.waitForFunction(() => document.querySelectorAll('.made2 .rows li').length === 2); assert(await st(p, 's => s.evidence.length') > 0, 'les réponses restent comptées'); await p.click('#toast button'); await p.waitForFunction(() => document.querySelectorAll('.made2 .rows li').length === 3);
+    await more('episode'); await pickMenu(p, 'Supprimer'); await p.waitForFunction(() => !Object.keys(LOS.store.state.episodes).length); await p.click('#toast button'); await p.waitForFunction(() => Object.keys(LOS.store.state.episodes).length === 1); assert.equal(await st(p, 's => Object.keys(s.gone).filter(k => s.episodes[k]).length'), 0);
+    await more('serie'); await pickMenu(p, 'Refaire les mêmes'); await p.waitForSelector('.qnav button'); assert.equal(await p.locator('.qnav button').count(), n); assert.deepEqual(p.errs, []); return `${n} questions refaites`;
+  },
+  async 'corbeille-des-cours'() { // supprimer, se raviser tout de suite, supprimer encore, récupérer plus tard, effacer pour de bon
+    const p = await open({ opt: IPHONE }); await addText(p, simple, 'Plantes', 'SVT'); const id = await st(p, 's => Object.keys(s.courses)[0]'), cards = await st(p, 's => Object.keys(s.cards).length'); await p.evaluate(id => { const n = LOS.store.state.courses[id].analysis.notions[0]; LOS.store.record({ notionId: n.id, dim: 'rappel', ok: 1 }); }, id);
+    const del = async () => { await nav(p, `c--${id}--bilan`); await still(p); await p.click('[data-act=del-course]'); await p.click('dialog .danger, dialog .main'); await p.waitForFunction(() => location.hash === '#cours'); };
+    await del(); await p.click('#toast button'); await p.waitForFunction(() => Object.keys(LOS.store.state.courses).length === 1); assert.equal(await st(p, 's => Object.keys(s.cards).length'), cards); assert.equal(await st(p, 's => s.evidence.length'), 1);
+    await del(); await p.waitForSelector('.tobin a'); await p.reload(); await p.waitForSelector('body[data-ready]'); await nav(p, 'supprimes'); assert.match(await p.innerText('.binned'), /Plantes[\s\S]*30 jours/); assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); await p.click('[data-act=bin-back]'); await p.waitForFunction(() => Object.keys(LOS.store.state.courses).length === 1); assert.equal(await st(p, 's => Object.keys(s.cards).length'), cards);
+    await del(); await nav(p, 'supprimes'); await p.click('[data-act=bin-drop]'); await p.click('dialog .danger, dialog .main'); await p.waitForFunction(() => !Object.keys(LOS.store.state.bin).length); assert.match(await p.innerText('#view'), /vide/); assert.deepEqual(p.errs, []);
+  },
+});

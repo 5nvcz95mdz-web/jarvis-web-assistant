@@ -4,7 +4,7 @@ export const all = courseId => Object.values(store.state.episodes).filter(e => !
 const queue = [], subs = new Set(); export const job = { id: null, done: 0, lines: [], ctl: null, error: '', failed: null }; export const onJob = f => subs.add(f); const say = () => subs.forEach(f => f(job));
 export function create(course, opt) {
   const p = store.state.profile, e = episode(course, { ...opt, info: store.info }); if (!e) return null; const id = uid('e'), t = Date.now(), E = engine(p);
-  store.state.episodes[id] = { id, courseId: course.id, title: e.title, format: e.format, detail: opt.detail || 'normal', chapterId: opt.chapterId || null, minutes: opt.minutes, lines: e.lines, notions: e.notions, rest: e.rest, marks: null, duration: null, audio: null, at: 0, line: 0, by: 'cours', createdAt: t, updatedAt: t }; store.changed();
+  store.state.episodes[id] = { id, courseId: course.id, title: e.title, format: e.format, detail: opt.detail || 'normal', chapterId: opt.chapterId || null, minutes: opt.minutes, weak: !!opt.weak, docs: opt.docs || null, lines: e.lines, notions: e.notions, rest: e.rest, marks: null, duration: null, audio: null, at: 0, line: 0, by: 'cours', createdAt: t, updatedAt: t }; store.changed();
   if (E.kind === 'naturelle') produce(id); return id;
 }
 export const about = e => e.duration ? Math.max(1, Math.round(e.duration / 60)) : lasting(e.lines), waiting = id => queue.includes(id);
@@ -21,5 +21,7 @@ async function next() {
 // Son d'une réplique pendant la fabrication : tout de suite si elle est prête, sinon dès qu'elle l'est.
 export const line = i => job.lines[i] ? Promise.resolve(job.lines[i]) : new Promise((ok, no) => (job.waiters[i] ||= []).push({ ok, no }));
 export function cancel(id) { const i = queue.indexOf(id); if (i >= 0) { queue.splice(i, 1); return say(); } if (job.id === id) job.ctl.abort(); }
-export async function remove(id) { const e = get(id); if (!e) return; cancel(id); store.forget(id); delete store.state.episodes[id]; store.changed(); if (e.audio) await db.del(e.audio, 'blobs'); }
+// Le fichier son reste jusqu'au prochain ménage : la suppression peut s'annuler.
+export function remove(id) { const e = get(id); if (!e) return null; cancel(id); store.forget(id); delete store.state.episodes[id]; store.changed(); return e; }
+export function putBack(e) { delete store.state.gone[e.id]; store.state.episodes[e.id] = { ...e, updatedAt: Date.now() }; store.changed(); }
 export const canFile = () => fileEngine(store.state.profile).kind;

@@ -22,6 +22,9 @@ Ce fichier dit comment l'application se protège. Ce qu'elle fait des données e
 * **Réponse d'une IA** : affichée comme du texte, jamais exécutée. Le modèle ne reçoit que des extraits du cours et ne peut déclencher aucune action. Un document piégé peut fausser une réponse, pas lire ni envoyer des données.
 * **Texte collé** : l'éditeur ne garde que les éléments prévus ; scripts, cadres et liens `javascript:` sont retirés (testé).
 
+* **Cours reçu d'un camarade** : fichier de 6 Mo au plus, relu champ par champ. Un champ inconnu est ignoré, les types et les tailles sont bornés, les caractères invisibles qui inversent un texte sont retirés, et l'analyse est refaite sur l'appareil. Rien n'entre sans l'accord de l'élève (testé).
+* **Cours ou cahier envoyé** : construit à partir d'un état vide où l'on ajoute ce qui doit partir. Une donnée nouvelle dans l'application ne peut donc pas y entrer par oubli (testé).
+
 ## Dépenses
 Limite par jour, budget par mois, interrupteur général (testés avec un service imité). **Ce ne sont pas des garanties** : le calcul part de prix relevés et de quantités parfois estimées, et la même clé peut servir ailleurs. Seul le plafond du fournisseur protège vraiment.
 

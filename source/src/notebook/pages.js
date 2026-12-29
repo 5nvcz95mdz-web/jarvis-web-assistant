@@ -1,5 +1,5 @@
 // Pages de cahier : une entrée de base de données par page, enregistrée peu après chaque trait ou chaque frappe.
-import * as db from '../core/db.js'; import * as store from '../core/store.js'; import { uid } from '../core/util.js'; import { docText, docImages } from './doc-text.js';
+import * as db from '../core/db.js'; import * as store from '../core/store.js'; import { filesOf as binned } from '../core/bin.js'; import { uid } from '../core/util.js'; import { docText, docImages } from './doc-text.js';
 export const PAPERS = { seyes: 'Grands carreaux', ligne: 'Lignée', petits: 'Petits carreaux', points: 'À points', blanc: 'Blanche', maths: 'Mathématiques', cornell: 'Prise de notes' };
 export const A4 = { w: 1000, h: 1414 };
 export const blankPage = (kind = 'ink', o = {}) => ({ id: uid('p'), kind, w: A4.w, h: A4.h, paper: 'seyes', ...(kind === 'text' ? { doc: null } : { strokes: [], items: [] }), v: {}, createdAt: Date.now(), updatedAt: Date.now(), ...o });
@@ -61,6 +61,7 @@ export async function file(id) { if (!fileCache.has(id)) { const b = (await db.g
 // Fichiers qu'aucune page ne cite plus : retirés pour ne pas remplir l'appareil.
 export async function sweep() {
   const used = new Set(), known = new Set(); for (const nb of Object.values(store.state.notebooks)) { const ids = [...nb.pages, ...(nb.bin || [])].map(p => p.id); for (const r of nb.recs || []) { if (r.file) used.add(r.file); if (r.live) known.add('rec:' + r.id); } ids.forEach(i => known.add(i)); for (const p of await db.getMany(ids)) if (p) filesOf(p).forEach(f => used.add(f)); }
+  for (const b of Object.values(store.state.bin)) for (const f of binned(b)) used.add(f);
   for (const c of Object.values(store.state.cards)) if (c.image) used.add(c.image); for (const p of Object.values(store.state.plates)) used.add(p.image); for (const e of Object.values(store.state.episodes)) if (e.audio) used.add(e.audio);
   let n = 0; for (const k of await db.keys('blobs')) if (/^f/.test(k) && !used.has(k) && !fileCache.has(k) && !recent(k)) { await db.del(k, 'blobs'); n++; } else if ((/^thumb:/.test(k) && !known.has(k.slice(6))) || (/^rec:/.test(k) && !known.has(k.split(':').slice(0, 2).join(':')))) await db.del(k, 'blobs'); return n;
 }

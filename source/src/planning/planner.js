@@ -15,12 +15,16 @@ export function ordered(notions, info) {
   const visit = (n, trail) => { if (done.has(n.id) || trail.has(n.id)) return; trail.add(n.id); for (const p of n.prereq) if (by.has(p) && info(by.get(p)).status === 'nouvelle') visit(by.get(p), trail); if (!done.has(n.id)) { done.add(n.id); out.push(n); } };
   for (const n of notions) visit(n, new Set()); return out;
 }
-export function plan({ courses, cards, info, profile, stats, recent = {}, now = Date.now(), horizon = 14 }) {
+// Un examen blanc aux quatre cinquièmes du chemin. Un second la veille seulement si le premier est assez loin : deux de suite n'apprennent rien.
+const mock = (ex, d) => { const first = ex > 4 ? Math.round(ex * .8) : null; return d === first || ex - d === 1 && (first == null || d - first > 1); };
+export function plan({ courses, cards, info, profile, stats, recent = {}, now = Date.now(), horizon = 14, focus = {}, only = false, foresee = false }) {
   const lv = level(profile.level), band = bandOf(profile.level), days = [];
   const pools = courses.filter(c => !c.archived && !(c.examDate && daysUntil(c.examDate, now) < 0)).map(c => {
     const ex = daysUntil(c.examDate, now), rank = Object.fromEntries(c.analysis.chapters.map((x, i) => [x.id, i]));
     const ns = c.analysis.notions.filter(n => { const m = info(n); return m.status !== 'maitrisee' && !(m.status === 'encours' && m.last > startOfDay(now)); }).map(n => ({ n, p: priority(n, info(n), ex, rank[n.chapterId]) })).sort((a, b) => b.p - a.p).map(x => x.n);
-    return { c, ex, queue: ordered(ns, info), total: ns.length };
+    // Un contrôle préparé donne l'ordre : ses notions d'abord, dans l'ordre choisi. Le reste du cours vient après, ou pas du tout.
+    const f = focus[c.id], at = f && new Map(f.map((id, i) => [id, i])), queue = !at ? ordered(ns, info) : [...ns.filter(n => at.has(n.id)).sort((a, b) => at.get(a.id) - at.get(b.id)), ...(only ? [] : ordered(ns.filter(n => !at.has(n.id)), info))];
+    return { c, ex, queue, total: ns.length };
   });
   for (let d = 0; d < horizon; d++) {
     const t = addDays(startOfDay(now), d), tired = d === 0 ? profile.fatigue || 0 : 0;
@@ -32,6 +36,9 @@ export function plan({ courses, cards, info, profile, stats, recent = {}, now = 
       const sel = [...due].sort((a, b) => (recall(a, now) ?? 1) - (recall(b, now) ?? 1)).slice(0, n), min = Math.max(1, Math.round(n * CARD_MIN));
       items.push({ kind: 'revision', cards: sel.map(c => c.id), total: due.length, min, activity: 'cartes', skill: 'memorisation', title: `${n} carte${n > 1 ? 's' : ''} à revoir`, goal: 'Retrouver de mémoire avant d’oublier' }); left -= min;
     }
+    // Prévision : ce qui aura été appris un, trois et sept jours plus tôt demandera un rappel ce jour-là.
+    const back = foresee ? [1, 3, 7].flatMap(k => days[d - k]?.items.filter(i => i.kind === 'notion') || []) : [];
+    if (back.length) { const min = Math.min(Math.round(budget * .5), Math.max(2, Math.round(back.length * 1.2))); items.push({ kind: 'rappel', notionIds: back.map(i => i.notionId), titles: back.map(i => i.title), courseId: back[0].courseId, min, activity: 'cartes', skill: 'memorisation', title: 'Rappel', goal: 'Retrouver de mémoire avant d’oublier' }); left -= min; }
     let guard = 0, newToday = 0;
     while (left >= 4 && guard++ < 40 && newToday < band.newPerDay) {
       const live = pools.filter(p => p.queue.length && !(p.ex != null && d >= p.ex) && !(p.ex != null && p.ex > 4 && d > p.ex * .8)); if (!live.length) break;
@@ -43,7 +50,7 @@ export function plan({ courses, cards, info, profile, stats, recent = {}, now = 
       items.push({ kind: 'notion', courseId: p.c.id, notionId: n.id, title: n.title, status: m.status, min, difficulty: n.difficulty, skill: s.skill, support: s.support, activity: s.activity, reasons: s.reasons, goal: m.status === 'nouvelle' ? 'Découvrir puis dire avec ses mots' : m.status === 'oubliee' ? 'Réactiver' : 'Consolider' });
       left -= min; newToday++;
     }
-    for (const p of pools) if (p.ex != null && d < p.ex && (p.ex - d === 1 || (p.ex > 4 && d === Math.round(p.ex * .8))) && left >= 0) items.push({ kind: 'examen', courseId: p.c.id, title: `Examen blanc : ${p.c.title}`, min: Math.min(20, Math.max(8, budget >> 1)), activity: 'examen', skill: 'examens', goal: 'Vérifier dans les conditions réelles' });
+    for (const p of pools) if (p.ex != null && d < p.ex && mock(p.ex, d) && left >= 0) items.push({ kind: 'examen', courseId: p.c.id, title: `Examen blanc : ${p.c.title}`, min: Math.min(20, Math.max(8, budget >> 1)), activity: 'examen', skill: 'examens', goal: 'Vérifier dans les conditions réelles' });
     days.push({ date: dayKey(t), t, budget, items, minutes: items.reduce((a, i) => a + i.min, 0), exams: pools.filter(p => p.ex === d).map(p => p.c.title) });
   }
   const unplanned = pools.map(p => ({ courseId: p.c.id, title: p.c.title, left: p.queue.length, ex: p.ex })).filter(x => x.left && x.ex != null && x.ex <= horizon);

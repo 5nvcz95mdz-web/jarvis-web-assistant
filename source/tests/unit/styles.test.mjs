@@ -3,7 +3,7 @@ import test from 'node:test'; import assert from 'node:assert/strict'; import { 
 const KNOWN = new Set(['.nbv', '.pager', '.blk', '.opening']); // compléments voulus du même élément
 const flat = s => { let out = '', i = 0; s = s.replace(/\/\*[\s\S]*?\*\//g, ''); while (i < s.length) { if (/^@(media|supports|container)/.test(s.slice(i, i + 11))) { let j = s.indexOf('{', i) + 1, n = 1; while (n) n += { '{': 1, '}': -1 }[s[j++]] || 0; i = j; } else out += s[i++]; } return out; };
 test('une classe n’est définie qu’une fois', async () => {
-  const seen = {}, twice = []; for (const f of ['styles', 'screens', 'notebook']) for (const [, c] of flat(await readFile(new URL(`../../src/ui/${f}.css`, import.meta.url), 'utf8')).matchAll(/(?:^|\})\s*(\.[\w-]+)(?=\{)/g)) { if (seen[c] && !KNOWN.has(c)) twice.push(c); seen[c] = 1; }
+  const seen = {}, twice = []; for (const f of ['styles', 'look', 'screens', 'notebook']) for (const [, c] of flat(await readFile(new URL(`../../src/ui/${f}.css`, import.meta.url), 'utf8')).matchAll(/(?:^|\})\s*(\.[\w-]+)(?=\{)/g)) { if (seen[c] && !KNOWN.has(c)) twice.push(c); seen[c] = 1; }
   assert.deepEqual(twice, []);
 });
 test('une action n’est définie qu’une fois', async () => {

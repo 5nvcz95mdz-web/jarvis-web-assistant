@@ -34,14 +34,20 @@ Statuts : *non commencée*, *en développement*, *implémentée* (codée, jamais
 | | Schémas à légender : légendes imprimées repérées et cachées, à montrer ou à nommer | testée sur des images fabriquées pour l'essai |
 | | Frises à remettre en ordre, formules à manipuler, deviner avant de lire | testée |
 | | Annales et QCM depuis un texte, un PDF ou une photo, dossiers progressifs | testée sur des sujets fabriqués pour l'essai |
+| | Carte de tes connaissances : notions, liens, ponts entre cours, et la raison de chaque état | testée |
+| | Préparer un contrôle : sept assistants, plan jour par jour, questions vérifiées dans le cours | testée |
+| | Le calcul d'une formule, pas à pas | testée |
 | Organiser | Devoirs, contrôles, phrases comme « DM de maths vendredi », semaine, mois, export vers l'agenda du téléphone | testée |
 | | Emploi du temps, semaines A et B, import d'un calendrier .ics | testée sur des calendriers fabriqués |
 | | Minuteur, pauses, sons, historique | testée |
 | | Accueil personnalisable, recherche partout | testée |
 | Débuter | Menu simple ou complet, dix visites guidées qui constatent les vrais gestes, guides illustrés | testée, jamais observée avec un débutant |
-| Affichage | Style iOS 26 : barres en verre flottantes, clair et sombre, transparence réduite, texte agrandi | testée dans Chromium ; imitation du verre d'Apple, à voir dans Safari |
+| Affichage | Identité « Aube », inspirée d'iOS 26 : fond vivant réglable, commandes en verre, clair et sombre, animations et transparence réduites, texte agrandi | testée dans Chromium ; verre imité, à voir dans Safari |
+| | Français, anglais, espagnol, arabe de droite à gauche : l'interface, pas les cours | testée ; traductions jamais relues par une personne dont c'est la langue |
 | Écouter, voir | Dix voix naturelles (123 Mo, facultatif), sinon voix de l'appareil ou intégrée ; podcasts ; vidéo animée MP4 | testée sur ordinateur ; vitesse inconnue sur téléphone |
-| Données | Hors ligne, contrôle et réparation de chaque fichier, aucun envoi, sauvegarde chiffrée, fusion de deux appareils | testée |
+| Partager | Envoyer un cours ou un cahier par fichier, informations personnelles repérées et cachées, aucun compte | testée entre deux navigateurs |
+| Données | Cours supprimés récupérables 30 jours, historique des créations | testée |
+| | Hors ligne, contrôle et réparation de chaque fichier, aucun envoi, sauvegarde chiffrée, fusion de deux appareils | testée |
 | | Synchronisation automatique entre appareils | non commencée : elle demande un serveur ; la sauvegarde la remplace |
 | | Dictée et transcription d'un cours enregistré (54 Mo, facultatif), mots douteux à vérifier | testée avec des voix de synthèse |
 | | Rappels quand l'application est fermée | non commencée : elle demande un serveur ; l'export vers l'agenda la remplace |
@@ -53,9 +59,9 @@ Statuts : *non commencée*, *en développement*, *implémentée* (codée, jamais
 
 **Produit** : [Vision](docs/PRODUCT_VISION.md) · [Audit de l'expérience](docs/UX_AUDIT.md) · [Premiers pas](docs/ONBOARDING.md) · [Design](docs/DESIGN_SYSTEM.md) · [Mode d'emploi](docs/USER_GUIDE.md) · [Installation](docs/INSTALLATION.md)
 
-**Technique** : [Architecture](docs/ARCHITECTURE.md) · [Sans internet](docs/OFFLINE_ARCHITECTURE.md) · [Ce que l'IA fait](docs/AI_CAPABILITIES.md) · [Services d'IA](docs/AI_PROVIDERS.md) · [Choix de l'IA](docs/AI_ROUTER.md) · [Comparaison des modèles](docs/AI_MODEL_COMPARISON.md) · [Sécurité](docs/SECURITY.md) · [Confidentialité](docs/PRIVACY.md) · [Dépendances](docs/DEPENDENCIES.md)
+**Technique** : [Notes techniques](docs/TECHNICAL_NOTES.md) · [Architecture](docs/ARCHITECTURE.md) · [Sans internet](docs/OFFLINE_ARCHITECTURE.md) · [Ce que l'IA fait](docs/AI_CAPABILITIES.md) · [Services d'IA](docs/AI_PROVIDERS.md) · [Choix de l'IA](docs/AI_ROUTER.md) · [Comparaison des modèles](docs/AI_MODEL_COMPARISON.md) · [Sécurité](docs/SECURITY.md) · [Confidentialité](docs/PRIVACY.md) · [Dépendances](docs/DEPENDENCIES.md)
 
-**Recherche** : [Apprentissage](docs/LEARNING_SCIENCE.md) · [Learning Skills](docs/LEARNING_SKILLS.md) · [Fiches de recherche](docs/RESEARCH_DATABASE.md)
+**Recherche** : [Apprentissage](docs/LEARNING_SCIENCE.md) · [Learning Skills](docs/LEARNING_SKILLS.md) · [Fiches de recherche](docs/RESEARCH_DATABASE.md) · [Travailler à plusieurs](docs/COMMUNITY_STUDY.md)
 
 ## Développer
 
