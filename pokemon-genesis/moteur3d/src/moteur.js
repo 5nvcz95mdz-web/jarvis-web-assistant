@@ -7,11 +7,12 @@ import { UE } from './eau.js';
 import { heure, dedans, dome, METEO } from './ciel.js';
 import { Camera } from './camera.js';
 import { Post, QUALITES } from './post.js';
+import { NIV } from './champ.js';
 export class Moteur {
   static async creer(toile, res, qualite = 'haute') { const m = new Moteur(); await m.init(toile, res, qualite); return m; }
   async init(toile, res, qualite) {
     this.r = new T.WebGLRenderer({ canvas: toile, antialias: false, powerPreference: 'high-performance', alpha: false }); this.r.outputColorSpace = T.LinearSRGBColorSpace; this.r.shadowMap.enabled = false; this.r.info.autoReset = false; const [sols, reliefs, feuilles, fleurs] = await Promise.all([res.sols, res.reliefs, res.feuilles, res.fleurs].map(pixels)); const n = sols.height / 128; U.uSols.value = pile(sols, n); U.uReliefs.value = pile(reliefs, n); UP.uFeuilles.value = atlas(feuilles); UP.uFleurs.value = atlas(fleurs); UP.uRampes.value = rampes(); U.uBruitT.value = bruit256();
-    this.q = { ...QUALITES[qualite] }; this.ombres = new Ombres(this.q.ombres); this.monde = new Monde(this.ombres, { reliefs }); this.monde.rayon = this.q.rayon; this.cam = new Camera(); this.plancher = (x, z) => this.monde.champ.niveau(x, z) * 2 + .1; this.post = new Post(this.r, this.q); this.monde.scene.add(this.dome = dome()); this.h = 10; this.miroir = new T.PerspectiveCamera(); this.rtM = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType }); UE.uReflet.value = this.rtM.texture; this.taille(toile.clientWidth || 1280, toile.clientHeight || 720);
+    this.q = { ...QUALITES[qualite] }; this.ombres = new Ombres(this.q.ombres); this.monde = new Monde(this.ombres, { reliefs }); this.monde.rayon = this.q.rayon; this.cam = new Camera(); this.plancher = (x, z) => this.monde.champ.niveau(x, z) * NIV + .1; this.post = new Post(this.r, this.q); this.monde.scene.add(this.dome = dome()); this.h = 10; this.miroir = new T.PerspectiveCamera(); this.rtM = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType }); UE.uReflet.value = this.rtM.texture; this.taille(toile.clientWidth || 1280, toile.clientHeight || 720);
   }
   regler(nom) { // change de qualité en cours de partie
     this.q = { ...QUALITES[nom] }; this.ombres.regler(this.q.ombres); this.monde.rayon = this.q.rayon; this.post.q = this.q; this.taille(this.lw, this.lh); }

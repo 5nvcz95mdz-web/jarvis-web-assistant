@@ -16,3 +16,7 @@
 | « Bad memory Load8 0xe3a02005 » après le surnom d'un Pokémon | Défaut du moteur : l'écran de surnom anime ses éléments une image après sa libération | Test ajouté dans `CB2_NamingScreen` |
 | « Bad memory » dans `BuildNewString` pendant les combats | Défaut du moteur : la coupure automatique des lignes lit des lignes jamais remplies | Seules les lignes utilisées sont relues (`src/line_break.c`) |
 | Scène du port de Poivressel | Archie absent si l'on entre au port sans parler au Capt. Poupe | Impossible en jeu : il se tient devant la porte ; vérifié |
+| « Fichier de sauvegarde effacé » après reprise | La page copiait la sauvegarde pendant que le jeu l'écrivait | Copie seulement quand la mémoire n'a pas bougé depuis 75 images (`sauvegarde.js`) |
+| Carte 2D visible à l'entrée en combat | Le jeu dessine sa transition sur sa propre carte | Transition 3D propre (`assaut` dans `principal.js`) tant que `transition` est vrai |
+| Vitesse sur une vraie carte graphique | Jamais mesurée : ce conteneur n'a qu'un rendu logiciel (15 à 40 images/s) | Réglage automatique de la qualité ; demander le retour de l'utilisateur |
+| Route 121, est | Le marcheur d'essai ne trouve pas de chemin en (41,10) | À éclaircir (jumelles sur le passage ou altitude) |

@@ -685,6 +685,26 @@ index 93daa17b..33546a56 100644
 +	specialvar VAR_RESULT, Genesis_NombreBadges
 +	call_if_lt VAR_RESULT, 8, Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle
  	return
+diff --git a/data/maps/Route111/map.json b/data/maps/Route111/map.json
+index f4fc4d9b..6d40c542 100644
+--- a/data/maps/Route111/map.json
++++ b/data/maps/Route111/map.json
+@@ -642,2 +642,15 @@
+       "flag": "FLAG_HIDE_ROUTE_111_ROCK_SMASH_TIP_GUY"
++    },
++    {
++      "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
++      "x": 9,
++      "y": 66,
++      "elevation": 3,
++      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
++      "movement_range_x": 1,
++      "movement_range_y": 1,
++      "trainer_type": "TRAINER_TYPE_NONE",
++      "trainer_sight_or_berry_tree_id": "0",
++      "script": "Genesis_EventScript_GuideDesert",
++      "flag": "0"
+     }
 diff --git a/data/maps/Route119/map.json b/data/maps/Route119/map.json
 index 481302c5..89423ec1 100644
 --- a/data/maps/Route119/map.json
@@ -903,6 +923,15 @@ index d6320f48..3eed886d 100644
 +    "Valaurore_Moulin",
 +    "CoteEmbruns_Phare"
    ]
+diff --git a/data/scripts/hall_of_fame.inc b/data/scripts/hall_of_fame.inc
+index fc082870..2c793649 100644
+--- a/data/scripts/hall_of_fame.inc
++++ b/data/scripts/hall_of_fame.inc
+@@ -49,3 +49,3 @@ EverGrandeCity_HallOfFame_EventScript_ReadyReceiveSSTicketEvent::
+ EverGrandeCity_HallOfFame_EventScript_ReadyDexUpgradeEvent::
+-	setvar VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1
++	setvar VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 3 @ Pokédex national reçu dès le départ
+ 	return
 diff --git a/data/specials.inc b/data/specials.inc
 index 26c8453a..a9e003dd 100644
 --- a/data/specials.inc
@@ -5074,6 +5103,19 @@ index 4df68cca..b1d62cfe 100644
 +        return 0;
 +
      nationalDexNo--;
+diff --git a/src/pokenav_match_call_list.c b/src/pokenav_match_call_list.c
+index 48640432..2399179d 100755
+--- a/src/pokenav_match_call_list.c
++++ b/src/pokenav_match_call_list.c
+@@ -4,2 +4,3 @@
+ #include "event_data.h"
++#include "genesis_monde.h"
+ #include "gym_leader_rematch.h"
+@@ -516,3 +517,3 @@ static bool32 ShouldDoNearbyMessage(void)
+             if (GetMatchCallMapSec(selection) == gMapHeader.regionMapSectionId
+-             && FlagGet(FLAG_BADGE05_GET) == TRUE)
++             && Genesis_NombreBadges() >= 5)
+             {
 diff --git a/src/scrcmd.c b/src/scrcmd.c
 index 2227354a..9daffbcf 100644
 --- a/src/scrcmd.c

@@ -1,5 +1,5 @@
 """Compile le jeu : work/genesis (sources) -> français injecté -> work/build -> make. Incrémental.
-   construire.py <dossier de travail> [--sans-make] [cibles make…]"""
+   construire.py <dossier de travail> [--sans-make] [--livraison] [cibles make…]"""
 import sys, os, json, subprocess, time, shutil
 G = os.path.abspath(sys.argv[1]); args = sys.argv[2:]; S = G+'/work/genesis'; B = G+'/work/build'; J = G+'/work/build.json'
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -44,7 +44,7 @@ for f, cases in (json.load(open(r)) if os.path.exists(r) else {}).items():
     if open(B+'/'+f, 'rb').read() != bytes(d): open(B+'/'+f, 'wb').write(d)
 open(B+'/.histignore', 'w').close()          # la copie de compilation n'a pas d'historique git
 if '--sans-make' in args: sys.exit(0)
-cibles = [a for a in args if not a.startswith('--')] or ['rom']
+cibles = [a for a in args if not a.startswith('--')] or (['release'] if '--livraison' in args else ['rom'])   # --livraison : sans banc d'essai ni menus de mise au point
 r = subprocess.run(['make', f'-j{os.cpu_count()}', *cibles], cwd=B, capture_output=True, text=True); t = r.stdout+r.stderr
 open(G+'/work/build.log', 'w').write(t)
 utile = [l for l in t.split('\n') if any(k in l for k in ('error', 'Error', 'warning:', 'undefined', 'overflow', '%', 'Assembler'))]
