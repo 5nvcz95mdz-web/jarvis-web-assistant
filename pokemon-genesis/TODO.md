@@ -1,29 +1,25 @@
 # Feuille de route unique (version HD hybride)
 
-## 2. Stabiliser ✔ · 3. Audit ✔ (`KNOWN_ISSUES.md`)
+Réparer ✔ · Stabiliser ✔ · Audit ✔ · Direction artistique ✔ · Recherche, bible et architecture de l'histoire ✔ (`narration/`)
 
-## 4. Direction artistique ✔ (D46)
+## A. L'histoire, par tranches
+- [ ] 1. Socle : état du récit, planificateur, mise en scène, Carnet, vagues d'oubli
+- [ ] 2. Prologue et acte I : personnages, scènes, cerf-volant, rencontres et Dresseurs de la vallée
+- [ ] 3. Acte II : Véra, Copistes, Lavis, tablettes, onze absents ; grottes 3D utiles (Granite, Site Météore)
+- [ ] 4. Acte III : épisodes 8 à 14 relus, fête d'Atalanopolis, marée
+- [ ] 5. Acte IV : tombeaux, Route Victoire, Ligue, pierre et fins
+- [ ] 6. Acte V et épilogue : combat de la berceuse
 
-## 5. Environnements
-- [ ] Marges de carte nues quand la bordure est une forêt serrée ; allées de Nénucrique ; objets sans modèle (liste dans `KNOWN_ISSUES.md`)
-- [ ] Repli : tout objet inconnu dressé en découpe ; portes de grotte
-- [ ] Grottes en 3D ; Pilier Céleste, épave, Tour Mirage, repaires
-- [ ] Hauteur du joueur sur les rails
+## B. Au service de l'histoire
+- [ ] Souterrains en 3D (`grotte.js` commencé) ; Pilier Céleste, épave, Tour Mirage, repaires ; portes de grotte
+- [ ] Combats dans une arène 3D (D45)
+- [ ] Écran-titre et crédits français propres à Genesis ; menus HD ; commandes modifiables ; berceuse et ambiances
+- [ ] Portraits dessinés du Carnet
 
-## 6. Animation
-- [ ] Combats dans une arène 3D (D45) ; transitions ; départ, arrêt et saut du joueur
+## C. Monde et équilibre
+- [ ] Marges de carte nues ; allées de Nénucrique ; objets sans modèle, repli dressé en découpe (`KNOWN_ISSUES.md`)
+- [ ] Écosystèmes par biome et par heure ; évolutions sans échange ; courbe d'expérience et d'argent
+- [ ] Vol vers Valaurore ; dialogues qui citent encore des badges ; 267 objets à texte neutre ; 436 textes anglais signalés à la compilation ; Pokédex détaillé ; carte du PokéNav
 
-## 7. Monde ouvert
-- [ ] Carte de mer « Détroit » ; vallée : rencontres, Dresseurs, quêtes, objets, carte du monde, Vol
-- [ ] Carte et objectifs consultables sans quitter la 3D
-
-## 8. Pokédex · 9. Équilibrage · 10. Contenu
-- [ ] Écosystèmes par biome et par heure ; évolutions sans échange ; équipes, courbe d'expérience et d'argent
-- [ ] Quêtes, PNJ à horaires, journal ; dialogues qui citent encore des badges
-
-## 11. Finition
-- [ ] Écran-titre et crédits français propres à Genesis ; dialogues et menus HD ; sons d'ambiance
-- [ ] 267 objets à texte neutre (`align/objets_neutres.json`), 436 textes encore en anglais signalés à la compilation, Pokédex détaillé, carte du PokéNav
-
-## 12. Essais · 13. Livraison
+## D. Essais et livraison
 - [ ] Parcours à pied de Mérouville, Bois Clémenti, Lavandia, Vergazon ; Vol, Champions dans le désordre, PNJ de la vallée

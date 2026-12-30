@@ -6,11 +6,13 @@ Cette branche contient, dans `pokemon-genesis/`, le projet **Pokémon Genesis �
 1. `pokemon-genesis/PROJECT_STATE.md` : état actuel et prochaine étape précise
 2. `pokemon-genesis/TODO.md` : priorités
 3. `pokemon-genesis/DESIGN_DECISIONS.md` et `pokemon-genesis/KNOWN_ISSUES.md` : décisions à respecter, pistes déjà rejetées
-4. `pokemon-genesis/TECHNICAL_ARCHITECTURE.md` : au besoin
+4. `pokemon-genesis/narration/ARCHITECTURE.md`, puis `BIBLE.md` du même dossier avant d'écrire la moindre scène
+5. `pokemon-genesis/TECHNICAL_ARCHITECTURE.md` : au besoin
 
 Règles permanentes :
 - **Un seul projet officiel : la version HD hybride 2D/3D** (page 3D `pokemon-genesis/moteur3d/` qui exécute notre jeu comme noyau). Ne plus développer ni livrer de version 2D, ne jamais créer de version parallèle, ne plus demander de choisir.
-- Ordre imposé : réparer, stabiliser, audit, direction artistique, environnements, animation, monde ouvert, Pokédex, équilibrage, contenu, finition, essais, livraison (`TODO.md`).
+- Ordre actuel : **l'histoire d'abord** (« Le Vœu d'oubli », D47), acte par acte, chaque acte jouable et essayé avant le suivant ; environnements, animation, équilibrage, interface et son avancent au service de l'acte en cours (`TODO.md`).
+- Ne jamais trahir les règles du vœu (partie 3 de la bible) ; textes nouveaux originaux, sans genre imposé au joueur.
 - Tout est en **français** : jeu, documentation, rapports, messages à l'utilisateur. L'anglais ne subsiste que dans le code.
 - Ne pas refaire une tâche terminée ni revenir sur une décision sans raison technique.
 - Après chaque étape importante : mettre à jour les fichiers de mémoire (dont `TEST_REPORT.md` et `ASSET_CATALOG.md`) puis `pokemon-genesis/outils/sauver.sh <dossier de travail> "message"`.
