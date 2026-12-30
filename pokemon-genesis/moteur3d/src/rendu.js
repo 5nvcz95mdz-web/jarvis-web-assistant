@@ -46,10 +46,13 @@ float ombre(vec3 p, vec3 n){
 float nuages(vec3 p){ vec2 q = p.xz-uSoleil.xz/max(.25, uSoleil.y)*p.y; float n = texture(uBruitT, q*.0085+uTemps*vec2(.0021, .0009)).r*.65+texture(uBruitT, q*.021-uTemps*vec2(.0012, -.0018)).g*.35; return 1.-uNuages*smoothstep(.46, .66, n); }
 vec3 lampes(vec3 p, vec3 n, float enveloppe){ vec3 s = vec3(0.); for(int i = 0; i < NL; i++){ if(i >= uNL) break; vec3 v = uLampe[i].xyz-p; float d2 = dot(v, v), r = uLampe[i].w, a = max(0., 1.-d2/(r*r)); s += uLampeC[i]*a*a*max(0., (dot(n, v)/sqrt(d2+.01)+enveloppe)/(1.+enveloppe))/(1.+d2*.35); } return s; }
 // enveloppe : part de lumière qui contourne la forme (feuillages, personnages)
-vec3 eclairer(vec3 a, vec3 n, vec3 p, float ao, float enveloppe, float traverse){
+// charte (D46) : aucune matière n'est plus claire qu'un crépi au soleil ; la nuit éteint les couleurs loin des lampes
+vec3 recevoir(vec3 a, vec3 q, vec3 n, vec3 p, float ao, float enveloppe, float traverse){
   float d = dot(n, uSoleil), o = ombre(p, n)*nuages(p); vec3 l = uLum*max(0., (d+enveloppe)/(1.+enveloppe))*o; l += uLum*traverse*max(0., -d)*.6*o;
-  l += mix(uAmbB, uAmbH, n.y*.5+.5)*ao; l += lampes(p, n, enveloppe)*mix(1., ao, .5); return a*l;
+  l += mix(uAmbB, uAmbH, n.y*.5+.5)*ao; return q*l+a*lampes(p, n, enveloppe)*mix(1., ao, .5);
 }
+vec3 eclairer(vec3 a, vec3 n, vec3 p, float ao, float enveloppe, float traverse){ float y = dot(a, vec3(.2126, .7152, .0722)), k = 1.+max(0., y-.42)*.7; a /= k; return recevoir(a, mix(a, vec3(y/k)*vec3(.92, 1., 1.10), .5*uNuit), n, p, ao, enveloppe, traverse); }
+vec3 eclairerVif(vec3 a, vec3 n, vec3 p, float ao, float enveloppe, float traverse){ return recevoir(a, a*(1.+.45*uNuit), n, p, ao, enveloppe, traverse); } // personnages : toujours lisibles, même la nuit
 vec3 brumer(vec3 c, vec3 p){ vec3 v = p-uOeil; float d = length(v); v /= d; float f = 1.-exp(-max(0., d-uBrumeP.x)*uBrumeP.y); f = max(f, (1.-exp(-max(0., d-uBrumeP.x*.6)*uBrumeP.y*2.))*smoothstep(1.2, -1.2, p.y)*uBrumeP.z); vec3 t = uBrume+uLum*pow(max(0., dot(v, uSoleil)), 6.)*uBrumeP.w*.16; return mix(c, t, clamp(f, 0., 1.)); }
 `;
 export function materiau({ sommet, pixel, uniformes = {}, ...o }) {

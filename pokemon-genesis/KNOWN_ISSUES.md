@@ -12,9 +12,9 @@
 6. Fluidité jamais mesurée sur une vraie carte graphique ni un vrai téléphone.
 
 **Moyen**
-7. Midi trop clair : sable et pavés blancs brûlés (Clémenti-Ville, Poivressel, Mérouville, Algatia).
-8. Toits bleus et violets trop saturés la nuit ; portes de grotte réduites à un rectangle noir.
-9. Même pavage partout en ville ; Route 113 sans cendre ; allées de Nénucrique en herbe.
+7. ~~Midi trop clair~~ : réglé (D46).
+8. Portes de grotte réduites à un rectangle noir (~~nuit trop saturée~~ : réglé).
+9. Allées de Nénucrique en herbe (~~pavages identiques, Route 113 sans cendre~~ : réglé).
 10. Marges nues (Myokara, Vermilava, nord de la Route 120) ; objets sans modèle (liste plus bas).
 11. Vue rapprochée qui entre dans les toits ; toits du premier plan qui cachent la scène.
 

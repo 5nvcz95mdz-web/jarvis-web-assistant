@@ -1,5 +1,5 @@
 // Conversion d'une carte d'origine en scène 3D, au moment de l'affichage : rien n'est copié dans le projet, seuls des numéros de tuiles y sont reconnus.
-import { HERBE, CHEMIN, SABLE, DALLES, MER, LAC, HAUTES, ROCHER, CENDRE, GRES, NEIGE, PLANCHER, borne, alea } from './champ.js';
+import { HERBE, CHEMIN, SABLE, DALLES, MER, LAC, HAUTES, ROCHER, CENDRE, GRES, NEIGE, PLANCHER, PAVES, LISSE, BRIQUES, borne, alea } from './champ.js';
 import { Tuiles, cases } from './tuiles.js';
 import { relief, table } from './relief.js';
 import { reperer, tabliers } from './ponts.js';
@@ -9,12 +9,14 @@ import { BATIMENTS } from './hoenn_batiments.js';
 import { PORTES } from './batir.js';
 const EAUX = new Map([[0x10, LAC], [0x11, MER], [0x12, MER], [0x13, LAC], [0x14, LAC], [0x15, MER], [0x18, LAC], [0x19, MER], [0x1A, LAC], [0x22, MER], [0x2A, MER], [0x2C, LAC], [0x2D, MER], [0x50, MER], [0x51, MER], [0x52, MER], [0x53, MER]]);
 const PONTS = new Set([0x2B, 0x70, 0x71, 0x72, 0x73, 0x74, 0x75, 0x76, 0x77, 0x78, 0x7A, 0x7B, 0x7C, 0x7D, 0x7F]);
-const GENRE = { h: HERBE, H: HAUTES, s: SABLE, t: CHEMIN, p: CHEMIN, r: ROCHER }, BASE = { [HERBE]: [92, 181, 104], [CHEMIN]: [194, 149, 99], [SABLE]: [227, 205, 159], [DALLES]: [171, 162, 146], [ROCHER]: [148, 131, 112], [CENDRE]: [166, 162, 166], [GRES]: [183, 121, 81], [NEIGE]: [238, 244, 252], [PLANCHER]: [156, 115, 81] }, ROCHE = [118, 109, 104];
+const GENRE = { h: HERBE, H: HAUTES, s: SABLE, t: CHEMIN, p: CHEMIN, r: ROCHER }, BASE = { [HERBE]: [92, 181, 104], [CHEMIN]: [194, 149, 99], [SABLE]: [227, 205, 159], [DALLES]: [171, 162, 146], [ROCHER]: [148, 131, 112], [CENDRE]: [166, 162, 166], [GRES]: [183, 121, 81], [NEIGE]: [238, 244, 252], [PLANCHER]: [156, 115, 81], [PAVES]: [213, 208, 200], [LISSE]: [218, 214, 206], [BRIQUES]: [181, 173, 164] }, ROCHE = [118, 109, 104];
 const FORT = { F: 1, G: 1, D: 1, B: 1, e: 1 };
 // couleur moyenne d'une tuile 8×8
 function couleur(T, v) { const m = T.coul ??= new Map(), k = v & 0xF3FF; if (m.has(k)) return m.get(k); const D = T.tmp8 ??= new Uint32Array(64); D.fill(0); T.tuile(v, D, 8, 0, 0); let r = 0, g = 0, b = 0, n = 0; for (const c of D) if (c >>> 24) { r += c & 255; g += c >> 8 & 255; b += c >> 16 & 255; n++; } const o = [r / (n || 1), g / (n || 1), b / (n || 1), n / 64]; m.set(k, o); return o; }
 // sol inconnu : genre d'après la couleur
 function devine([r, g, b], ville) { const M = Math.max(r, g, b), m = Math.min(r, g, b), s = M ? (M - m) / M : 0, d = M - m || 1; let t = M === r ? (g - b) / d : M === g ? 2 + (b - r) / d : 4 + (r - g) / d; t = (t * 60 + 360) % 360; if (s < .13) return ville ? DALLES : ROCHER; if (t >= 75 && t < 175) return HERBE; if (t >= 175 && t < 290) return DALLES; if (t >= 28 && t < 75) return M > 205 && s < .5 ? ville ? DALLES : SABLE : CHEMIN; return ville ? DALLES : ROCHER; }
+// pavage propre à chaque ville (jeu de tuiles secondaire) ; sols propres à une carte
+const PAVAGE = { Rustboro: PAVES, Slateport: LISSE, Mauville: BRIQUES, Lilycove: LISSE, Mossdeep: LISSE, EverGrande: LISSE, Lavaridge: PAVES, FrontiereO: LISSE, FrontiereE: LISSE }, SOL_CARTE = { '0,28': { [CHEMIN]: CENDRE, [SABLE]: CENDRE, [ROCHER]: CENDRE } };
 const lin = v => (v / 255) ** 2.2, teinte = (c, ref, f = .7) => c.map((v, k) => Math.round(borne(128 * (lin(v) / lin(ref[k])) ** f, 40, 255)));
 export function convertir(j, e) {
   const T = new Tuiles(j, e.primaire, e.secondaire), c = cases(j, e), L = e.l, H = e.h, O_ = reperer(e, T, c, table(j, e.secondaire).nom, L, H), pt = O_?.m, R = relief(j, e, T, c, emprises(e, L, H), pt), n = L * H, l = L * 2, h = H * 2, ville = e.type === 1 || e.type === 2;
@@ -39,8 +41,8 @@ export function convertir(j, e) {
     const i = y * L + x, m = T.meta(c.id(i)), mb = m.mb, V = new Map(), som = [0, 0, 0, 0], roc = [0, 0, 0, 0]; let boisee = 0; if (bati[i]) { mur[i] ||= y > 0 && !bati[i - L] ? 0 : 1; continue; }
     for (let q = 0; q < 4; q++) { let pris = false; for (let z = m.e.length - 4 + q; z >= 0; z -= 4) { const u = m.e[z], k = t[u & 1023]; if (!(u & 1023) || lignes.has(u & 1023)) continue; if (FORT[k]) { const w = couleur(T, u); for (let a = 0; a < 3; a++) roc[a] += w[a] * w[3]; roc[3] += w[3]; continue; } if (k === 'a') { boisee++; continue; } if (pris) continue; if (z >= 4 && !GENRE[k] && !(k === 'w')) continue; const w = couleur(T, u); if (w[3] < .4) continue; const g = k === 'w' ? LAC : GENRE[k] ?? devine(w, ville); V.set(g, (V.get(g) ?? 0) + 1); som[0] += w[0]; som[1] += w[1]; som[2] += w[2]; som[3]++; pris = true; } }
     let s = 255; if (EAUX.has(mb)) s = EAUX.get(mb); else if (mb === 2 || mb === 3 || mb === 9) s = HAUTES; else if (mb === 0x24) s = CENDRE; else if (mb === 0x21 || mb === 6 || mb === 0x25 || mb === 0x17) s = SABLE; else if (V.size) { let k = 0; for (const [g, q] of V) if (q > k) { k = q; s = g; } if (mur[i] && !boisee && som[3] && s !== LAC && m.e.slice(0, 4).every(u => !t[u & 1023])) s = 255; }
-    if (PONTS.has(mb)) pont[i] = 1; if (mb === 0x17 || mb === 0x16) gue[i] = 1; if (mb >= 0x38 && mb <= 0x3F) saut[i] = mb - 0x37; if (boisee && s === 255) s = HERBE; sol[i] = s;
-    if (som[3] && BASE[s] && s !== HAUTES) { const q = teinte([som[0] / som[3], som[1] / som[3], som[2] / som[3]], s === HERBE ? [115, 205, 164] : BASE[s], s === HERBE ? .8 : .6); tn.set(q, i * 4); } if (roc[3]) tr.set(teinte([roc[0] / roc[3], roc[1] / roc[3], roc[2] / roc[3]], [150, 112, 104], .85), i * 4);
+    if (PONTS.has(mb)) pont[i] = 1; if (mb === 0x17 || mb === 0x16) gue[i] = 1; if (mb >= 0x38 && mb <= 0x3F) saut[i] = mb - 0x37; if (boisee && s === 255) s = HERBE; if (s === DALLES) s = PAVAGE[R.nom] ?? s; const s0 = s; s = SOL_CARTE[e.cle]?.[s] ?? s; sol[i] = s;
+    if (som[3] && BASE[s] && s !== HAUTES && s === s0) { const q = teinte([som[0] / som[3], som[1] / som[3], som[2] / som[3]], s === HERBE ? [115, 205, 164] : BASE[s], s === HERBE ? .8 : .6); tn.set(q, i * 4); } if (roc[3]) tr.set(teinte([roc[0] / roc[3], roc[1] / roc[3], roc[2] / roc[3]], [150, 112, 104], .85), i * 4);
     if (pt?.[i]) continue; for (let q = 0; q < 4; q++) for (let z = m.e.length - 4 + q; z >= 0; z -= 4) { const u = m.e[z] & 1023, r = m.e[z] & 1024; if (!u) continue; const X = x + (q & 1) / 2, Y = y + (q >> 1) / 2; if (tronc[u] !== undefined && !r) { const w = couleur(T, m.e[z]); arbres.push([['petit', 'grand', 'geant'][tronc[u]], X + .5, y + (q >> 1 ? 1 : .5), 0, R.nom === 'Lavaridge' && w[0] > w[1]]); } else if (MOTIFS[u] === 'rocher' && !r) objets.push(['deco', X + .5, Y + 1, 'roc', '', moyen(T, m, u => u === 0x58 || u === 0x59 || u === 0x68 || u === 0x69)]); else if (MOTIFS[u] && !r) objets.push([MOTIFS[u], X + .5, Y + 1, 16, 16]); }
   }
   // cases cachées (bâtiments, objets) : le sol voisin se prolonge

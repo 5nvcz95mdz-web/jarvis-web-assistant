@@ -2,14 +2,13 @@
 
 ## 2. Stabiliser ✔ · 3. Audit ✔ (`KNOWN_ISSUES.md`)
 
-## 4. Direction artistique
-- [ ] Règles écrites (D46) ; exposition de midi ; nuit moins saturée ; pavages par ville
+## 4. Direction artistique ✔ (D46)
 
 ## 5. Environnements
 - [ ] Marges de carte nues quand la bordure est une forêt serrée ; allées de Nénucrique ; objets sans modèle (liste dans `KNOWN_ISSUES.md`)
 - [ ] Repli : tout objet inconnu dressé en découpe ; portes de grotte
 - [ ] Grottes en 3D ; Pilier Céleste, épave, Tour Mirage, repaires
-- [ ] Sols de ville variés, Route 113 en cendre ; hauteur du joueur sur les rails
+- [ ] Hauteur du joueur sur les rails
 
 ## 6. Animation
 - [ ] Combats dans une arène 3D (D45) ; transitions ; départ, arrêt et saut du joueur

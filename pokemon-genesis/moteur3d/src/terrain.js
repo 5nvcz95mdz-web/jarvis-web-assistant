@@ -22,7 +22,7 @@ void main(){
   float bordure = (bon-sec)*.5;
   if(cote > .5){ ton = mix(vec3(.80, .97, .90), vec3(1.17, 1.05, .74), smoothstep(.28, .72, macro)); ton *= .93+.16*fin; ton *= 1.+.16*step(bordure, .045); if(neige()) c = 16.; }
   else { ton *= mix(1., c > 3.5 ? .84 : .70, step(bordure, c > 3.5 ? .035 : .055)); if(c == 2.) ton *= mix(.95, 1.06, macro); }
-  ton *= cote > .5 ? vH : vT; float rive = e.y; if(c == 3.) ton *= mix(1., .70, smoothstep(-.95, -.25, rive));
+  ton *= cote > .5 ? vH : vT; if(c == 3.) ton *= .74; else if(c == 4. || (c > 20.5 && c < 23.5)) ton *= .68; float rive = e.y; if(c == 3.) ton *= mix(1., .70, smoothstep(-.95, -.25, rive));
   float pente = smoothstep(.93, .80, n.y); vec2 uv = p*.25; bool abrupt = pente > .4+g*.6 && rive < .05;
   if(abrupt){ c = 20.; ton = vR; uv = (abs(n.x) > abs(n.z) ? vec2(p.y, -vP.y*1.35) : vec2(p.x, -vP.y*1.35))*.25; } else if(cote > .5 && rive > .05){ c = rive > .9 ? 3. : 7.; ton = mix(vec3(1.), vec3(.62, .60, .62), smoothstep(-.10, -.26, vP.y-e.w-.34)); } else if(c == 3. && rive > .9) ton *= .96;
   vec3 r = bosse(uv, c), col = couche(uv, c)*ton; n = normalize(n+vec3(r.x, 0., r.y)*(cote > .5 ? .55 : .95)); float ao = e.x*mix(.80, 1., r.z);
