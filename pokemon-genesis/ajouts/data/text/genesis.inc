@@ -1123,3 +1123,655 @@ Genesis_Texte_BerceuseJuan::
 	.string "s’endort au bord du sol.”\p"
 	.string "Elle est plus longue qu’on ne le croit.\n"
 	.string "Mais chaque chose en son temps.$"
+
+Genesis_Texte_Vera2Bonjour::
+	.string "{SPEAKER 8}Assieds-toi. Je relis.\p"
+	.string "Quatre cents pages, tous les matins.\n"
+	.string "Sinon, je ne sais plus pourquoi je me\l"
+	.string "suis levée.$"
+
+Genesis_Texte_Vera2Trou::
+	.string "{SPEAKER 0}Elle tourne son carnet vers toi. Une\n"
+	.string "page presque blanche, une seule ligne.\p"
+	.string "“Ma fille s’appelle”, et puis rien: un\n"
+	.string "trou dans l’encre, de la taille d’un\l"
+	.string "prénom court.$"
+
+Genesis_Texte_Vera2Question::
+	.string "{SPEAKER 8}Une question, comme la dernière fois. Je\n"
+	.string "ne mens toujours pas.$"
+
+Genesis_Choix_VotreFille::
+	.string "Votre fille?$"
+
+Genesis_Choix_QuiSontCopistes::
+	.string "Et les Copistes?$"
+
+Genesis_Choix_QuiFaitTrous::
+	.string "Qui fait ces trous?$"
+
+Genesis_Texte_Vera2Fille::
+	.string "{SPEAKER 8}C’est mon écriture. Donc, j’ai une fille.\p"
+	.string "La page d’après dit qu’elle compte tout:\n"
+	.string "les marches, les jours, les assiettes. Je\l"
+	.string "trouve ça intelligent.$"
+
+Genesis_Texte_Vera2Copistes::
+	.string "{SPEAKER 8}Des gens à qui il manque quelqu’un, et\n"
+	.string "qui ne savent pas qui.\p"
+	.string "On recopie ce qui s’efface. Les\n"
+	.string "journaux disent “Team Sépia”. Nous, on\l"
+	.string "dit: recopier, c’est tenir.$"
+
+Genesis_Texte_Vera2Trous::
+	.string "{SPEAKER 8}Personne. C’est bien le pire. Si tu veux\n"
+	.string "un coupable, il a mille ans.\p"
+	.string "Demande-toi plutôt quand. Note les\n"
+	.string "jours. Tu as un carnet, toi aussi.$"
+
+Genesis_Texte_Vera2Fin::
+	.string "{SPEAKER 8}Autre chose, et c’est gratuit. Il existe\n"
+	.string "quatre récits de la même vieille\l"
+	.string "bataille.\p"
+	.string "Grotte Granite, Site Météore, Épave,\n"
+	.string "Pacifiville. Aucun n’est faux. Aucun\l"
+	.string "n’est entier.$"
+
+Genesis_Texte_VeraPartie::
+	.string "{SPEAKER 0}La chaise est encore tiède. Sur la\n"
+	.string "table, une petite silhouette dessinée,\l"
+	.string "et un losange au bout d’un fil.$"
+
+Genesis_Texte_Vera3Bonjour::
+	.string "{SPEAKER 8}Quatre Badges. Félicitations. Je le\n"
+	.string "pense.\p"
+	.string "La dernière vague m’a pris le nom de la\n"
+	.string "ville où je suis née. Je l’ai relu ce\l"
+	.string "matin: joli nom.$"
+
+Genesis_Texte_Vera3Demande::
+	.string "{SPEAKER 8}À chaque Badge, Hoenn oublie un peu\n"
+	.string "plus. Tu l’as vu, je ne te l’apprends pas.\p"
+	.string "Alors je te le demande poliment, et une\n"
+	.string "seule fois: arrête-toi là.$"
+
+Genesis_Choix_JIraiAuBout::
+	.string "J’irai au bout.$"
+
+Genesis_Choix_JeVaisYPenser::
+	.string "Je vais y penser.$"
+
+Genesis_Texte_Vera3Bout::
+	.string "{SPEAKER 8}Au moins, c’est clair. J’aime mieux ça.$"
+
+Genesis_Texte_Vera3Penser::
+	.string "{SPEAKER 8}C’est déjà plus que ce qu’on m’accorde\n"
+	.string "d’habitude.$"
+
+Genesis_Texte_Vera3Question::
+	.string "{SPEAKER 8}Ta question, maintenant. Tu l’as\n"
+	.string "méritée.$"
+
+Genesis_Choix_PourquoiPasRentrer::
+	.string "Pourquoi ne pas rentrer?$"
+
+Genesis_Choix_QueVoulezVous::
+	.string "Que voulez-vous?$"
+
+Genesis_Choix_PeurDeMoi::
+	.string "Je vous fais peur?$"
+
+Genesis_Texte_Vera3Rentrer::
+	.string "{SPEAKER 8}J’ai une fille. C’est écrit là, de ma main.\n"
+	.string "Je l’ai lu tous les matins pendant\l"
+	.string "quatre ans.\p"
+	.string "Ça ne me fait rien. Tu comprends? Rien.\n"
+	.string "Je ne veux pas qu’elle voie ça sur mon\l"
+	.string "visage.\p"
+	.string "Ne me dis pas son nom. Je l’oublierais au\n"
+	.string "prochain Badge, et ça ferait deux fois.\l"
+	.string "Garde-le pour moi.$"
+
+Genesis_Texte_Vera3Compagnon::
+	.string "{SPEAKER 0}{STR_VAR_1} pose la tête sur ses\n"
+	.string "genoux. Elle ne sait pas quoi faire de\l"
+	.string "ses mains.$"
+
+Genesis_Texte_Vera3Voulez::
+	.string "{SPEAKER 8}Que plus personne ne grave son nom. Un\n"
+	.string "nom sur une pierre, à Éternara, et tout\l"
+	.string "Hoenn oublie d’un coup.\p"
+	.string "Sans nouveau nom, l’oubli s’usera tout\n"
+	.string "seul. Dans dix ans, dans vingt ans.\l"
+	.string "Attendre, je sais faire.$"
+
+Genesis_Texte_Vera3Peur::
+	.string "{SPEAKER 8}Toi? Non. Ce que tu auras dans la main\n"
+	.string "au huitième Badge, oui.\p"
+	.string "Avec huit, la marée ne redescend plus.$"
+
+Genesis_Texte_CopistesPanneau::
+	.string "{SPEAKER 0}Trois personnes repeignent le panneau,\n"
+	.string "lettre après lettre. L’encre sent la mer.$"
+
+Genesis_Texte_CopisteAccent::
+	.string "{SPEAKER 18}CLÉMENTI-VILLE, voilà. Hier, il ne disait\n"
+	.string "plus que VILLE. Personne n’avait\l"
+	.string "remarqué.$"
+
+Genesis_Texte_FusainPas::
+	.string "{SPEAKER 19}Trente-huit, trente-neuf, quarante…\n"
+	.string "Pardon. Fusain, cartographe. Renvoyé.\p"
+	.string "Par l’est, il y a quarante pas de plus\n"
+	.string "que par la route. J’ai refait le compte\l"
+	.string "cent fois.$"
+
+Genesis_Texte_LavisBadge::
+	.string "{SPEAKER 20}Attends. C’est un Badge, ça?\p"
+	.string "Je refais ce panneau toutes les\n"
+	.string "semaines à cause de gens comme toi!$"
+
+Genesis_Choix_ExpliqueToi::
+	.string "Explique-toi.$"
+
+Genesis_Choix_JeNeSavaisPas::
+	.string "Je ne savais pas.$"
+
+Genesis_Texte_LavisExplique::
+	.string "{SPEAKER 20}Vous gagnez, vous faites la fête, et le\n"
+	.string "lendemain il manque un mot quelque part.\l"
+	.string "Ça va, c’est expliqué?$"
+
+Genesis_Texte_LavisSavais::
+	.string "{SPEAKER 20}Personne ne sait. C’est pratique.$"
+
+Genesis_Texte_LavisPardon::
+	.string "{SPEAKER 20}Fusain dit qu’on doit s’excuser avant\n"
+	.string "de se battre. Alors: pardon.$"
+
+Genesis_Texte_LavisPerdu::
+	.string "{SPEAKER 20}Tu te bats bien. Ça m’énerve.$"
+
+Genesis_Texte_LavisCollier::
+	.string "{SPEAKER 20}Quoi, la clé? Je l’avais au cou quand on\n"
+	.string "m’a trouvée.\p"
+	.string "Elle n’ouvre rien. Deux cent douze\n"
+	.string "portes, et ce n’est pas fini. Je\l"
+	.string "continue par Rosyères.$"
+
+Genesis_Texte_FusainOrdre::
+	.string "{SPEAKER 19}Les noms s’en vont les premiers. Ensuite\n"
+	.string "les chemins, puis les visages. Les faits,\l"
+	.string "en dernier.\p"
+	.string "Garde bien ton encre. Et si tu montes à\n"
+	.string "l’Institut Météo, regarde les cadrans,\l"
+	.string "pas les nuages.$"
+
+Genesis_Texte_CopistesPartis::
+	.string "{SPEAKER 0}Le panneau brille encore.\n"
+	.string "CLÉMENTI-VILLE, avec son accent.$"
+
+Genesis_Texte_LavisCle::
+	.string "{SPEAKER 20}Encore toi. Deux cent quarante portes,\n"
+	.string "et toujours rien.\p"
+	.string "Fusain dit qu’une clé qui n’ouvre rien,\n"
+	.string "c’est un pendentif. Fusain dit beaucoup\l"
+	.string "de choses.$"
+
+Genesis_Texte_LavisSansPorte::
+	.string "{SPEAKER 20}Si tu croises une serrure qui attend,\n"
+	.string "préviens-moi. Je sais: une serrure, ça\l"
+	.string "n’attend pas.$"
+
+Genesis_Choix_ConnaisSerrure::
+	.string "Je connais la serrure.$"
+
+Genesis_Choix_BonneChance::
+	.string "Bonne chance.$"
+
+Genesis_Texte_LavisOu::
+	.string "{SPEAKER 20}… Où ça?\p"
+	.string "Ne dis pas ça pour me faire plaisir.$"
+
+Genesis_Texte_LavisSerrure::
+	.string "{SPEAKER 0}Tu lui parles d’une serrure qui grince,\n"
+	.string "et d’une mère qui refuse de la changer.$"
+
+Genesis_Texte_LavisPeur::
+	.string "{SPEAKER 20}Une mère.\p"
+	.string "Je vais arriver, elle va me regarder, et\n"
+	.string "elle va voir que je ne la reconnais pas.\p"
+	.string "Pas aujourd’hui. Je ne veux pas. … Si?$"
+
+Genesis_Choix_OnYVaEnsemble::
+	.string "On y va ensemble.$"
+
+Genesis_Choix_QuandTuVoudras::
+	.string "Quand tu voudras.$"
+
+Genesis_Texte_LavisMerci::
+	.string "{SPEAKER 20}Merci. On me dit toujours de me\n"
+	.string "dépêcher.\p"
+	.string "Ne lui dis rien. Dis-moi seulement la\n"
+	.string "couleur de la porte.\p"
+	.string "Verte. Bon. Je l’écris dans ma main, à\n"
+	.string "l’aiguille à tricoter. Ça part moins vite.$"
+
+Genesis_Texte_LavisDaccord::
+	.string "{SPEAKER 20}D’accord. Mais c’est toi qui frappes.$"
+
+Genesis_Texte_LavisTourne::
+	.string "{SPEAKER 0}La clé hésite. Puis elle tourne.$"
+
+Genesis_Texte_LavisEssuie::
+	.string "{SPEAKER 21}Lison. Essuie tes pieds.$"
+
+Genesis_Texte_LavisMadame::
+	.string "{SPEAKER 20}Je ne vous connais pas, madame.$"
+
+Genesis_Texte_LavisCommence::
+	.string "{SPEAKER 21}Je sais. Moi, je te connais. On va\n"
+	.string "commencer par là.$"
+
+Genesis_Texte_LavisElleTourne::
+	.string "{SPEAKER 20}… {PLAYER}. Elle tourne. Tu as entendu?\n"
+	.string "Elle tourne!$"
+
+Genesis_Texte_LavisChezElle::
+	.string "{SPEAKER 20}Il y a des traits de crayon sur la porte.\n"
+	.string "Le dernier m’arrive à l’épaule.\p"
+	.string "Le jeudi, j’aide encore Fusain. Le reste\n"
+	.string "du temps, j’apprends à dire “maman”. Ce\l"
+	.string "n’est pas facile.$"
+
+Genesis_Texte_HerboristeRentree::
+	.string "{SPEAKER 21}Elle me demande où sont les tasses.\n"
+	.string "Dans sa propre maison!\p"
+	.string "Ça ne fait rien. Je lui montre. Je lui\n"
+	.string "montrerai autant de fois qu’il faut.$"
+
+Genesis_Texte_HerboristeSilence::
+	.string "{SPEAKER 0}Tu ne lui dis rien. Tu as promis. Elle te\n"
+	.string "regarde un peu trop longtemps, puis elle\l"
+	.string "huile la serrure.$"
+
+Genesis_Texte_SekoSacBonjour::
+	.string "{SPEAKER 5}{PLAYER}! Tu tombes bien: découverte\n"
+	.string "sensationnelle! Un nid, figure-toi, à la\l"
+	.string "plus haute branche…\p"
+	.string "Tiens, un sac. À mon nom? Trouvé à\n"
+	.string "Valaurore? Je ne connais pas.$"
+
+Genesis_Texte_SekoSacLit::
+	.string "{SPEAKER 0}Il ouvre le cahier du sac. Il ouvre celui\n"
+	.string "de son bureau. Il regarde l’un, puis\l"
+	.string "l’autre.$"
+
+Genesis_Texte_SekoSacEcriture::
+	.string "{SPEAKER 5}C’est mon écriture. C’est le même nid.\n"
+	.string "Quatre printemps.\p"
+	.string "J’ai été si content, {PLAYER}. Quatre\n"
+	.string "fois.\p"
+	.string "La prochaine fois que je t’annonce une\n"
+	.string "découverte, laisse-moi finir ma phrase.\l"
+	.string "Puis montre-moi ça.$"
+
+Genesis_Texte_NormanCahier1::
+	.string "{SPEAKER 4}Assieds-toi, {PLAYER}. Ce n’est pas le\n"
+	.string "Champion qui te parle, c’est papa.\p"
+	.string "Depuis que j’ai cette Arène, je tiens un\n"
+	.string "cahier. J’y note chaque Badge gagné, où\l"
+	.string "que ce soit à Hoenn.$"
+
+Genesis_Texte_NormanCahier2::
+	.string "{SPEAKER 0}“Badge à Lavandia. Mes Pokémon n’ont\n"
+	.string "pas mangé.” “Badge à Myokara. Ils\l"
+	.string "regardent la porte.”\p"
+	.string "“Badge ici. Le boulanger m’a redemandé\n"
+	.string "mon nom.” Cent douze lignes. Toutes\l"
+	.string "pareilles.$"
+
+Genesis_Choix_LesGensOublient::
+	.string "Les gens oublient.$"
+
+Genesis_Choix_CausedeMoi::
+	.string "C’est à cause de moi?$"
+
+Genesis_Texte_NormanAilleurs::
+	.string "{SPEAKER 4}Les gens d’ici, oui. Pas nous. Toi, ta\n"
+	.string "mère, moi: nous sommes nés ailleurs.\l"
+	.string "Alors on regarde.$"
+
+Genesis_Texte_NormanCause::
+	.string "{SPEAKER 4}C’est à cause de tous ceux qui gagnent.\n"
+	.string "Et des Badges, j’en ai donné, moi aussi.$"
+
+Genesis_Texte_NormanCahier3::
+	.string "{SPEAKER 4}J’aurais dû te le dire le premier jour.\n"
+	.string "J’avais peur que tu t’arrêtes, et peur\l"
+	.string "que tu continues.\p"
+	.string "Fais ce que tu crois juste. Mais les\n"
+	.string "yeux ouverts. Et appelle ta mère.$"
+
+Genesis_Texte_InstitutCadrans::
+	.string "{SPEAKER 22}Dix-sept cadrans. Ils sont censés\n"
+	.string "suivre le vent.\p"
+	.string "Certains jours, ils tournent tous\n"
+	.string "ensemble vers Éternara. Trois secondes.\l"
+	.string "Puis plus rien.$"
+
+Genesis_Choix_QuelsJours::
+	.string "Quels jours?$"
+
+Genesis_Choix_QuyATIl::
+	.string "Qu’y a-t-il, là-bas?$"
+
+Genesis_Texte_InstitutDates::
+	.string "{SPEAKER 0}Elle te montre la liste. Tu ouvres ton\n"
+	.string "Carnet à côté. Ce sont les jours de tes\l"
+	.string "Badges, au jour près.$"
+
+Genesis_Texte_InstitutLigue::
+	.string "{SPEAKER 22}La Ligue Pokémon. Une salle où l’on\n"
+	.string "grave des noms, je crois. Je ne sais plus\l"
+	.string "qui me l’a dit.$"
+
+Genesis_Texte_InstitutDirecteur::
+	.string "{SPEAKER 22}Il faut que j’en parle au directeur!\p"
+	.string "… J’ai une note, là, de ma main: “En\n"
+	.string "parler au directeur.” Elle a trois ans.$"
+
+Genesis_Texte_PhiloHuit::
+	.string "{SPEAKER 12}Alors c’est ça. Une vague par Badge. Et\n"
+	.string "tu te demandes s’il faut t’arrêter.\p"
+	.string "Va voir ce qu’il y a au bout. Il en faut\n"
+	.string "huit pour toucher la pierre, et personne\l"
+	.string "d’ici ne peut y aller.$"
+
+Genesis_Texte_PhiloAssiette::
+	.string "{SPEAKER 12}On a retrouvé quelqu’un? Attends. Ne me\n"
+	.string "dis rien. Je remets une assiette, et tu\l"
+	.string "me diras devant laquelle.$"
+
+Genesis_Texte_BasileAller::
+	.string "{SPEAKER 11}Philomène m’a dit, pour les Badges.\p"
+	.string "Ne t’arrête pas pour nous. On sait\n"
+	.string "attendre. Ce qu’on ne sait pas faire,\l"
+	.string "c’est finir.$"
+
+Genesis_Texte_CopisteChut::
+	.string "{SPEAKER 18}Pardon, je finis ma ligne. … Voilà. La\n"
+	.string "pierre s’use, alors je recopie. Tu veux\l"
+	.string "lire?$"
+
+Genesis_Texte_VersionMeteore::
+	.string "{SPEAKER 0}“La mer a tout noyé. Alors la terre s’est\n"
+	.string "levée, et les hommes ont vécu.”\p"
+	.string "En dessous, une ligne a été grattée au\n"
+	.string "couteau.$"
+
+Genesis_Texte_CopisteEpave::
+	.string "{SPEAKER 18}Une tablette dans une épave! Quelqu’un\n"
+	.string "voulait l’emporter loin. Très loin. Lis, je\l"
+	.string "tiens la lampe.$"
+
+Genesis_Texte_VersionEpave::
+	.string "{SPEAKER 0}“La terre a tout brûlé. Alors la mer est\n"
+	.string "venue, et les hommes ont vécu.”\p"
+	.string "En dessous, une ligne a été grattée au\n"
+	.string "couteau.$"
+
+Genesis_Texte_CopisteGranite::
+	.string "{SPEAKER 18}Ici, ce n’est pas écrit, c’est peint. Je\n"
+	.string "recopie quand même. Regarde les pieds,\l"
+	.string "pas les têtes.$"
+
+Genesis_Texte_VersionGranite::
+	.string "{SPEAKER 0}Deux géants face à face. À leurs pieds,\n"
+	.string "deux petites silhouettes, grattées\l"
+	.string "avec soin.\p"
+	.string "Elles étaient là avant eux: la peinture\n"
+	.string "des géants passe par-dessus.$"
+
+Genesis_Texte_ChanteusePacifiville::
+	.string "{SPEAKER 23}Tu veux l’histoire? Ici, on la chante. Ma\n"
+	.string "grand-mère la tenait de la sienne.$"
+
+Genesis_Texte_VersionPacifiville::
+	.string "{SPEAKER 23}“Deux enfants jouaient trop fort. Ils\n"
+	.string "ont réveillé leurs bêtes, et la mer s’est\l"
+	.string "fâchée.”\p"
+	.string "Ils avaient des prénoms, ces enfants. À\n"
+	.string "cet endroit-là, nous, on chante “la, la,\l"
+	.string "la”.$"
+
+Genesis_Texte_VersionsQuatre::
+	.string "{SPEAKER 0}Quatre récits. Dans aucun, quelqu’un ne\n"
+	.string "gagne. Dans chacun, il manque quelqu’un.$"
+
+Genesis_Choix_DirePrenom::
+	.string "Dire un prénom$"
+
+Genesis_Choix_Lison::
+	.string "Lison$"
+
+Genesis_Choix_Garance::
+	.string "Garance$"
+
+Genesis_Choix_Anselme::
+	.string "Anselme$"
+
+Genesis_Choix_Colette::
+	.string "Colette$"
+
+Genesis_Choix_Theodule::
+	.string "Théodule$"
+
+Genesis_Choix_Ysoline::
+	.string "Ysoline$"
+
+Genesis_Choix_Gaspard::
+	.string "Gaspard$"
+
+Genesis_Choix_Blandine::
+	.string "Blandine$"
+
+Genesis_Choix_Hippolyte::
+	.string "Hippolyte$"
+
+Genesis_Choix_Mathurin::
+	.string "Mathurin$"
+
+Genesis_Texte_QuelPrenom::
+	.string "{SPEAKER 0}Tu repenses à la nappe de Philomène.\n"
+	.string "Onze prénoms, au point de croix.$"
+
+Genesis_Texte_MauvaisPrenom::
+	.string "{SPEAKER 0}Tu dis le prénom. Rien ne bouge.\p"
+	.string "“C’est joli. Mais ce n’est pas à moi.”$"
+
+Genesis_Texte_Anselme::
+	.string "{SPEAKER 24}Beau nœud, hein? Trois tours et demi. Je\n"
+	.string "ne sais même pas qui me l’a appris.\p"
+	.string "On m’a repêché ici il y a quatre ans,\n"
+	.string "avec une caisse de poisson. Il était\l"
+	.string "encore frais.$"
+
+Genesis_Texte_AnselmePokemon::
+	.string "{SPEAKER 0}Son Goélise lève la tête avant lui.$"
+
+Genesis_Texte_AnselmeReconnu::
+	.string "{SPEAKER 32}Anselme. … Redis-le? Mes mains vont\n"
+	.string "plus vite quand tu le dis.\p"
+	.string "J’ai une sœur? Et elle met une\n"
+	.string "assiette? Tous les soirs?\p"
+	.string "Je finis la saison, et je rentre. Dis-lui\n"
+	.string "que le poisson aura du retard.$"
+
+Genesis_Texte_AnselmeApres::
+	.string "{SPEAKER 32}Je l’ai noué sur ma corde: un nœud par\n"
+	.string "lettre. Si la tête oublie, les doigts\l"
+	.string "liront.$"
+
+Genesis_Texte_Colette::
+	.string "{SPEAKER 25}Goûte! Tarte aux cerises. La recette\n"
+	.string "m’est venue toute seule, un matin.\p"
+	.string "Le plus drôle, c’est que je n’ai jamais vu\n"
+	.string "un cerisier de ma vie.$"
+
+Genesis_Texte_ColettePokemon::
+	.string "{SPEAKER 0}Son Goinfrex repose sa part. Il ne\n"
+	.string "repose jamais sa part.$"
+
+Genesis_Texte_ColetteReconnue::
+	.string "{SPEAKER 33}Colette. Avec deux T, comme dans\n"
+	.string "tartelette.\p"
+	.string "J’étais partie pour un concours, non?\n"
+	.string "Est-ce que j’ai gagné?\p"
+	.string "Alors je ne rentre pas tout de suite. On\n"
+	.string "ne revient pas d’un concours les mains\l"
+	.string "vides.$"
+
+Genesis_Texte_ColetteApres::
+	.string "{SPEAKER 33}J’écris mon nom en pâte, sur le dessus.\n"
+	.string "On le lit avec les doigts, et après on le\l"
+	.string "mange.$"
+
+Genesis_Texte_Theodule::
+	.string "{SPEAKER 26}Pas de bagage à porter? Dommage. J’aime\n"
+	.string "bien quand ça pèse.\p"
+	.string "Cette lettre-là, je la garde. L’adresse\n"
+	.string "a pâli, mais le timbre est en relief. On\l"
+	.string "sent un moulin.$"
+
+Genesis_Texte_TheodulePokemon::
+	.string "{SPEAKER 0}Son Bekipan ouvre le bec en grand.\n"
+	.string "Dedans, vingt-trois lettres, bien au\l"
+	.string "sec.$"
+
+Genesis_Texte_TheoduleReconnu::
+	.string "{SPEAKER 34}Théodule! C’est moi qui signe les\n"
+	.string "recommandés!\p"
+	.string "Vingt-trois lettres. Quatre ans de\n"
+	.string "retard. On va me reprendre mon vélo.\p"
+	.string "Je termine ma journée, et je pars en\n"
+	.string "tournée. Toute la tournée, cette fois.$"
+
+Genesis_Texte_TheoduleApres::
+	.string "{SPEAKER 34}Je passe le pouce sur le timbre toutes\n"
+	.string "les heures. Un moulin. C’est par là que je\l"
+	.string "commence.$"
+
+Genesis_Texte_Ysoline::
+	.string "{SPEAKER 27}Je couds pour toute la ville. Et dans le\n"
+	.string "coin, c’est plus fort que moi: une\l"
+	.string "abeille.\p"
+	.string "Les clients disent que c’est ma\n"
+	.string "signature. Moi, je trouve qu’elle a l’air\l"
+	.string "de rentrer chez elle.$"
+
+Genesis_Texte_YsolinePokemon::
+	.string "{SPEAKER 0}Son Apitrini se pose sur ton épaule, au\n"
+	.string "milieu du mot.$"
+
+Genesis_Texte_YsolineReconnue::
+	.string "{SPEAKER 35}Ysoline… Oh. Le Y. Je le brodais toujours\n"
+	.string "en dernier, parce qu’il a deux branches.\p"
+	.string "J’ai laissé du linge dehors, là-bas. Il\n"
+	.string "doit être sec, depuis quatre ans.$"
+
+Genesis_Texte_YsolineApres::
+	.string "{SPEAKER 35}Je l’ai brodé dans ma manche, à l’envers,\n"
+	.string "pour le lire du pouce. Je finis cette\l"
+	.string "robe, et je rentre.$"
+
+Genesis_Texte_Gaspard::
+	.string "{SPEAKER 28}Je creuse. Vers l’est, toujours. Le chef\n"
+	.string "râle: le tunnel va dans l’autre sens.\p"
+	.string "Cette bague? Elle ne sort plus. Il y a un\n"
+	.string "mot à l’intérieur, je le sens quand je\l"
+	.string "serre le poing.$"
+
+Genesis_Texte_GaspardPokemon::
+	.string "{SPEAKER 0}Son Chuchmur crie. Pas fort: juste le\n"
+	.string "prénom.$"
+
+Genesis_Texte_GaspardReconnu::
+	.string "{SPEAKER 36}Gaspard. C’est moi, ça. Alors, dans la\n"
+	.string "bague, c’est elle.\p"
+	.string "Quatre ans que je creuse vers la maison.\n"
+	.string "Elle va bien rire. J’espère qu’elle va\l"
+	.string "rire.$"
+
+Genesis_Texte_GaspardApres::
+	.string "{SPEAKER 36}J’ai gravé mon nom sur le manche de la\n"
+	.string "pelle. Je rebouche mes trous, et je\l"
+	.string "remonte.$"
+
+Genesis_Texte_Blandine::
+	.string "{SPEAKER 29}Écoute: “La mer s’endort au bord du\n"
+	.string "sol.” C’est de moi. Je crois.\p"
+	.string "Il me manque le début. D’habitude, c’est\n"
+	.string "la fin qui résiste.$"
+
+Genesis_Texte_BlandinePokemon::
+	.string "{SPEAKER 0}Son Mélokrik se tait au milieu d’une\n"
+	.string "mesure.$"
+
+Genesis_Texte_BlandineReconnue::
+	.string "{SPEAKER 37}Blandine. Mais alors, si je n’ai pas\n"
+	.string "inventé la chanson, qui me l’a chantée?\p"
+	.string "Quelqu’un faisait la vaisselle, et moi je\n"
+	.string "dansais. C’est tout ce que j’ai. C’est\l"
+	.string "déjà bien.\p"
+	.string "Je vais la rapporter. Une chanson\n"
+	.string "empruntée, ça se rend.$"
+
+Genesis_Texte_BlandineApres::
+	.string "{SPEAKER 37}Trois notes pour mon prénom. Je les joue\n"
+	.string "au réveil. Mes doigts s’en souviennent\l"
+	.string "mieux que moi.$"
+
+Genesis_Texte_Hippolyte::
+	.string "{SPEAKER 30}Je voulais faire des fusées. Mais tout\n"
+	.string "ce que je plie finit en losange rouge!\p"
+	.string "Le Centre Spatial m’a renvoyé trois\n"
+	.string "fois. Leurs fusées partent. Les miennes\l"
+	.string "reviennent.$"
+
+Genesis_Texte_HippolytePokemon::
+	.string "{SPEAKER 0}Son Granivol s’élève d’un bon mètre, et\n"
+	.string "tourne vers l’ouest.$"
+
+Genesis_Texte_HippolyteReconnu::
+	.string "{SPEAKER 38}Hippolyte! Je l’avais sur le bout du fil!\p"
+	.string "Le rouge, c’est pour qu’on me retrouve.\n"
+	.string "Quatre ans… Mais ça a marché, tu vois.\p"
+	.string "Il vole encore, le petit losange,\n"
+	.string "là-haut? Dis-lui d’allonger la queue.\l"
+	.string "J’arrive.$"
+
+Genesis_Texte_HippolyteApres::
+	.string "{SPEAKER 38}J’ai cousu mon nom sur le prochain. S’il\n"
+	.string "revient, moi aussi.$"
+
+Genesis_Texte_Mathurin::
+	.string "{SPEAKER 31}Attention où tu marches! J’ai semé là,\n"
+	.string "et là. Des noyaux de cerise.\p"
+	.string "Ils ne prennent jamais. Chaque\n"
+	.string "printemps, je me dis que ce n’est pas le\l"
+	.string "bon endroit.$"
+
+Genesis_Texte_MathurinPokemon::
+	.string "{SPEAKER 0}Son Ceribou rougit jusqu’aux feuilles.$"
+
+Genesis_Texte_MathurinReconnu::
+	.string "{SPEAKER 39}Mathurin. Un noyau par personne, c’est\n"
+	.string "la règle… Donc, il y a des personnes.\p"
+	.string "La terre d’ici n’est pas mauvaise. C’est\n"
+	.string "que les miens sont ailleurs.$"
+
+Genesis_Texte_MathurinApres::
+	.string "{SPEAKER 39}Je taille mon nom dans l’écorce, et je me\n"
+	.string "mets en route. Il est bientôt temps de\l"
+	.string "semer.$"

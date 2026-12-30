@@ -4,6 +4,7 @@ Valaurore_Maison1_MapScripts::
 Valaurore_Maison1_EventScript_Herboriste::
 	lock
 	faceplayer
+	goto_if_ge VAR_GENESIS_LAVIS, LAVIS_ATTEND, Genesis_EventScript_HerboristeActeDeux
 	goto_if_set FLAG_GENESIS_CADEAU_HERBORISTE, Valaurore_Maison1_EventScript_HerboristeDeja
 	msgbox Genesis_Texte_Herboriste, MSGBOX_DEFAULT
 	giveitem ITEM_ORAN_BERRY, 5

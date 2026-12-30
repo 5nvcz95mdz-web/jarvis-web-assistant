@@ -41,6 +41,9 @@ extern const u8 Valaurore_EventScript_RivalArrive[];
 extern const u8 CretesEole_EventScript_OreeVoitVenir[];
 extern const u8 LittlerootTown_EventScript_Vera[];
 extern const u8 Common_Movement_ExclamationMark[];
+extern const u8 Genesis_EventScript_VeraCentre[];
+extern const u8 Genesis_EventScript_Copistes[];
+extern const u8 Genesis_EventScript_LavisPorte[];
 
 // ---------------------------------------------------------------------
 // Scènes liées à un endroit : une ligne par scène
@@ -53,6 +56,7 @@ struct SceneIci
     u8 valeur;
     bool8 rive;       // seulement au bord de l'eau ; VAR_0x8004 reçoit la direction de l'eau
     const u8 *script;
+    u16 cache;        // facultatif : pas de scène tant que ce drapeau cache les personnages
 };
 
 static const struct SceneIci sScenesIci[] =
@@ -61,6 +65,8 @@ static const struct SceneIci sScenesIci[] =
     {MAP_CRETES_EOLE, 29, 13, 41, 16, VAR_GENESIS_CERFVOLANT, CERFVOLANT_RIEN, FALSE, CretesEole_EventScript_OreeVoitVenir},
     {MAP_VALAURORE, 3, 14, 30, 33, VAR_GENESIS_CERFVOLANT, CERFVOLANT_NUIT, TRUE, Valaurore_EventScript_Lac},
     {MAP_VALAURORE, 34, 18, 54, 31, VAR_GENESIS_CERFVOLANT, CERFVOLANT_MATIN, FALSE, Valaurore_EventScript_RivalArrive},
+    {MAP_PETALBURG_CITY, 11, 13, 23, 22, VAR_GENESIS_LAVIS, LAVIS_INCONNUE, FALSE, Genesis_EventScript_Copistes, FLAG_CACHE_COPISTES},
+    {MAP_VALAURORE_MAISON1, 0, 0, 9, 8, VAR_GENESIS_LAVIS, LAVIS_EN_CHEMIN, FALSE, Genesis_EventScript_LavisPorte},
 };
 
 static EWRAM_DATA struct { s16 x, y; u16 carte; u16 pas; } sMarche = {0};
@@ -119,7 +125,7 @@ static const u8 *ChercherSceneIci(void)
 
         if (s->carte != carte || sMarche.x < s->x0 || sMarche.x > s->x1 || sMarche.y < s->y0 || sMarche.y > s->y1)
             continue;
-        if (VarGet(s->variable) != s->valeur)
+        if (VarGet(s->variable) != s->valeur || (s->cache != 0 && FlagGet(s->cache)))
             continue;
         if (s->rive)
         {
@@ -162,6 +168,89 @@ static const u8 *ChercherTemoin(void)
     return Valaurore_EventScript_Arrivee;
 }
 
+// ---------------------------------------------------------------------
+// Acte II : Véra dans les Centres Pokémon, au deuxième puis au quatrième Badge
+// ---------------------------------------------------------------------
+static bool32 VeraAttendAuCentre(void)
+{
+    u32 badges = Genesis_NombreBadges(), rencontres = VarGet(VAR_GENESIS_VERA);
+
+    return (rencontres <= 1 && badges >= 2) || (rencontres == 2 && badges >= 4);
+}
+
+static void Montrer(u32 drapeau, bool32 present)
+{
+    if (present)
+        FlagClear(drapeau);
+    else
+        FlagSet(drapeau);
+}
+
+void Genesis_PreparerPresences(void)
+{
+    u32 lavis = VarGet(VAR_GENESIS_LAVIS);
+
+    Montrer(FLAG_CACHE_VERA_CENTRE, VeraAttendAuCentre());
+    Montrer(FLAG_CACHE_COPISTES, VarGet(VAR_GENESIS_ACTE) >= 2 && lavis == LAVIS_INCONNUE);
+    Montrer(FLAG_CACHE_LAVIS_ROSYERES, lavis == LAVIS_CROISEE);
+    Montrer(FLAG_CACHE_LAVIS_MAISON, lavis >= LAVIS_RENTREE);
+}
+
+static const struct ObjectEvent *TrouverVera(void)
+{
+    for (u32 i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        const struct ObjectEvent *o = &gObjectEvents[i];
+
+        if (o->active && !o->isPlayer && !o->invisible && o->graphicsId == OBJ_EVENT_GFX_GENESIS_VERA)
+            return o;
+    }
+    return NULL;
+}
+
+static const u8 *ChercherVeraAuCentre(void)
+{
+    const struct ObjectEvent *vera;
+
+    if (gMapHeader.mapType != MAP_TYPE_INDOOR || FlagGet(FLAG_CACHE_VERA_CENTRE) || Genesis_DansLaVallee())
+        return NULL;
+    vera = TrouverVera();
+    if (vera == NULL || abs(vera->currentCoords.x - MAP_OFFSET - sMarche.x) + abs(vera->currentCoords.y - MAP_OFFSET - sMarche.y) > 6)
+        return NULL;
+    return Genesis_EventScript_VeraCentre;
+}
+
+// Sa table est contre un mur : le joueur vient du côté de la salle
+void Genesis_PlaceVera(void)
+{
+    const struct ObjectEvent *vera = TrouverVera();
+
+    if (vera == NULL)
+        return;
+    gSpecialVar_0x8009 = vera->localId;
+    gSpecialVar_0x800A = vera->currentCoords.x - MAP_OFFSET + (vera->currentCoords.x - MAP_OFFSET > 7 ? -1 : 1);
+    gSpecialVar_0x800B = vera->currentCoords.y - MAP_OFFSET;
+}
+
+u16 Genesis_AbsentReconnu(void)
+{
+    return VarGet(VAR_GENESIS_ABSENTS) >> gSpecialVar_0x8008 & 1;
+}
+
+void Genesis_ReconnaitreAbsent(void)
+{
+    VarSet(VAR_GENESIS_ABSENTS, VarGet(VAR_GENESIS_ABSENTS) | 1 << gSpecialVar_0x8008);
+}
+
+u16 Genesis_VersionsLues(void)
+{
+    u32 n = 0;
+
+    for (u32 f = FLAG_VERSION_METEORE; f <= FLAG_VERSION_PACIFIVILLE; f++)
+        n += FlagGet(f) != 0;
+    return n;
+}
+
 // Ce qui peut arriver n'importe où, dehors
 static const u8 *ChercherScenePartout(void)
 {
@@ -194,6 +283,8 @@ bool32 Genesis_SceneGenerale(void)
     script = ChercherSceneIci();
     if (script == NULL)
         script = ChercherTemoin();
+    if (script == NULL)
+        script = ChercherVeraAuCentre();
     if (script == NULL && sMarche.pas >= PAS_ENTRE_SCENES)
         script = ChercherScenePartout();
     if (script == NULL)

@@ -14,6 +14,28 @@
 %ROCHARD M. Rochard
 %INSTIT Institutrice
 %CONTEUR Conteur
+%COPISTE Copiste
+%FUSAIN Fusain
+%LAVIS Lavis
+%HERBORISTE Herboriste
+%CHERCHEUSE Chercheuse
+%CHANTEUSE Vieille dame
+%MARIN Marin
+%CUISINIERE Cuisinière
+%BAGAGISTE Bagagiste
+%COUTURIERE Couturière
+%OUVRIER Ouvrier
+%PIANISTE Pianiste
+%BRICOLEUR Bricoleur
+%JARDINIER Jardinier
+%ANSELME Anselme
+%COLETTE Colette
+%THEODULE Théodule
+%YSOLINE Ysoline
+%GASPARD Gaspard
+%BLANDINE Blandine
+%HIPPOLYTE Hippolyte
+%MATHURIN Mathurin
 // ===== Départ =====
 @Genesis_Texte_MamanArrivee [MAMAN]
 Et voilà, {PLAYER}! Les déménageurs sont repartis et tout est rangé.
@@ -573,3 +595,329 @@ On ne sait pas ce que ça veut dire. Mais on le dit bien.
 @Genesis_Texte_BerceuseJuan
 Et pour finir, la formule. “La mer s'endort au bord du sol.”
 Elle est plus longue qu'on ne le croit. Mais chaque chose en son temps.
+// ===== Acte II : Véra dans les Centres Pokémon =====
+@Genesis_Texte_Vera2Bonjour [DAME]
+Assieds-toi. Je relis.
+Quatre cents pages, tous les matins. Sinon, je ne sais plus pourquoi je me suis levée.
+@Genesis_Texte_Vera2Trou [-]
+Elle tourne son carnet vers toi. Une page presque blanche, une seule ligne.
+« Ma fille s'appelle », et puis rien: un trou dans l'encre, de la taille d'un prénom court.
+@Genesis_Texte_Vera2Question [DAME]
+Une question, comme la dernière fois. Je ne mens toujours pas.
+@Genesis_Choix_VotreFille
+Votre fille?
+@Genesis_Choix_QuiSontCopistes
+Et les Copistes?
+@Genesis_Choix_QuiFaitTrous
+Qui fait ces trous?
+@Genesis_Texte_Vera2Fille [DAME]
+C'est mon écriture. Donc, j'ai une fille.
+La page d'après dit qu'elle compte tout: les marches, les jours, les assiettes. Je trouve ça intelligent.
+@Genesis_Texte_Vera2Copistes [DAME]
+Des gens à qui il manque quelqu'un, et qui ne savent pas qui.
+On recopie ce qui s'efface. Les journaux disent « Team Sépia ». Nous, on dit: recopier, c'est tenir.
+@Genesis_Texte_Vera2Trous [DAME]
+Personne. C'est bien le pire. Si tu veux un coupable, il a mille ans.
+Demande-toi plutôt quand. Note les jours. Tu as un carnet, toi aussi.
+@Genesis_Texte_Vera2Fin [DAME]
+Autre chose, et c'est gratuit. Il existe quatre récits de la même vieille bataille.
+Grotte Granite, Site Météore, Épave, Pacifiville. Aucun n'est faux. Aucun n'est entier.
+@Genesis_Texte_VeraPartie [-]
+La chaise est encore tiède. Sur la table, une petite silhouette dessinée, et un losange au bout d'un fil.
+@Genesis_Texte_Vera3Bonjour [DAME]
+Quatre Badges. Félicitations. Je le pense.
+La dernière vague m'a pris le nom de la ville où je suis née. Je l'ai relu ce matin: joli nom.
+@Genesis_Texte_Vera3Demande [DAME]
+À chaque Badge, Hoenn oublie un peu plus. Tu l'as vu, je ne te l'apprends pas.
+Alors je te le demande poliment, et une seule fois: arrête-toi là.
+@Genesis_Choix_JIraiAuBout
+J'irai au bout.
+@Genesis_Choix_JeVaisYPenser
+Je vais y penser.
+@Genesis_Texte_Vera3Bout [DAME]
+Au moins, c'est clair. J'aime mieux ça.
+@Genesis_Texte_Vera3Penser [DAME]
+C'est déjà plus que ce qu'on m'accorde d'habitude.
+@Genesis_Texte_Vera3Question [DAME]
+Ta question, maintenant. Tu l'as méritée.
+@Genesis_Choix_PourquoiPasRentrer
+Pourquoi ne pas rentrer?
+@Genesis_Choix_QueVoulezVous
+Que voulez-vous?
+@Genesis_Choix_PeurDeMoi
+Je vous fais peur?
+@Genesis_Texte_Vera3Rentrer [DAME]
+J'ai une fille. C'est écrit là, de ma main. Je l'ai lu tous les matins pendant quatre ans.
+Ça ne me fait rien. Tu comprends? Rien. Je ne veux pas qu'elle voie ça sur mon visage.
+Ne me dis pas son nom. Je l'oublierais au prochain Badge, et ça ferait deux fois. Garde-le pour moi.
+@Genesis_Texte_Vera3Compagnon [-]
+{STR_VAR_1} pose la tête sur ses genoux. Elle ne sait pas quoi faire de ses mains.
+@Genesis_Texte_Vera3Voulez [DAME]
+Que plus personne ne grave son nom. Un nom sur une pierre, à Éternara, et tout Hoenn oublie d'un coup.
+Sans nouveau nom, l'oubli s'usera tout seul. Dans dix ans, dans vingt ans. Attendre, je sais faire.
+@Genesis_Texte_Vera3Peur [DAME]
+Toi? Non. Ce que tu auras dans la main au huitième Badge, oui.
+Avec huit, la marée ne redescend plus.
+// ===== Acte II : les Copistes à Clémenti-Ville =====
+@Genesis_Texte_CopistesPanneau [-]
+Trois personnes repeignent le panneau, lettre après lettre. L'encre sent la mer.
+@Genesis_Texte_CopisteAccent [COPISTE]
+CLÉMENTI-VILLE, voilà. Hier, il ne disait plus que VILLE. Personne n'avait remarqué.
+@Genesis_Texte_FusainPas [FUSAIN]
+Trente-huit, trente-neuf, quarante… Pardon. Fusain, cartographe. Renvoyé.
+Par l'est, il y a quarante pas de plus que par la route. J'ai refait le compte cent fois.
+@Genesis_Texte_LavisBadge [LAVIS]
+Attends. C'est un Badge, ça?
+Je refais ce panneau toutes les semaines à cause de gens comme toi!
+@Genesis_Choix_ExpliqueToi
+Explique-toi.
+@Genesis_Choix_JeNeSavaisPas
+Je ne savais pas.
+@Genesis_Texte_LavisExplique [LAVIS]
+Vous gagnez, vous faites la fête, et le lendemain il manque un mot quelque part. Ça va, c'est expliqué?
+@Genesis_Texte_LavisSavais [LAVIS]
+Personne ne sait. C'est pratique.
+@Genesis_Texte_LavisPardon [LAVIS]
+Fusain dit qu'on doit s'excuser avant de se battre. Alors: pardon.
+@Genesis_Texte_LavisPerdu [LAVIS]
+Tu te bats bien. Ça m'énerve.
+@Genesis_Texte_LavisCollier [LAVIS]
+Quoi, la clé? Je l'avais au cou quand on m'a trouvée.
+Elle n'ouvre rien. Deux cent douze portes, et ce n'est pas fini. Je continue par Rosyères.
+@Genesis_Texte_FusainOrdre [FUSAIN]
+Les noms s'en vont les premiers. Ensuite les chemins, puis les visages. Les faits, en dernier.
+Garde bien ton encre. Et si tu montes à l'Institut Météo, regarde les cadrans, pas les nuages.
+@Genesis_Texte_CopistesPartis [-]
+Le panneau brille encore. CLÉMENTI-VILLE, avec son accent.
+// ===== Acte II : la clé =====
+@Genesis_Texte_LavisCle [LAVIS]
+Encore toi. Deux cent quarante portes, et toujours rien.
+Fusain dit qu'une clé qui n'ouvre rien, c'est un pendentif. Fusain dit beaucoup de choses.
+@Genesis_Texte_LavisSansPorte [LAVIS]
+Si tu croises une serrure qui attend, préviens-moi. Je sais: une serrure, ça n'attend pas.
+@Genesis_Choix_ConnaisSerrure
+Je connais la serrure.
+@Genesis_Choix_BonneChance
+Bonne chance.
+@Genesis_Texte_LavisOu [LAVIS]
+… Où ça?
+Ne dis pas ça pour me faire plaisir.
+@Genesis_Texte_LavisSerrure [-]
+Tu lui parles d'une serrure qui grince, et d'une mère qui refuse de la changer.
+@Genesis_Texte_LavisPeur [LAVIS]
+Une mère.
+Je vais arriver, elle va me regarder, et elle va voir que je ne la reconnais pas.
+Pas aujourd'hui. Je ne veux pas. … Si?
+@Genesis_Choix_OnYVaEnsemble
+On y va ensemble.
+@Genesis_Choix_QuandTuVoudras
+Quand tu voudras.
+@Genesis_Texte_LavisMerci [LAVIS]
+Merci. On me dit toujours de me dépêcher.
+Ne lui dis rien. Dis-moi seulement la couleur de la porte.
+Verte. Bon. Je l'écris dans ma main, à l'aiguille à tricoter. Ça part moins vite.
+@Genesis_Texte_LavisDaccord [LAVIS]
+D'accord. Mais c'est toi qui frappes.
+@Genesis_Texte_LavisTourne [-]
+La clé hésite. Puis elle tourne.
+@Genesis_Texte_LavisEssuie [HERBORISTE]
+Lison. Essuie tes pieds.
+@Genesis_Texte_LavisMadame [LAVIS]
+Je ne vous connais pas, madame.
+@Genesis_Texte_LavisCommence [HERBORISTE]
+Je sais. Moi, je te connais. On va commencer par là.
+@Genesis_Texte_LavisElleTourne [LAVIS]
+… {PLAYER}. Elle tourne. Tu as entendu? Elle tourne!
+@Genesis_Texte_LavisChezElle [LAVIS]
+Il y a des traits de crayon sur la porte. Le dernier m'arrive à l'épaule.
+Le jeudi, j'aide encore Fusain. Le reste du temps, j'apprends à dire « maman ». Ce n'est pas facile.
+@Genesis_Texte_HerboristeRentree [HERBORISTE]
+Elle me demande où sont les tasses. Dans sa propre maison!
+Ça ne fait rien. Je lui montre. Je lui montrerai autant de fois qu'il faut.
+@Genesis_Texte_HerboristeSilence [-]
+Tu ne lui dis rien. Tu as promis. Elle te regarde un peu trop longtemps, puis elle huile la serrure.
+// ===== Acte II : ce que savent les autres =====
+@Genesis_Texte_SekoSacBonjour [SEKO]
+{PLAYER}! Tu tombes bien: découverte sensationnelle! Un nid, figure-toi, à la plus haute branche…
+Tiens, un sac. À mon nom? Trouvé à Valaurore? Je ne connais pas.
+@Genesis_Texte_SekoSacLit [-]
+Il ouvre le cahier du sac. Il ouvre celui de son bureau. Il regarde l'un, puis l'autre.
+@Genesis_Texte_SekoSacEcriture [SEKO]
+C'est mon écriture. C'est le même nid. Quatre printemps.
+J'ai été si content, {PLAYER}. Quatre fois.
+La prochaine fois que je t'annonce une découverte, laisse-moi finir ma phrase. Puis montre-moi ça.
+@Genesis_Texte_NormanCahier1 [PAPA]
+Assieds-toi, {PLAYER}. Ce n'est pas le Champion qui te parle, c'est papa.
+Depuis que j'ai cette Arène, je tiens un cahier. J'y note chaque Badge gagné, où que ce soit à Hoenn.
+@Genesis_Texte_NormanCahier2 [-]
+« Badge à Lavandia. Mes Pokémon n'ont pas mangé. » « Badge à Myokara. Ils regardent la porte. »
+« Badge ici. Le boulanger m'a redemandé mon nom. » Cent douze lignes. Toutes pareilles.
+@Genesis_Choix_LesGensOublient
+Les gens oublient.
+@Genesis_Choix_CausedeMoi
+C'est à cause de moi?
+@Genesis_Texte_NormanAilleurs [PAPA]
+Les gens d'ici, oui. Pas nous. Toi, ta mère, moi: nous sommes nés ailleurs. Alors on regarde.
+@Genesis_Texte_NormanCause [PAPA]
+C'est à cause de tous ceux qui gagnent. Et des Badges, j'en ai donné, moi aussi.
+@Genesis_Texte_NormanCahier3 [PAPA]
+J'aurais dû te le dire le premier jour. J'avais peur que tu t'arrêtes, et peur que tu continues.
+Fais ce que tu crois juste. Mais les yeux ouverts. Et appelle ta mère.
+@Genesis_Texte_InstitutCadrans [CHERCHEUSE]
+Dix-sept cadrans. Ils sont censés suivre le vent.
+Certains jours, ils tournent tous ensemble vers Éternara. Trois secondes. Puis plus rien.
+@Genesis_Choix_QuelsJours
+Quels jours?
+@Genesis_Choix_QuyATIl
+Qu'y a-t-il, là-bas?
+@Genesis_Texte_InstitutDates [-]
+Elle te montre la liste. Tu ouvres ton Carnet à côté. Ce sont les jours de tes Badges, au jour près.
+@Genesis_Texte_InstitutLigue [CHERCHEUSE]
+La Ligue Pokémon. Une salle où l'on grave des noms, je crois. Je ne sais plus qui me l'a dit.
+@Genesis_Texte_InstitutDirecteur [CHERCHEUSE]
+Il faut que j'en parle au directeur!
+… J'ai une note, là, de ma main: « En parler au directeur. » Elle a trois ans.
+@Genesis_Texte_PhiloHuit [PHILOMENE]
+Alors c'est ça. Une vague par Badge. Et tu te demandes s'il faut t'arrêter.
+Va voir ce qu'il y a au bout. Il en faut huit pour toucher la pierre, et personne d'ici ne peut y aller.
+@Genesis_Texte_PhiloAssiette [PHILOMENE]
+On a retrouvé quelqu'un? Attends. Ne me dis rien. Je remets une assiette, et tu me diras devant laquelle.
+@Genesis_Texte_BasileAller [BASILE]
+Philomène m'a dit, pour les Badges.
+Ne t'arrête pas pour nous. On sait attendre. Ce qu'on ne sait pas faire, c'est finir.
+// ===== Acte II : quatre récits =====
+@Genesis_Texte_CopisteChut [COPISTE]
+Pardon, je finis ma ligne. … Voilà. La pierre s'use, alors je recopie. Tu veux lire?
+@Genesis_Texte_VersionMeteore [-]
+« La mer a tout noyé. Alors la terre s'est levée, et les hommes ont vécu. »
+En dessous, une ligne a été grattée au couteau.
+@Genesis_Texte_CopisteEpave [COPISTE]
+Une tablette dans une épave! Quelqu'un voulait l'emporter loin. Très loin. Lis, je tiens la lampe.
+@Genesis_Texte_VersionEpave [-]
+« La terre a tout brûlé. Alors la mer est venue, et les hommes ont vécu. »
+En dessous, une ligne a été grattée au couteau.
+@Genesis_Texte_CopisteGranite [COPISTE]
+Ici, ce n'est pas écrit, c'est peint. Je recopie quand même. Regarde les pieds, pas les têtes.
+@Genesis_Texte_VersionGranite [-]
+Deux géants face à face. À leurs pieds, deux petites silhouettes, grattées avec soin.
+Elles étaient là avant eux: la peinture des géants passe par-dessus.
+@Genesis_Texte_ChanteusePacifiville [CHANTEUSE]
+Tu veux l'histoire? Ici, on la chante. Ma grand-mère la tenait de la sienne.
+@Genesis_Texte_VersionPacifiville [CHANTEUSE]
+« Deux enfants jouaient trop fort. Ils ont réveillé leurs bêtes, et la mer s'est fâchée. »
+Ils avaient des prénoms, ces enfants. À cet endroit-là, nous, on chante « la, la, la ».
+@Genesis_Texte_VersionsQuatre [-]
+Quatre récits. Dans aucun, quelqu'un ne gagne. Dans chacun, il manque quelqu'un.
+// ===== Acte II : les absents =====
+@Genesis_Choix_DirePrenom
+Dire un prénom
+@Genesis_Choix_Lison
+Lison
+@Genesis_Choix_Garance
+Garance
+@Genesis_Choix_Anselme
+Anselme
+@Genesis_Choix_Colette
+Colette
+@Genesis_Choix_Theodule
+Théodule
+@Genesis_Choix_Ysoline
+Ysoline
+@Genesis_Choix_Gaspard
+Gaspard
+@Genesis_Choix_Blandine
+Blandine
+@Genesis_Choix_Hippolyte
+Hippolyte
+@Genesis_Choix_Mathurin
+Mathurin
+@Genesis_Texte_QuelPrenom [-]
+Tu repenses à la nappe de Philomène. Onze prénoms, au point de croix.
+@Genesis_Texte_MauvaisPrenom [-]
+Tu dis le prénom. Rien ne bouge.
+« C'est joli. Mais ce n'est pas à moi. »
+@Genesis_Texte_Anselme [MARIN]
+Beau nœud, hein? Trois tours et demi. Je ne sais même pas qui me l'a appris.
+On m'a repêché ici il y a quatre ans, avec une caisse de poisson. Il était encore frais.
+@Genesis_Texte_AnselmePokemon [-]
+Son Goélise lève la tête avant lui.
+@Genesis_Texte_AnselmeReconnu [ANSELME]
+Anselme. … Redis-le? Mes mains vont plus vite quand tu le dis.
+J'ai une sœur? Et elle met une assiette? Tous les soirs?
+Je finis la saison, et je rentre. Dis-lui que le poisson aura du retard.
+@Genesis_Texte_AnselmeApres [ANSELME]
+Je l'ai noué sur ma corde: un nœud par lettre. Si la tête oublie, les doigts liront.
+@Genesis_Texte_Colette [CUISINIERE]
+Goûte! Tarte aux cerises. La recette m'est venue toute seule, un matin.
+Le plus drôle, c'est que je n'ai jamais vu un cerisier de ma vie.
+@Genesis_Texte_ColettePokemon [-]
+Son Goinfrex repose sa part. Il ne repose jamais sa part.
+@Genesis_Texte_ColetteReconnue [COLETTE]
+Colette. Avec deux T, comme dans tartelette.
+J'étais partie pour un concours, non? Est-ce que j'ai gagné?
+Alors je ne rentre pas tout de suite. On ne revient pas d'un concours les mains vides.
+@Genesis_Texte_ColetteApres [COLETTE]
+J'écris mon nom en pâte, sur le dessus. On le lit avec les doigts, et après on le mange.
+@Genesis_Texte_Theodule [BAGAGISTE]
+Pas de bagage à porter? Dommage. J'aime bien quand ça pèse.
+Cette lettre-là, je la garde. L'adresse a pâli, mais le timbre est en relief. On sent un moulin.
+@Genesis_Texte_TheodulePokemon [-]
+Son Bekipan ouvre le bec en grand. Dedans, vingt-trois lettres, bien au sec.
+@Genesis_Texte_TheoduleReconnu [THEODULE]
+Théodule! C'est moi qui signe les recommandés!
+Vingt-trois lettres. Quatre ans de retard. On va me reprendre mon vélo.
+Je termine ma journée, et je pars en tournée. Toute la tournée, cette fois.
+@Genesis_Texte_TheoduleApres [THEODULE]
+Je passe le pouce sur le timbre toutes les heures. Un moulin. C'est par là que je commence.
+@Genesis_Texte_Ysoline [COUTURIERE]
+Je couds pour toute la ville. Et dans le coin, c'est plus fort que moi: une abeille.
+Les clients disent que c'est ma signature. Moi, je trouve qu'elle a l'air de rentrer chez elle.
+@Genesis_Texte_YsolinePokemon [-]
+Son Apitrini se pose sur ton épaule, au milieu du mot.
+@Genesis_Texte_YsolineReconnue [YSOLINE]
+Ysoline… Oh. Le Y. Je le brodais toujours en dernier, parce qu'il a deux branches.
+J'ai laissé du linge dehors, là-bas. Il doit être sec, depuis quatre ans.
+@Genesis_Texte_YsolineApres [YSOLINE]
+Je l'ai brodé dans ma manche, à l'envers, pour le lire du pouce. Je finis cette robe, et je rentre.
+@Genesis_Texte_Gaspard [OUVRIER]
+Je creuse. Vers l'est, toujours. Le chef râle: le tunnel va dans l'autre sens.
+Cette bague? Elle ne sort plus. Il y a un mot à l'intérieur, je le sens quand je serre le poing.
+@Genesis_Texte_GaspardPokemon [-]
+Son Chuchmur crie. Pas fort: juste le prénom.
+@Genesis_Texte_GaspardReconnu [GASPARD]
+Gaspard. C'est moi, ça. Alors, dans la bague, c'est elle.
+Quatre ans que je creuse vers la maison. Elle va bien rire. J'espère qu'elle va rire.
+@Genesis_Texte_GaspardApres [GASPARD]
+J'ai gravé mon nom sur le manche de la pelle. Je rebouche mes trous, et je remonte.
+@Genesis_Texte_Blandine [PIANISTE]
+Écoute: « La mer s'endort au bord du sol. » C'est de moi. Je crois.
+Il me manque le début. D'habitude, c'est la fin qui résiste.
+@Genesis_Texte_BlandinePokemon [-]
+Son Mélokrik se tait au milieu d'une mesure.
+@Genesis_Texte_BlandineReconnue [BLANDINE]
+Blandine. Mais alors, si je n'ai pas inventé la chanson, qui me l'a chantée?
+Quelqu'un faisait la vaisselle, et moi je dansais. C'est tout ce que j'ai. C'est déjà bien.
+Je vais la rapporter. Une chanson empruntée, ça se rend.
+@Genesis_Texte_BlandineApres [BLANDINE]
+Trois notes pour mon prénom. Je les joue au réveil. Mes doigts s'en souviennent mieux que moi.
+@Genesis_Texte_Hippolyte [BRICOLEUR]
+Je voulais faire des fusées. Mais tout ce que je plie finit en losange rouge!
+Le Centre Spatial m'a renvoyé trois fois. Leurs fusées partent. Les miennes reviennent.
+@Genesis_Texte_HippolytePokemon [-]
+Son Granivol s'élève d'un bon mètre, et tourne vers l'ouest.
+@Genesis_Texte_HippolyteReconnu [HIPPOLYTE]
+Hippolyte! Je l'avais sur le bout du fil!
+Le rouge, c'est pour qu'on me retrouve. Quatre ans… Mais ça a marché, tu vois.
+Il vole encore, le petit losange, là-haut? Dis-lui d'allonger la queue. J'arrive.
+@Genesis_Texte_HippolyteApres [HIPPOLYTE]
+J'ai cousu mon nom sur le prochain. S'il revient, moi aussi.
+@Genesis_Texte_Mathurin [JARDINIER]
+Attention où tu marches! J'ai semé là, et là. Des noyaux de cerise.
+Ils ne prennent jamais. Chaque printemps, je me dis que ce n'est pas le bon endroit.
+@Genesis_Texte_MathurinPokemon [-]
+Son Ceribou rougit jusqu'aux feuilles.
+@Genesis_Texte_MathurinReconnu [MATHURIN]
+Mathurin. Un noyau par personne, c'est la règle… Donc, il y a des personnes.
+La terre d'ici n'est pas mauvaise. C'est que les miens sont ailleurs.
+@Genesis_Texte_MathurinApres [MATHURIN]
+Je taille mon nom dans l'écorce, et je me mets en route. Il est bientôt temps de semer.

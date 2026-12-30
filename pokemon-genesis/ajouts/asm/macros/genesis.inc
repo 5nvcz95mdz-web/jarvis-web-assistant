@@ -82,3 +82,53 @@
 	call_if_unset \drapeau, Genesis_EventScript_IndiceNouveau
 	setflag \drapeau
 	.endm
+
+	@ Quatre réponses : la liste commence plus haut pour ne pas couvrir le dialogue
+	.macro choisir4 textes:vararg
+	dynmultichoice 29, 5, TRUE, 6, 0, DYN_MULTICHOICE_CB_NONE, \textes
+	.endm
+
+	@ Un absent de la nappe : on lui dit un prénom ; son Pokémon le reconnaît avant lui
+	.macro absent rang:req, espece:req, banal:req, pokemon:req, reconnu:req, apres:req, bon:req, a:req, b:req, c:req, d:req
+	lock
+	faceplayer
+	setvar VAR_0x8008, \rang
+	specialvar VAR_RESULT, Genesis_AbsentReconnu
+	goto_if_eq VAR_RESULT, TRUE, .Labsent_deja\@
+	dire \banal
+	goto_if_unset FLAG_RECIT_NAPPE, .Labsent_fin\@
+	choisir Genesis_Choix_DirePrenom, Genesis_Choix_NeRienDire
+	goto_if_ne VAR_RESULT, 0, .Labsent_fin\@
+	dire Genesis_Texte_QuelPrenom
+	choisir4 \a, \b, \c, \d
+	goto_if_ne VAR_RESULT, \bon, .Labsent_non\@
+	playmoncry \espece, CRY_MODE_NORMAL
+	dire \pokemon
+	waitmoncry
+	dire \reconnu
+	setvar VAR_0x8008, \rang
+	special Genesis_ReconnaitreAbsent
+	scene SCENE_NOTE, 13
+	release
+	end
+.Labsent_non\@:
+	dire Genesis_Texte_MauvaisPrenom
+	release
+	end
+.Labsent_deja\@:
+	dire \apres
+.Labsent_fin\@:
+	release
+	end
+	.endm
+
+	@ Un des quatre récits de la bataille
+	.macro version drapeau:req, accueil:req, texte:req
+	lock
+	faceplayer
+	dire \accueil
+	dire \texte
+	goto_if_set \drapeau, Genesis_EventScript_VersionLue
+	setflag \drapeau
+	goto Genesis_EventScript_VersionNouvelle
+	.endm

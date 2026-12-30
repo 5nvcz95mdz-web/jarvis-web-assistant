@@ -120,6 +120,7 @@ Valaurore_EventScript_PhiloApresRival::
 
 Valaurore_EventScript_PhiloApresAppel::
 	dire Genesis_Texte_PhiloApresAppel
+	call Genesis_EventScript_PhiloActeDeux
 	release
 	end
 
@@ -270,6 +271,7 @@ Valaurore_EventScript_Rival::
 Valaurore_EventScript_Basile::
 	lock
 	faceplayer
+	call_if_set FLAG_RECIT_CAHIER, Genesis_EventScript_BasileActeDeux
 	goto_if_set FLAG_RECIT_BASILE_SAIT, Valaurore_EventScript_BasileLanterne
 	goto_if_eq VAR_GENESIS_CERFVOLANT, CERFVOLANT_FINI, Valaurore_EventScript_BasileApres
 	dire Genesis_Texte_BasileChampAvant

@@ -115,6 +115,28 @@
 #define FLAG_RECIT_CORNEBRE_PRIS  0x279  // capturé plutôt que chassé
 
 // Ce que l'on sait des absents, un par un : le Carnet en garde l'indice (0x290 - 0x299)
+// Acte II : ce que l'on a compris
+#define FLAG_RECIT_SEKO_LU        0x27A  // le Prof. Seko a reconnu son écriture
+#define FLAG_RECIT_CAHIER         0x27B  // le cahier de Norman
+#define FLAG_RECIT_INSTITUT       0x27C  // les cadrans tournés vers Éternara
+#define FLAG_RECIT_VERA_BOUT      0x27D  // « J'irai au bout », dit à Véra
+#define FLAG_RECIT_BASILE_ALLER   0x27E  // « Ne t'arrête pas pour nous »
+#define FLAG_CACHE_VERA_CENTRE    0x289
+#define FLAG_CACHE_COPISTES       0x28A
+#define FLAG_CACHE_LAVIS_ROSYERES 0x28B
+#define FLAG_CACHE_LAVIS_MAISON   0x28C
+#define FLAG_VERSION_METEORE      0x29A  // quatre récits de la même bataille
+#define FLAG_VERSION_EPAVE        0x29B
+#define FLAG_VERSION_GRANITE      0x29C
+#define FLAG_VERSION_PACIFIVILLE  0x29D
+#define FLAG_VERSION_TOUTES       0x29E
+
+#define LAVIS_INCONNUE   0
+#define LAVIS_CROISEE    1
+#define LAVIS_ATTEND     2  // on a respecté son refus
+#define LAVIS_RENTREE    3
+#define LAVIS_EN_CHEMIN  4  // le temps d'ouvrir la porte
+
 #define FLAG_INDICE_LISON         0x290
 #define FLAG_INDICE_GARANCE       0x291
 #define FLAG_INDICE_ANSELME       0x292
