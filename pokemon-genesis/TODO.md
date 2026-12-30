@@ -6,8 +6,9 @@ Réparer ✔ · Stabiliser ✔ · Audit ✔ · Direction artistique ✔ · Reche
 - [x] 1. Socle : état du récit, planificateur, mise en scène, Carnet, vagues d'oubli
 - [x] 2. Prologue et acte I : personnages, scènes, cerf-volant, rencontres et Dresseurs de la vallée
 - [x] Images, police et menus en pixel art ; monde HD-2D avec ses effets (D56)
-- [ ] **3. Acte II (en cours)** : Véra, Copistes, Lavis, tablettes, onze absents ; grottes 3D utiles (Granite, Site Météore)
-- [ ] 4. Acte III : épisodes 8 à 14 relus, fête d'Atalanopolis, marée
+- [x] 3. Acte II : deux rencontres de Véra, Copistes, clé de Lavis et son choix, cahier de Norman, Seko, Institut Météo, quatre récits, huit absents (Véra et Garance viennent plus tard), Carnet
+- [ ] Compléments de l'acte II : voix du rival (« Choses que tu m'as dites et que je crois »), Timmy, lettres du facteur, quarante pas de Fusain à vérifier en marchant, combat de Fusain
+- [ ] **4. Acte III (à commencer)** : épisodes 8 à 14 relus, fête d'Atalanopolis, marée
 - [ ] 5. Acte IV : tombeaux, Route Victoire, Ligue, pierre et fins
 - [ ] 6. Acte V et épilogue : combat de la berceuse
 

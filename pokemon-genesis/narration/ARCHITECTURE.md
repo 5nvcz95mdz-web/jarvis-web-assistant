@@ -76,7 +76,7 @@ jeu (C + scripts)                              page 3D (JavaScript)
 Chaque tranche se joue de bout en bout et passe tous les essais avant la suivante.
 1. **Socle** : état du récit, planificateur, mise en scène, Carnet, vagues.
 2. **Prologue et acte I** : personnages, scènes, cerf-volant, rencontres sauvages et Dresseurs de la vallée.
-3. **Acte II** : Véra, Copistes, Lavis, tablettes, absents ; grottes en 3D nécessaires (Granite, Site Météore).
+3. **Acte II** ✔ (`data/scripts/genesis_acte2.inc`, `outils/acte2.py`, essais `banc/recit2.py`) : Véra, Copistes, Lavis, tablettes, absents ; grottes en 3D nécessaires (Granite, Site Météore).
 4. **Acte III** : relecture des épisodes 8 à 14, fête, marée.
 5. **Acte IV** : tombeaux, Route Victoire, Ligue, pierre et fins.
 6. **Acte V et épilogue.**

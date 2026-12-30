@@ -29,6 +29,7 @@ Carte graphique retirée puis rendue ✔ · erreur répétée dans l'affichage �
 | Essai | Résultat |
 |---|---|
 | `campagne.py` : 14 épisodes d'origine et la Ligue | ✔ 14/14, 0 faute mémoire |
+| 0.5.0 : 17 ouvertures | ✔ 14 jouent, 3 impossibles et expliquées |
 | `recit.py` : départ, prologue, acte I, vagues, appel du rival, vallée porte à porte | ✔ 13/13, 0 faute |
 | `vie.py defis` : 6 habitants, sacoche, 6 indices | ✔ |
 | `vie.py sauvages` : 4 cartes × 7 h, 13 h, 19 h, 22 h | ✔ |
@@ -50,7 +51,9 @@ Carte graphique retirée puis rendue ✔ · erreur répétée dans l'affichage �
 | Berceuse, boîte à musique | Implémenté mais non testé | jamais écoutée | — |
 | Grottes en 3D | En développement | — | module écrit, pas branché |
 | Combats en 3D | Non commencé | — | conception prête (D45) |
-| Acte II à V | Non commencé | — | — |
+| Acte II dans le jeu (`recit2.py`, 7 groupes : Véra, Copistes et combat, clé avec ses deux issues, Norman/Seko/Institut/Philomène/Basile, quatre récits, huit absents avec bon et mauvais prénom) | Testé et fonctionnel | 7/7, 0 faute mémoire | Véra vue dans 2 Centres sur 14 ; lieux atteints par téléportation, pas à pied ; présence de la chercheuse après l'attaque de la Team Aqua |
+| Acte II dans la page 3D | Partiel | Centre de Rosyères, Clémenti-Ville, maison de Lavis, Carnet (sept pages) en 1280×720 | autres lieux, téléphone |
+| Acte III à V | Non commencé | — | — |
 
 ## Non essayé
 Vrai iPhone, iPad, Android ; vraie carte graphique (donc la fluidité) ; l'appareil de l'utilisateur ; partie de plusieurs heures ; Champions dans le désordre ; Vol sans badge.
