@@ -5,10 +5,10 @@ import * as T from 'three';
 import { materiau } from './rendu.js';
 import { Tuiles } from './tuiles.js';
 import { Modele, matSolide, C } from './modele.js';
-const E = 1;                                              // hauteur d'un point dressé, en points
+const E = 1.3;                                            // étirement vertical des images dressées
 const SOMMET = 'in vec2 aU, aK; in vec4 aB; uniform vec2 uT; out vec2 vU, vK; flat out vec4 vB;';
-export const matTuiles = (u, o = {}) => materiau({ uniformes: u, side: T.DoubleSide, ...o, sommet: /* glsl */`${SOMMET} out vec3 vP, vN; void main(){ vP = position; vN = normal; vU = aU/uT; vB = vec4(aB.xy+.5, aB.zw-.5)/uT.xyxy; vK = aK; gl_Position = projectionMatrix*viewMatrix*vec4(position, 1.); }`,
-  pixel: /* glsl */`uniform sampler2D uTuiles; uniform vec2 uT; in vec3 vP, vN; in vec2 vU, vK; flat in vec4 vB; void main(){ trouer(vP); vec4 t = texture(uTuiles, clamp(net(vU, uT), vB.xy, vB.zw)); if(t.a < .5) discard; vec3 c = lin(t.rgb/max(t.a, .01)), n = normalize(vN); vec3 l = eclairer(c, n, vP, vK.x, .30, 0.); l = mix(l, c*1.6, vK.y); sortie = vec4(brumer(l, vP), 0.); }` });
+export const matTuiles = (u, o = {}) => materiau({ uniformes: u, side: T.DoubleSide, alphaToCoverage: true, ...o, sommet: /* glsl */`${SOMMET} out vec3 vP, vN; void main(){ vP = position; vN = normal; vU = aU/uT; vB = vec4(aB.xy+.5, aB.zw-.5)/uT.xyxy; vK = aK; gl_Position = projectionMatrix*viewMatrix*vec4(position, 1.); }`,
+  pixel: /* glsl */`uniform sampler2D uTuiles; uniform vec2 uT; in vec3 vP, vN; in vec2 vU, vK; flat in vec4 vB; void main(){ trouer(vP); vec4 t = texture(uTuiles, clamp(net(vU, uT), vB.xy, vB.zw)); float al = clamp((t.a-.5)/max(fwidth(t.a), .02)+.5, 0., 1.); if(al < .06) discard; vec3 c = lin(t.rgb/max(t.a, .01)), n = normalize(vN); vec3 l = eclairer(c, n, vP, vK.x, .30, 0.); l = mix(l, c*1.6, vK.y); sortie = vec4(brumer(l, vP), al); }` });
 const matOmbreT = u => materiau({ uniformes: u, side: T.DoubleSide, colorWrite: false, sommet: `${SOMMET} void main(){ vU = aU/uT; vK = aK; vB = vec4(aB.xy+.5, aB.zw-.5)/uT.xyxy; gl_Position = projectionMatrix*viewMatrix*vec4(position, 1.); }`, pixel: 'uniform sampler2D uTuiles; in vec2 vU, vK; flat in vec4 vB; void main(){ if(texture(uTuiles, clamp(vU, vB.xy, vB.zw)).a < .5) discard; sortie = vec4(1.); }' });
 export class Mailles {
   constructor() { this.p = []; this.n = []; this.u = []; this.b = []; this.k = []; this.i = []; }
@@ -112,7 +112,7 @@ export class Interieur {
       const h = bas - haut; if (larg === 1 && (h <= 36 || remp < .7) || h <= 15 && larg < 2 || remp < .4) { for (const c of col) carte(c.x * 16, 16, c.y0, c.y1, c.y1 / 16 - .28); continue; } const hMin = Math.min(...col.map(c => c.y1 - c.y0)); boites(col, HP, Math.max(4, Math.min(hMin, arete(col, HP, 26, Math.min(14, Math.max(5, h >> 1)))))); }
     for (const i of roulants) this.escalator(M, i % L, i / L | 0, meta[i].mb === 0x6A, i % L < L / 2 ? -1 : 1, prof);
     this.trace = { murs, blocs, Hm, rogne, typ };
-    this.u.uTuiles.value?.dispose(); const tex = new T.DataTexture(new Uint8Array(D.buffer), W, H * 32, T.RGBAFormat); tex.minFilter = tex.magFilter = T.NearestFilter; tex.needsUpdate = true; this.u.uTuiles.value = tex; this.u.uT.value.set(W, H * 32);
+    this.u.uTuiles.value?.dispose(); const tex = new T.DataTexture(new Uint8Array(D.buffer), W, H * 32, T.RGBAFormat); tex.minFilter = tex.magFilter = T.LinearFilter; tex.needsUpdate = true; this.u.uTuiles.value = tex; this.u.uT.value.set(W, H * 32);
     this.poser(G.geometrie(), this.mat, this.matO); const gm = M.geometrie(); if (gm) this.poser(gm, this.matS, this.m.m.oS);
   }  // marches entre deux joues vitrées, vers le côté de la pièce ; monte ou descend
   escalator(M, x, y, monte, s) {

@@ -12,11 +12,11 @@ jeu compilé ─► noyau (WebAssembly, ou JavaScript de secours) ─► annuair
 | Rôle | Modules |
 |---|---|
 | Démarrage, causes d'échec, fichier du jeu, sauvegardes | `demarrage.js`, `degonfler.js`, `sauvegarde.js` (stockage), `parties.js` (trois places, copies datées) |
-| Interface au pixel | `grille.js` (un seul facteur pour monde et menus, `Planche`), `style.js` (cadres, ombres), `titre.js` (accueil, logo), `interface.js` |
+| Interface au pixel | `grille.js` (un facteur entier pour tous les menus, `Planche`), `dessins.js` (plantes du paysage d'accueil), `style.js` (cadres, ombres), `titre.js` (accueil, logo), `interface.js` |
 | Récit | `recit.js` (demandes du jeu : carton, vague, caméra, lueur…), `carnet.js`, `images.js`, `points.js` |
 | Boucle, modes, réglages, son, commandes | `principal.js`, `entrees.js`, `son.js`, `camera.js` |
 | Liaison avec le jeu | `jeu.js` (annuaire, cliché, sprites, calques), `tuiles.js` |
-| Rendu | `moteur.js` (petite image agrandie d'un facteur entier), `rendu.js` (matériaux, trames, paliers), `dessins.js`, `post.js` (contours, 32 nuances par canal), `ciel.js`, `particules.js` |
+| Rendu | `moteur.js`, `rendu.js` (matériaux, ombres), `post.js` (occlusion, rayons, halo, flou de profondeur, étalonnage), `ciel.js`, `particules.js` |
 | Monde | `cartes.js` (géographie), `zone.js` (tronçons), `champ.js`, `terrain.js`, `relief.js`, `eau.js`, `ponts.js`, `plantes.js` |
 | Hoenn converti à l'exécution | `convertir.js`, `hoenn_*.js`, `decorer.js` |
 | Bâtiments et objets originaux | `modele.js`, `chantier.js`, `gabarits.js`, `batiments.js`, `monuments.js`, `frontiere.js`, `objets.js`, `decors.js` |

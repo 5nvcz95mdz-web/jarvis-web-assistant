@@ -3,26 +3,29 @@ import * as T from 'three';
 import { materiau } from './rendu.js';
 import { MER, LAC, NIV, EAU, bruit, borne } from './champ.js';
 import { TR, Tampon } from './terrain.js';
-const RECALER = /* glsl */`vec2 q = (floor(p*16.)+.5)/16., px = dFdx(p), py = dFdy(p), d = q-p; float det = px.x*py.y-px.y*py.x; det = abs(det) < 1e-9 ? 1e-9 : det; float a = clamp((d.x*py.y-d.y*py.x)/det, -3., 3.), b = clamp((d.y*px.x-d.x*px.y)/det, -3., 3.);`;
-export const matEau = () => materiau({
-  sommet: /* glsl */`in vec4 aE; in vec2 aF; out vec3 vP; out vec4 vE; out vec2 vF; void main(){ vP = position; vE = aE; vF = aF; gl_Position = projectionMatrix*viewMatrix*vec4(vP, 1.); }`,
-  pixel: /* glsl */`in vec3 vP; in vec4 vE; in vec2 vF; const vec3 FONCE = vec3(.265, .365, .775), EAU = vec3(.322, .416, .835), RIDE = vec3(.416, .514, .835), PALE = vec3(.549, .784, .941), BLANC = vec3(.965, .98, .99);
-void main(){ // aplat bleu, vaguelettes en rangs qui avancent par saccades, écume sur les bords
-  vec2 p = vP.xz; ${RECALER} vec4 e = vE+a*dFdx(vE)+b*dFdy(vE); vec2 f = vF+a*dFdx(vF)+b*dFdy(vF); if(e.x < -.44) discard; ivec2 g = ivec2(floor(p*16.)); float T_ = floor(uTemps*3.); int t = int(T_), tr = ((g.x^g.y)&1); vec3 c = EAU; float cours = length(f);
-  if(e.x+float(tr)*.5 > 3.6 && e.z < .5) c = FONCE;
-  if(e.y < .34 && e.x > .35) c = tr == 0 ? mix(EAU, PALE, .55) : mix(EAU, PALE, .42);                                    // haut-fond
-  if(cours > .25){ bool v = abs(f.y) >= abs(f.x); int s = (v ? f.y : f.x) > 0. ? 1 : -1, u = v ? g.x : g.y, w = (v ? g.y : g.x)-s*t*2; float r = alea(vec2(float(u), floor(float(w+int(alea(vec2(float(u), 3.))*24.))/10.))); if(r > .975) c = BLANC; else if(r > .93) c = PALE; else if(r > .78) c = RIDE; }
-  else { int y = g.y&15, k = (g.y>>4)&1; vec2 cel = floor(vec2(float(g.x+k*8-(t>>1)), float(g.y))/16.); int x = (g.x+k*8-(t>>1))&15; float r = alea(cel); int ph = (t+int(r*16.))&15; if(r > .30 && ph < 11){ if(y == 6 && x > 4 && x < 9 || y == 7 && (x > 2 && x < 5 || x > 8 && x < 12)) c = RIDE; if(ph > 3 && ph < 8 && y == 5 && x > 5 && x < 8) c = PALE; } if(((g.x+g.y*2)&31) < 3 && (g.y&3) == 0 && r < .55) c = mix(c, RIDE, .7); }
-  float br = float((t>>1)&3), bat = br < 2. ? br : br == 2. ? 1. : 0., dent = (texture(uBruitT, q*.21).r-.5)*.16; // l'écume va et vient d'un pixel
-  if(e.x < -.14+bat*.0625+dent*.6) c = BLANC; else if(e.x < .02+bat*.0625+dent) c = PALE; else if(e.x < .10+bat*.0625+dent) c = RIDE;
-  if(e.w > .02 && alea(vec2(g)+T_) < e.w*1.1) c = e.w > .4 ? BLANC : PALE;
-  float et = step(.9985, alea(vec2(g)+floor(uTemps*1.5)))*(1.-uNuit); c = lin(c); c = mix(c, vec3(dot(c, vec3(.2126, .7152, .0722)))*vec3(.8, 1., 1.2), .55*uNuit); vec3 l = c*(uLum*paliers(uSoleil.y, 6.)*ombre(vP, vec3(0., 1., 0.))*nuages(vP)+uAmbH)+c*lampes(grain(vP, vec3(0.)), vec3(0., 1., 0.), .5)*.8; l = mix(l, vec3(1.)*(uLum*.7+uAmbH), et);
-  if(uHumide > .1){ vec2 h = floor(p*2.); vec2 o = (fract(p*2.)-.5)*8.; float z = fract(uTemps*1.3+alea(h)*7.); if(alea(h+floor(uTemps*1.3+alea(h)*7.)) < uHumide*.45 && abs(floor(length(o)+.5)-floor(1.+z*3.)) < .5) l = mix(l, PALE*(uLum*.7+uAmbH), .7); }
-  sortie = vec4(brumer(l, vP), 0.); }` });
-export const matCascade = () => materiau({ side: T.DoubleSide,
+export const UE = { uReflet: { value: null }, uRefletF: { value: 0 }, uEcran: { value: new T.Vector2(1, 1) }, uRefletY: { value: -.34 } };
+export const matEau = () => materiau({ uniformes: UE, transparent: true, depthWrite: false,
+  sommet: /* glsl */`in vec4 aE; in vec2 aF; out vec3 vP; out vec4 vE; out vec2 vF; void main(){ vP = position; vP.y += sin(uTemps*.9+position.x*.35+position.z*.21)*.022*smoothstep(.2, 2.5, aE.x)*(1.-aE.z); vE = aE; vF = aF; gl_Position = projectionMatrix*viewMatrix*vec4(vP, 1.); }`,
+  pixel: /* glsl */`
+uniform sampler2D uReflet; uniform float uRefletF, uRefletY; uniform vec2 uEcran; in vec3 vP; in vec4 vE; in vec2 vF;
+float onde(vec2 p, vec2 f){ float t = uTemps; float a = texture(uBruitT, (p-f*t*.9)*.11+vec2(.011, .006)*t*.8).r, b = texture(uBruitT, (p-f*t*1.2)*.19-vec2(.009, -.012)*t*.8).g; return a+b; }
+void main(){ vec2 p = vP.xz, q = (floor(p*24.)+.5)/24.; float cours = length(vF); vec2 fl = vF; float h = onde(p, fl), hx = onde(p+vec2(.12, 0.), fl), hz = onde(p+vec2(0., .12), fl); vec3 n = normalize(vec3((h-hx)*1.5, 1., (h-hz)*1.5));
+  vec3 v = normalize(uOeil-vP); float prof = max(0., vE.y), rive = vE.x, f = .07+.75*pow(1.-max(0., dot(n, v)), 2.6);
+  vec3 peu = lin(vec3(.30, .74, .72)), loin = lin(vec3(.07, .34, .60)), doux = lin(vec3(.08, .41, .54)); float k = 1.-exp(-prof*1.25); vec3 c = mix(peu, mix(loin, doux, vE.z), k); float al = max(mix(.24, .94, 1.-exp(-prof*1.7)), smoothstep(.9, 1.35, prof));
+  // rides en pixels
+  float hq = onde(q, fl)*.5, tr = texture(uBruitT, vec2(q.x*.055, q.y*.20)+(cours > .05 ? -normalize(vF+1e-4).yx*0. : vec2(0.))-vF*uTemps*vec2(.05, .20)+vec2(uTemps*.006, 0.)).b; float ligne = smoothstep(.028, .0, abs(hq-.5-.05*sin(uTemps*.35)))*smoothstep(.50, .60, tr); c = mix(c, peu*1.35+.05, ligne*.50*mix(1., .8, k)); 
+  if(cours > .05){ vec2 d = normalize(vF); vec2 w = vec2(dot(q, vec2(-d.y, d.x)), dot(q, d)); float s = texture(uBruitT, vec2(w.x*.42, w.y*.06-uTemps*cours*.10)).a; float ec = smoothstep(.66, .74, s); c = mix(c, vec3(.75, .93, .95), ec*.55*min(1., cours)); al = max(al, ec*.5); }
+  float o = ombre(vP, vec3(0., 1., 0.))*nuages(vP); vec3 l = c*(uLum*max(0., uSoleil.y*.85+.15)*mix(.45, 1., o)+uAmbH+lampes(vP, n, .5)*.6);
+  vec3 r = reflect(-v, n); vec3 ciel = mix(uBrume, uAmbH*1.9, smoothstep(0., .7, r.y)); vec2 e = gl_FragCoord.xy/uEcran; if(uRefletF > 0. && abs(vP.y-uRefletY) < .25){ vec4 im = texture(uReflet, vec2(e.x+n.x*.045, e.y+n.z*.06)); ciel = mix(ciel, im.rgb, im.a*uRefletF); f = mix(f, min(1., f+.16), im.a*uRefletF); }
+  l = mix(l, ciel, f); vec3 hv = normalize(v+uSoleil); float sp = pow(max(0., dot(normalize(vec3((h-hx)*3.4, 1., (h-hz)*3.4)), hv)), 220.); l += uLum*sp*1.6*o; float et = step(.985, alea(floor(p*12.)+floor(uTemps*2.+alea(floor(p*12.))*9.))); l += uLum*et*.55*o*smoothstep(.4, .9, dot(hv, vec3(0., 1., 0.)))*ligne;
+  // écume
+  float br = texture(uBruitT, q*.21+uTemps*.012).r, va = rive*1.55-uTemps*.34+br*1.3; float bande = smoothstep(.80, .90, fract(va))*smoothstep(1.7, .15, rive)*step(.36, br); float lis = smoothstep(.24, .10, rive-(br-.5)*.30-.05*sin(uTemps*1.1+p.x*.7)); float ecu = max(bande*mix(.85, .35, vE.z)*step(cours, .3), lis); ecu = max(ecu, step(.55, vE.w+br*.5-.2)*step(.01, vE.w));
+  vec3 blanc = vec3(.93, .98, 1.)*(uLum*.36*mix(.5, 1., o)+uAmbH*.95); l = mix(l, blanc, ecu*.85); al = max(al, ecu*.9); al *= smoothstep(-.42, -.18, rive+.18);
+  sortie = vec4(brumer(l, vP), clamp(al+f*.4, 0., 1.)); }` });
+export const matCascade = () => materiau({ uniformes: UE, transparent: true, depthWrite: false, side: T.DoubleSide,
   sommet: /* glsl */`in vec2 aC; out vec3 vP, vN; out vec2 vC, vU; void main(){ vP = position; vN = normal; vC = aC; vU = uv; gl_Position = projectionMatrix*viewMatrix*vec4(position, 1.); }`,
-  pixel: /* glsl */`in vec3 vP, vN; in vec2 vC, vU; void main(){ ivec2 g = ivec2(floor(vU*16.)); float t = floor(uTemps*9.), u = float(g.x), r = alea(vec2(u, 7.)), s = alea(vec2(u, floor((float(g.y)-t*(2.+floor(r*2.))+r*40.)/(9.+floor(r*7.))))); vec3 c = s > .62 ? vec3(.965, .98, .99) : s > .30 ? vec3(.549, .784, .941) : vec3(.416, .624, .90); if(vC.y > .84+.10*alea(vec2(u, floor(t*.5)))) c = vec3(.965, .98, .99); if(vC.x < .012 || vC.x > .988) c = vec3(.965, .98, .99);
-  sortie = vec4(brumer(eclairer(lin(c), normalize(vec3(vN.x, abs(vN.y)+.4, vN.z)), vP, 1., .6, .3), vP), 0.); }` });
+  pixel: /* glsl */`in vec3 vP, vN; in vec2 vC, vU; void main(){ vec2 q = (floor(vU*vec2(24.))+.5)/24.; float a = texture(uBruitT, vec2(q.x*.33, q.y*.055-uTemps*.21)).r, b = texture(uBruitT, vec2(q.x*.71+.3, q.y*.10-uTemps*.33)).g; float s = a*.6+b*.4; vec3 c = mix(lin(vec3(.24, .62, .74)), lin(vec3(.62, .90, .94)), smoothstep(.36, .56, s)); c = mix(c, vec3(.95, .99, 1.), smoothstep(.60, .67, s)*.85); float bas = smoothstep(.70, 1., vC.y+(b-.5)*.25); c = mix(c, vec3(1.), bas*.8);
+  float bord = smoothstep(0., .06, vC.x+(a-.5)*.05)*smoothstep(1., .94, vC.x-(b-.5)*.05); sortie = vec4(brumer(eclairer(c, normalize(vN), vP, 1., .6, .3), vP), bord*mix(.86, .97, smoothstep(.5, .6, s))); }` });
 // flux : direction du courant par case, calculée une fois pour toutes
 export function courant(ch, x0, z0, l, h, sources) {
   const d = ch.distSource ||= new Float32Array(ch.l * ch.h).fill(-1), f = []; for (const [x, z] of sources) { const i = ch.i(x, z); if (i >= 0) { d[i] = 0; f.push(i); } }

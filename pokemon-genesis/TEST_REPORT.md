@@ -1,6 +1,6 @@
 # Rapport d'essais
 
-**Version 0.4.0 · 30/12/2026.** Tout est essayé dans un conteneur sans carte graphique (rendu logiciel).
+**Version 0.4.1 · 30/12/2026.** Tout est essayé dans un conteneur sans carte graphique (rendu logiciel).
 
 ## Ouverture (`moteur3d/essais/ouverture.cjs`, page finale)
 | Situation | Résultat |
@@ -38,9 +38,9 @@ Carte graphique retirée puis rendue ✔ · erreur répétée dans l'affichage �
 ## Tableau de validation
 | Fonctionnalité | État | Test effectué | Problème |
 |---|---|---|---|
-| Monde au pixel, trois vues, jour, soir, nuit, météo | Testé et fonctionnel | 14 lieux regardés, pluie, neige, sable | fluidité réelle inconnue |
+| Monde HD-2D rétabli (flou, halo, rayons, reflets) | Testé et fonctionnel | vallée, Crêtes, Algatia, Grand Pont, lac, scènes du récit regardés en 0.4.1 ; rendu identique à celui de la 0.3.0 | fluidité réelle inconnue |
 | Placement des cartes | Testé et fonctionnel | 360 positions, 0 recouvrement lointain | — |
-| Intérieurs au pixel | Testé et fonctionnel | 9 pièces regardées sur 232 | barre noire des bibliothèques |
+| Intérieurs | Testé et fonctionnel | 6 pièces regardées en 0.4.1 | barre noire des bibliothèques |
 | Police, accueil, menus, réglages, panne | Testé et fonctionnel | 1920×1080, 1280×720, téléphone debout et couché (simulé) | vrai téléphone jamais essayé |
 | Carnet (six pages) | Testé et fonctionnel | ordinateur et téléphone simulé | — |
 | Scènes du prologue et de l'acte I dans la page | Testé et fonctionnel | Véra, arrivée, vague, nappe, moulin, lac, sommet | autres réponses : liste ci-dessous |

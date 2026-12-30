@@ -50,7 +50,7 @@
 | Vitesse sur une vraie carte graphique | Jamais mesurée : ce conteneur n'a qu'un rendu logiciel (3 à 10 images/s) | Qualité réglée toute seule ; sur un appareil lent le jeu garde sa vitesse, des images sautent |
 | Décors sans modèle | Lampe `lanterne:colonne` (Zone de Combat Ouest) ; cratère d'Autéquia ; lave et câbles de Vermilava ; aires d'Algatia ; quai de Mérouville ; piliers d'Éternara ; mares de Cimetronelle ; portes de grotte noires | À faire à l'étape 5 |
 | Grand Pont coupé au milieu | Le monde ne se referme pas exactement : Poivressel, posé par la route du nord, passait par-dessus | D53, contrôlé sur 360 positions |
-| Lueur du lac et faisceau du phare | Un mélange additif de Three.js multiplie par l'alpha ; or l'alpha 0 veut dire « sans contour » dans notre rendu | `premultipliedAlpha: true` sur les matières additives |
+| Lueur du lac et faisceau du phare | Un mélange additif de Three.js multiplie par l'alpha : une matière additive doit écrire alpha 1 (rendu actuel) ou porter `premultipliedAlpha: true` | Rendu HD-2D rétabli, lueur vérifiée |
 | « Bad memory Load8 » pendant le combat d'Octave | Mélangeur de sons d'origine (`SoundMainRAM_Unk2`), sans effet | Sans gravité |
 | `lockall` fige un habitant en plein pas | Il reste entre deux cases | `gSelectedObjectEvent` puis `lock` |
 | États d'essai après une compilation | Les adresses changent, les états deviennent faux sans prévenir | Les refaire après chaque compilation |

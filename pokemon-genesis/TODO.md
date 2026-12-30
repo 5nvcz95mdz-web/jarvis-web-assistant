@@ -5,7 +5,7 @@ Réparer ✔ · Stabiliser ✔ · Audit ✔ · Direction artistique ✔ · Reche
 ## A. L'histoire, par tranches
 - [x] 1. Socle : état du récit, planificateur, mise en scène, Carnet, vagues d'oubli
 - [x] 2. Prologue et acte I : personnages, scènes, cerf-volant, rencontres et Dresseurs de la vallée
-- [x] Tout en pixel art : monde, images, police, menus (D52)
+- [x] Images, police et menus en pixel art ; monde HD-2D avec ses effets (D56)
 - [ ] **3. Acte II (en cours)** : Véra, Copistes, Lavis, tablettes, onze absents ; grottes 3D utiles (Granite, Site Météore)
 - [ ] 4. Acte III : épisodes 8 à 14 relus, fête d'Atalanopolis, marée
 - [ ] 5. Acte IV : tombeaux, Route Victoire, Ligue, pierre et fins

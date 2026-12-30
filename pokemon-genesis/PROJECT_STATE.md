@@ -1,13 +1,13 @@
 # État du projet
 
-**Mise à jour :** 30/12/2026 · **Version :** 0.4.0 · **Étape :** histoire, tranche 3 (acte II)
+**Mise à jour :** 30/12/2026 · **Version :** 0.4.1 · **Étape :** histoire, tranche 3 (acte II)
 
 ## Un seul projet
 **La version HD hybride 2D/3D** (D43) : une page web en 3D (`moteur3d/`) qui exécute notre jeu compilé comme noyau (règles, combats, textes, cartes). Plus aucun travail de présentation 2D, plus de `.gba` livré, aucune autre version.
 
 ## Deux règles de fond
 1. **L'histoire d'abord** (D47) : « Le Vœu d'oubli », acte par acte, chaque acte jouable et essayé avant le suivant.
-2. **Tout en pixel art, dans le style de Pokémon** (D52, demande du 30/12/2026) : monde, images, menus, police. Rien de peint en lisse, aucune police du système.
+2. **Images et interfaces en pixel art, monde en HD-2D avec tous ses effets** (D56) : menus, accueil, Carnet, police, photos au pixel ; le monde garde flou de profondeur, halo, rayons, reflets et relief. L'utilisateur a refusé le monde entièrement au pixel (0.4.0) : ne pas y revenir.
 
 ## Prochaine étape précise
 Acte II « Les trous dans la page » (`narration/ARCHITECTURE.md` §3, `BIBLE.md`) : Véra aux insignes 2, 4, 6, Copistes, Lavis, tablettes, cahier de Norman, indices sur les onze absents ; grottes en 3D pour Myokara et le Site Météore (`grotte.js` écrit, pas branché). Ensuite actes III à V, puis combats en 3D (D45).
@@ -27,9 +27,9 @@ Acte II « Les trous dans la page » (`narration/ARCHITECTURE.md` §3, `BIBLE.md
 | Histoire | **prologue et acte I jouables** (13 étapes au banc, scènes regardées dans la page) ; acte II à écrire |
 | Carnet, cartons, vague d'oubli, plans de caméra, lueur du lac | faits, au pixel |
 | Vallée | 3 cartes, Grand Pont, 8 intérieurs ; 6 habitants à défier, rencontres selon le lieu et l'heure, indices sur 10 absents |
-| Pixel art | monde, plantes, eau, ciel, effets, police, accueil, menus, Carnet, images : faits |
+| Pixel art | police, accueil, menus, Carnet, images du récit : faits ; monde : rendu HD-2D de la 0.3.0 rétabli (D56) |
 | Français | textes, images et glyphes repris de la ROM fournie ; restes dans `TODO.md` |
 | Hoenn ouvert, histoire d'origine découplée, niveaux adaptatifs | terminé, 14 épisodes et la Ligue vérifiés au banc |
 | Monde en 3D | 72 cartes de Hoenn converties à l'exécution, la vallée, 232 pièces en maquette ; grottes encore en 2D |
-| Combats | entrée en 3D ; le combat est encore l'écran d'origine, en pixels nets sur le monde en mosaïque |
+| Combats | entrée en 3D ; le combat est encore l'écran d'origine, en pixels nets devant le monde flouté |
 | Écran-titre, crédits, sac, équipe, Pokédex, carte | encore ceux d'origine |

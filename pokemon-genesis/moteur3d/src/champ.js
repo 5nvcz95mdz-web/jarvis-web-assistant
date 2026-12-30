@@ -39,8 +39,8 @@ export class Champ {
       this.sd[i] = (a ? 1 : -1) * Math.max(.5, Math.sqrt(m));
     }
   }
-  relief(x, z) { // creux de l'eau, plages, corniches ; relatif au niveau de la case
-    const d = this.rive(x, z), o = this.sauts ? this.talus(x, z) : 0; if (d < -3) return o; const s = d > -3 ? pas(.12, .5, this.part(SABLE, x, z) + this.part(SABLE, x, z - 1.2) + (d > 0 ? this.part(SABLE, x - .8 * d, z) + this.part(SABLE, x + .8 * d, z) + this.part(SABLE, x, z - d) + this.part(SABLE, x, z + d) : 0)) : 0;
+  relief(x, z) { // creux de l'eau, plages, légères ondulations ; relatif au niveau de la case
+    const d = this.rive(x, z), o = .10 * (bruit(x * .42, z * .42, 7) - .5) + .05 * (bruit(x * 1.3, z * 1.3, 8) - .5) + (this.sauts ? this.talus(x, z) : 0); if (d < -3) return o; const s = d > -3 ? pas(.12, .5, this.part(SABLE, x, z) + this.part(SABLE, x, z - 1.2) + (d > 0 ? this.part(SABLE, x - .8 * d, z) + this.part(SABLE, x + .8 * d, z) + this.part(SABLE, x, z - d) + this.part(SABLE, x, z + d) : 0)) : 0;
     const hf = this.sauts && d > .2 ? this.lisse(i => this.gue[i] ? 1 : 0, x, z) : 0, h = d < -.12 ? 0 : d < .34 ? -.52 * pas(-.12, .34, d) : -.52 - .30 * (d - .34) * (1 - hf), g = d < -2.4 ? 0 : d < .2 ? -.36 * ((d + 2.4) / 2.6) ** 1.6 : -.36 - .20 * (d - .2) * (1 - hf); return Math.max(-1.9, (d < 0 ? o * (1 - pas(-1, 0, d)) : 0) + h * (1 - s) + g * s);
   }
   hauteur(x, z) { // sol sous les pieds

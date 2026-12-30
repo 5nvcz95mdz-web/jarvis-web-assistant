@@ -3,8 +3,9 @@
 ## Originales, faites pour Genesis (dans ce dépôt)
 | Ressource | Contenu | Fabrication |
 |---|---|---|
-| `moteur3d/ressources/sols.png` | 31 matières au pixel, 64×64 : herbe, sous-bois, sentier, sable, dalles, roche, planches, pierre, tuiles, neige, cendre, paroi, caverne, glace… | `outils/textures3d.py` |
-| `plantes.png`, `dessins.json` | 39 images dressées : arbres, buissons, herbes, fleurs, roseaux | `outils/textures3d.py`, `outils/art/` |
+| `moteur3d/ressources/sols.png`, `reliefs.png` | 31 matières peintes 128×128 et leur relief : herbe, sous-bois, sentier, sable, dalles, roche, planches, pierre, tuiles, neige, cendre, paroi, caverne, glace… | `outils/textures3d.py` |
+| `feuilles.png`, `fleurs.png` | feuillages et fleurs du monde | `outils/textures3d.py` |
+| `plantes.png`, `dessins.json` | 39 plantes au pixel pour le paysage de l'accueil | `outils/dessins_accueil.py`, `outils/art/` |
 | `police.woff`, `police_grasse.woff` | police « Genesis » au point, 152 caractères, accents français, symboles du jeu | `outils/police.py` (demande `fonttools`) |
 | Accueil animé et logo GENESIS ∞ | paysage selon l'heure, 12 images par seconde | `moteur3d/src/titre.js` |
 | Nappe brodée, photo du moulin, cartons d'acte, huit cousu | images du récit | `images.js`, `titre.js` |
