@@ -121,6 +121,23 @@ o = np.cos((xx % 8-3.5)/8*2*np.pi); jo = yy % 64; t = .60+.20*o+.10*(fbm(30, 280
 rg = yy//16; v = yy % 16; r = RNG(290); ton = r.uniform(-.10, .10, 8)[rg]; gr = np.concatenate([np.roll(bruit(1, 291+i, 8, N//8).repeat(8, 1).repeat(2, 0), int(r.integers(0, N)), 1) for i in range(8)]); t = .56+ton+.26*np.cos((v-5.5)/16*2*np.pi)*.6+.20*(gr-.5); C = tons(t, '5A3B2E 77503A 94694A B0855D C9A274 E0C093'); C[v == 15] = hexa('4A3029'); h = 2.2*np.sqrt(np.clip(1-((v-7.5)/8.2)**2, 0, 1))+gr*.4; d, b, n, _ = cellules(4, 8, 299, (1, 1.2), .9); nd = (d < 2.2) & (abs(v-7) < 5); C[nd] = hexa('6B4634'); C[(d >= 2.2) & (d < 3.2) & (abs(v-7) < 5)] *= 1.08; couche('rondins', np.clip(C, 0, 255), h, force=1.2)
 rg = yy//8; k = rg % 4; u = (xx+np.array([0, 7, 3, 11])[k]) % 16; num = ((xx+np.array([0, 7, 3, 11])[k]) % N)//16; r = RNG(300); ton = r.uniform(-.17, .17, (16, 8))[rg, num]; lo = r.integers(0, 2, (16, 8))[rg, num]; v = yy % 8; t = .56+ton+.12*(fbm(9, 301)-.5)+.03*(v-4)/4; t[(v == 0) | (v == 7) & (lo == 1)] = .08; t[(u == 0)] -= .22; t[(v == 6)] += .06; C = tons(t, '46464C 65656C 83838A A0A0A6 BBBBBF D5D5D6 ECECEA'); couche('bardeaux', C, v*.32+ton*2-(u == 0)*.8, force=1.1)
 
+# 28 paroi de grotte (hauteur en y), 29 sol de caverne, 30 glace (neutres, teintés par région) ------------------------------------------------
+d, b, n, P = cellules(5, 5, 310, (1.25, .80), .95, decale=True); r = RNG(311); m = len(P); inc = np.stack([r.uniform(-.13, .13, m), r.uniform(-.12, .03, m)], 1); hau = r.uniform(0, 1, m); yy, xx = np.mgrid[0:N, 0:N]+.5
+px, py = np.array(P)[n, 0], np.array(P)[n, 1]; dx, dy = (xx-px+N/2) % N-N/2, (yy-py+N/2) % N-N/2; bi = np.clip(b/7, 0, 1); d2, b2, n2, _ = cellules(11, 13, 312, (1.2, .8), .95, decale=True); fin = (b2 < .9) & (fbm(18, 313) > .50) & (b > 2.5); ton = r.random(m)[n]
+t = .40+.20*(ton-.5)+.24*(bi-.5)-dy*.0125+dx*-.005+.20*(fbm(9, 314)-.5)+.07*(np.random.RandomState(315).rand(len(_))[n2]-.5); C = tons(t, '3A383C 514D51 6A6566 857F7D A29B96 C0B9B1 DCD5CB'); C[fin] *= .82; C[b < 1.5] = hexa('2A282D'); C[(b >= 1.5) & (b < 2.9) & (dy > 0)] *= .80; z = (b > 1.7) & (b < 3.4) & (dy < -2); C[z] = np.minimum(C[z]*1.20+8, 255)
+couche('paroi', C, hau[n]*5+bi*4.2+dx*inc[n, 0]*2.4+dy*inc[n, 1]*2.4+(fbm(12, 316)-.5)*2.6-fin*1.2, force=.60, brillance=.05)
+t = .50+.34*(fbm(30, 320)-.5)+.20*(fbm(9, 321)-.5)+.12*(bruit(2, 322)-.5); h = fbm(16, 323)*2.6+bruit(4, 324)*.7; C = tons(t, '716B69 847D7A 989190 ABA4A0 BEB7B1 CFC9C2'); d, b, n, _ = cellules(6, 6, 325, gigue=1.1); pl = (np.random.RandomState(326).rand(36)[n] > .56) & (b > 1.4); C[pl] = np.minimum(C[pl]*1.09+3, 255); h[pl] += 1.3; bo = (np.random.RandomState(326).rand(36)[n] > .56) & (b <= 1.4) & (b > .5); C[bo] *= .84; r = RNG(327)
+for _ in range(150):
+    y, x, s_ = r.integers(0, N), r.integers(0, N), r.integers(1, 4); g = r.uniform(.86, 1.06)
+    for dy in range(-1, s_+1):
+        for dx in range(-1, s_+2):
+            u, v = (dx-(s_-1)/2)/(s_*.62), (dy-(s_-1)/2)/(s_*.5); q = u*u+v*v; Y, X = (y+dy) % N, (x+dx) % N
+            if q < 1: C[Y, X] = hexa('6E6866 8E8784 AEA7A2 CBC5BE')[int(np.clip(2.2-v*1.4-u*.7, 0, 3))]*g; h[Y, X] = 1.8+1.4*(1-q)
+            elif q < 1.9 and v > 0: C[Y, X] = C[Y, X]*.86
+couche('caverne', np.clip(C, 0, 255), h, force=1.0)
+t = .60+.34*(fbm(36, 330)-.5)+.10*(bruit(3, 331)-.5); d, b, n, _ = cellules(3, 3, 332, gigue=1.1); d2, b2, n2, _ = cellules(6, 5, 333, (1.3, .8), 1.); fe = (b < .9)*1.+((b2 < .7) & (fbm(24, 334) > .52))*.7; yy, xx = np.mgrid[0:N, 0:N]; ray = ((xx+yy*2+(fbm(20, 335)*14).astype(int)) % 64 < 5) & (fbm(22, 336) > .47); t = t+.10*(np.random.RandomState(337).rand(9)[n]-.5); C = tons(t, '8FB4CF A9CCE2 C2DFEF D8EDF8 ECF8FD'); C[fe > .5] = np.minimum(C[fe > .5]*1.10+10, 255); C[ray] = np.minimum(C[ray]*1.07+8, 255); C[np.roll(fe > .9, 1, 0) & (fe < .5)] *= .90
+couche('glace', C, fbm(28, 338)*1.4-fe*.8, force=.5, brillance=.6)
+
 # ==== feuillages : tons (R), variation (G), hauteur relative (B), présence (A) =============================================
 C = 64
 def cellule(): return np.zeros((C, C, 4), np.uint8)
