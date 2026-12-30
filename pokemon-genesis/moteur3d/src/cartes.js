@@ -15,10 +15,13 @@ export class Geographie {
   }
   // cartes voisines, la plus proche du joueur d'abord : les boucles du monde qui ne se referment pas exactement ne se voient que loin de lui
   placer(cle, x, z, p) {
-    const P = new Map(), F = [], N = new Map(), ent = k => { if (!N.has(k)) N.set(k, this.j.entete(...k.split(',').map(Number))); return N.get(k); }, px = x + p.x, pz = z + p.y, d = (e, X, Z) => Math.max(X - px, px - X - e.l, Z - pz, pz - Z - e.h, 0);
+    const P = new Map(), F = [], ancres = new Map(), N = new Map(), ent = k => { if (!N.has(k)) N.set(k, this.j.entete(...k.split(',').map(Number))); return N.get(k); }, px = x + p.x, pz = z + p.y, d = (e, X, Z) => Math.max(X - px, px - X - e.l, Z - pz, pz - Z - e.h, 0);
     const pousser = (k, X, Z, o) => { const e = ent(k); if (!P.has(k) && this.exterieur(e)) F.push({ k, e, x: X, z: Z, d: d(e, X, Z), o }); };
-    pousser(cle, x, z, 0); while (F.length) { let m = 0; for (let i = 1; i < F.length; i++) if (F[i].d < F[m].d || F[i].d === F[m].d && F[i].o < F[m].o) m = i; const [q] = F.splice(m, 1); if (P.has(q.k)) continue; if (q.d > 150) break; const c = COIN[q.k], L = [q]; if (c) for (const [k, v] of Object.entries(COIN)) if (v[0] === c[0] && k !== q.k && !P.has(k)) { const X = q.x - c[1] + v[1], Z = q.z - c[2] + v[2]; L.push({ k, e: ent(k), x: X, z: Z, d: d(ent(k), X, Z), o: q.o + 1 }); }
-      for (const w of L) { P.set(w.k, { e: w.e, x: w.x, z: w.z, d: w.o }); for (const r of w.e.raccords) { if (r.sens < 1 || r.sens > 4) continue; const k = r.g + ',' + r.n, f = ent(k); pousser(k, r.sens === 4 ? w.x + w.e.l : r.sens === 3 ? w.x - f.l : w.x + r.decalage, r.sens === 1 ? w.z + w.e.h : r.sens === 2 ? w.z - f.h : w.z + r.decalage, w.o + 1); } } }
+    pousser(cle, x, z, 0); while (F.length) { let m = 0; const r = f => f.o < 2 ? f.o - 9 : f.d; for (let i = 1; i < F.length; i++) if (r(F[i]) < r(F[m]) || r(F[i]) === r(F[m]) && (F[i].d < F[m].d || F[i].d === F[m].d && F[i].o < F[m].o)) m = i; const [q] = F.splice(m, 1); if (P.has(q.k)) continue; if (q.d > 150) break; const c = COIN[q.k], A = c && ancres.get(c[0]);
+      if (A && (A.x !== q.x - c[1] || A.z !== q.z - c[2])) continue; // les cartes d'une même scène gardent leur place l'une par rapport à l'autre
+      if (q.o > 1 && [...P.values()].some(v => q.x < v.x + v.e.l && v.x < q.x + q.e.l && q.z < v.z + v.e.h && v.z < q.z + q.e.h)) continue; // une carte lointaine n'en recouvre jamais une déjà posée : elle attend un autre chemin
+      if (c && !A) { const x0 = q.x - c[1], z0 = q.z - c[2]; ancres.set(c[0], { x: x0, z: z0 }); for (const [k, v] of Object.entries(COIN)) if (v[0] === c[0] && k !== q.k) pousser(k, x0 + v[1], z0 + v[2], q.o + 1); }
+      P.set(q.k, { e: q.e, x: q.x, z: q.z, d: q.o }); for (const r of q.e.raccords) { if (r.sens < 1 || r.sens > 4) continue; const k = r.g + ',' + r.n, f = ent(k); pousser(k, r.sens === 4 ? q.x + q.e.l : r.sens === 3 ? q.x - f.l : q.x + r.decalage, r.sens === 1 ? q.z + q.e.h : r.sens === 2 ? q.z - f.h : q.z + r.decalage, q.o + 1); } }
     return P;
   }
   // charge ce qui approche, retire ce qui s'éloigne ; une carte à la fois hors chargement complet

@@ -1,4 +1,5 @@
 // Assemblage du rendu : une image du monde vue par la caméra.
+import { facteur } from './grille.js';
 import * as T from 'three';
 import { U, Ombres, pixels, pile, atlas, bruit256 } from './rendu.js';
 import { UP, palettes } from './plantes.js'; import { D } from './dessins.js';
@@ -7,8 +8,6 @@ import { heure, dedans, dome, METEO } from './ciel.js';
 import { Camera } from './camera.js';
 import { Post, QUALITES } from './post.js';
 import { NIV } from './champ.js';
-// taille d'un pixel de l'image, en pixels réels : environ 200 lignes à l'écran, et jamais moins de 240 colonnes (les textes du jeu)
-export const facteur = (L, H) => Math.max(1, Math.min(Math.round(H / 200), Math.floor(L / 240)));
 export class Moteur {
   static async creer(toile, res, qualite = 'moyenne') { const m = new Moteur(); await m.init(toile, res, qualite); return m; }
   async init(toile, res, qualite) {
