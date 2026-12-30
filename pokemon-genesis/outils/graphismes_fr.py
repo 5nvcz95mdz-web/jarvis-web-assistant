@@ -1,7 +1,7 @@
 """Compare chaque image compilée de l'Émeraude anglaise à la ROM française fournie : liste les images localisées.
 usage : graphismes_fr.py <G>  -> align/images_fr.json  {fichier png: {sym, fr, lz, bpp}}"""
 import re, sys, json, os, glob
-G = sys.argv[1]; sys.path.insert(0, G+'/tools'); V = '/home/user/pret/pokeemerald'
+G = sys.argv[1]; sys.path.insert(0, G+'/tools'); V = os.environ.get('PRET', '/home/user/pret')+'/pokeemerald'
 rom = open(G+'/rom/emeraude_fr.gba', 'rb').read(); S = json.load(open(G+'/align/fr_syms.json'))
 from lz77 import lz
 if __name__ == '__main__':

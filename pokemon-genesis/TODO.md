@@ -1,13 +1,9 @@
 # Feuille de route unique (version HD hybride)
 
-## 2. Stabiliser
-- [ ] Mode allégé pour appareils sans accélération graphique
-- [ ] Éternara : 3,18 M triangles, à alléger
-- [ ] Deux emplacements de sauvegarde et copie de secours visible dans l'accueil
-- [ ] `amorcer.sh` à compléter (images françaises) et à essayer dans un conteneur neuf
+## 2. Stabiliser ✔ · 3. Audit ✔ (`KNOWN_ISSUES.md`)
 
-## 3. Audit · 4. Direction artistique
-- [ ] Liste des faiblesses par gravité ; règles écrites (échelle, contours, palettes, matières, lumière)
+## 4. Direction artistique
+- [ ] Règles écrites (D46) ; exposition de midi ; nuit moins saturée ; pavages par ville
 
 ## 5. Environnements
 - [ ] Marges de carte nues quand la bordure est une forêt serrée ; allées de Nénucrique ; objets sans modèle (liste dans `KNOWN_ISSUES.md`)

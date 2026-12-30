@@ -1,6 +1,6 @@
 # Rapport d'essais
 
-**Version 0.2.0 · 29/12/2026.** Tout est essayé dans un conteneur sans carte graphique (rendu logiciel).
+**Version 0.3.0 · 30/12/2026.** Tout est essayé dans un conteneur sans carte graphique (rendu logiciel).
 
 ## Ouverture (`moteur3d/essais/ouverture.cjs`, page finale)
 | Situation | Résultat |
@@ -11,10 +11,16 @@
 
 | Navigateur | Vraie partie |
 |---|---|
-| Chromium 159 | ✔ départ, marche, menu, sauvegarde, rechargement, reprise, import, retour au titre |
+| Chromium 159 | ✔ départ, marche, menu, sauvegarde, rechargement, reprise |
 | Firefox 140 (ordinaire et anti-pistage renforcé) | ✔ monde affiché, marche |
 | WebKitGTK 2.52 (moteur de Safari) | ✔ monde affiché, marche |
 | Visionneuse d'artefacts, ordinateur et téléphone | ✔ choix du fichier, partie, rechargement, reprise, 0 erreur |
+
+## Parties (`sauv.cjs`, page finale, 30/12/2026)
+Commencer ✔ · quitter vers l'accueil et reprendre au même pas ✔ · sauvegarde par le menu du jeu ✔ · repartir de la dernière sauvegarde ✔, l'ancienne reprise devient une copie et se rouvre ✔ · import en place libre ✔ · effacement en deux touches ✔ · rechargement de la page ✔ · nouvelle partie en place 2 ✔.
+
+## Reprise du projet
+`outils/amorcer.sh` dans un dossier vierge, puis compilation : même jeu au bit près ✔ (30/12/2026).
 
 ## Pannes provoquées
 Carte graphique retirée puis rendue ✔ · erreur répétée dans l'affichage ✔ (panneau, puis suite de la partie) · fichier coupé ou étranger ✔ refusé avec la raison.

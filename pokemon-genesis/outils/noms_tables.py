@@ -2,7 +2,7 @@
 import json, sys, re, bisect, subprocess, os
 G = sys.argv[1]; sys.path.insert(0, G+'/tools'); from gen3text import Codec
 from csrc import norm
-C = Codec('/home/user/pret/pokeemerald/charmap.txt'); US = open(G+'/align/us.gba', 'rb').read(); FR = open(G+'/rom/emeraude_fr.gba', 'rb').read()
+C = Codec(os.environ.get('PRET', '/home/user/pret')+'/pokeemerald/charmap.txt'); US = open(G+'/align/us.gba', 'rb').read(); FR = open(G+'/rom/emeraude_fr.gba', 'rb').read()
 A = {int(k, 16): v for k, v in json.load(open(G+'/align/fr_syms_addr.json')).items()}
 S = []
 for l in subprocess.run(['arm-none-eabi-nm', '-S', G+'/align/us_relocs.elf'], capture_output=True, text=True).stdout.split('\n'):
@@ -10,7 +10,7 @@ for l in subprocess.run(['arm-none-eabi-nm', '-S', G+'/align/us_relocs.elf'], ca
     if len(q) == 4 and q[0].startswith(('08', '09')): S.append((int(q[0], 16), int(q[1], 16), q[3]))
 S.sort(); st = [s[0] for s in S]
 enc = {}
-for ln in open('/home/user/pret/pokeemerald/charmap.txt', encoding='utf-8'):
+for ln in open(os.environ.get('PRET', '/home/user/pret')+'/pokeemerald/charmap.txt', encoding='utf-8'):
     m = re.match(r"^'(\\?.)'\s*=\s*([0-9A-F]{2})\s*(?:@.*)?$", ln.strip())
     if m: enc.setdefault(m.group(1).lstrip('\\') if len(m.group(1)) > 1 else m.group(1), int(m.group(2), 16))
 def code(s):

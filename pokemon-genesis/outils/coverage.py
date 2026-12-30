@@ -1,5 +1,5 @@
 import json,sys,re,glob,os,collections
-G=sys.argv[1]; V='/home/user/pret/pokeemerald'; S=json.load(open(G+'/align/fr_syms.json'))
+G=sys.argv[1]; V=os.environ.get('PRET', '/home/user/pret')+'/pokeemerald'; S=json.load(open(G+'/align/fr_syms.json'))
 tot=collections.Counter(); hit=collections.Counter(); miss=collections.defaultdict(list)
 for f in glob.glob(V+'/data/**/*.inc',recursive=True)+glob.glob(V+'/data/*.s'):
     lab=None; k='scripts' if '/maps/' in f else 'data'

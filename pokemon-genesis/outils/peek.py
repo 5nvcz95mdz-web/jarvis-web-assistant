@@ -1,5 +1,6 @@
+import os
 import json,sys; sys.path.insert(0,sys.argv[1]); from gen3text import Codec
-G=sys.argv[2]; C=Codec('/home/user/pret/pokeemerald/charmap.txt')
+G=sys.argv[2]; C=Codec(os.environ.get('PRET', '/home/user/pret')+'/pokeemerald/charmap.txt')
 us=open(G+'/align/us.gba','rb').read(); fr=open(G+'/rom/emeraude_fr.gba','rb').read()
 S=json.load(open(G+'/align/fr_syms.json'))
 for n in sys.argv[3:]:

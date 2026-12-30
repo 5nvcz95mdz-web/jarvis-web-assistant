@@ -3,7 +3,7 @@ Les tuiles que le moteur a lui-même modifiées gardent la version du moteur ; c
 import sys, json, os, subprocess, tempfile, filecmp, shutil
 G = sys.argv[1]; sys.path.insert(0, G+'/tools'); from lz77 import lz
 from PIL import Image
-V = '/home/user/pret/pokeemerald'; E = G+'/work/genesis'; O = G+'/align/images_fr'; rom = open(G+'/rom/emeraude_fr.gba', 'rb').read()
+V = os.environ.get('PRET', '/home/user/pret')+'/pokeemerald'; E = G+'/work/genesis'; O = G+'/align/images_fr'; rom = open(G+'/rom/emeraude_fr.gba', 'rb').read()
 R = json.load(open(G+'/align/images_fr.json')); shutil.rmtree(O, ignore_errors=True)
 IGN = {'graphics/battle_transitions/pokeball.png', 'graphics/battle_frontier/factory_screen/pokeball.png', 'graphics/trade/pokeball.png', 'graphics/easy_chat/scroll_indicator.png', 'graphics/battle_frontier/factory_screen/arrow.png'}
 TYPES = 'normal fight flying poison ground rock bug ghost steel mystery fire water grass electric psychic ice dragon dark contest_cool contest_beauty contest_cute contest_smart contest_tough'.split()

@@ -12,7 +12,7 @@ cle = lambda x: re.sub('[^a-z0-9]', '', sans(x.replace('♀', 'f').replace('♂'
 POLICE = str.maketrans({'°': 'º', '−': '-', '–': '-', '—': '-', '\u00a0': ' ', '\u202f': ' ', '«': '“', '»': '”'})
 def corrompu(t): return '{?F' in t or '{MN}' in t or re.search('[ぁ-んァ-ヶ]', t)
 class Injecteur:
-    def __init__(self, G, vanilla='/home/user/pret/pokeemerald'):
+    def __init__(self, G, vanilla=os.environ.get('PRET', '/home/user/pret')+'/pokeemerald'):
         self.G = G; self.T = Typo(G); self.manque = {}; self.stat = {}
         D = json.load(open(G+'/align/fr_dict.json')); self.tab = json.load(open(G+'/align/fr_tables.json'))
         self.lab = {k: v for k, v in D['by_label'].items() if not corrompu(v[1]) and not k.startswith('gJP')}
@@ -40,7 +40,7 @@ class Injecteur:
         self.classe = dict(zip(cl, [x[1] for x in self.tab['classes']]))
         self.larg = Largeur(G+'/work/genesis')
         p2 = G+'/align/noms_tables.json'; self.nt = json.load(open(p2)) if os.path.exists(p2) else {}
-        self.empreinte = hashlib.sha1(b''.join(open(p, 'rb').read() for p in [__file__, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'typo_fr.py'), os.path.join(os.path.dirname(os.path.abspath(__file__)), 'csrc.py')] + sorted(glob.glob(G+'/l10n/*.fr.json')) + ([p] if os.path.exists(p) else []))).hexdigest()
+        self.empreinte = hashlib.sha1(b''.join(open(p, 'rb').read() for p in [__file__, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'typo_fr.py'), os.path.join(os.path.dirname(os.path.abspath(__file__)), 'csrc.py')] + sorted(glob.glob(G+'/l10n/*.fr.json')) + [q for q in (p, p2) if os.path.exists(q)])).hexdigest()
     # -- mise en forme
     def conv(self, f):
         f = self.T(f.rstrip('$'))
@@ -190,7 +190,7 @@ class Injecteur:
         return re.sub(r'^=== (\w+) ===$|^(Name: )(.*)$', l, src, flags=re.M)
     def us_dresseur(self, k):
         if not hasattr(self, '_us'):
-            opp = open('/home/user/pret/pokeemerald/include/constants/opponents.h').read()
+            opp = open(os.environ.get('PRET', '/home/user/pret')+'/pokeemerald/include/constants/opponents.h').read()
             self._us = {m.group(1): self.tab['trainers'][int(m.group(2))][0] for m in re.finditer(r'#define (TRAINER_\w+)\s+(\d+)', opp) if int(m.group(2)) < len(self.tab['trainers'])}
         return self._us.get(k, '')
     def carte(self, rel, src):

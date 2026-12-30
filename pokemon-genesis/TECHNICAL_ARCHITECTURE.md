@@ -11,7 +11,7 @@ jeu compilé ─► noyau (WebAssembly, ou JavaScript de secours) ─► annuair
 ## Page (`moteur3d/src/`)
 | Rôle | Modules |
 |---|---|
-| Démarrage, causes d'échec, fichier du jeu, sauvegardes | `demarrage.js`, `degonfler.js`, `sauvegarde.js`, `interface.js` |
+| Démarrage, causes d'échec, fichier du jeu, sauvegardes | `demarrage.js`, `degonfler.js`, `sauvegarde.js` (stockage), `parties.js` (trois places, copies datées), `interface.js` |
 | Boucle, modes, réglages, son, commandes | `principal.js`, `entrees.js`, `son.js`, `camera.js` |
 | Liaison avec le jeu | `jeu.js` (annuaire, cliché, sprites, calques), `tuiles.js` |
 | Rendu | `moteur.js`, `rendu.js` (matériaux, ombres), `post.js`, `ciel.js`, `particules.js` |

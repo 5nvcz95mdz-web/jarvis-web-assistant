@@ -1,5 +1,27 @@
 # Problèmes connus et solutions testées
 
+## Audit du 30/12/2026, par gravité
+**Bloquant** : aucun connu (17 situations d'ouverture rejouées en 0.3.0).
+
+**Majeur**
+1. Combats encore en 2D nette sur le monde flouté : rupture à chaque rencontre → étape 6.
+2. 92 cartes souterraines (grottes, repaires, Tour Mirage, Pilier Céleste) en 2D plein cadre → étape 5.
+3. Vallée sans rencontres, Dresseurs ni quêtes : belle mais vide → étapes 7 et 10.
+4. Écran-titre, introduction et crédits d'origine : première impression en 2D → étape 11.
+5. Sac, équipe, Pokédex, carte : écrans d'origine en plein cadre → étape 11.
+6. Fluidité jamais mesurée sur une vraie carte graphique ni un vrai téléphone.
+
+**Moyen**
+7. Midi trop clair : sable et pavés blancs brûlés (Clémenti-Ville, Poivressel, Mérouville, Algatia).
+8. Toits bleus et violets trop saturés la nuit ; portes de grotte réduites à un rectangle noir.
+9. Même pavage partout en ville ; Route 113 sans cendre ; allées de Nénucrique en herbe.
+10. Marges nues (Myokara, Vermilava, nord de la Route 120) ; objets sans modèle (liste plus bas).
+11. Vue rapprochée qui entre dans les toits ; toits du premier plan qui cachent la scène.
+
+**Mineur** : berges rayées, traits noirs en haut d'Atalanopolis, tiges au-dessus du mur du Centre Spatial, barre noire des bibliothèques de l'Institut Météo, boutons par-dessus les menus sur petite fenêtre.
+
+## Constats et solutions
+
 | Sujet | Constat | Solution / piste rejetée |
 |---|---|---|
 | Textes japonais dans la table d'alignement | 3 étiquettes `gJPText_*` et des chaînes contenant `{MN}` ou `{?F…}` sont des données mal décodées | Filtrées à l'injection |
@@ -23,5 +45,7 @@
 | Impossible à contourner | Aperçu de fichiers qui n'exécute rien (iPhone, messageries) ; WebGL 2 absent | Message clair et lien vers la page en ligne |
 | Sol absent dans Firefox « anti-pistage renforcé », Tor, LibreWolf | Sept vecteurs entre sommets et pixels au plus | Sol ramené à sept vecteurs ; ne pas en ajouter |
 | Recherche du jeu dans le fichier choisi | Le programme contient lui-même la marque cherchée : « fichier incomplet » | La marque doit être suivie de « H4sI » |
+| Reprise d'une vraie partie écrasée | L'écran-titre gardait lui aussi une reprise ; « Revenir à l'écran-titre » l'effaçait en silence | Rien n'est gardé avant d'être dans le monde ; toute reprise remplacée devient une copie datée (`parties.js`) |
+| Pluie et fumée dans les maisons | Particules du dehors encore vivantes au changement de lieu | Vidées à chaque seuil (`particules.js`) |
 | Vitesse sur une vraie carte graphique | Jamais mesurée : ce conteneur n'a qu'un rendu logiciel (3 à 10 images/s) | Qualité réglée toute seule ; sur un appareil lent le jeu garde sa vitesse, des images sautent |
 | Décors sans modèle | Lampe `lanterne:colonne` (Zone de Combat Ouest) ; cratère d'Autéquia ; lave et câbles de Vermilava ; aires d'Algatia ; quai de Mérouville ; piliers d'Éternara ; mares de Cimetronelle ; portes de grotte noires | À faire à l'étape 5 |

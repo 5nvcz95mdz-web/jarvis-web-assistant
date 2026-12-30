@@ -5,7 +5,7 @@
 set -euo pipefail
 ZIP=${1:?archive ZIP de Pokémon Version Émeraude (France) attendue}
 ICI=$(cd "$(dirname "$0")/.." && pwd); G=${2:-$HOME/genesis-travail}
-PRET=${PRET:-$HOME/pret}; RHH=${RHH:-$HOME/rh-hideout}
+export PRET=${PRET:-$([ -d /home/user/pret ] && echo /home/user/pret || echo "$HOME/pret")}; RHH=${RHH:-$([ -d /home/user/rh-hideout ] && echo /home/user/rh-hideout || echo "$HOME/rh-hideout")}
 MOTEUR=11a7f5518c92964cc3b6151d7b080c2e19b31882      # pokeemerald-expansion 1.18.0 + correctifs
 VANILLA=d2e25d26edb99e4341377c8c42af1c41e452a635      # pret/pokeemerald
 mkdir -p "$G"/{original,rom,align,pokeapi,work}
@@ -46,5 +46,14 @@ if [ ! -d "$G/work/genesis" ]; then
   [ -s "$ICI/correctifs/moteur.patch" ] && git apply --whitespace=nowarn "$ICI/correctifs/moteur.patch"
   [ -d "$ICI/ajouts" ] && cp -r "$ICI/ajouts/." .
   git add -A; git commit -q -m "Pokémon Genesis : reprise depuis le dépôt" || true; fi
+echo "== textes et images de la ROM fournie"; O="$ICI/outils"
+[ -s "$G/align/messages_combat.json" ] || { python3 -W ignore "$O/inventory.py" "$G" "$RHH/pokeemerald-expansion" | sed -n 1p; python3 -W ignore "$O/messages_combat.py" "$G"; }
+[ -d "$G/align/images_fr" ] || { python3 -W ignore "$O/graphismes_fr.py" "$G" | grep comparés; python3 -W ignore "$O/images_vers_png.py" "$G" | tail -2; }
+[ -s "$G/align/noms_tables.json" ] || { python3 -W ignore "$O/construire.py" "$G" --sans-make; python3 -W ignore "$O/noms_tables.py" "$G" | sed -n 1p; }
+echo "== page 3D"; [ -d "$G/m3d/node_modules/three" ] || { mkdir -p "$G/m3d"; (cd "$G/m3d" && npm init -y >/dev/null && V3=0.188.0 VE=0.28.2 && npm install --silent --no-audit --no-fund "esbuild@$VE" "three@$V3"); }
 echo "== banc d'essai"; (cd "$ICI/banc" && gcc -O2 -w -o runner runner.c -lmgba)
-echo "Prêt. Compilation : python3 $ICI/outils/construire.py $G"
+cat <<FIN
+Prêt.
+  le jeu  : python3 -W ignore $ICI/outils/construire.py $G --livraison
+  la page : (cd $ICI/moteur3d && NODE_PATH=$G/m3d/node_modules node construire.mjs <dossier de sortie> --rom $G/work/build/pokeemerald-release.gba)
+FIN
