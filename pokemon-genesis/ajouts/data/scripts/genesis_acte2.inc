@@ -123,6 +123,8 @@ Genesis_EventScript_Copistes::
 	dire Genesis_Texte_LavisPardon
 	closemessage
 	scene SCENE_BANDES, 0
+	setvar VAR_0x8004, LOCALID_CLEMENTI_LAVIS
+	special Genesis_Adversaire
 	trainerbattle_no_intro TRAINER_VALLEE_LAVIS, Genesis_Texte_LavisPerdu
 	scene SCENE_BANDES, 1
 	turnobject LOCALID_PLAYER, DIR_NORTH

@@ -2499,10 +2499,10 @@ index 786eb172..80db1ea0 100644
 +Common_Movement_ExclamationMark::
  	emote_exclamation_mark
 diff --git a/data/specials.inc b/data/specials.inc
-index 26c8453a..7c35f6a6 100644
+index 26c8453a..500a9a59 100644
 --- a/data/specials.inc
 +++ b/data/specials.inc
-@@ -20,2 +20,18 @@ gSpecials::
+@@ -20,2 +20,19 @@ gSpecials::
  	def_special HealPlayerParty
 +	def_special Genesis_NombreBadges
 +	def_special Genesis_MettreEnScene
@@ -2517,6 +2517,7 @@ index 26c8453a..7c35f6a6 100644
 +	def_special Genesis_JoursDuCerfVolant
 +	def_special Genesis_PreparerCombat
 +	def_special Genesis_PlaceVera
++	def_special Genesis_Adversaire
 +	def_special Genesis_AbsentReconnu
 +	def_special Genesis_ReconnaitreAbsent
 +	def_special Genesis_VersionsLues

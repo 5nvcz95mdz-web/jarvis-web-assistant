@@ -232,6 +232,17 @@ void Genesis_PlaceVera(void)
     gSpecialVar_0x800B = vera->currentCoords.y - MAP_OFFSET;
 }
 
+// Dans une scène où l'on n'a parlé à personne, désigne l'adversaire du combat qui suit
+void Genesis_Adversaire(void)
+{
+    u32 id = GetObjectEventIdByLocalId(gSpecialVar_0x8004);
+
+    if (id >= OBJECT_EVENTS_COUNT)
+        return;
+    gSelectedObjectEvent = id;
+    gSpecialVar_LastTalked = gSpecialVar_0x8004;
+}
+
 u16 Genesis_AbsentReconnu(void)
 {
     return VarGet(VAR_GENESIS_ABSENTS) >> gSpecialVar_0x8008 & 1;

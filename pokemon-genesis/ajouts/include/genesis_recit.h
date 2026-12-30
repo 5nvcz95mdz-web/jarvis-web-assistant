@@ -18,6 +18,7 @@ void Genesis_AutresSursautent(void);  // tous les habitants visibles sauf VAR_0x
 void Genesis_JoursDuCerfVolant(void); // STR_VAR_1
 void Genesis_PreparerCombat(void);    // espèce, niveau du chapitre : adversaire adapté aux Badges
 void Genesis_PlaceVera(void);         // Véra assise dans un Centre : qui, x, y dans VAR_0x8009 à VAR_0x800B
+void Genesis_Adversaire(void);        // VAR_0x8004 : à appeler avant un combat dans une scène où l'on n'a parlé à personne
 u16 Genesis_AbsentReconnu(void);      // VAR_0x8008 : rang sur la nappe
 void Genesis_ReconnaitreAbsent(void);
 u16 Genesis_VersionsLues(void);       // 0 à 4
