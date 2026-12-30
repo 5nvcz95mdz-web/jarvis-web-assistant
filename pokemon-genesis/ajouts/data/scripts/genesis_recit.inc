@@ -6,6 +6,11 @@
 Genesis_EventScript_Fin::
 	end
 
+@ Un indice sur un absent entre dans le Carnet
+Genesis_EventScript_IndiceNouveau::
+	scene SCENE_NOTE, 12
+	return
+
 @ --- Partie commencée avant l'arrivée du récit : le Carnet rattrape le joueur
 Genesis_EventScript_CarnetTrouve::
 	lockall

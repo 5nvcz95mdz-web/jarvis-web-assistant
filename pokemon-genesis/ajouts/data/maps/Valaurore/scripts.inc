@@ -108,6 +108,8 @@ Valaurore_EventScript_Philomene::
 
 Valaurore_EventScript_PhiloApresOree::
 	dire Genesis_Texte_PhiloApresOree
+	dire Genesis_Texte_PhiloAnselme
+	indice FLAG_INDICE_ANSELME
 	release
 	end
 
@@ -285,11 +287,14 @@ Valaurore_EventScript_BasileLanterne::
 	end
 
 Valaurore_EventScript_Fillette::
-	msgbox Genesis_Texte_Fillette, MSGBOX_NPC
+	parle Genesis_Texte_Fillette, FLAG_INDICE_MATHURIN
+	release
 	end
 
 Valaurore_EventScript_Pecheur::
-	msgbox Genesis_Texte_PecheurLac, MSGBOX_NPC
+	parle Genesis_Texte_PecheurLac, FLAG_INDICE_COLETTE
+	defi TRAINER_VALLEE_AMBROISE, Genesis_Texte_DefiAmbroise, Genesis_Texte_PerduAmbroise, Genesis_Texte_ApresAmbroise
+	release
 	end
 
 Valaurore_EventScript_GardienPont::
@@ -297,21 +302,25 @@ Valaurore_EventScript_GardienPont::
 	faceplayer
 	goto_if_set FLAG_RECIT_NAPPE, Valaurore_EventScript_GardienPontApres
 	dire Genesis_Texte_GardienPont
+	indice FLAG_INDICE_GARANCE
 	release
 	end
 
 Valaurore_EventScript_GardienPontApres::
 	dire Genesis_Texte_GardienPont
 	dire Genesis_Texte_GardienPontApres
+	indice FLAG_INDICE_GARANCE
 	release
 	end
 
 Valaurore_EventScript_Garcon::
-	msgbox Genesis_Texte_GarconPlace, MSGBOX_NPC
+	parle Genesis_Texte_GarconPlace, FLAG_INDICE_GASPARD
+	release
 	end
 
 Valaurore_EventScript_Promeneuse::
-	msgbox Genesis_Texte_Promeneuse, MSGBOX_NPC
+	parle Genesis_Texte_Promeneuse, FLAG_INDICE_YSOLINE
+	release
 	end
 
 Valaurore_EventScript_Puits::

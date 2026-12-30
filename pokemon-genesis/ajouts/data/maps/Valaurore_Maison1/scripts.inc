@@ -12,6 +12,7 @@ Valaurore_Maison1_EventScript_Herboriste::
 	setflag FLAG_GENESIS_CADEAU_HERBORISTE
 Valaurore_Maison1_EventScript_HerboristeDeja::
 	msgbox Genesis_Texte_HerboristeDeja, MSGBOX_DEFAULT
+	indice FLAG_INDICE_LISON
 	release
 	end
 

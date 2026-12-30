@@ -197,6 +197,9 @@ Va donc voir le cerf-volant, tout en haut des Crêtes, au nord. Elle compte les 
 Le cerf-volant? Au nord, par les Crêtes. Trois escaliers, et du vent.
 @Genesis_Texte_PhiloApresOree [PHILOMENE]
 Elle t'a parlé? Elle ne parle pas à tout le monde. Il faut dire qu'ici, tout le monde connaît déjà ses histoires.
+@Genesis_Texte_PhiloAnselme [PHILOMENE]
+Mon frère Anselme non plus ne parlait pas à tout le monde. Il parlait à ses nœuds.
+Trois tours et demi. Personne d'autre n'y arrive. S'il en fait encore un quelque part, je le reconnaîtrais les yeux fermés.
 @Genesis_Texte_PhiloApresRival [PHILOMENE]
 On ne nous a pas abandonnés, tu sais. On nous a oubliés.
 Ce n'est pas pareil. Abandonner, c'est une décision.
@@ -442,8 +445,9 @@ VALAURORE|Le village où l'aube se lève deux fois
 Tout au fond de l'eau, une lueur bleutée bat comme un cœur, puis s'éteint.
 @Genesis_Texte_Fillette
 Papy Mathurin dit qu'une fleur, ça se salue. Bonjour! Bonjour! Bonjour!… Il y en a beaucoup.
+Il plante un noyau de cerise chaque printemps. Un par personne. Il en a toujours plein les poches.
 @Genesis_Texte_PecheurLac
-Colette devait rapporter un premier prix de tartes. Depuis, je pêche.
+Colette devait rapporter un premier prix de tartes. Aux cerises, évidemment. Depuis, je pêche.
 Ça ne mord pas. Ça brille, mais ça ne mord pas.
 @Genesis_Texte_GardienPont [EMILE]
 Voici le Grand Pont! Trente ans de travail. Ma sœur Garance l'a descendu en courant, un matin, sans se retourner.
@@ -453,8 +457,10 @@ Elle ne regarde jamais où elle met les pieds.
 @Genesis_Texte_GarconPlace
 Mon papa creuse des puits. Celui-là, c'est le sien!
 Il est parti en creuser un autre. Ça doit être très, très profond.
+Maman dit que son nom à elle est écrit dans sa bague, à l'intérieur. Comme ça, il ne peut pas se perdre.
 @Genesis_Texte_Promeneuse
 Ma sœur Ysoline portait le linge jusqu'à Rosyères. J'ai gardé son panier.
+Tu vois l'abeille, dans le coin? Elle en brodait une sur tout ce qui passait. Même sur les torchons.
 Je marche jusqu'à la lisière, tous les jours. Pas un pas de plus.
 @Genesis_Texte_PanneauCretes
 CRÊTES D'ÉOLE|Escaliers raides, vent fort, vue superbe
@@ -473,6 +479,7 @@ La pierre est tiède, même à l'ombre. Aucune mousse ne pousse dessus.
 PHARE DES EMBRUNS|Sa lumière porte jusqu'à Myokara
 @Genesis_Texte_Peintre
 Je peins leurs visages. Pas pour nous: nous, on s'en souvient. Pour eux, s'ils reviennent.
+Il me manque Blandine. Elle ne tenait pas en place. Elle dansait en faisant la vaisselle, et elle chantait la berceuse en commençant par la fin.
 @Genesis_Texte_Baigneur
 Un monsieur très costaud venait pêcher ici, le dimanche. Il faisait des vagues rien qu'en riant!
 @Genesis_Texte_Marin
@@ -503,6 +510,47 @@ Je monte quand même la garde. On ne laisse pas une lumière toute seule.
 @Genesis_Texte_GardienPhareAmi
 Un ami venait pêcher, le dimanche. Un capitaine, avec une voix de corne de brume.
 Il a manqué un dimanche, puis deux. J'ai gardé sa canne.
+// ===== Les gens de la vallée : quatre ans qu'ils jouent les mêmes combats =====
+@Genesis_Choix_Combattre
+Combattre
+@Genesis_Choix_PlusTardDefi
+Plus tard
+@Genesis_Texte_DefiAmbroise
+Dis, tu as des Pokémon, toi! Ici, on connaît tous les coups des autres par cœur. Tu me fais une surprise?
+@Genesis_Texte_PerduAmbroise
+Quatre ans que je n'avais pas perdu!
+@Genesis_Texte_ApresAmbroise
+Quatre ans que je n'avais pas perdu. Enfin: pas contre quelqu'un de nouveau. Merci!
+@Genesis_Texte_DefiSylvere
+Mes bêtes s'ennuient. Un combat contre quelqu'un qu'elles ne connaissent pas, ça leur ferait le plus grand bien.
+@Genesis_Texte_PerduSylvere
+Elles sont ravies!
+@Genesis_Texte_ApresSylvere
+Regarde-les. Elles racontent déjà ça aux autres.
+@Genesis_Texte_DefiTom
+Un combat? Un combat! Dis oui! Dis oui! Dis oui!
+@Genesis_Texte_PerduTom
+Encore!
+@Genesis_Texte_ApresTom
+J'ai perdu contre quelqu'un de DEHORS! Personne ne va me croire! Enfin si, tout le monde.
+@Genesis_Texte_DefiYvon
+Un petit combat pour passer le temps? Sur un pont, on a toujours le temps.
+@Genesis_Texte_PerduYvon
+Un homme à la mer!
+@Genesis_Texte_ApresYvon
+Tu tapes juste. Si un jour tu manques de pont, reviens: il y en a assez pour deux.
+@Genesis_Texte_DefiOctave
+Mes Pokémon tiennent l'air comme un bon cerf-volant. Tu veux voir ça?
+@Genesis_Texte_PerduOctave
+Le fil a cassé…
+@Genesis_Texte_ApresOctave
+Ça se répare, un fil. C'est même la première chose que mon frère Hippolyte m'a apprise.
+@Genesis_Texte_DefiJosse
+Les nuits sont longues, ici. Un combat à la lumière d'une lampe sans huile, ça te dit?
+@Genesis_Texte_PerduJosse
+Extinction des feux…
+@Genesis_Texte_ApresJosse
+Bonne garde. Reviens quand tu veux: la lampe, elle, ne dort jamais.
 // ===== La phrase des Champions =====
 @Genesis_Texte_BerceuseRoxanne
 Et puis, c'est l'usage: “Pose ta pierre sur la mienne.”

@@ -368,6 +368,15 @@ Genesis_Texte_PhiloApresOree::
 	.string "le monde. Il faut dire qu’ici, tout le\l"
 	.string "monde connaît déjà ses histoires.$"
 
+Genesis_Texte_PhiloAnselme::
+	.string "{SPEAKER 12}Mon frère Anselme non plus ne parlait\n"
+	.string "pas à tout le monde. Il parlait à ses\l"
+	.string "nœuds.\p"
+	.string "Trois tours et demi. Personne d’autre\n"
+	.string "n’y arrive. S’il en fait encore un\l"
+	.string "quelque part, je le reconnaîtrais les\l"
+	.string "yeux fermés.$"
+
 Genesis_Texte_PhiloApresRival::
 	.string "{SPEAKER 12}On ne nous a pas abandonnés, tu sais. On\n"
 	.string "nous a oubliés.\p"
@@ -837,11 +846,15 @@ Genesis_Texte_Puits::
 Genesis_Texte_Fillette::
 	.string "Papy Mathurin dit qu’une fleur, ça se\n"
 	.string "salue. Bonjour! Bonjour! Bonjour!… Il y\l"
-	.string "en a beaucoup.$"
+	.string "en a beaucoup.\p"
+	.string "Il plante un noyau de cerise chaque\n"
+	.string "printemps. Un par personne. Il en a\l"
+	.string "toujours plein les poches.$"
 
 Genesis_Texte_PecheurLac::
 	.string "Colette devait rapporter un premier\n"
-	.string "prix de tartes. Depuis, je pêche.\p"
+	.string "prix de tartes. Aux cerises, évidemment.\l"
+	.string "Depuis, je pêche.\p"
 	.string "Ça ne mord pas. Ça brille, mais ça ne mord\n"
 	.string "pas.$"
 
@@ -861,11 +874,17 @@ Genesis_Texte_GarconPlace::
 	.string "Mon papa creuse des puits. Celui-là,\n"
 	.string "c’est le sien!\p"
 	.string "Il est parti en creuser un autre. Ça\n"
-	.string "doit être très, très profond.$"
+	.string "doit être très, très profond.\p"
+	.string "Maman dit que son nom à elle est écrit\n"
+	.string "dans sa bague, à l’intérieur. Comme ça, il\l"
+	.string "ne peut pas se perdre.$"
 
 Genesis_Texte_Promeneuse::
 	.string "Ma sœur Ysoline portait le linge jusqu’à\n"
 	.string "Rosyères. J’ai gardé son panier.\p"
+	.string "Tu vois l’abeille, dans le coin? Elle en\n"
+	.string "brodait une sur tout ce qui passait.\l"
+	.string "Même sur les torchons.\p"
 	.string "Je marche jusqu’à la lisière, tous les\n"
 	.string "jours. Pas un pas de plus.$"
 
@@ -906,7 +925,11 @@ Genesis_Texte_PanneauPhare::
 Genesis_Texte_Peintre::
 	.string "Je peins leurs visages. Pas pour nous:\n"
 	.string "nous, on s’en souvient. Pour eux, s’ils\l"
-	.string "reviennent.$"
+	.string "reviennent.\p"
+	.string "Il me manque Blandine. Elle ne tenait\n"
+	.string "pas en place. Elle dansait en faisant la\l"
+	.string "vaisselle, et elle chantait la berceuse\l"
+	.string "en commençant par la fin.$"
 
 Genesis_Texte_Baigneur::
 	.string "Un monsieur très costaud venait pêcher\n"
@@ -977,6 +1000,84 @@ Genesis_Texte_GardienPhareAmi::
 	.string "brume.\p"
 	.string "Il a manqué un dimanche, puis deux. J’ai\n"
 	.string "gardé sa canne.$"
+
+Genesis_Choix_Combattre::
+	.string "Combattre$"
+
+Genesis_Choix_PlusTardDefi::
+	.string "Plus tard$"
+
+Genesis_Texte_DefiAmbroise::
+	.string "Dis, tu as des Pokémon, toi! Ici, on\n"
+	.string "connaît tous les coups des autres par\l"
+	.string "cœur. Tu me fais une surprise?$"
+
+Genesis_Texte_PerduAmbroise::
+	.string "Quatre ans que je n’avais pas perdu!$"
+
+Genesis_Texte_ApresAmbroise::
+	.string "Quatre ans que je n’avais pas perdu.\n"
+	.string "Enfin: pas contre quelqu’un de nouveau.\l"
+	.string "Merci!$"
+
+Genesis_Texte_DefiSylvere::
+	.string "Mes bêtes s’ennuient. Un combat contre\n"
+	.string "quelqu’un qu’elles ne connaissent pas,\l"
+	.string "ça leur ferait le plus grand bien.$"
+
+Genesis_Texte_PerduSylvere::
+	.string "Elles sont ravies!$"
+
+Genesis_Texte_ApresSylvere::
+	.string "Regarde-les. Elles racontent déjà ça\n"
+	.string "aux autres.$"
+
+Genesis_Texte_DefiTom::
+	.string "Un combat? Un combat! Dis oui! Dis oui!\n"
+	.string "Dis oui!$"
+
+Genesis_Texte_PerduTom::
+	.string "Encore!$"
+
+Genesis_Texte_ApresTom::
+	.string "J’ai perdu contre quelqu’un de DEHORS!\n"
+	.string "Personne ne va me croire! Enfin si, tout\l"
+	.string "le monde.$"
+
+Genesis_Texte_DefiYvon::
+	.string "Un petit combat pour passer le temps?\n"
+	.string "Sur un pont, on a toujours le temps.$"
+
+Genesis_Texte_PerduYvon::
+	.string "Un homme à la mer!$"
+
+Genesis_Texte_ApresYvon::
+	.string "Tu tapes juste. Si un jour tu manques de\n"
+	.string "pont, reviens: il y en a assez pour deux.$"
+
+Genesis_Texte_DefiOctave::
+	.string "Mes Pokémon tiennent l’air comme un bon\n"
+	.string "cerf-volant. Tu veux voir ça?$"
+
+Genesis_Texte_PerduOctave::
+	.string "Le fil a cassé…$"
+
+Genesis_Texte_ApresOctave::
+	.string "Ça se répare, un fil. C’est même la\n"
+	.string "première chose que mon frère Hippolyte\l"
+	.string "m’a apprise.$"
+
+Genesis_Texte_DefiJosse::
+	.string "Les nuits sont longues, ici. Un combat à\n"
+	.string "la lumière d’une lampe sans huile, ça te\l"
+	.string "dit?$"
+
+Genesis_Texte_PerduJosse::
+	.string "Extinction des feux…$"
+
+Genesis_Texte_ApresJosse::
+	.string "Bonne garde. Reviens quand tu veux: la\n"
+	.string "lampe, elle, ne dort jamais.$"
 
 Genesis_Texte_BerceuseRoxanne::
 	.string "Et puis, c’est l’usage: “Pose ta pierre\n"

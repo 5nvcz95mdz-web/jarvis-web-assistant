@@ -170,6 +170,7 @@ CretesEole_EventScript_Berger::
 
 CretesEole_EventScript_BergerDecide::
 	dire Genesis_Texte_BergerDecide
+	defi TRAINER_VALLEE_SYLVERE, Genesis_Texte_DefiSylvere, Genesis_Texte_PerduSylvere, Genesis_Texte_ApresSylvere
 	release
 	end
 

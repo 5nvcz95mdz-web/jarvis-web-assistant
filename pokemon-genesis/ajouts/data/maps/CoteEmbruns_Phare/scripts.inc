@@ -12,6 +12,7 @@ CoteEmbruns_Phare_EventScript_Gardien::
 
 CoteEmbruns_Phare_EventScript_GardienAmi::
 	dire Genesis_Texte_GardienPhareAmi
+	defi TRAINER_VALLEE_JOSSE, Genesis_Texte_DefiJosse, Genesis_Texte_PerduJosse, Genesis_Texte_ApresJosse
 	release
 	end
 

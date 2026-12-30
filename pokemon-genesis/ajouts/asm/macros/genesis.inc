@@ -56,3 +56,29 @@
 	.macro compagnon
 	specialvar VAR_RESULT, Genesis_CompagnonPresent
 	.endm
+
+	@ Un habitant propose un combat, une fois ; après la défaite il ne le propose plus
+	.macro defi dresseur, propose, perdu, apres
+	goto_if_defeated \dresseur, .Ldefi_fin\@
+	goto_if_unset FLAG_SYS_POKEMON_GET, .Ldefi_fin\@
+	dire \propose
+	choisir Genesis_Choix_Combattre, Genesis_Choix_PlusTardDefi
+	goto_if_ne VAR_RESULT, 0, .Ldefi_fin\@
+	closemessage
+	trainerbattle_no_intro \dresseur, \perdu
+	dire \apres
+.Ldefi_fin\@:
+	.endm
+
+	@ Un habitant parle, et le Carnet retient ce qu'il a dit d'un absent
+	.macro parle texte, indice
+	lock
+	faceplayer
+	dire \texte
+	indice \indice
+	.endm
+
+	.macro indice drapeau
+	call_if_unset \drapeau, Genesis_EventScript_IndiceNouveau
+	setflag \drapeau
+	.endm

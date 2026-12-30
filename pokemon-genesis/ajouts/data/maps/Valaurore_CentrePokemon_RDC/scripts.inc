@@ -21,8 +21,12 @@ Valaurore_CentrePokemon_RDC_EventScript_Visiteur::
 	end
 
 Valaurore_CentrePokemon_RDC_EventScript_Sacoche::
+	lockall
 	setflag FLAG_RECIT_COURRIER
-	msgbox Genesis_Texte_SacocheFacteur, MSGBOX_SIGN
+	dire Genesis_Texte_SacocheFacteur
+	closemessage
+	indice FLAG_INDICE_THEODULE
+	releaseall
 	end
 
 Valaurore_CentrePokemon_RDC_EventScript_Cliente::

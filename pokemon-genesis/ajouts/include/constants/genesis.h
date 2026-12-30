@@ -114,6 +114,18 @@
 #define FLAG_RECIT_GARDIEN_PHARE  0x278
 #define FLAG_RECIT_CORNEBRE_PRIS  0x279  // capturé plutôt que chassé
 
+// Ce que l'on sait des absents, un par un : le Carnet en garde l'indice (0x290 - 0x299)
+#define FLAG_INDICE_LISON         0x290
+#define FLAG_INDICE_GARANCE       0x291
+#define FLAG_INDICE_ANSELME       0x292
+#define FLAG_INDICE_COLETTE       0x293
+#define FLAG_INDICE_THEODULE      0x294
+#define FLAG_INDICE_YSOLINE       0x295
+#define FLAG_INDICE_GASPARD       0x296
+#define FLAG_INDICE_BLANDINE      0x297
+#define FLAG_INDICE_HIPPOLYTE     0x298
+#define FLAG_INDICE_MATHURIN      0x299
+
 // Présence des personnages, recalculée à chaque entrée dans la carte (0x280 - 0x28D)
 #define FLAG_CACHE_VERA_BOURG     0x280
 #define FLAG_CACHE_OREE_CRETES    0x281

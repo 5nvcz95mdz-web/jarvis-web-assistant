@@ -2,7 +2,11 @@ GrandPont_MapScripts::
 	.byte 0
 
 GrandPont_EventScript_Marin::
-	msgbox Genesis_Texte_Marin, MSGBOX_NPC
+	lock
+	faceplayer
+	dire Genesis_Texte_Marin
+	defi TRAINER_VALLEE_YVON, Genesis_Texte_DefiYvon, Genesis_Texte_PerduYvon, Genesis_Texte_ApresYvon
+	release
 	end
 
 @ Les points étaient là avant le pont : « Garde mon nom »
