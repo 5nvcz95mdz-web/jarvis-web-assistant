@@ -6,12 +6,11 @@ export const C = { HERBE: 0, SENTIER: 2, SABLE: 3, DALLES: 4, ROCHE: 5, GALETS: 
 const ATT = { position: 3, normal: 3, uv: 2, aC: 4, aT: 3 };
 export const matSolide = (o = {}) => materiau({ ...o, sommet: /* glsl */`in vec4 aC; in vec3 aT; out vec3 vP, vN, vT; out vec2 vU; out vec4 vC; void main(){ vec4 p = modelMatrix*vec4(position, 1.); vP = p.xyz; vN = mat3(modelMatrix)*normal; vU = uv; vC = aC; vT = aT; gl_Position = projectionMatrix*viewMatrix*p; }`,
   pixel: /* glsl */`in vec3 vP, vN, vT; in vec2 vU; in vec4 vC;
-void main(){ trouer(vP); vec3 n = normalize(vN); if(!gl_FrontFacing) n = -n; vec3 c = vT*vT; float ao = vC.z, ec = vC.w; if(vC.x < 29.5){ vec2 uv = vU*.25; vec3 r = bosse(uv, vC.x); c *= couche(uv, vC.x)*1.25; vec3 q1 = dFdx(vP), q2 = dFdy(vP); vec2 u1 = dFdx(vU), u2 = dFdy(vU); vec3 t = normalize(q1*u2.y-q2*u1.y+1e-6), b = normalize(-q1*u2.x+q2*u1.x+1e-6); float s = sign(u1.x*u2.y-u2.x*u1.y); n = normalize(n+(t*r.x+b*r.y)*s*.85); ao *= mix(.72, 1., r.z); }
-  if(uNeige > .1) c = mix(c, vec3(.86, .92, .98), uNeige*smoothstep(.55, .8, n.y)); vec3 v = normalize(uOeil-vP), l; float g = vC.y;
-  if(g > .5 && g < 1.5){ // fenêtre : reflet du ciel le jour, lumière chaude le soir
-    float al = smoothstep(.25, .6, uNuit)*step(.22, alea(floor(vP.xz*.5)+3.)); vec3 r = reflect(-v, n); l = eclairer(c*.35, n, vP, 1., .1, 0.)+mix(uBrume, uAmbH*1.5, r.y*.5+.5)*(.10+.5*pow(1.-max(0., dot(n, v)), 3.))+uLum*pow(max(0., dot(n, normalize(v+uSoleil))), 80.)*.5; l = mix(l, c*vec3(2.6, 1.55, .72)*1.5, al); }
-  else if(g > 1.5 && g < 2.5) l = mix(eclairer(c, n, vP, ao, .5, 0.), c*vec3(3.4, 2.3, 1.2)*1.7, smoothstep(.15, .5, uNuit));
-  else { l = eclairer(c, n, vP, ao, .08, 0.); float e = max(ec, uHumide*.35*max(0., n.y)); if(e > 0.) l += (uLum*pow(max(0., dot(n, normalize(v+uSoleil))), mix(24., 90., ec))*ombre(vP, n)*.7+uAmbH*pow(1.-max(0., dot(n, v)), 4.)*.6)*e; }
+void main(){ trouer(vP); vec3 n = normalize(vN); if(!gl_FrontFacing) n = -n; vec3 c = vT*vT, l; vec2 u = (floor(vU*16.)+.5)/16.; if(vC.x < 29.5) c *= couche(vU*.25, vC.x)*1.25; if(uNeige > .1 && n.y > .55) c = mix(c, vec3(.86, .92, .98), step(alea(floor(vP.xz*16.)), uNeige*1.2)); float g = vC.y;
+  if(g > .5 && g < 1.5){ // vitre : reflet en biais le jour, lumière chaude le soir
+    float b = fract((u.x+u.y)*.9+.15); vec3 j = eclairer(mix(c*.72, vec3(.92, .98, 1.), b < .14 ? .75 : b > .22 && b < .30 ? .55 : 0.), n, vP, 1., 0., 0.); l = mix(j, vec3(1., .74, .34)*mix(.86, 1.05, step(.5, b)), step(.42, uNuit)*step(.22, alea(floor(vP.xz*.5)+3.))); }
+  else if(g > 1.5 && g < 2.5) l = mix(eclairer(c, n, vP, vC.z, 0., 0.), min(c*1.5+vec3(.22, .14, .03), 1.1), step(.3, uNuit));
+  else l = eclairer(c, n, vP, vC.z, 0., 0.);
   sortie = vec4(brumer(l, vP), 1.); }` });
 const V = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], X = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], U_ = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); };
 export const teinte = h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
