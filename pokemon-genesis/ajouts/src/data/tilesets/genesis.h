@@ -64,7 +64,7 @@ static const struct AnimationTuiles sPlages_Genesis_Valaurore[] =
     {}
 };
 
-static const u32 sTuiles_Genesis_Valaurore[] = INCGFX_U32("data/tilesets/secondary/genesis_valaurore/tiles.png", ".4bpp.fastSmol", "-num_tiles 499 -Wnum_tiles");
+static const u32 sTuiles_Genesis_Valaurore[] = INCGFX_U32("data/tilesets/secondary/genesis_valaurore/tiles.png", ".4bpp.fastSmol", "-num_tiles 502 -Wnum_tiles");
 static const u16 sMetatuiles_Genesis_Valaurore[] = INCBIN_U16("data/tilesets/secondary/genesis_valaurore/metatiles.bin");
 static const u16 sCoucheHaute_Genesis_Valaurore[] = INCBIN_U16("data/tilesets/secondary/genesis_valaurore/couche_haute.bin");
 static const u16 sAttributs_Genesis_Valaurore[] = INCBIN_U16("data/tilesets/secondary/genesis_valaurore/metatile_attributes.bin");

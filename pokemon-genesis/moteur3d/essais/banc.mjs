@@ -15,6 +15,8 @@ export class Banc {
   libre(maxi = 90) { let n = 0; for (let i = 0; i < maxi; i++) { n = this.est_libre ? n + 1 : 0; if (n >= 3) return true; this.tourner(10); } return false; }
   nouvelle() { this.tourner(420); for (let i = 0; i < 12; i++) { this.taper(TOUCHES.SELECT, 4, 30); if (['CB2_NewGame', 'CB2_Overworld', 'CB2_LoadMap'].includes(this.ecran)) break; } this.tourner(60); return this.scene(); }
   ordre(nom, ...a) { const p = this.S.gBancCommande; a.forEach((v, i) => this.j.ecrire32(p + 4 + 4 * i, v)); this.j.ecrire32(p, ORDRES[nom]); for (let i = 0; i < 300; i++) { this.tourner(4); if (this.j.u32(p) === 0) return this.j.u32(this.S.gBancResultat); } throw new Error('ordre ' + nom + ' non exécuté'); }
+  // fait taire les scènes du récit : Carnet reçu, arrivée et nappe vues, cerf-volant rendu
+  calme() { for (const [v, n] of [[0x40E5, 2], [0x40F8, 1], [0x40F9, 0], [0x40FA, 0], [0x40FB, 1], [0x40FC, 1], [0x40FD, 8]]) this.ordre('variable', v, n); for (const d of [0x27, 0x264, 0x265, 0x269, 0x280]) this.ordre('drapeau', d, 1); }
   aller(carte, x, y) { const [g, n] = carte.split(',').map(Number); this.ordre('aller', g, n, x, y); this.tourner(50); return this.libre(); }
   get lieu() { const s = this.j.u32(this.S.gSaveBlock1Ptr); return [this.j.u8(s + 4) + ',' + this.j.u8(s + 5), this.j.s16(s), this.j.s16(s + 2)]; }
 }

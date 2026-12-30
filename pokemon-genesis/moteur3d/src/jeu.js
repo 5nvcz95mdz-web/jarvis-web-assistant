@@ -3,14 +3,14 @@ export const TOUCHES = { A: 1, B: 2, SELECT: 4, START: 8, DROITE: 16, GAUCHE: 32
 export const HZ = 16777216 / 280896;                     // images par seconde de la console
 const ALPHABET = " ÀÁÂÇÈÉÊËÌこÎÏÒÓÔŒÙÚÛÑßàáねçèéêëìまîïòóôœùúûñºªわ&+ぁぃぅぇぉゃ=;がぎ~げござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽっ¿¡ウエオカキクケÍ%()セソタチツテトナニヌâノハヒフヘホíミムメモヤユヨラリルレロワヲンァィゥェォャ<>ガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペポッ0123456789!?.-·…“”‘’♂♀¥,×/ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz▶:ÄÖÜäöü········$";
 export const ATTACHE = 1, JOUEUR = 2, AFFINE = 4, FIGE = 8;
-const AD = ['cliche', 'actif', 'groupes', 'plan', 'sauve1', 'sauve2', 'main', 'objets', 'sprites', 'graphismes', 'effets', 'terrain', 'combat', 'palNue', 'palTeinte', 'carte', 'regions', 'meteo', 'avatar', 'ombre', 'palettesObjets', 'spritesCombat', 'nbCombattants', 'decorCombat', 'jauges', 'places', 'typeCombat', 'texte', 'texteCombat', 'especes', 'enCombat', 'taches'];
+const AD = ['cliche', 'actif', 'groupes', 'plan', 'sauve1', 'sauve2', 'main', 'objets', 'sprites', 'graphismes', 'effets', 'terrain', 'combat', 'palNue', 'palTeinte', 'carte', 'regions', 'meteo', 'avatar', 'ombre', 'palettesObjets', 'spritesCombat', 'nbCombattants', 'decorCombat', 'jauges', 'places', 'typeCombat', 'texte', 'texteCombat', 'especes', 'enCombat', 'taches', 'scenes'];
 const ME = ['tSprite', 'oSprites', 'oPortes', 'tObjet', 'nObjets', 'tModeleObjet', 'oDrapeaux', 'oVariables', 'oPos', 'tSpriteJeu', 'tTuiles', 'tPlan', 'nLieux', 'nEffets', 'oNom', 'oGenre', 'suiveur', 'tEspece', 'tCombattant', 'oEspece', 'oNomEspece', 'oPV', 'oPVMax', 'oNiveau'];
 export class Jeu {
   static async creer(fabrique, wasmBinary, secours) { // en WebAssembly ; là où il est interdit (aperçu restreint), la même chose en JavaScript pur
     globalThis.window ??= globalThis; const j = new Jeu(); try { if (typeof WebAssembly !== 'object') throw new Error('WebAssembly absent'); j.N = await fabrique({ wasmBinary }); j.sorte = 'WebAssembly'; } catch (e) { if (!secours) throw e; j.N = await secours({}); j.sorte = 'JavaScript (' + String(e?.message ?? e).slice(0, 90) + ')'; } j.N._n_demarrer(); return j; }
   charger(rom, sauvegarde) { // rom, sauvegarde : Uint8Array
     const N = this.N, T = 33554432; this.pRom ??= N._malloc(T); N.HEAPU8.fill(0xFF, this.pRom, this.pRom + T); N.HEAPU8.set(rom.subarray(0, T), this.pRom); let ps = 0; if (sauvegarde) { ps = N._malloc(sauvegarde.length); N.HEAPU8.set(sauvegarde, ps); }
-    const ok = N._n_charger(this.pRom, rom.length, ps, sauvegarde?.length ?? 0); if (ps) N._free(ps); if (!ok) throw new Error('Ce fichier n’est pas un jeu GBA lisible.'); this.rom = rom; this.zones = null; this.annuaire(rom); this.pSon ??= N._malloc(16384); this.pSauve ??= N._malloc(131072); this.pFond ??= N._malloc(240 * 160 * 4); this.horloge(); return this;
+    const ok = N._n_charger(this.pRom, rom.length, ps, sauvegarde?.length ?? 0); if (ps) N._free(ps); if (!ok) throw new Error('Ce fichier n’est pas un jeu GBA lisible.'); this.rom = rom; this.serieScene = undefined; this.zones = null; this.annuaire(rom); this.pSon ??= N._malloc(16384); this.pSauve ??= N._malloc(131072); this.pFond ??= N._malloc(240 * 160 * 4); this.horloge(); return this;
   }
   reconnaitre(rom) { this.annuaire(rom); return this.genesis; }
   annuaire(rom) { // « GENESIS3D » : table des adresses utiles, écrite par src/genesis_3d.c
@@ -30,7 +30,7 @@ export class Jeu {
   son(maxi = 4096) { const n = this.N._n_son(this.pSon, maxi); return this.N.HEAP16.subarray(this.pSon >> 1, (this.pSon >> 1) + n * 2); }
   sauvegarde() { this.N._n_sauvegarde(this.pSauve); return this.N.HEAPU8.slice(this.pSauve, this.pSauve + 131072); }
   etat() { const n = this.N._n_etat_taille(), p = this.N._malloc(n + 1048576), t = this.N._n_etat_garder(p), r = this.N.HEAPU8.slice(p, p + t); this.N._free(p); return r; }
-  reprendre(e) { const p = this.N._malloc(e.length); this.N.HEAPU8.set(e, p); const ok = this.N._n_etat_reprendre(p, e.length); this.N._free(p); return !!ok; }
+  reprendre(e) { const p = this.N._malloc(e.length); this.N.HEAPU8.set(e, p); const ok = this.N._n_etat_reprendre(p, e.length); this.serieScene = undefined; this.N._free(p); return !!ok; }
   ecranGBA() { const p = this.N._n_adresse(0); return this.N.HEAPU8.subarray(p, p + 256 * 160 * 4); }
   fond(n) { const k = this.N._n_fond(n, this.pFond, 0); return k ? this.N.HEAPU8.subarray(this.pFond, this.pFond + 240 * 160 * 4) : null; }
   oam(n) { const a = this.N._n_adresse(4) >> 1, H = this.N.HEAPU16, o = H[a + n * 4], b = H[a + n * 4 + 1], c = H[a + n * 4 + 2]; return { y: o & 255, x: (b & 511) << 23 >> 23, affine: o >> 8 & 1, cache: (o >> 8 & 3) === 2, mode: o >> 10 & 3, priorite: c >> 10 & 3 }; }
@@ -49,6 +49,9 @@ export class Jeu {
   lireLettres(u, max) { let s = ''; for (let i = 0; i < max; i++) { const c = u(i); if (c === 0xFF) break; if (c === 0xFE || c === 0xFA || c === 0xFB) { s += c === 0xFB ? '\n\n' : '\n'; continue; } if (c === 0xFC) { const k = u(++i); i += k === 4 ? 3 : k === 11 || k === 16 ? 2 : [7, 9, 10, 15, 21, 22, 23, 24].includes(k) ? 0 : 1; continue; } if (c === 0xFD) { i++; continue; } s += ALPHABET[c] === '·' ? '' : ALPHABET[c]; } return s; }
   nomLieu(e) { return this.lireTexte(this.u32(this.a.regions + e.lieu * 8 + 4), 40); }
   drapeau(n) { const s = this.u32(this.a.sauve1); return n ? this.u8(s + this.t.oDrapeaux + (n >> 3)) >> (n & 7) & 1 : 0; }
+  variable(n) { return this.u16(this.u32(this.a.sauve1) + this.t.oVariables + (n - 0x4000) * 2); } // variables de l'histoire (0x4000 et suivantes)
+  // demandes de mise en scène faites par le jeu depuis la dernière lecture (file de huit) : [[scène, argument], …]
+  scenes() { const a = this.a.scenes; if (!a) return []; const s = this.u8(a), n = this.serieScene === undefined ? 0 : Math.min(8, s - this.serieScene & 255), r = []; for (let i = n - 1; i >= 0; i--) { const q = this.u16(a + 4 + ((s - i) & 7) * 2); r.push([q & 255, q >> 8]); } this.serieScene = s; return r; }
   // case du joueur dans la carte courante
   place() { const a = this.u32(this.a.sauve1) + this.t.oPos; return { x: this.s16(a), y: this.s16(a + 2) }; }
   // cartes voisines, placées par proximité depuis une carte ancrée

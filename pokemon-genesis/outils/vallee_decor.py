@@ -8,7 +8,9 @@ def entree(x, y, genre='battante'): c.mur[y, x] = False; c.mb[y, x] = c.MB['MB_A
 place = m.rect(37, 49, 44, 52); dalles = np.tile(O.pave(), (H, L)); s_ = np.where(T.agrandir(place, 16), dalles, 0).astype(np.uint8); px_ = s_ > 0
 for a_, b_ in ((0, 1), (1, 0), (0, -1), (-1, 0)): s_[px_ & ~voisin(px_, a_, b_)] = 2 if a_+b_ < 0 else 7
 c.poser(s_, 'roche', 0, 0); pris |= place
-for x, y, p_ in ((31, 57, 'maison'), (43, 57, 'cerisier'), (29, 65, 'terre')): B.maison(c, x, y, p_, porte_x=2, fen=(1, 3)); pris[y-4:y+2, x-1:x+6] = True
+for x, y, p_ in ((31, 57, 'maison'), (43, 57, 'cerisier'), (29, 65, None)): # la troisième maison est bâtie à la fin, trois rangées plus bas : son toit cachait la grande table
+    if p_: B.maison(c, x, y, p_, porte_x=2, fen=(1, 3))
+    pris[y-4:y+2, x-1:x+6] = True
 bloc_commun(31, 44, [[0x48, 0x49, 0x4A, 0x4B]]+[[a+k for k in range(4)] for a in (0x50, 0x58, 0x60)], (0, 1, 1, 1)); bloc_commun(38, 44, [[0x28, 0x29, 0x29, 0x2B], [0x30, 0x31, 0x32, 0x33], [0x38, 0x39, 0x3A, 0x3B], [0x60, 0x41, 0x42, 0x43]], (0, 1, 1, 1))
 for k in range(5): objet(O.cloture(), 'terre', 43+k, 59)
 objet(O.puits(), 'roche', 40, 51, h=1); c.poser(O.PUITS, 'terre', 40*16, 50*16-6, base=51)
@@ -46,6 +48,8 @@ def degager(x0, y0, x1, y1):
     c.journal[:] = [e for e in c.journal if not (e[0] == 'poser' and e[1] and e[1].split(':')[0] in ('fleurs', 'TOUFFE_HERBE', 'herbe_drue', 'buisson_petit') and x0 <= (e[3]+e[5]/2)/16 < x1+1 and y0 <= (e[4]+e[6]-1)/16 < y1+1)]
 def poser_recit(s, x, y, w=1):
     assert not (c.mur[y, x:x+w] | eaux[y, x:x+w] | (c.alt[y, x:x+w] == 0)).any(), (x, y); degager(x, y, x+w-1, y); objet(s, 'roche', x, y, w=w)
+zone_ = (slice(65, 69), slice(29, 34)); assert not (c.mur[zone_] | eaux[zone_]).any() and not eaux[69, 28:35].any(), (c.mur[zone_], eaux[zone_]); degager(28, 63, 34, 69); B.maison(c, 29, 68, 'terre', porte_x=2, fen=(1, 3))
+seuil_ = herbes & m.rect(27, 64, 35, 69); c.sol[seuil_] = c.sol[62, 32]; herbes[seuil_] = False # herbe rase autour du seuil
 poser_recit(O.table(), 30, 60, 6) # la grande table des absents, au sud-ouest du puits
 DRESSEE = O.menhir(23, 30)
 for k, (x, y) in enumerate(((32, 10), (30, 12), (32, 14), (34, 11), (36, 13), (38, 10), (40, 12), (38, 14))): poser_recit(DRESSEE, x, y) # huit pierres : un huit couché
