@@ -3,9 +3,10 @@
 Réparer ✔ · Stabiliser ✔ · Audit ✔ · Direction artistique ✔ · Recherche, bible et architecture de l'histoire ✔ (`narration/`)
 
 ## A. L'histoire, par tranches
-- [ ] 1. Socle : état du récit, planificateur, mise en scène, Carnet, vagues d'oubli
-- [ ] 2. Prologue et acte I : personnages, scènes, cerf-volant, rencontres et Dresseurs de la vallée
-- [ ] 3. Acte II : Véra, Copistes, Lavis, tablettes, onze absents ; grottes 3D utiles (Granite, Site Météore)
+- [x] 1. Socle : état du récit, planificateur, mise en scène, Carnet, vagues d'oubli
+- [x] 2. Prologue et acte I : personnages, scènes, cerf-volant, rencontres et Dresseurs de la vallée
+- [x] Tout en pixel art : monde, images, police, menus (D52)
+- [ ] **3. Acte II (en cours)** : Véra, Copistes, Lavis, tablettes, onze absents ; grottes 3D utiles (Granite, Site Météore)
 - [ ] 4. Acte III : épisodes 8 à 14 relus, fête d'Atalanopolis, marée
 - [ ] 5. Acte IV : tombeaux, Route Victoire, Ligue, pierre et fins
 - [ ] 6. Acte V et épilogue : combat de la berceuse
@@ -22,4 +23,4 @@ Réparer ✔ · Stabiliser ✔ · Audit ✔ · Direction artistique ✔ · Reche
 - [ ] Vol vers Valaurore ; dialogues qui citent encore des badges ; 267 objets à texte neutre ; 436 textes anglais signalés à la compilation ; Pokédex détaillé ; carte du PokéNav
 
 ## D. Essais et livraison
-- [ ] Parcours à pied de Mérouville, Bois Clémenti, Lavandia, Vergazon ; Vol, Champions dans le désordre, PNJ de la vallée
+- [ ] Parcours à pied de Mérouville, Bois Clémenti, Lavandia, Vergazon ; Vol, Champions dans le désordre, réponses non essayées du récit (`TEST_REPORT.md`)

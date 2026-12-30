@@ -8,7 +8,7 @@ def debut(j):
     for _ in range(12):
         j.tap('SELECT', wait=30)
         if j.cb2() in ('CB2_NewGame', 'CB2_Overworld', 'CB2_LoadMap'): break
-    j.run(60); j.scene(); assert j.pos() == (14, 10) or j.pos() == (5, 10), j.pos()
+    j.run(60); j.scene(); assert j.pos() in ((6, 9), (15, 9)), j.pos()
     j.marcher(11, 1); j.run(30); j.scene(); j.marcher(11, 0)
     for _ in range(4): j.run(8, 'UP'); j.run(8)
     j.run(40); j.scene(); j.marcher(7, 14, adjacent=True); x, y = j.pos()

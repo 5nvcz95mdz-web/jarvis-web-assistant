@@ -6,7 +6,7 @@
 **Majeur**
 1. Combats encore en 2D nette sur le monde flouté : rupture à chaque rencontre → étape 6.
 2. 92 cartes souterraines (grottes, repaires, Tour Mirage, Pilier Céleste) en 2D plein cadre → étape 5.
-3. Vallée sans rencontres, Dresseurs ni quêtes : belle mais vide → étapes 7 et 10.
+3. ~~Vallée vide~~ : réglé (récit, défis, rencontres, indices) ; quêtes secondaires à venir.
 4. Écran-titre, introduction et crédits d'origine : première impression en 2D → étape 11.
 5. Sac, équipe, Pokédex, carte : écrans d'origine en plein cadre → étape 11.
 6. Fluidité jamais mesurée sur une vraie carte graphique ni un vrai téléphone.
@@ -49,3 +49,9 @@
 | Pluie et fumée dans les maisons | Particules du dehors encore vivantes au changement de lieu | Vidées à chaque seuil (`particules.js`) |
 | Vitesse sur une vraie carte graphique | Jamais mesurée : ce conteneur n'a qu'un rendu logiciel (3 à 10 images/s) | Qualité réglée toute seule ; sur un appareil lent le jeu garde sa vitesse, des images sautent |
 | Décors sans modèle | Lampe `lanterne:colonne` (Zone de Combat Ouest) ; cratère d'Autéquia ; lave et câbles de Vermilava ; aires d'Algatia ; quai de Mérouville ; piliers d'Éternara ; mares de Cimetronelle ; portes de grotte noires | À faire à l'étape 5 |
+| Grand Pont coupé au milieu | Le monde ne se referme pas exactement : Poivressel, posé par la route du nord, passait par-dessus | D53, contrôlé sur 360 positions |
+| Lueur du lac et faisceau du phare | Un mélange additif de Three.js multiplie par l'alpha ; or l'alpha 0 veut dire « sans contour » dans notre rendu | `premultipliedAlpha: true` sur les matières additives |
+| « Bad memory Load8 » pendant le combat d'Octave | Mélangeur de sons d'origine (`SoundMainRAM_Unk2`), sans effet | Sans gravité |
+| `lockall` fige un habitant en plein pas | Il reste entre deux cases | `gSelectedObjectEvent` puis `lock` |
+| États d'essai après une compilation | Les adresses changent, les états deviennent faux sans prévenir | Les refaire après chaque compilation |
+| Visionneuse de contrôle claude.ai | Ne fournit plus WebGL depuis le 30/12/2026 | La page en ligne est essayée dans un cadre isolé local (`essais/choisir.cjs`) |

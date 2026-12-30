@@ -62,12 +62,12 @@ Genesis_EventScript_MaisonFille::
 @ --- Départ : maman, les chaussures, et en route ---------------------
 Genesis_EventScript_PlacerMamanGarcon::
 	setobjectxyperm LOCALID_LITTLEROOT_MOM, 5, 9
-	setobjectmovementtype LOCALID_LITTLEROOT_MOM, MOVEMENT_TYPE_FACE_DOWN
+	setobjectmovementtype LOCALID_LITTLEROOT_MOM, MOVEMENT_TYPE_FACE_RIGHT
 	return
 
 Genesis_EventScript_PlacerMamanFille::
 	setobjectxyperm LOCALID_LITTLEROOT_MOM, 14, 9
-	setobjectmovementtype LOCALID_LITTLEROOT_MOM, MOVEMENT_TYPE_FACE_DOWN
+	setobjectmovementtype LOCALID_LITTLEROOT_MOM, MOVEMENT_TYPE_FACE_RIGHT
 	return
 
 Genesis_EventScript_DepartGarcon::
@@ -83,7 +83,7 @@ Genesis_EventScript_DepartFille::
 Genesis_EventScript_Depart::
 	lockall
 	setvar VAR_0x800A, 8
-	turnobject LOCALID_PLAYER, DIR_NORTH
+	turnobject LOCALID_PLAYER, DIR_WEST
 	delay 30
 	msgbox Genesis_Texte_MamanArrivee, MSGBOX_DEFAULT
 	setspeaker SP_NAME_NONE

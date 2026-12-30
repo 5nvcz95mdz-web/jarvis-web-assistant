@@ -8152,7 +8152,7 @@ index e889c625..154b5a21 100644
 +        return;
      AnimateSprites();
 diff --git a/src/new_game.c b/src/new_game.c
-index 89a2bf4c..750b18d4 100644
+index 89a2bf4c..3f764aae 100644
 --- a/src/new_game.c
 +++ b/src/new_game.c
 @@ -21,2 +21,3 @@
@@ -8173,7 +8173,7 @@ index 89a2bf4c..750b18d4 100644
 -    else
 -        SetWarpDestination(MAP_GROUP(MAP_INSIDE_OF_TRUCK), MAP_NUM(MAP_INSIDE_OF_TRUCK), WARP_ID_NONE, -1, -1);
 +    else // Genesis : l'aventure commence directement devant la maison familiale
-+        SetWarpDestination(MAP_GROUP(MAP_LITTLEROOT_TOWN), MAP_NUM(MAP_LITTLEROOT_TOWN), WARP_ID_NONE, gSaveBlock2Ptr->playerGender == MALE ? 5 : 14, 10);
++        SetWarpDestination(MAP_GROUP(MAP_LITTLEROOT_TOWN), MAP_NUM(MAP_LITTLEROOT_TOWN), WARP_ID_NONE, gSaveBlock2Ptr->playerGender == MALE ? 6 : 15, 9); // à côté de Maman : une rangée plus bas, le toit du laboratoire cache le joueur
      WarpIntoMap();
 @@ -218,2 +220,5 @@ void NewGameInitData(void)
          RunScriptImmediately(EventScript_ResetAllMapFlags);

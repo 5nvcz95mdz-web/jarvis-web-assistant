@@ -12,6 +12,7 @@ Cette branche contient, dans `pokemon-genesis/`, le projet **Pokémon Genesis �
 Règles permanentes :
 - **Un seul projet officiel : la version HD hybride 2D/3D** (page 3D `pokemon-genesis/moteur3d/` qui exécute notre jeu comme noyau). Ne plus développer ni livrer de version 2D, ne jamais créer de version parallèle, ne plus demander de choisir.
 - Ordre actuel : **l'histoire d'abord** (« Le Vœu d'oubli », D47), acte par acte, chaque acte jouable et essayé avant le suivant ; environnements, animation, équilibrage, interface et son avancent au service de l'acte en cours (`TODO.md`).
+- **Tout en pixel art, dans le style de Pokémon** (D52, demande de l'utilisateur) : monde, images, menus, police ; une seule grille de pixels (`grille.js`) ; rien de peint en lisse, aucune police du système.
 - Ne jamais trahir les règles du vœu (partie 3 de la bible) ; textes nouveaux originaux, sans genre imposé au joueur.
 - Tout est en **français** : jeu, documentation, rapports, messages à l'utilisateur. L'anglais ne subsiste que dans le code.
 - Ne pas refaire une tâche terminée ni revenir sur une décision sans raison technique.

@@ -128,7 +128,7 @@ def _(j):
     vrai(j.drapeau('FLAG_RECIT_BASILE_SAIT') and j.drapeau('FLAG_RECIT_BERCEUSE') and j.drapeau('FLAG_RECIT_RIRE'), 'drapeaux'); j.vue('la nuit'); vrai(j.nez_a_nez(j.id('LOCALID_MOULIN_OREE')) > 0, 'Orée debout'); vrai(j.nez_a_nez(j.id('LOCALID_MOULIN_BASILE')) > 0, 'Basile dort')
 @et('Acte I : la lumière du lac')
 def _(j):
-    j.marcher(4, 6); j.run(40, 'DOWN'); j.libre(400); vrai(j.nom_carte() == 'MAP_VALAURORE', j.nom_carte()); j.vue('dehors'); j.suivre((34, 26), (30, 26)); j.run(20); r = j.jouer(); vrai(j.drapeau('FLAG_RECIT_LAC'), f'lac {r} {j.pos()}'); vrai(('LUEUR', 1) in j.demandes, j.demandes)
+    j.marcher(4, 6); j.run(40, 'DOWN'); j.libre(400); vrai(j.nom_carte() == 'MAP_VALAURORE', j.nom_carte()); j.vue('dehors'); j.suivre((34, 27), (28, 27)); j.run(20); r = j.jouer(); vrai(j.drapeau('FLAG_RECIT_LAC'), f'lac {r} {j.pos()}'); vrai(('LUEUR', 1) in j.demandes, j.demandes)
     vrai(j.nom_carte() == 'MAP_VALAURORE_MOULIN' and j.var('VAR_GENESIS_CERFVOLANT') == 7, (j.nom_carte(), j.var('VAR_GENESIS_CERFVOLANT'), j.pos())); vrai(not j.drapeau('FLAG_GENESIS_HEURE_FIGEE'), 'heure figée')
 @et('Acte I : le rival')
 def _(j):

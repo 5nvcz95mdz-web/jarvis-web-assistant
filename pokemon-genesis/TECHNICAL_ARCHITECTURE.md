@@ -11,10 +11,12 @@ jeu compilé ─► noyau (WebAssembly, ou JavaScript de secours) ─► annuair
 ## Page (`moteur3d/src/`)
 | Rôle | Modules |
 |---|---|
-| Démarrage, causes d'échec, fichier du jeu, sauvegardes | `demarrage.js`, `degonfler.js`, `sauvegarde.js` (stockage), `parties.js` (trois places, copies datées), `interface.js` |
+| Démarrage, causes d'échec, fichier du jeu, sauvegardes | `demarrage.js`, `degonfler.js`, `sauvegarde.js` (stockage), `parties.js` (trois places, copies datées) |
+| Interface au pixel | `grille.js` (un seul facteur pour monde et menus, `Planche`), `style.js` (cadres, ombres), `titre.js` (accueil, logo), `interface.js` |
+| Récit | `recit.js` (demandes du jeu : carton, vague, caméra, lueur…), `carnet.js`, `images.js`, `points.js` |
 | Boucle, modes, réglages, son, commandes | `principal.js`, `entrees.js`, `son.js`, `camera.js` |
 | Liaison avec le jeu | `jeu.js` (annuaire, cliché, sprites, calques), `tuiles.js` |
-| Rendu | `moteur.js`, `rendu.js` (matériaux, ombres), `post.js`, `ciel.js`, `particules.js` |
+| Rendu | `moteur.js` (petite image agrandie d'un facteur entier), `rendu.js` (matériaux, trames, paliers), `dessins.js`, `post.js` (contours, 32 nuances par canal), `ciel.js`, `particules.js` |
 | Monde | `cartes.js` (géographie), `zone.js` (tronçons), `champ.js`, `terrain.js`, `relief.js`, `eau.js`, `ponts.js`, `plantes.js` |
 | Hoenn converti à l'exécution | `convertir.js`, `hoenn_*.js`, `decorer.js` |
 | Bâtiments et objets originaux | `modele.js`, `chantier.js`, `gabarits.js`, `batiments.js`, `monuments.js`, `frontiere.js`, `objets.js`, `decors.js` |
@@ -23,7 +25,7 @@ jeu compilé ─► noyau (WebAssembly, ou JavaScript de secours) ─► annuair
 Repère : 1 case = 1 unité = 16 px ; X est, Z sud, Y haut ; un niveau d'altitude = 1 unité. Tronçons de 16 cases.
 
 ## Liaison jeu ↔ page
-`src/genesis_3d.c` publie un **annuaire** d'adresses (marque « GENESIS3D », 48 places, 32 prises) et un **cliché** par image (caméra, carte, joueur, météo, fondu, portes, 72 sprites). N'ajouter qu'en fin de table, des deux côtés (`AD`, `ME` dans `jeu.js`).
+`src/genesis_3d.c` publie un **annuaire** d'adresses (marque « GENESIS3D », 48 places, 33 prises) et un **cliché** par image (caméra, carte, joueur, météo, fondu, portes, 72 sprites). N'ajouter qu'en fin de table, des deux côtés (`AD`, `ME` dans `jeu.js`).
 
 ## Noyau (`moteur3d/noyau/`)
 `construire.sh <dossier>` → `noyau.wasm`, `noyau.js` et `noyau_secours.js` (même code compilé en JavaScript, images identiques au bit près, deux fois plus lent).
@@ -37,5 +39,5 @@ Repère : 1 case = 1 unité = 16 px ; X est, Z sud, Y haut ; un niveau d'altitud
 Limites du moteur du jeu : carte (largeur+15)×(hauteur+14) ≤ 10 240 cases ; ROM 81 % de 32 Mo, EWRAM 87,5 %, IWRAM 85,4 %.
 
 ## Bancs d'essai
-- `banc/` : jeu sans écran (3 800 images/s) ; `jeu.py`, `campagne.py`, `outils.py`, `dresseurs.py`.
-- `moteur3d/essais/` : `ouverture.cjs` (17 environnements), `firefox.py`, `webkit.py`, `partie.cjs`, `parcours.cjs` (marcheur automatique).
+- `banc/` : jeu sans écran (3 800 images/s) ; `jeu.py`, `campagne.py` (14 épisodes), `recit.py` (prologue et acte I), `vie.py defis|sauvages`, `outils.py`, `dresseurs.py`. Lancer `campagne.py` en premier.
+- `moteur3d/essais/` : `ouverture.cjs` (17 environnements), `firefox.py`, `webkit.py`, `partie.cjs`, `parcours.cjs` (marcheur automatique), `choisir.cjs` (page en ligne, choix du fichier), `chevauche.mjs` (placement des cartes).

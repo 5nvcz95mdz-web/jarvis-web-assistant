@@ -32,7 +32,7 @@ jeu (C + scripts)                              page 3D (JavaScript)
 
 **Planificateur** (`Genesis_SceneGenerale`, `src/genesis_recit.c`) : appelé quand le joueur est libre de ses mouvements, après les scènes propres à la carte. Il lance au plus une scène en attente : vague, appel, réaction du compagnon, carton d'acte. C'est lui qui fait venir les indices vers un joueur qui s'éloigne.
 
-**Mise en scène** : trois octets du cliché (`scene`, `argument`, `serie`) écrits par `Genesis_MettreEnScene`. La page joue l'effet quand `serie` change. Effets : 1 carton, 2 vague, 3 caméra, 4 bandes, 5 lueur, 6 ouvrir le Carnet, 7 nouvelle note.
+**Mise en scène** : file de huit demandes `gGenesis3DScenes` remplie par `Genesis_MettreEnScene` (scène + argument × 256 ; `serie` avance d'une unité). La page joue tout ce qui est arrivé depuis sa dernière image. Effets : 1 carton, 2 vague, 3 caméra, 4 bandes, 5 lueur, 6 ouvrir le Carnet, 7 nouvelle note, 8 image (1 nappe, 2 photo).
 
 ## 3. Lieux et scènes
 

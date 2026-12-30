@@ -3,13 +3,18 @@
 ## Originales, faites pour Genesis (dans ce dépôt)
 | Ressource | Contenu | Fabrication |
 |---|---|---|
-| `moteur3d/ressources/sols.png`, `reliefs.png` | 28 matières 128×128 et leur relief : herbe, sous-bois, sentier, sable, dalles, roche, terre, planches, enduit, pierre, tuiles, écorce, neige, cendre, briques… | `outils/textures3d.py` |
-| `feuilles.png`, `fleurs.png` | feuillages et fleurs | `outils/textures3d.py` |
+| `moteur3d/ressources/sols.png` | 31 matières au pixel, 64×64 : herbe, sous-bois, sentier, sable, dalles, roche, planches, pierre, tuiles, neige, cendre, paroi, caverne, glace… | `outils/textures3d.py` |
+| `plantes.png`, `dessins.json` | 39 images dressées : arbres, buissons, herbes, fleurs, roseaux | `outils/textures3d.py`, `outils/art/` |
+| `police.woff`, `police_grasse.woff` | police « Genesis » au point, 152 caractères, accents français, symboles du jeu | `outils/police.py` (demande `fonttools`) |
+| Accueil animé et logo GENESIS ∞ | paysage selon l'heure, 12 images par seconde | `moteur3d/src/titre.js` |
+| Nappe brodée, photo du moulin, cartons d'acte, huit cousu | images du récit | `images.js`, `titre.js` |
+| Carnet, menus, pavé tactile | cadres et signes au point | `style.js`, `carnet.js`, `interface.js` |
+| 8 personnages | Véra, Orée, Basile, Philomène, Fusain, Sanguine, Lavis, Copiste : feuilles de sprites | `outils/personnages_jeu.py` |
+| 220 textes du récit | dialogues originaux | `l10n/sources/genesis_textes.txt` |
 | 11 essences | chêne, sapin, cerisier, érable, palmier, buisson, herbes… | `plantes.js` |
 | 171 bâtiments sur 36 cartes | maisons, pavillon de soins, comptoir, arènes, musée, chantier naval, pagode, phare, moulin… | `batiments.js`, `monuments.js`, `frontiere.js` |
 | 80 objets et décors | bancs, clôtures, puits, étals, voiliers, fontaines, ponts… | `objets.js`, `decors.js`, `ponts.js` |
 | La vallée | 3 cartes, Grand Pont, 8 intérieurs, 8 jeux de tuiles | `outils/vallee.py`, `outils/art/` |
-| Emblème, icônes, accueil | rose des vents, dessins de la page | `interface.js`, `page.html` |
 
 Règle : aucun personnage, accessoire ou décor célèbre modelé ; aucune copie d'un autre jeu.
 
