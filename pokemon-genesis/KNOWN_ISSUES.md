@@ -55,3 +55,5 @@
 | `lockall` fige un habitant en plein pas | Il reste entre deux cases | `gSelectedObjectEvent` puis `lock` |
 | États d'essai après une compilation | Les adresses changent, les états deviennent faux sans prévenir | Les refaire après chaque compilation |
 | Visionneuse de contrôle claude.ai | Ne fournit plus WebGL depuis le 30/12/2026 | La page en ligne est essayée dans un cadre isolé local (`essais/choisir.cjs`) |
+
+- **Personnages du récit à redessiner** (Véra, Lavis, Fusain, Copiste, Sanguine…) : silhouettes trop étroites et trop pâles à côté des personnages d'origine, dos sans détail. Outil : `outils/art/personnages.py` ; viser une tête de 12 pixels, des épaules plus larges, des yeux de deux pixels et un contour presque noir.
