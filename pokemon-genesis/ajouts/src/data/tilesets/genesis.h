@@ -22,19 +22,19 @@ static const u16 sPalettes_Genesis[][16] =
 static const u16 sAnimations_Genesis_Hauteurs[] = INCBIN_U16("data/tilesets/secondary/genesis_hauteurs/animations.bin");
 static const struct AnimationTuiles sPlages_Genesis_Hauteurs[] =
 {
-    {sAnimations_Genesis_Hauteurs + 0, 672, 512, 10},
-    {sAnimations_Genesis_Hauteurs + 160, 672, 522, 2},
-    {sAnimations_Genesis_Hauteurs + 192, 672, 524, 2},
-    {sAnimations_Genesis_Hauteurs + 224, 672, 526, 2},
-    {sAnimations_Genesis_Hauteurs + 256, 672, 529, 6},
-    {sAnimations_Genesis_Hauteurs + 352, 672, 535, 4},
-    {sAnimations_Genesis_Hauteurs + 416, 672, 528, 1},
-    {sAnimations_Genesis_Hauteurs + 432, 672, 539, 1},
-    {sAnimations_Genesis_Hauteurs + 448, 672, 540, 14},
+    {sAnimations_Genesis_Hauteurs + 0, 720, 512, 10},
+    {sAnimations_Genesis_Hauteurs + 160, 720, 522, 2},
+    {sAnimations_Genesis_Hauteurs + 192, 720, 524, 2},
+    {sAnimations_Genesis_Hauteurs + 224, 720, 526, 2},
+    {sAnimations_Genesis_Hauteurs + 256, 720, 529, 6},
+    {sAnimations_Genesis_Hauteurs + 352, 720, 535, 4},
+    {sAnimations_Genesis_Hauteurs + 416, 720, 528, 1},
+    {sAnimations_Genesis_Hauteurs + 432, 720, 539, 1},
+    {sAnimations_Genesis_Hauteurs + 448, 720, 540, 17},
     {}
 };
 
-static const u32 sTuiles_Genesis_Hauteurs[] = INCGFX_U32("data/tilesets/secondary/genesis_hauteurs/tiles.png", ".4bpp.fastSmol", "-num_tiles 468 -Wnum_tiles");
+static const u32 sTuiles_Genesis_Hauteurs[] = INCGFX_U32("data/tilesets/secondary/genesis_hauteurs/tiles.png", ".4bpp.fastSmol", "-num_tiles 482 -Wnum_tiles");
 static const u16 sMetatuiles_Genesis_Hauteurs[] = INCBIN_U16("data/tilesets/secondary/genesis_hauteurs/metatiles.bin");
 static const u16 sCoucheHaute_Genesis_Hauteurs[] = INCBIN_U16("data/tilesets/secondary/genesis_hauteurs/couche_haute.bin");
 static const u16 sAttributs_Genesis_Hauteurs[] = INCBIN_U16("data/tilesets/secondary/genesis_hauteurs/metatile_attributes.bin");
@@ -64,7 +64,7 @@ static const struct AnimationTuiles sPlages_Genesis_Valaurore[] =
     {}
 };
 
-static const u32 sTuiles_Genesis_Valaurore[] = INCGFX_U32("data/tilesets/secondary/genesis_valaurore/tiles.png", ".4bpp.fastSmol", "-num_tiles 487 -Wnum_tiles");
+static const u32 sTuiles_Genesis_Valaurore[] = INCGFX_U32("data/tilesets/secondary/genesis_valaurore/tiles.png", ".4bpp.fastSmol", "-num_tiles 499 -Wnum_tiles");
 static const u16 sMetatuiles_Genesis_Valaurore[] = INCBIN_U16("data/tilesets/secondary/genesis_valaurore/metatiles.bin");
 static const u16 sCoucheHaute_Genesis_Valaurore[] = INCBIN_U16("data/tilesets/secondary/genesis_valaurore/couche_haute.bin");
 static const u16 sAttributs_Genesis_Valaurore[] = INCBIN_U16("data/tilesets/secondary/genesis_valaurore/metatile_attributes.bin");
@@ -91,7 +91,7 @@ static const struct AnimationTuiles sPlages_Genesis_Cote[] =
     {}
 };
 
-static const u32 sTuiles_Genesis_Cote[] = INCGFX_U32("data/tilesets/secondary/genesis_cote/tiles.png", ".4bpp.fastSmol", "-num_tiles 403 -Wnum_tiles");
+static const u32 sTuiles_Genesis_Cote[] = INCGFX_U32("data/tilesets/secondary/genesis_cote/tiles.png", ".4bpp.fastSmol", "-num_tiles 406 -Wnum_tiles");
 static const u16 sMetatuiles_Genesis_Cote[] = INCBIN_U16("data/tilesets/secondary/genesis_cote/metatiles.bin");
 static const u16 sCoucheHaute_Genesis_Cote[] = INCBIN_U16("data/tilesets/secondary/genesis_cote/couche_haute.bin");
 static const u16 sAttributs_Genesis_Cote[] = INCBIN_U16("data/tilesets/secondary/genesis_cote/metatile_attributes.bin");
@@ -122,7 +122,7 @@ static const struct AnimationTuiles sPlages_Genesis_Rosyeres[] =
     {}
 };
 
-static const u32 sTuiles_Genesis_Rosyeres[] = INCGFX_U32("data/tilesets/secondary/genesis_rosyeres/tiles.png", ".4bpp.fastSmol", "-num_tiles 315 -Wnum_tiles");
+static const u32 sTuiles_Genesis_Rosyeres[] = INCGFX_U32("data/tilesets/secondary/genesis_rosyeres/tiles.png", ".4bpp.fastSmol", "-num_tiles 318 -Wnum_tiles");
 static const u16 sMetatuiles_Genesis_Rosyeres[] = INCBIN_U16("data/tilesets/secondary/genesis_rosyeres/metatiles.bin");
 static const u16 sCoucheHaute_Genesis_Rosyeres[] = INCBIN_U16("data/tilesets/secondary/genesis_rosyeres/couche_haute.bin");
 static const u16 sAttributs_Genesis_Rosyeres[] = INCBIN_U16("data/tilesets/secondary/genesis_rosyeres/metatile_attributes.bin");
@@ -234,7 +234,7 @@ static const struct AnimationTuiles sPlages_Genesis_Route103[] =
     {}
 };
 
-static const u32 sTuiles_Genesis_Route103[] = INCGFX_U32("data/tilesets/secondary/genesis_route_103/tiles.png", ".4bpp.fastSmol", "-num_tiles 316 -Wnum_tiles");
+static const u32 sTuiles_Genesis_Route103[] = INCGFX_U32("data/tilesets/secondary/genesis_route_103/tiles.png", ".4bpp.fastSmol", "-num_tiles 319 -Wnum_tiles");
 static const u16 sMetatuiles_Genesis_Route103[] = INCBIN_U16("data/tilesets/secondary/genesis_route_103/metatiles.bin");
 static const u16 sCoucheHaute_Genesis_Route103[] = INCBIN_U16("data/tilesets/secondary/genesis_route_103/couche_haute.bin");
 static const u16 sAttributs_Genesis_Route103[] = INCBIN_U16("data/tilesets/secondary/genesis_route_103/metatile_attributes.bin");
@@ -251,7 +251,7 @@ const struct Tileset gTileset_Genesis_Route103 =
     .animations = sPlages_Genesis_Route103,
 };
 
-static const u32 sTuiles_Genesis_Clementi[] = INCGFX_U32("data/tilesets/secondary/genesis_clementi/tiles.png", ".4bpp.fastSmol", "-num_tiles 215 -Wnum_tiles");
+static const u32 sTuiles_Genesis_Clementi[] = INCGFX_U32("data/tilesets/secondary/genesis_clementi/tiles.png", ".4bpp.fastSmol", "-num_tiles 218 -Wnum_tiles");
 static const u16 sMetatuiles_Genesis_Clementi[] = INCBIN_U16("data/tilesets/secondary/genesis_clementi/metatiles.bin");
 static const u16 sCoucheHaute_Genesis_Clementi[] = INCBIN_U16("data/tilesets/secondary/genesis_clementi/couche_haute.bin");
 static const u16 sAttributs_Genesis_Clementi[] = INCBIN_U16("data/tilesets/secondary/genesis_clementi/metatile_attributes.bin");

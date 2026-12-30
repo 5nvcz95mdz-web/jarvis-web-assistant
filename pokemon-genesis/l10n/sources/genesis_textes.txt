@@ -1,34 +1,53 @@
+// ===== Personnages nommés (le nom s'affiche au-dessus du dialogue) =====
+%MAMAN Maman
+%PAPA Papa
+%SEKO Prof. Seko
+%RIVAL {RIVAL}
+%DOCK Dock
+%DAME Dame au manteau
+%VERA Véra
+%CERFVOLANT Fille au cerf-volant
+%BASILE Basile
+%PHILOMENE Philomène
+%EMILE Émile
+%VISITEUR Visiteur
+%ROCHARD M. Rochard
+%INSTIT Institutrice
+%CONTEUR Conteur
 // ===== Départ =====
-@Genesis_Texte_MamanArrivee
-Maman: Et voilà, {PLAYER}! Les déménageurs sont repartis et tout est rangé.
+@Genesis_Texte_MamanArrivee [MAMAN]
+Et voilà, {PLAYER}! Les déménageurs sont repartis et tout est rangé.
 Bienvenue à Bourg-en-Vol! Ici, la nature commence juste derrière la maison.
 Avant de filer, enfile donc ça. C'est mon cadeau de bienvenue!
-@Genesis_Texte_MamanVaVoirSeko
-Maman: Maintiens le bouton B pour courir.
+@Genesis_Texte_MamanVaVoirSeko [MAMAN]
+Maintiens le bouton B pour courir.
 Le Prof. Seko, un vieil ami de papa, étudie les Pokémon sur la Route 101, juste au nord d'ici.
 Il t'attend. Va vite le voir!
-@Genesis_Texte_SekoPokedex
-Prof. Seko: Tu sais, {PLAYER}, Hoenn est en train de changer.
+Oh, regarde, à l'est: quelqu'un fait voler un cerf-volant. C'est bon signe, un pays où l'on joue.
+@Genesis_Texte_SekoPokedex [SEKO]
+Tu sais, {PLAYER}, Hoenn est en train de changer.
 Des Pokémon venus de très loin s'installent chez nous, et personne ne sait pourquoi.
 J'ai besoin de quelqu'un qui n'a pas peur de marcher. Prends ce Pokédex et aide-moi à comprendre!
-@Genesis_Texte_SekoBalls
-Prof. Seko: Voilà aussi de quoi attraper tes premiers Pokémon.
-@Genesis_Texte_SekoLiberte
-Prof. Seko: Aucune route n'est imposée, {PLAYER}. Va où ta curiosité te mène!
-Au nord, il y a Rosyères et tout le reste de Hoenn. À l'est, un vieux sentier descend vers la Vallée Genesis.
+@Genesis_Texte_SekoBalls [SEKO]
+Voilà aussi de quoi attraper tes premiers Pokémon.
+@Genesis_Texte_SekoLiberte [SEKO]
+Aucune route n'est imposée, {PLAYER}. Va où ta curiosité te mène!
+Au nord, il y a Rosyères et tout le reste de Hoenn. À l'est? Rien. Des arbres, puis la mer.
 Les huit Arènes t'attendent dans l'ordre que tu veux. Leurs Champions adaptent leur équipe à tes Badges.
 Mais méfie-toi: loin des villes, certains Pokémon sont redoutables. Savoir fuir, c'est aussi de la sagesse!
-@Genesis_Texte_RivalRoute103
-{RIVAL}: Alors comme ça, papa t'a confié un Pokédex? On est à égalité!
+@Genesis_Texte_SekoPokenav [SEKO]
+Prends aussi ce PokéNav. On s'en sert surtout pour prendre des nouvelles des gens qu'on aime.
+@Genesis_Texte_RivalRoute103 [RIVAL]
+Alors comme ça, papa t'a confié un Pokédex? On est à égalité!
 Moi, je continue mes recherches. On se recroisera quelque part dans Hoenn, c'est sûr!
 // ===== Clémenti-Ville =====
-@Genesis_Texte_PapaArenesLibres
-Papa: Bon, maintenant…
+@Genesis_Texte_PapaArenesLibres [PAPA]
+Bon, maintenant…
 {PLAYER}, Hoenn compte huit Arènes. Tu peux les affronter dans l'ordre qui te plaît, la mienne comprise.
 Chaque Champion adapte son équipe à tes Badges. Un combat gagné d'avance n'apprend rien!
 Je serai au fond de l'Arène. Traverse les salles et viens me trouver quand tu te sentiras à la hauteur.
-@Genesis_Texte_PapaDefi
-Papa: Ah! Te voilà.
+@Genesis_Texte_PapaDefi [PAPA]
+Ah! Te voilà.
 {PLAYER}… Tu n'imagines pas depuis combien de temps j'attends ce jour.
 Ici, je ne suis plus seulement ton père. Je suis le Champion de Clémenti-Ville, et je ne te ferai aucun cadeau!
 Montre-moi tout ce que tu as appris en chemin!
@@ -41,14 +60,20 @@ Tes Pokémon n'ont pas besoin d'apprendre la capacité. Il suffit d'avoir dans l
 Ah, une dernière chose! Cette CS va de pair avec mon Badge.
 Inutile de l'apprendre à un Pokémon: il suffit d'en avoir un dans l'équipe qui en est capable.
 // ===== Histoire : personnages rencontrés trop tôt =====
-@Genesis_Texte_DockSansColis
-Dock: Désolé, je suis débordé!
+@Genesis_Texte_DockSansColis [DOCK]
+Désolé, je suis débordé!
 On attend des pièces de la Devon SARL de Mérouville. Sans elles, impossible d'avancer.
 Si tu croises leur livreur, envoie-le-moi!
 @Genesis_Texte_PierreSansLettre
 Je m'appelle Pierre. Je suis passionné de pierres rares, alors je voyage un peu partout.
 Cette grotte est ancienne. Les peintures de ses murs racontent un combat entre la terre et la mer…
 Si tu passes par Mérouville, salue mon père de ma part: il dirige la Devon SARL.
+@Genesis_Texte_RochardDejaPokenav [ROCHARD]
+Je comptais t'offrir un PokéNav. Mais je vois que tu en as déjà un, et qu'il a pris la pluie!
+Accepte plutôt ceci. Un bon marcheur mérite un bon goûter.
+@Genesis_Texte_RochardRepos [ROCHARD]
+On m'a parlé de malfaiteurs, les Teams Magma et Aqua, qui sèment le trouble un peu partout.
+Repose-toi ici avant de reprendre la route.
 // ===== Ligue =====
 @Genesis_Texte_LigueBadges
 Seuls les Dresseurs qui possèdent les huit Badges de Hoenn peuvent passer.
@@ -71,67 +96,432 @@ Comme tu veux. Mais ne viens pas te plaindre d'avoir du sable plein les yeux!
 Il te manque quelques sous. Je ne bouge pas d'ici, reviens quand tu veux.
 @Genesis_Texte_GuideDesertDeja
 Marche au milieu du sable et ouvre l'œil: le désert cache toujours quelque chose.
-// ===== Vallée Genesis =====
+// ===== Bourg-en-Vol : ce que l'on dit de l'est =====
 @Genesis_Texte_SansPokemonEst
-Attends! Les hautes herbes de la vallée commencent juste là.
-Sans Pokémon, c'est trop risqué. Va d'abord voir le Prof. Seko sur la Route 101!
+Attends! Sans Pokémon, pas question d'aller dans les hautes herbes.
+De toute façon, il n'y a rien, par là. Va plutôt voir le Prof. Seko sur la Route 101!
+@Genesis_Texte_SekoDabordEst
+Le Prof. Seko t'attend, non? Il avait l'air pressé.
+Et puis, il n'y a rien, par là. Des arbres, puis la mer.
+@Genesis_Texte_BourgGarcon
+À l'est? Il n'y a rien, à l'est. Des arbres, puis la mer.
+@Genesis_Texte_BourgGarconApres
+Tu reviens de l'est? Alors, c'était comment, les arbres?
+@Genesis_Texte_BourgMonsieur
+Un cerf-volant? Où ça?
+… Je ne vois que des nuages.
+@Genesis_Texte_BourgPetite
+Moi, je le vois, des fois, le losange rouge. Quand je le dis, on me répond que c'est un oiseau.
+@Genesis_Texte_DessinPoussiere [-]
+Quelqu'un a dessiné dans la poussière: une petite silhouette, et un losange au bout d'un fil.
+// ===== Prologue : la dame au bord du sentier =====
+@Genesis_Texte_Vera1Bonjour [DAME]
+Tu viens d'arriver, toi. Ça se voit: tu regardes tout.
+Moi aussi, je regarde. Mais le soir, il ne m'en reste rien.
+@Genesis_Texte_Vera1CerfVolant [DAME]
+Tu vois le cerf-volant? Il est là tous les jours.
+Demande aux gens d'ici: ils te diront qu'il n'y a rien, par là.
+@Genesis_Texte_Vera1Compagnon [-]
+{STR_VAR_1} regarde aussi vers l'est.
+@Genesis_Texte_Vera1Carnet [DAME]
+Prends ce carnet. L'encre vient d'un Octillery. C'est la seule qui tienne, dans ce pays.
+@Genesis_Texte_RecoitCarnet [-]
+{PLAYER} reçoit le Carnet!
+@Genesis_Texte_Vera1Ecris [DAME]
+Écris ce que tu vois. Pas ce qu'on te dit.
+Tu peux me poser une question. Une seule. Je ne mens jamais: ça fait gagner du temps.
+@Genesis_Choix_QuiEtesVous
+Qui êtes-vous?
+@Genesis_Choix_QueRegardezVous
+Que regardez-vous?
+@Genesis_Choix_PourquoiMoi
+Pourquoi moi?
+@Genesis_Texte_Vera1Qui [DAME]
+C'est la mienne, celle-là. Je me la pose tous les matins.
+Véra, paraît-il. C'est cousu dans la doublure de mon manteau, et je n'ai aucune raison de me mentir.
+@Genesis_Texte_Vera1Quoi [DAME]
+Quelqu'un qui tient bon. On voit le losange, jamais la main.
+… Non, je n'irai pas. N'insiste pas: tu n'avais droit qu'à une question.
+@Genesis_Texte_Vera1Pourquoi [DAME]
+Parce que tu viens d'ailleurs. Ici, les gens oublient.
+Ce n'est pas une façon de parler.
+@Genesis_Texte_Vera1Partie [-]
+Tu ouvres le Carnet. Une seule ligne, d'une écriture serrée: “Écris ce que tu vois. Pas ce qu'on te dit. V.”
+Quand tu relèves les yeux, il n'y a plus personne au bord du chemin.
+@Genesis_Texte_CarnetTrouve [-]
+Un carnet dépasse de ton sac. Tu ne te souviens pas de l'y avoir mis.
+À la première page, une écriture serrée: “Écris ce que tu vois. Pas ce qu'on te dit. V.”
+// ===== Valaurore : l'arrivée =====
+@Genesis_Texte_TemoinOuest
+Quelqu'un… Quelqu'un arrive! Par l'ouest!
+@Genesis_Texte_TemoinAutre
+Quelqu'un… Quelqu'un arrive!
+@Genesis_Texte_TemoinAppelle
+Philomène! PHILOMÈNE! Il y a quelqu'un!
+@Genesis_Texte_TemoinVa
+Tu es bien là? Ne bouge pas. Non! Bouge! Va voir Philomène, à la grande table, au sud du puits.
+Vite, avant que ce ne soit plus vrai!
+// ===== Valaurore : la nappe =====
+@Genesis_Texte_PhiloAccueil [PHILOMENE]
+Approche. Encore un peu… Tu es vraiment là. Laisse-moi une minute.
+Assieds-toi si tu veux. Pas ici: c'est la place de Théodule.
+Onze places. Ils sont partis un matin, chacun pour ses affaires. Ils devaient rentrer le soir.
+C'était il y a bientôt quatre ans. On remet la nappe quand même.
+@Genesis_Choix_RegarderNappe
+Regarder la nappe
+@Genesis_Choix_AllerChercher
+Aller les chercher?
+@Genesis_Texte_Nappe [-]
+Onze noms brodés à la main. Véra, Lison, Garance, Anselme, Colette, Théodule, Ysoline, Gaspard, Blandine, Hippolyte, Mathurin.
+À la douzième place, une aiguille est plantée dans le lin. Il n'y a pas de nom.
+@Genesis_Texte_PhiloAiguille [PHILOMENE]
+Ça, c'est pour le prochain qui partira. J'aimerais autant qu'elle rouille.
+@Genesis_Texte_PhiloChercher [PHILOMENE]
+On y pense tous les jours. Mais dehors, certains jours, quelque chose passe, et l'on ne sait plus d'où l'on vient.
+Qui partirait les chercher, il faudrait le chercher aussi. J'ai fait le compte: en un mois, il n'y a plus personne pour mettre la table.
+@Genesis_Texte_PhiloAilleurs [PHILOMENE]
+Toi, tu viens d'ailleurs. Rien ne te fera oublier. Enfin, j'espère.
+Ici, on ne dit pas au revoir. On dit: “Garde mon nom.”
+@Genesis_Choix_GardeLeTien
+Je garde le tien.
+@Genesis_Choix_Silence
+…
+@Genesis_Texte_PhiloVoila [PHILOMENE]
+Voilà. Tu es d'ici, maintenant. Un tout petit peu.
+@Genesis_Texte_PhiloCaViendra [PHILOMENE]
+Ça viendra. On a le temps, nous autres.
+@Genesis_Texte_PhiloVaVoir [PHILOMENE]
+Va donc voir le cerf-volant, tout en haut des Crêtes, au nord. Elle compte les gens qui montent.
+Ça ira vite: zéro.
+@Genesis_Texte_PhiloRappel [PHILOMENE]
+Le cerf-volant? Au nord, par les Crêtes. Trois escaliers, et du vent.
+@Genesis_Texte_PhiloApresOree [PHILOMENE]
+Elle t'a parlé? Elle ne parle pas à tout le monde. Il faut dire qu'ici, tout le monde connaît déjà ses histoires.
+@Genesis_Texte_PhiloApresRival [PHILOMENE]
+On ne nous a pas abandonnés, tu sais. On nous a oubliés.
+Ce n'est pas pareil. Abandonner, c'est une décision.
+@Genesis_Texte_PhiloApresAppel [PHILOMENE]
+{RIVAL} ne se souvient plus de nous, c'est ça?
+Assieds-toi. Cette fois, où tu veux.
+@Genesis_Texte_Table [-]
+Onze assiettes propres. Aucune ne porte de trace de couteau.
+@Genesis_Texte_TableAiguille [-]
+La douzième place. L'aiguille n'a pas une tache de rouille: quelqu'un l'essuie tous les jours.
+// ===== Les Crêtes : le cerf-volant =====
+@Genesis_Texte_OreeUn [CERFVOLANT]
+… Un.
+@Genesis_Texte_OreeCompte [CERFVOLANT]
+Tu es la première personne qui monte. J'avais presque arrêté de compter. Enfin, non. Mais presque.
+Ça fait mille quatre cent trente jours que je le fais voler. J'ai sauté deux jours. J'avais de la fièvre.
+C'est pour que…
+@Genesis_Texte_OreeBobine [CERFVOLANT]
+Hé! Ma bobine! C'est pas à toi!
+@Genesis_Texte_OreeDemande [CERFVOLANT]
+Il s'est posé derrière le sommet, tout en bas. Faut faire le tour par l'est.
+Moi, j'ai pas le droit. Papa dit que c'est trop raide pour mes jambes. Les tiennes sont plus longues.
+@Genesis_Texte_OreeRappel [CERFVOLANT]
+Derrière le sommet, en faisant le tour par l'est. Dépêche-toi, il tire fort!
+@Genesis_Texte_Cornebre [-]
+Le Cornèbre serre la bobine dans ses pattes. Tout là-haut, le losange rouge tire de toutes ses forces.
+@Genesis_Texte_CornebreFuite [-]
+Le Cornèbre n'a pas lâché la bobine.
+@Genesis_Texte_BobineReprise [-]
+{PLAYER} ramasse la bobine. Le fil tire doucement vers le haut, comme une main.
+Le bois est couvert de bosses minuscules, en rangs serrés. Tes doigts les sentent. Ils ne savent pas les lire.
+@Genesis_Texte_OreeRendu [CERFVOLANT]
+Il tient encore! Donne. Doucement… Voilà.
+Papa dit qu'un cerf-volant, c'est pour que maman voie où on habite. Elle est partie trois jours. Elle s'est trompée.
+Tu retiens bien les choses?
+@Genesis_Choix_Oui
+Oui.
+@Genesis_Choix_CaDepend
+Ça dépend.
+@Genesis_Texte_OreeHonnete [CERFVOLANT]
+Ça, c'est honnête.
+@Genesis_Texte_OreePrenom [CERFVOLANT]
+Alors retiens mon nom. Ne l'écris pas. Un prénom, ça se retient.
+Je m'appelle Orée.
+Quatre lettres. C'est pas lourd.
+@Genesis_Texte_OreeInvite [CERFVOLANT]
+Viens manger ce soir, au moulin. Papa en fait toujours trop.
+@Genesis_Texte_OreeInviteRappel [CERFVOLANT]
+Au moulin, au sud du village. Tu peux pas te tromper, c'est le seul qui tourne quand il n'y a pas de vent.
+@Genesis_Texte_OreeJours [CERFVOLANT]
+{STR_VAR_1} jours, ce matin.
+Quand il tire comme ça, c'est qu'il voit quelque chose. Il me dit jamais quoi.
+// ===== Le moulin : trois assiettes =====
+@Genesis_Texte_BasileTroisBonds [BASILE]
+Le cerf-volant a fait trois bonds, tout à l'heure. Ça veut dire: du monde à table.
+C'est la première fois.
+@Genesis_Texte_BasileEpluche [BASILE]
+Tu es en avance. Tant mieux. Épluche.
+@Genesis_Texte_Carottes [-]
+Tu épluches des carottes jusqu'au soir. Basile ne dit rien. Ce n'est pas un silence triste.
+@Genesis_Texte_BasileAssieds [BASILE]
+Assieds-toi.
+@Genesis_Texte_BasilePasLa [BASILE]
+Pas là.
+@Genesis_Texte_BasileLa [BASILE]
+… Là, c'est bien.
+@Genesis_Texte_Assiettes [-]
+Basile pose une assiette. Puis deux. Puis trois.
+Il s'arrête, compte sur ses doigts, et en ajoute une quatrième, pour toi.
+@Genesis_Texte_BasileTroisJours [BASILE]
+Trois jours, elle a dit.
+@Genesis_Choix_CombienDeTemps
+Il y a combien de temps?
+@Genesis_Choix_QuiCa
+Qui ça?
+@Genesis_Texte_BasileMaFemme [BASILE]
+Ma femme.
+@Genesis_Texte_BasileEnRetard [BASILE]
+… Elle n'est pas partie. Elle est en retard.
+@Genesis_Texte_OreeSalee [CERFVOLANT]
+La soupe est trop salée.
+@Genesis_Texte_BasileOui [BASILE]
+Oui.
+@Genesis_Texte_OreeSaleeNotre [CERFVOLANT]
+Elle est toujours trop salée. C'est comme ça qu'on sait que c'est la nôtre.
+@Genesis_Texte_SouperFini [-]
+On ne parle plus beaucoup. On entend tourner la meule, dessous, comme un gros animal qui ronronne.
+Quand tu lèves le nez de ton assiette, la petite s'est endormie, la cuillère à la main.
+@Genesis_Texte_BasileFaisComme [BASILE]
+Fais comme chez toi. Je la couche dans une minute. J'aime bien quand elle dort à table.
+@Genesis_Texte_OreeDort [-]
+Elle dort, la cuillère à la main. De temps en temps, ses doigts retiennent un fil qui n'est pas là.
+@Genesis_Texte_Photo [-]
+Au mur, une photo du moulin, un jour de grand vent. Un homme rit, un bébé dans les bras.
+À côté d'eux, il y a un contour clair, de la taille d'une femme. La photo n'est pas abîmée. Elle est vide, à cet endroit-là.
+On devine la forme d'un manteau.
+@Genesis_Texte_PhotoEncore [-]
+La photo du moulin. Le bébé tend la main vers la partie vide.
+@Genesis_Texte_BasileTuRegardes [BASILE]
+Tu as regardé la photo. Tout le monde la regarde. Personne n'en parle.
+@Genesis_Texte_BasileAlors [BASILE]
+Tu as quelque chose à dire, toi. Ça se voit à ta façon de tenir ton verre.
+@Genesis_Choix_ParlerDame
+Parler de la dame au manteau
+@Genesis_Choix_NeRienDire
+Ne rien dire
+@Genesis_Texte_BasileElleVaBien [BASILE]
+… Elle va bien?
+@Genesis_Texte_BasileLanterne [-]
+Il n'attend pas la réponse. Il décroche une lanterne, l'allume, et sort un long moment.
+@Genesis_Texte_BasilePeurDuNoir [BASILE]
+Elle a toujours eu peur du noir. Elle dira que non.
+@Genesis_Texte_BasileTuTeTais [-]
+Basile te regarde un peu trop longtemps. Puis il te ressert.
+@Genesis_Texte_BasileChante [-]
+Il porte la petite jusqu'à l'échelle, et il chante. Faux, et très bas.
+@Genesis_Texte_Berceuse [-]
+“Pose ta pierre sur la mienne,|Ouvre ton poing, donne la main.
+L'orage est loin, la nuit est pleine,|Couve la braise pour demain.
+Garde une place à notre table,|Que le vent passe par le col.
+Deux voix pour un seul grain de sable:|La mer s'endort au bord du sol.
+Dors, Orée. Dors, Nérée.|Personne n'a gagné.”
+@Genesis_Choix_QuiEstNeree
+Qui est Nérée?
+@Genesis_Choix_CestJoli
+C'est joli.
+@Genesis_Texte_BasileNeree [BASILE]
+Personne. C'est pour la rime.
+@Genesis_Texte_BasileFaux [BASILE]
+C'est faux. Mais c'est joli, oui.
+@Genesis_Texte_BasilePrenom [BASILE]
+C'est ma femme qui a choisi le prénom de la petite. “Comme dans la chanson”, elle a dit. Elle n'a pas voulu en dire plus.
+@Genesis_Texte_NuitRire [-]
+Tu t'installes sur le banc, près du poêle. Au milieu de la nuit, quelqu'un rit, là-haut.
+C'est un rire bref, étonné. Puis plus rien.
+@Genesis_Texte_OreeGrenier [CERFVOLANT]
+C'est rien. C'est le grenier. Il rit, des fois. C'est un rire gentil.
+@Genesis_Texte_NuitTropClaire [-]
+Dehors, du côté du lac, il fait trop clair pour une nuit.
+@Genesis_Texte_BasileDort [-]
+Basile dort, les bras croisés sur la table. Quatre assiettes. L'une d'elles est restée propre.
+@Genesis_Texte_OreeDebout [CERFVOLANT]
+Va voir, toi. Moi, j'ai promis de dormir. Je dors, là.
+// ===== Le lac =====
+@Genesis_Texte_LacLumiere [-]
+Au fond de l'eau, une lumière respire.
+@Genesis_Texte_LacCompagnon [-]
+{STR_VAR_1} s'assied au bord, comme on s'assied auprès de quelqu'un qui dort.
+@Genesis_Texte_LacSeul [-]
+Tu t'assieds au bord. On ne fait pas de bruit, auprès de quelqu'un qui dort.
+@Genesis_Texte_LacMoulin [-]
+La lumière baisse. Derrière toi, les ailes du moulin ralentissent, hésitent, et repartent.
+@Genesis_Texte_BasileMatin [BASILE]
+Du pain. De la confiture de cerises. Elle est trop sucrée: je compense.
+@Genesis_Texte_EquipeReposee [-]
+Ton équipe a dormi au chaud. Elle est en pleine forme!
+@Genesis_Texte_BasileOreePartie [BASILE]
+La petite est déjà là-haut. Mille quatre cent trente et un, elle a dit en partant. Et elle a claqué la porte.
+@Genesis_Texte_BasileChamp [BASILE]
+La meule tourne même sans vent. Je ne demande pas pourquoi. J'ai assez de questions comme ça.
+@Genesis_Texte_BasileChampLanterne [BASILE]
+La lanterne, au bout du pont? On ne sait jamais. Elle reviendra peut-être de nuit.
+@Genesis_Texte_BasileChampAvant [BASILE]
+Bonjour. Si c'est pour la farine, il en reste. Si c'est pour parler, il faut voir Philomène.
+@Genesis_Texte_BasileSoir [BASILE]
+Il y a de la soupe. Elle est trop salée.
+@Genesis_Texte_OreeSoir [CERFVOLANT]
+Tu restes dormir? Le banc grince, mais on s'habitue. Moi, je l'aime bien, le grincement.
+@Genesis_Texte_MoulinVide [-]
+Personne. La meule tourne toute seule. Sur la table, trois assiettes sont déjà mises.
+// ===== Le rival découvre le village =====
+@Genesis_Texte_RivalVillage [RIVAL]
+{PLAYER}! Tu as vu?! Il y a un VILLAGE!
+Je vois ce cerf-volant depuis toujours. Je n'avais jamais eu l'idée de… marcher jusque-là. C'est bizarre, non?
+Et regarde ce que j'ai trouvé, accroché à un cerisier! Le sac de papa, avec son écriture dedans. Papa n'est jamais venu ici!
+@Genesis_Choix_RegarderSac
+Regarder dans le sac
+@Genesis_Choix_LeRendre
+Il faut le lui rendre.
+@Genesis_Texte_SacSeko [-]
+Des croquis d'un nid, tous datés. Le même nid, la même branche, quatre printemps de suite.
+Chaque fois, la même phrase, soulignée deux fois: “Découverte sensationnelle!”
+@Genesis_Texte_RivalQuatreFois [RIVAL]
+Il l'a découvert… quatre fois?
+@Genesis_Texte_RivalRapporter [RIVAL]
+Je vais le lui rapporter. Il va être fou de joie. Une fois de plus.
+Moi, je reste un peu. C'est trop beau, ici. Comment ils disent, déjà? Ah, oui! Garde mon nom!
+@Genesis_Choix_PlusTard
+À plus tard!
+@Genesis_Texte_RivalDrole [RIVAL]
+Ha ha! Ça fait drôle, hein?
+@Genesis_Texte_RivalPlusTard [RIVAL]
+À plus! Et si tu trouves un cinquième nid, ne dis rien à papa!
+@Genesis_Texte_RivalCerisiers [RIVAL]
+J'ai compté les cerisiers. Il y en a un par personne. Enfin, il y en a onze de trop.
+// ===== Le Conteur et le parapet =====
+@Genesis_Texte_Conteur [CONTEUR]
+Ici, on ne se fie pas à l'encre. Un matin, elle se lève et elle s'en va. Les bosses, elles, restent.
+Ferme les yeux. Donne ta main… Un point, c'est A. Deux points, l'un sous l'autre, c'est B. Les doigts apprennent plus vite que la tête.
+@Genesis_Texte_AlphabetNote [-]
+L'alphabet en points est noté dans le Carnet!
+@Genesis_Texte_ConteurParapet [CONTEUR]
+Il y a des points sur le parapet du Grand Pont. Ils y étaient avant le pont. Ne me demande pas comment.
+@Genesis_Texte_ConteurParapetLu [CONTEUR]
+“Garde mon nom”? Voilà donc ce qu'ils disaient, ces vieux points. Et nous qui le répétons depuis toujours sans savoir de qui ça vient.
+@Genesis_Texte_Parapet [-]
+Sous la mousse, le parapet est couvert de points en relief.
+@Genesis_Texte_ParapetSansAlphabet [-]
+Tes doigts les suivent d'un bout à l'autre. C'est écrit pour eux, et tu ne sais pas le lire.
+@Genesis_Texte_ParapetQuestion [-]
+Treize signes, trois groupes. Le Conteur t'a appris à les lire.
+@Genesis_Choix_Dechiffrer
+Déchiffrer avec le Carnet
+@Genesis_Choix_ChercherEncore
+Chercher encore
+@Genesis_Texte_ParapetLu [-]
+Du bout des doigts, lettre après lettre: “GARDE MON NOM”.
+// ===== Les vagues d'oubli =====
+@Genesis_Texte_Vague1 [-]
+Le vent tombe. Pendant trois secondes, tout perd ses couleurs.
+Puis le monde revient. Presque entier.
+@Genesis_Texte_Vague1Compagnon [-]
+{STR_VAR_1} baisse la tête.
+@Genesis_Texte_Vague2 [-]
+Encore. Trois secondes sans couleur.
+@Genesis_Texte_Vague2Compagnon [-]
+{STR_VAR_1} se met devant toi, comme pour faire écran.
+@Genesis_Texte_Vague3 [-]
+Un panneau grince. Les lettres ont pâli.
+@Genesis_Texte_Vague4 [-]
+Au milieu de la route, quelqu'un s'arrête et cherche par où il allait.
+@Genesis_Texte_Vague8 [-]
+La vague est longue, cette fois. Elle revient en arrière, hésite, et reste.
+// ===== L'appel =====
+@Genesis_Texte_AppelRival
+Allô, {PLAYER}? C'est {RIVAL}! Dis, je viens de retrouver le sac de papa. Mais je ne sais plus où je l'ai trouvé.
+À l'est de chez nous? … Il n'y a rien, à l'est, {PLAYER}. Des arbres, puis la mer. J'habite là depuis toujours!
+… Ça va, toi?
+// ===== Les gens de la vallée (chacun attend quelqu'un) =====
 @Genesis_Texte_PanneauValaurore
 VALAURORE|Le village où l'aube se lève deux fois
 @Genesis_Texte_Puits
 Tout au fond de l'eau, une lueur bleutée bat comme un cœur, puis s'éteint.
-@Genesis_Texte_Doyenne
-Bienvenue à Valaurore, voyageur. Regarde le lac au petit matin: l'aube s'y lève une seconde fois.
-On raconte que la vallée est née la nuit où une étoile s'est posée sur les Crêtes d'Éole.
-Depuis quelque temps, des Pokémon que personne ici n'a jamais vus reviennent vers elle. Comme s'ils rentraient chez eux…
 @Genesis_Texte_Fillette
-Je compte les fleurs! Une, deux, trois… Oh, un Pokémon a bougé! Il faut tout recommencer.
-@Genesis_Texte_Meunier
-Mon moulin tourne même quand il n'y a pas un souffle de vent.
-Mon grand-père disait que c'est un Pokémon qui pousse les ailes pour s'amuser. Je n'ai jamais osé vérifier!
+Papy Mathurin dit qu'une fleur, ça se salue. Bonjour! Bonjour! Bonjour!… Il y en a beaucoup.
 @Genesis_Texte_PecheurLac
-Ce lac n'a pas de fond, je te le jure! J'y ai mis toute ma ligne, et rien.
-À la nuit tombée, ce ne sont plus du tout les mêmes Pokémon qui mordent. Reviens voir!
-@Genesis_Texte_GardienPont
-Voici le Grand Pont! Il traverse la mer jusqu'à Poivressel.
-Les gens du village ont mis trente ans à le bâtir. Admire la vue, elle ne coûte rien!
+Colette devait rapporter un premier prix de tartes. Depuis, je pêche.
+Ça ne mord pas. Ça brille, mais ça ne mord pas.
+@Genesis_Texte_GardienPont [EMILE]
+Voici le Grand Pont! Trente ans de travail. Ma sœur Garance l'a descendu en courant, un matin, sans se retourner.
+Elle ne regarde jamais où elle met les pieds.
+@Genesis_Texte_GardienPontApres [EMILE]
+À Poivressel, ils disent que le pont n'est pas fini. Ils regardent droit vers nous, et ils disent ça.
 @Genesis_Texte_GarconPlace
-Tu vas où, toi? Au nord, il y a les falaises et la cascade. Au sud, la plage et le phare. À l'est, le Grand Pont.
-Moi, j'ai pas encore le droit de quitter la place…
+Mon papa creuse des puits. Celui-là, c'est le sien!
+Il est parti en creuser un autre. Ça doit être très, très profond.
 @Genesis_Texte_Promeneuse
-Je marche tous les jours d'un bout à l'autre du sentier. Les cerisiers ne sont jamais deux fois du même rose.
+Ma sœur Ysoline portait le linge jusqu'à Rosyères. J'ai gardé son panier.
+Je marche jusqu'à la lisière, tous les jours. Pas un pas de plus.
 @Genesis_Texte_PanneauCretes
 CRÊTES D'ÉOLE|Escaliers raides, vent fort, vue superbe
-@Genesis_Texte_Randonneur
-Les Pokémon des crêtes sont plus costauds que ceux d'en bas. Plus tu montes, plus ça se corse!
-Le sommet se trouve tout en haut des trois terrasses. Prends tes précautions avant de grimper.
-@Genesis_Texte_Chercheuse
-Ces pierres dressées sont bien plus vieilles que Hoenn elle-même. Et pourtant, aucune mousse dessus.
-Je relève une énergie très faible, toujours à la même heure, juste avant l'aube. Je finirai bien par comprendre!
+@Genesis_Texte_Berger
+Le Mangriff et le Séviper, là, qui dorment dos à dos? Ennemis depuis toujours, à ce qu'on dit.
+Un hiver, il n'y avait qu'un creux à l'abri du vent.
+@Genesis_Texte_BergerDecide
+Oublié? Non, non. Ils se souviennent très bien. Ils ont décidé, c'est tout.
+@Genesis_Texte_MangriffSeviper [-]
+Le Mangriff et le Séviper dorment dos à dos. Chacun garde un œil entrouvert. Pas sur l'autre: sur le chemin.
+@Genesis_Texte_Institutrice [INSTIT]
+Huit pierres. Ma classe les a dessinées vues du ciel. Les petits disent que c'est un huit qui fait la sieste.
+@Genesis_Texte_PierreDressee [-]
+La pierre est tiède, même à l'ombre. Aucune mousse ne pousse dessus.
 @Genesis_Texte_PanneauPhare
 PHARE DES EMBRUNS|Sa lumière porte jusqu'à Myokara
 @Genesis_Texte_Peintre
-Le coucher de soleil sur cette côte change toutes les secondes. Impossible d'en peindre deux pareils!
+Je peins leurs visages. Pas pour nous: nous, on s'en souvient. Pour eux, s'ils reviennent.
 @Genesis_Texte_Baigneur
-L'eau est bonne! Mais ne nage pas trop loin vers le sud: le courant t'emmène droit sur l'Épave.
+Un monsieur très costaud venait pêcher ici, le dimanche. Il faisait des vagues rien qu'en riant!
 @Genesis_Texte_Marin
+Moi, je vais jusqu'au milieu. Jamais plus loin. Après le milieu, on n'est plus sûr de revenir.
 Regarde sous le pont! Avec Surf, tu passes entre les piles sans même baisser la tête.
-@Genesis_Texte_Voyageur
-Je viens de Poivressel à pied par le Grand Pont. Mes jambes demandent grâce, mais quelle vue!
+@Genesis_Texte_Visiteur [VISITEUR]
+C'est la première fois que je viens! Quel endroit charmant!
+Comment se fait-il que personne n'en parle, à Poivressel?
 @Genesis_Texte_Cliente
-Les Pokémon de la vallée changent selon l'heure. Le matin, la nuit… On croirait deux endroits différents.
+Dix-neuvième. Chut! Ça lui gâcherait la surprise.
+@Genesis_Texte_SacocheFacteur [-]
+La sacoche du facteur. Vingt-trois lettres jamais parties. L'encre a pâli; il ne reste que le relief des timbres.
 @Genesis_Texte_ClientBoutique
-Avant de grimper aux Crêtes d'Éole, achète des Potions. Crois-en mes chaussures usées!
+La marchandise? Elle arrive le dimanche, avec un monsieur qui trouve le village charmant.
+Tous les dimanches, il le trouve charmant pour la première fois.
 @Genesis_Texte_Herboriste
 Je cultive des Baies derrière la maison. Tiens, prends-en quelques-unes pour la route!
+Et ne touche pas à la serrure, s'il te plaît!
 @Genesis_Texte_HerboristeDeja
-Plante une Baie dans un carré de terre meuble et arrose-la. La patience fait le reste.
-@Genesis_Texte_Conteur
-Une étoile tombée, un moulin qui tourne sans vent, un phare qui s'allume seul…
-Chaque légende d'ici parle de la même nuit. Personne n'a jamais pensé à les raconter ensemble!
+Pardon, pour la serrure. Elle est vieille, elle grince, on m'en a proposé dix neuves.
+Mais ma fille a la clé de celle-là.
 @Genesis_Texte_Collectionneur
-Je note tous les Pokémon que j'aperçois depuis ma fenêtre. J'en suis à quarante-deux. Quarante-deux, tu te rends compte?
-@Genesis_Texte_FilsMeunier
-Papa a peur du grenier. Pas moi! Quelqu'un y rit, la nuit, et c'est un rire gentil.
+Mon frère fabriquait des cerfs-volants. Toujours le même: un losange rouge.
+“Fais-en un bleu!”, je lui disais. “Et si quelqu'un cherche le rouge?”, il répondait.
 @Genesis_Texte_GardienPhare
 Cette lampe n'a plus d'huile depuis des années, et pourtant elle s'allume chaque soir.
 Je monte quand même la garde. On ne laisse pas une lumière toute seule.
+@Genesis_Texte_GardienPhareAmi
+Un ami venait pêcher, le dimanche. Un capitaine, avec une voix de corne de brume.
+Il a manqué un dimanche, puis deux. J'ai gardé sa canne.
+// ===== La phrase des Champions =====
+@Genesis_Texte_BerceuseRoxanne
+Et puis, c'est l'usage: “Pose ta pierre sur la mienne.”
+J'enseigne l'histoire, et je serais bien en peine de te dire d'où vient cette phrase.
+@Genesis_Texte_BerceuseBastien
+Ah, et l'usage! “Ouvre ton poing, donne la main.” Drôle de devise pour un type qui cogne, hein?
+@Genesis_Texte_BerceuseVoltere
+Et maintenant, la phrase rituelle! “L'orage est loin, la nuit est pleine.” Elle n'a aucun sens! Je l'adore!
+@Genesis_Texte_BerceuseAdriane
+Et… euh… l'usage veut que je dise: “Couve la braise pour demain.” Grand-père la disait mieux que moi.
+@Genesis_Texte_BerceuseNorman [PAPA]
+Il y a une phrase à dire, en donnant ce Badge. “Garde une place à notre table.”
+… Je trouve qu'elle nous va bien.
+@Genesis_Texte_BerceuseAlizee
+L'usage, maintenant. “Que le vent passe par le col.”
+De là-haut, on comprend mieux les vieilles phrases. Pas celle-là.
+@Genesis_Texte_BerceuseLevyTatia
+“Deux voix…|… pour un seul grain de sable.”
+On ne sait pas ce que ça veut dire. Mais on le dit bien.
+@Genesis_Texte_BerceuseJuan
+Et pour finir, la formule. “La mer s'endort au bord du sol.”
+Elle est plus longue qu'on ne le croit. Mais chaque chose en son temps.

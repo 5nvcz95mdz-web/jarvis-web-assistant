@@ -15,8 +15,14 @@ Valaurore_CentrePokemon_RDC_EventScript_Infirmiere::
 	release
 	end
 
-Valaurore_CentrePokemon_RDC_EventScript_Voyageur::
-	msgbox Genesis_Texte_Voyageur, MSGBOX_NPC
+Valaurore_CentrePokemon_RDC_EventScript_Visiteur::
+	setflag FLAG_RECIT_VISITEUR
+	msgbox Genesis_Texte_Visiteur, MSGBOX_NPC
+	end
+
+Valaurore_CentrePokemon_RDC_EventScript_Sacoche::
+	setflag FLAG_RECIT_COURRIER
+	msgbox Genesis_Texte_SacocheFacteur, MSGBOX_SIGN
 	end
 
 Valaurore_CentrePokemon_RDC_EventScript_Cliente::

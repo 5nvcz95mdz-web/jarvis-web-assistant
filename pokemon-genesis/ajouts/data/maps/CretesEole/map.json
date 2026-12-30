@@ -42,6 +42,34 @@
   ],
   "object_events": [
     {
+      "local_id": "LOCALID_CRETES_OREE",
+      "graphics_id": "OBJ_EVENT_GFX_GENESIS_OREE",
+      "x": 35,
+      "y": 12,
+      "elevation": 9,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CretesEole_EventScript_Oree",
+      "flag": "FLAG_CACHE_OREE_CRETES"
+    },
+    {
+      "local_id": "LOCALID_CRETES_CORNEBRE",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(MURKROW)",
+      "x": 37,
+      "y": 6,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CretesEole_EventScript_Cornebre",
+      "flag": "FLAG_CACHE_CORNEBRE"
+    },
+    {
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
       "x": 20,
       "y": 36,
@@ -51,11 +79,37 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "CretesEole_EventScript_Randonneur",
+      "script": "CretesEole_EventScript_Berger",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(ZANGOOSE)",
+      "x": 23,
+      "y": 32,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CretesEole_EventScript_MangriffSeviper",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SEVIPER)",
+      "x": 24,
+      "y": 32,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CretesEole_EventScript_MangriffSeviper",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
       "x": 38,
       "y": 15,
       "elevation": 9,
@@ -64,7 +118,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "CretesEole_EventScript_Chercheuse",
+      "script": "CretesEole_EventScript_Institutrice",
       "flag": "0"
     },
     {
@@ -104,6 +158,70 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "CretesEole_EventScript_Panneau"
+    },
+    {
+      "type": "sign",
+      "x": 32,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CretesEole_EventScript_PierreDressee"
+    },
+    {
+      "type": "sign",
+      "x": 30,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CretesEole_EventScript_PierreDressee"
+    },
+    {
+      "type": "sign",
+      "x": 32,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CretesEole_EventScript_PierreDressee"
+    },
+    {
+      "type": "sign",
+      "x": 34,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CretesEole_EventScript_PierreDressee"
+    },
+    {
+      "type": "sign",
+      "x": 36,
+      "y": 13,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CretesEole_EventScript_PierreDressee"
+    },
+    {
+      "type": "sign",
+      "x": 38,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CretesEole_EventScript_PierreDressee"
+    },
+    {
+      "type": "sign",
+      "x": 40,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CretesEole_EventScript_PierreDressee"
+    },
+    {
+      "type": "sign",
+      "x": 38,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CretesEole_EventScript_PierreDressee"
     }
   ]
 }

@@ -16,4 +16,3 @@ CoteEmbruns_EventScript_PanneauPhare::
 CoteEmbruns_EventScript_ObjetPlage::
 	finditem ITEM_PEARL
 	end
-

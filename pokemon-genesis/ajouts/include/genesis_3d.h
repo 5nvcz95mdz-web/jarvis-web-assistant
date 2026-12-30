@@ -66,6 +66,17 @@ extern struct Genesis3DCliche gGenesis3DCliche;
 #define G3D_MONDE   2        // la carte courante est affichée en 3D : ombres et reflets 2D inutiles
 extern u8 gGenesis3DActif;   // écrit par le moteur 3D
 
+// Mise en scène demandée par les scripts (constantes SCENE_*) : les huit dernières demandes
+#define G3D_SCENES_MAX   8
+struct Genesis3DScenes
+{
+    u8 serie; // nombre de demandes depuis le démarrage ; la dernière est à la place serie % G3D_SCENES_MAX
+    u8 vide[3];
+    u16 file[G3D_SCENES_MAX]; // scène | argument << 8 (deux octets par demande : une structure en prendrait quatre)
+};
+extern struct Genesis3DScenes gGenesis3DScenes;
+
+void Genesis3D_Scene(u32 scene, u32 argument);
 void Genesis3D_Debuter(void);
 bool32 Genesis3D_Noter(u32 sprite, u32 premier, u32 suivant);
 void Genesis3D_Publier(void);

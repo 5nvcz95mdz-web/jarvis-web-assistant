@@ -42,7 +42,7 @@ def bord(carte, valeurs, sol=lambda v: v == 0):
 EAU = {16, 17, 18, 21} # étang, eau profonde intérieure, océan
 b = bord('MAP_ROUTE103', EAU); print('rives', len(b)); equipe('SPECIES_MARILL'); essai('Surf', 'MAP_ROUTE103', *b[len(b)//2], surf)
 for nom, script, espece in (('Coupe', 'EventScript_CutTree', 'SPECIES_TREECKO'), ('Éclate-Roc', 'EventScript_RockSmash', 'SPECIES_MACHOP')):
-    c, o, a = objet(script); equipe(espece); essai(nom, c, a[:2], a[2], lambda: o not in j.objets().values())
+    c, o, a = objet(script); equipe(espece, attaque='MOVE_AERIAL_ACE'); essai(nom, c, a[:2], a[2], lambda: o not in j.objets().values()); j.scene(300) # un rocher brisé peut cacher un Pokémon sauvage
 c, o, a = objet('EventScript_StrengthBoulder'); equipe('SPECIES_MACHOP'); essai('Force', c, a[:2], a[2], lambda: j.drapeau('FLAG_SYS_USE_STRENGTH'))
 equipe('SPECIES_MARILL')
 # Cascade et Plongée : on surfe d'abord jusqu'à la bonne case, puis on appuie sur A (ou on lance la capacité depuis l'eau)

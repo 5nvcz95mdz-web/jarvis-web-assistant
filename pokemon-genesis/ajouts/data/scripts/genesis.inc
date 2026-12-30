@@ -86,6 +86,7 @@ Genesis_EventScript_Depart::
 	turnobject LOCALID_PLAYER, DIR_NORTH
 	delay 30
 	msgbox Genesis_Texte_MamanArrivee, MSGBOX_DEFAULT
+	setspeaker SP_NAME_NONE
 	playfanfare MUS_OBTAIN_ITEM
 	message LittlerootTown_Text_SwitchShoesWithRunningShoes
 	waitfanfare
@@ -111,12 +112,20 @@ Genesis_EventScript_Depart::
 @ --- Laboratoire : Pokédex, Balls, et la liberté -----------------------
 Genesis_EventScript_SekoConfiePokedex::
 	msgbox Genesis_Texte_SekoPokedex, MSGBOX_DEFAULT
+	setspeaker SP_NAME_NONE
 	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivePokedex
 	setflag FLAG_SYS_NATIONAL_DEX
 	special EnableNationalPokedex
 	msgbox Genesis_Texte_SekoBalls, MSGBOX_DEFAULT
+	setspeaker SP_NAME_NONE
 	giveitem ITEM_POKE_BALL, 10
 	giveitem ITEM_TOWN_MAP
+	msgbox Genesis_Texte_SekoPokenav, MSGBOX_DEFAULT
+	setspeaker SP_NAME_NONE
+	playfanfare MUS_OBTAIN_ITEM
+	message RustboroCity_DevonCorp_3F_Text_ReceivedPokenav
+	waitfanfare
+	setflag FLAG_SYS_POKENAV_GET
 	msgbox Genesis_Texte_SekoLiberte, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_BIRCH_LAB_STATE, 5

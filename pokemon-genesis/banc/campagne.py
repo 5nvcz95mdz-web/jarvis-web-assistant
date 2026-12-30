@@ -15,7 +15,7 @@ def debut(j):
     j.run(3, 'LEFT' if x > 7 else 'RIGHT' if x < 7 else 'DOWN' if y < 14 else 'UP'); j.run(12); j.tap('A', wait=150); j.tap('A', wait=60); j.tap('A', wait=200)
     r = j.scene(600); assert j.var('VAR_BIRCH_LAB_STATE') == 5, (r, j.carte(), j.pos(), j.var('VAR_BIRCH_LAB_STATE'))
 def renfort(j):
-    j.combats_rapides(anims=False)
+    j.sans_recit(); j.combats_rapides(anims=False)
     j.ordre('vider'); j.ordre('pokemon', 'SPECIES_RAYQUAZA', 100); j.ordre('pokemon', 'SPECIES_KYOGRE', 100)
     j.ordre('attaque', 0, 'MOVE_HYPER_VOICE'); j.ordre('attaque', 1, 'MOVE_SURF')
     for cs in ('CUT', 'FLY', 'SURF', 'STRENGTH', 'FLASH', 'ROCK_SMASH', 'WATERFALL', 'DIVE'): j.ordre('objet', 'ITEM_HM_'+cs, 1)

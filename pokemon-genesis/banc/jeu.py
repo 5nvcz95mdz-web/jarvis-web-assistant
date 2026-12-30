@@ -38,6 +38,9 @@ class Jeu(Emu):
             self.tap('SELECT', wait=30)
             if self.cb2() in ('CB2_NewGame', 'CB2_Overworld', 'CB2_LoadMap') or self.r32('gSaveBlock1Ptr') and self.carte() != (0, 0): break
         self.libre(3000)
+    def sans_recit(self):
+        """fait taire les scènes du récit qui peuvent survenir n'importe où (Carnet, vagues, appel du rival)"""
+        self.ordre('variable', 'VAR_GENESIS_PROLOGUE', 2); self.ordre('variable', 'VAR_GENESIS_VAGUES', 8); self.ordre('variable', 'VAR_GENESIS_RIVAL_VALLEE', 0)
     def cb2(self):
         a = self.r32(self.addr('gMain')+4) & ~1
         if not hasattr(self, '_inv'): self._inv = {v[0] & ~1: k for k, v in self.sym.items() if v[0] >= 0x8000000}

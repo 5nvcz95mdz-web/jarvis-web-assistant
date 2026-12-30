@@ -1,12 +1,16 @@
 diff --git a/data/event_scripts.s b/data/event_scripts.s
-index 08f571c8..c1fc3f1d 100644
+index 08f571c8..af8c176c 100644
 --- a/data/event_scripts.s
 +++ b/data/event_scripts.s
-@@ -1737,2 +1737,3 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
+@@ -81,2 +81,3 @@
+ 	.include "asm/macros/event.inc"
++	.include "asm/macros/genesis.inc"
+ 	.include "constants/constants.inc"
+@@ -1737,2 +1738,3 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
  	.include "data/text/save.inc"
 +	.include "data/text/genesis.inc"
  	.include "data/text/birch_speech.inc"
-@@ -1742,2 +1743,15 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
+@@ -1742,2 +1744,16 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
  	.include "data/scripts/wild_encounter.inc"
 +	.include "data/maps/CretesEole/scripts.inc"
 +	.include "data/maps/Valaurore/scripts.inc"
@@ -21,6 +25,7 @@ index 08f571c8..c1fc3f1d 100644
 +	.include "data/maps/Valaurore_Moulin/scripts.inc"
 +	.include "data/maps/CoteEmbruns_Phare/scripts.inc"
 +	.include "data/scripts/genesis.inc"
++	.include "data/scripts/genesis_recit.inc"
  	.include "data/scripts/bxpy.inc" 
 diff --git a/data/layouts/layouts.json b/data/layouts/layouts.json
 index 2b25587a..2cfbd2e1 100644
@@ -135,7 +140,7 @@ index dab7a4d5..759f67b0 100644
 +	call Genesis_EventScript_Histoire_Espace
  	setflag FLAG_HIDE_LILYCOVE_CITY_AQUA_GRUNTS
 diff --git a/data/maps/DewfordTown_Gym/scripts.inc b/data/maps/DewfordTown_Gym/scripts.inc
-index c4258193..904dd118 100644
+index c4258193..96e3368f 100644
 --- a/data/maps/DewfordTown_Gym/scripts.inc
 +++ b/data/maps/DewfordTown_Gym/scripts.inc
 @@ -151,4 +151,2 @@ DewfordTown_Gym_EventScript_BrawlyDefeated::
@@ -143,9 +148,10 @@ index c4258193..904dd118 100644
 -	addvar VAR_PETALBURG_GYM_STATE, 1
 -	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
  	setvar VAR_0x8008, 2
-@@ -156,2 +154,4 @@ DewfordTown_Gym_EventScript_BrawlyDefeated::
+@@ -156,2 +154,5 @@ DewfordTown_Gym_EventScript_BrawlyDefeated::
  	call DewfordTown_Gym_EventScript_GiveBulkUp
 +	call Genesis_EventScript_OutilFlash
++	call Genesis_EventScript_BerceuseBastien
 +	closemessage
  	closemessage
 diff --git a/data/maps/EverGrandeCity_PokemonLeague_1F/scripts.inc b/data/maps/EverGrandeCity_PokemonLeague_1F/scripts.inc
@@ -160,12 +166,13 @@ index 86c4dc93..6aa55000 100644
 +	goto_if_lt VAR_GENESIS_HISTOIRE, HISTOIRE_LIGUE, Genesis_EventScript_LigueFermee
  	closemessage
 diff --git a/data/maps/FortreeCity_Gym/scripts.inc b/data/maps/FortreeCity_Gym/scripts.inc
-index 1c9a2756..ebf27285 100644
+index 1c9a2756..86c98bbc 100644
 --- a/data/maps/FortreeCity_Gym/scripts.inc
 +++ b/data/maps/FortreeCity_Gym/scripts.inc
-@@ -38,2 +38,4 @@ FortreeCity_Gym_EventScript_WinonaDefeated::
+@@ -38,2 +38,5 @@ FortreeCity_Gym_EventScript_WinonaDefeated::
  	call FortreeCity_Gym_EventScript_GiveAerialAce
 +	call Genesis_EventScript_OutilVol
++	call Genesis_EventScript_BerceuseAlizee
 +	closemessage
  	closemessage
 diff --git a/data/maps/GraniteCave_StevensRoom/scripts.inc b/data/maps/GraniteCave_StevensRoom/scripts.inc
@@ -178,7 +185,7 @@ index 68d8b829..cb1d233b 100644
 +	goto_if_eq VAR_RESULT, FALSE, Genesis_EventScript_PierreSansLettre
  	msgbox GraniteCave_StevensRoom_Text_ImStevenLetterForMe, MSGBOX_DEFAULT
 diff --git a/data/maps/LavaridgeTown_Gym_1F/scripts.inc b/data/maps/LavaridgeTown_Gym_1F/scripts.inc
-index 68615f6f..ab019c76 100644
+index 68615f6f..166a4483 100644
 --- a/data/maps/LavaridgeTown_Gym_1F/scripts.inc
 +++ b/data/maps/LavaridgeTown_Gym_1F/scripts.inc
 @@ -62,4 +62,2 @@ LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated::
@@ -186,9 +193,10 @@ index 68615f6f..ab019c76 100644
 -	addvar VAR_PETALBURG_GYM_STATE, 1
 -	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
  	setvar VAR_0x8008, 4
-@@ -69,2 +67,4 @@ LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated::
+@@ -69,2 +67,5 @@ LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated::
  	call LavaridgeTown_Gym_1F_EventScript_GiveOverheat
 +	call Genesis_EventScript_OutilForce
++	call Genesis_EventScript_BerceuseAdriane
 +	closemessage
  	closemessage
 diff --git a/data/maps/LilycoveCity/scripts.inc b/data/maps/LilycoveCity/scripts.inc
@@ -231,7 +239,7 @@ index 9273816d..f2726ce6 100644
 +	goto_if_ge VAR_GENESIS_HISTOIRE, HISTOIRE_ESPACE, LilycoveCity_PokemonCenter_1F_EventScript_ManiacBadTeamGone
  	msgbox LilycoveCity_PokemonCenter_1F_Text_HeardAboutRottenScoundrels, MSGBOX_DEFAULT
 diff --git a/data/maps/LittlerootTown/map.json b/data/maps/LittlerootTown/map.json
-index 1e91f8cf..0310c64d 100644
+index 1e91f8cf..071e988d 100644
 --- a/data/maps/LittlerootTown/map.json
 +++ b/data/maps/LittlerootTown/map.json
 @@ -20,2 +20,12 @@
@@ -247,13 +255,83 @@ index 1e91f8cf..0310c64d 100644
 +      "offset": 2,
 +      "direction": "right"
      }
-@@ -236,2 +246,38 @@
+@@ -39,4 +49,4 @@
+       "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
+-      "x": 12,
+-      "y": 13,
++      "x": 13,
++      "y": 19,
+       "elevation": 3,
+@@ -130,2 +140,30 @@
+       "flag": "FLAG_HIDE_LITTLEROOT_TOWN_BIRCH"
++    },
++    {
++      "local_id": "LOCALID_BOURG_VERA",
++      "graphics_id": "OBJ_EVENT_GFX_GENESIS_VERA",
++      "x": 13,
++      "y": 12,
++      "elevation": 3,
++      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
++      "movement_range_x": 0,
++      "movement_range_y": 0,
++      "trainer_type": "TRAINER_TYPE_NONE",
++      "trainer_sight_or_berry_tree_id": "0",
++      "script": "LittlerootTown_EventScript_Vera",
++      "flag": "FLAG_CACHE_VERA_BOURG"
++    },
++    {
++      "local_id": "LOCALID_BOURG_QUEULORIOR",
++      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SMEARGLE)",
++      "x": 14,
++      "y": 12,
++      "elevation": 3,
++      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
++      "movement_range_x": 0,
++      "movement_range_y": 0,
++      "trainer_type": "TRAINER_TYPE_NONE",
++      "trainer_sight_or_berry_tree_id": "0",
++      "script": "LittlerootTown_EventScript_Vera",
++      "flag": "FLAG_CACHE_VERA_BOURG"
+     }
+@@ -236,36 +274,872 @@
        "script": "LittlerootTown_EventScript_GiveRunningShoesTrigger1"
+-    }
+-  ],
+-  "bg_events": [
++    },
+     {
+-      "type": "sign",
+-      "x": 15,
++      "type": "trigger",
++      "x": 18,
++      "y": 0,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
 +    },
 +    {
 +      "type": "trigger",
 +      "x": 18,
-+      "y": 8,
++      "y": 1,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 3,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 4,
 +      "elevation": 3,
 +      "var": "VAR_LITTLEROOT_TOWN_STATE",
 +      "var_value": "0",
@@ -285,9 +363,834 @@ index 1e91f8cf..0310c64d 100644
 +      "var": "VAR_LITTLEROOT_TOWN_STATE",
 +      "var_value": "0",
 +      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 12,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
+       "y": 13,
+-      "elevation": 0,
+-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+-      "script": "LittlerootTown_EventScript_TownSign"
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
+     },
+     {
+-      "type": "sign",
+-      "x": 6,
++      "type": "trigger",
++      "x": 18,
++      "y": 14,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 15,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 16,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
+       "y": 17,
+-      "elevation": 0,
+-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+-      "script": "LittlerootTown_EventScript_BirchsLabSign"
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
+     },
+     {
+-      "type": "sign",
+-      "x": 7,
+-      "y": 8,
++      "type": "trigger",
++      "x": 18,
++      "y": 18,
+       "elevation": 3,
+-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+-      "script": "LittlerootTown_EventScript_BrendansHouseSign"
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
+     },
+     {
+-      "type": "sign",
+-      "x": 12,
+-      "y": 8,
++      "type": "trigger",
++      "x": 18,
++      "y": 19,
+       "elevation": 3,
+-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+-      "script": "LittlerootTown_EventScript_MaysHouseSign"
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 20,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 21,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 22,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 23,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 24,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 25,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 26,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 27,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "0",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 0,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "1",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 1,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "1",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 3,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "1",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 4,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "1",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 9,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "1",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 10,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "1",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 11,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "1",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 12,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "1",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 13,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "1",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 14,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "1",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 15,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "1",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 16,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "1",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 17,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "1",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 18,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "1",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 19,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "1",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 20,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "1",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 21,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "1",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 22,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "1",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 23,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "1",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 24,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "1",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 25,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "1",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 26,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "1",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 27,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "1",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 0,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "2",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 1,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "2",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 3,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "2",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 4,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "2",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 9,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "2",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 10,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "2",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 11,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "2",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 12,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "2",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 13,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "2",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 14,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "2",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 15,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "2",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 16,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "2",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 17,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "2",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 18,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "2",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 19,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "2",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 20,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "2",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 21,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "2",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 22,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "2",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 23,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "2",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 24,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "2",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 25,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "2",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 26,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "2",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 27,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "2",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 0,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "3",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 1,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "3",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 3,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "3",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 4,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "3",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 9,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "3",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 10,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "3",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 11,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "3",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 12,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "3",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 13,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "3",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 14,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "3",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 15,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "3",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 16,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "3",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 17,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "3",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 18,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "3",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 19,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "3",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 20,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "3",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 21,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "3",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 22,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "3",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 23,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "3",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 24,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "3",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 25,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "3",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 26,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "3",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    },
++    {
++      "type": "trigger",
++      "x": 18,
++      "y": 27,
++      "elevation": 3,
++      "var": "VAR_LITTLEROOT_TOWN_STATE",
++      "var_value": "3",
++      "script": "LittlerootTown_EventScript_SansPokemonEst"
++    }
++  ],
++  "bg_events": [
++    {
++      "type": "sign",
++      "x": 15,
++      "y": 13,
++      "elevation": 0,
++      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
++      "script": "LittlerootTown_EventScript_TownSign"
++    },
++    {
++      "type": "sign",
++      "x": 6,
++      "y": 17,
++      "elevation": 0,
++      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
++      "script": "LittlerootTown_EventScript_BirchsLabSign"
++    },
++    {
++      "type": "sign",
++      "x": 7,
++      "y": 8,
++      "elevation": 3,
++      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
++      "script": "LittlerootTown_EventScript_BrendansHouseSign"
++    },
++    {
++      "type": "sign",
++      "x": 12,
++      "y": 8,
++      "elevation": 3,
++      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
++      "script": "LittlerootTown_EventScript_MaysHouseSign"
++    },
++    {
++      "type": "sign",
++      "x": 14,
++      "y": 12,
++      "elevation": 0,
++      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
++      "script": "LittlerootTown_EventScript_DessinPoussiere"
      }
 diff --git a/data/maps/LittlerootTown/scripts.inc b/data/maps/LittlerootTown/scripts.inc
-index 6a2c6af4..7e134d41 100644
+index 6a2c6af4..49871144 100644
 --- a/data/maps/LittlerootTown/scripts.inc
 +++ b/data/maps/LittlerootTown/scripts.inc
 @@ -39,3 +39,4 @@ LittlerootTown_OnTransition:
@@ -296,28 +1199,32 @@ index 6a2c6af4..7e134d41 100644
 +	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 1, Genesis_EventScript_PlacerMamanGarcon
 +	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 2, Genesis_EventScript_PlacerMamanFille
  	call_if_unset FLAG_RESCUED_BIRCH, LittlerootTown_EventScript_SetTwinPos
-@@ -104,4 +105,4 @@ LittlerootTown_EventScript_SetMomInFrontOfDoorFemale::
+@@ -48,2 +49,3 @@ LittlerootTown_OnTransition:
+ 	call_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 2, LittlerootTown_EventScript_LeftLabAfterDexUpgrade
++	call LittlerootTown_EventScript_PreparerVera
+ 	end
+@@ -104,4 +106,4 @@ LittlerootTown_EventScript_SetMomInFrontOfDoorFemale::
  LittlerootTown_OnFrame:
 -	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 1, LittlerootTown_EventScript_StepOffTruckMale
 -	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 2, LittlerootTown_EventScript_StepOffTruckFemale
 +	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 1, Genesis_EventScript_DepartGarcon
 +	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 2, Genesis_EventScript_DepartFille
  	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1, LittlerootTown_EventScript_BeginDexUpgradeScene
-@@ -1016 +1017,14 @@ LittlerootTown_Text_BirchSomethingToShowYouAtLab:
- 
-+
-+LittlerootTown_EventScript_SansPokemonEst::
-+	lockall
-+	msgbox Genesis_Texte_SansPokemonEst, MSGBOX_DEFAULT
-+	closemessage
-+	applymovement LOCALID_PLAYER, LittlerootTown_Movement_ReculerOuest
-+	waitmovement 0
-+	releaseall
-+	end
-+
-+LittlerootTown_Movement_ReculerOuest:
-+	walk_left
-+	step_end
+@@ -244,2 +246,3 @@ LittlerootTown_EventScript_SetRivalBirchPosForDexUpgradeFemale::
+ LittlerootTown_EventScript_FatMan::
++	goto_if_ge VAR_GENESIS_PROLOGUE, PROLOGUE_VERA_ATTEND, LittlerootTown_EventScript_MonsieurRecit
+ 	msgbox LittlerootTown_Text_CanUsePCToStoreItems, MSGBOX_NPC
+@@ -248,2 +251,3 @@ LittlerootTown_EventScript_FatMan::
+ LittlerootTown_EventScript_Boy::
++	goto_if_ge VAR_GENESIS_PROLOGUE, PROLOGUE_VERA_ATTEND, LittlerootTown_EventScript_GarconRecit
+ 	msgbox LittlerootTown_Text_BirchSpendsDaysInLab, MSGBOX_NPC
+@@ -252,2 +256,3 @@ LittlerootTown_EventScript_Boy::
+ LittlerootTown_EventScript_Twin::
++	goto_if_ge VAR_GENESIS_PROLOGUE, PROLOGUE_VERA_ATTEND, LittlerootTown_EventScript_PetiteRecit
+ 	lock
+@@ -1015,2 +1020 @@ LittlerootTown_Text_BirchSomethingToShowYouAtLab:
+ 	.string "Let's go to my LAB.$"
+-
 diff --git a/data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc b/data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc
 index 76fda0f3..2f982f61 100644
 --- a/data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc
@@ -347,7 +1254,7 @@ index 6f6ea027..ffb51c35 100644
 +	call Genesis_EventScript_VoltereEnVille
  	setflag FLAG_VISITED_MAUVILLE_CITY
 diff --git a/data/maps/MauvilleCity_Gym/scripts.inc b/data/maps/MauvilleCity_Gym/scripts.inc
-index 433c45bf..fc236b6c 100644
+index 433c45bf..581928aa 100644
 --- a/data/maps/MauvilleCity_Gym/scripts.inc
 +++ b/data/maps/MauvilleCity_Gym/scripts.inc
 @@ -94,4 +94,2 @@ MauvilleCity_Gym_EventScript_WattsonDefeated::
@@ -355,9 +1262,10 @@ index 433c45bf..fc236b6c 100644
 -	addvar VAR_PETALBURG_GYM_STATE, 1
 -	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
  	setvar VAR_0x8008, 3
-@@ -102,2 +100,4 @@ MauvilleCity_Gym_EventScript_WattsonDefeated::
+@@ -102,2 +100,5 @@ MauvilleCity_Gym_EventScript_WattsonDefeated::
  	call MauvilleCity_Gym_EventScript_GiveShockWave
 +	call Genesis_EventScript_OutilEclateRoc
++	call Genesis_EventScript_BerceuseVoltere
 +	closemessage
  	closemessage
 diff --git a/data/maps/MeteorFalls_1F_1R/map.json b/data/maps/MeteorFalls_1F_1R/map.json
@@ -380,10 +1288,10 @@ index e41c6a63..e4fd9858 100644
 +	call Genesis_EventScript_Histoire_Chimnee
  	releaseall
 diff --git a/data/maps/MossdeepCity_Gym/scripts.inc b/data/maps/MossdeepCity_Gym/scripts.inc
-index 419bec2a..da3b6377 100644
+index 419bec2a..ca19834b 100644
 --- a/data/maps/MossdeepCity_Gym/scripts.inc
 +++ b/data/maps/MossdeepCity_Gym/scripts.inc
-@@ -71,16 +71,7 @@ MossdeepCity_Gym_EventScript_TateAndLizaDefeated::
+@@ -71,16 +71,8 @@ MossdeepCity_Gym_EventScript_TateAndLizaDefeated::
  	setflag FLAG_BADGE07_GET
 -	setflag FLAG_HIDE_AQUA_HIDEOUT_GRUNTS
 -	clearflag FLAG_HIDE_SLATEPORT_CITY_STERNS_SHIPYARD_MR_BRINEY
@@ -400,6 +1308,7 @@ index 419bec2a..da3b6377 100644
 -	setvar VAR_MOSSDEEP_SPACE_CENTER_STATE, 1
  	call MossdeepCity_Gym_EventScript_GiveCalmMind
 +	call Genesis_EventScript_OutilPlongee
++	call Genesis_EventScript_BerceuseLevyTatia
 +	closemessage
  	closemessage
 diff --git a/data/maps/MossdeepCity_StevensHouse/scripts.inc b/data/maps/MossdeepCity_StevensHouse/scripts.inc
@@ -530,7 +1439,7 @@ index ab8eade2..863a0f0e 100644
 -    },
      {
 diff --git a/data/maps/PetalburgCity_Gym/scripts.inc b/data/maps/PetalburgCity_Gym/scripts.inc
-index 01daef2b..87640793 100644
+index 01daef2b..db822662 100644
 --- a/data/maps/PetalburgCity_Gym/scripts.inc
 +++ b/data/maps/PetalburgCity_Gym/scripts.inc
 @@ -89,5 +89,3 @@ PetalburgCity_Gym_EventScript_ReturnFromWallyTutorial::
@@ -552,7 +1461,12 @@ index 01daef2b..87640793 100644
 -	setflag FLAG_HIDE_MAUVILLE_GYM_WATTSON
 -	clearflag FLAG_HIDE_MAUVILLE_CITY_WATTSON
  	setvar VAR_0x8008, 5
-@@ -393,2 +387,3 @@ PetalburgCity_Gym_EventScript_NormanBattle::
+@@ -390,2 +384,4 @@ PetalburgCity_Gym_EventScript_NormanBattle::
+ 	call PetalburgCity_Gym_EventScript_GiveFacade
++	call Genesis_EventScript_BerceuseNorman
++	setspeaker SP_NAME_NONE
+ 	delay 30
+@@ -393,2 +389,3 @@ PetalburgCity_Gym_EventScript_NormanBattle::
  	closemessage
 +	goto_if_set FLAG_RECEIVED_HM_SURF, Genesis_EventScript_PapaFin
  	delay 40
@@ -748,15 +1662,53 @@ index f156bfa5..564ff673 100644
 +	call Genesis_EventScript_Histoire_Tunnel
  	setvar VAR_RUSTBORO_CITY_STATE, 2
 diff --git a/data/maps/RustboroCity_DevonCorp_3F/scripts.inc b/data/maps/RustboroCity_DevonCorp_3F/scripts.inc
-index 91b1ad52..0966bdd8 100644
+index 91b1ad52..1bc68602 100644
 --- a/data/maps/RustboroCity_DevonCorp_3F/scripts.inc
 +++ b/data/maps/RustboroCity_DevonCorp_3F/scripts.inc
-@@ -70,2 +70,3 @@ RustboroCity_DevonCorp_3F_EventScript_MeetPresident::
+@@ -51,9 +51,7 @@ RustboroCity_DevonCorp_3F_EventScript_MeetPresident::
+ 	msgbox RustboroCity_DevonCorp_3F_Text_MrStoneWantYouToHaveThis, MSGBOX_DEFAULT
+-	playfanfare MUS_OBTAIN_ITEM
+-	message RustboroCity_DevonCorp_3F_Text_ReceivedPokenav
+-	waitfanfare
+-	setflag FLAG_SYS_POKENAV_GET
++	setvar VAR_0x8009, FALSE
++	call_if_set FLAG_SYS_POKENAV_GET, RustboroCity_DevonCorp_3F_EventScript_DejaPokenav
++	call_if_eq VAR_0x8009, FALSE, RustboroCity_DevonCorp_3F_EventScript_DonnerPokenav
+ 	setflag FLAG_RECEIVED_POKENAV
+ 	setflag FLAG_HIDE_RUSTBORO_CITY_POKEMON_SCHOOL_SCOTT
+-	msgbox RustboroCity_DevonCorp_3F_Text_MrStoneExplainPokenavRestUp, MSGBOX_DEFAULT
+ 	closemessage
+@@ -70,2 +68,3 @@ RustboroCity_DevonCorp_3F_EventScript_MeetPresident::
  	setvar VAR_RUSTBORO_CITY_STATE, 6
 +	call Genesis_EventScript_Histoire_Livraison
  	releaseall
+@@ -73,2 +72,19 @@ RustboroCity_DevonCorp_3F_EventScript_MeetPresident::
+ 
++RustboroCity_DevonCorp_3F_EventScript_DonnerPokenav::
++	playfanfare MUS_OBTAIN_ITEM
++	message RustboroCity_DevonCorp_3F_Text_ReceivedPokenav
++	waitfanfare
++	setflag FLAG_SYS_POKENAV_GET
++	msgbox RustboroCity_DevonCorp_3F_Text_MrStoneExplainPokenavRestUp, MSGBOX_DEFAULT
++	return
++
++RustboroCity_DevonCorp_3F_EventScript_DejaPokenav::
++	setvar VAR_0x8009, TRUE
++	msgbox Genesis_Texte_RochardDejaPokenav, MSGBOX_DEFAULT
++	setspeaker SP_NAME_NONE
++	call Genesis_EventScript_CadeauDeRemplacement
++	msgbox Genesis_Texte_RochardRepos, MSGBOX_DEFAULT
++	setspeaker SP_NAME_NONE
++	return
++
+ RustboroCity_DevonCorp_3F_Movement_Unused:
+@@ -219,3 +235,3 @@ RustboroCity_DevonCorp_3F_Text_MrStoneWantYouToHaveThis:
+ 
+-RustboroCity_DevonCorp_3F_Text_ReceivedPokenav:
++RustboroCity_DevonCorp_3F_Text_ReceivedPokenav::
+ 	.string "{PLAYER} received a POKéNAV.$"
 diff --git a/data/maps/RustboroCity_Gym/scripts.inc b/data/maps/RustboroCity_Gym/scripts.inc
-index 53ed0b20..dc265861 100644
+index 53ed0b20..7c2437c5 100644
 --- a/data/maps/RustboroCity_Gym/scripts.inc
 +++ b/data/maps/RustboroCity_Gym/scripts.inc
 @@ -19,7 +19,5 @@ RustboroCity_Gym_EventScript_RoxanneDefeated::
@@ -768,9 +1720,10 @@ index 53ed0b20..dc265861 100644
  	call Common_EventScript_SetGymTrainers
 -	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
  	goto RustboroCity_Gym_EventScript_GiveRockTomb
-@@ -32,2 +30,3 @@ RustboroCity_Gym_EventScript_GiveRockTomb::
+@@ -32,2 +30,4 @@ RustboroCity_Gym_EventScript_GiveRockTomb::
  	msgbox RustboroCity_Gym_Text_ExplainRockTomb, MSGBOX_DEFAULT
 +	call Genesis_EventScript_OutilCoupe
++	call Genesis_EventScript_BerceuseRoxanne
  	release
 diff --git a/data/maps/RusturfTunnel/scripts.inc b/data/maps/RusturfTunnel/scripts.inc
 index 7340ab79..8f7f3570 100644
@@ -865,7 +1818,7 @@ index 9c2cc184..3f4d5762 100644
 +	call Genesis_EventScript_Histoire_Ligue
  	clearflag FLAG_HIDE_MT_PYRE_SUMMIT_MAXIE
 diff --git a/data/maps/SootopolisCity_Gym_1F/scripts.inc b/data/maps/SootopolisCity_Gym_1F/scripts.inc
-index 22fae592..e29a8405 100644
+index 22fae592..31f8fe3e 100644
 --- a/data/maps/SootopolisCity_Gym_1F/scripts.inc
 +++ b/data/maps/SootopolisCity_Gym_1F/scripts.inc
 @@ -86,3 +86,4 @@ SootopolisCity_Gym_1F_EventScript_Juan::
@@ -883,12 +1836,13 @@ index 22fae592..e29a8405 100644
 -	clearflag FLAG_HIDE_SOOTOPOLIS_CITY_MAN_1
 +	call Genesis_EventScript_AtalanopolisApaisee
  	setvar VAR_0x8008, 8
-@@ -106,2 +103,4 @@ SootopolisCity_Gym_1F_EventScript_JuanDefeated::
+@@ -106,2 +103,5 @@ SootopolisCity_Gym_1F_EventScript_JuanDefeated::
  	call SootopolisCity_Gym_1F_EventScript_GiveWaterPulse
 +	call Genesis_EventScript_OutilCascade
++	call Genesis_EventScript_BerceuseJuan
 +	closemessage
  	closemessage
-@@ -133,3 +132,3 @@ SootopolisCity_Gym_1F_EventScript_GiveWaterPulse2::
+@@ -133,3 +133,3 @@ SootopolisCity_Gym_1F_EventScript_GiveWaterPulse2::
  SootopolisCity_Gym_1F_EventScript_GoGetFortreeBadge::
 -	msgbox SootopolisCity_Gym_1F_Text_GoGetFortreeBadge, MSGBOX_DEFAULT
 +	msgbox Genesis_Texte_JuanAutresBadges, MSGBOX_DEFAULT
@@ -932,13 +1886,33 @@ index fc082870..2c793649 100644
 -	setvar VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1
 +	setvar VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 3 @ Pokédex national reçu dès le départ
  	return
+diff --git a/data/scripts/movement.inc b/data/scripts/movement.inc
+index 786eb172..80db1ea0 100644
+--- a/data/scripts/movement.inc
++++ b/data/scripts/movement.inc
+@@ -7,3 +7,3 @@ Common_Movement_QuestionMark:
+ 
+-Common_Movement_ExclamationMark:
++Common_Movement_ExclamationMark::
+ 	emote_exclamation_mark
 diff --git a/data/specials.inc b/data/specials.inc
-index 26c8453a..a9e003dd 100644
+index 26c8453a..48e6e4e0 100644
 --- a/data/specials.inc
 +++ b/data/specials.inc
-@@ -20,2 +20,3 @@ gSpecials::
+@@ -20,2 +20,14 @@ gSpecials::
  	def_special HealPlayerParty
 +	def_special Genesis_NombreBadges
++	def_special Genesis_MettreEnScene
++	def_special Genesis_SeRegarder
++	def_special Genesis_SeTourner
++	def_special Genesis_ReglerHeure
++	def_special Genesis_NiveauScene
++	def_special Genesis_NoterQuestion
++	def_special Genesis_CompagnonPresent
++	def_special Genesis_TrouverChemin
++	def_special Genesis_AutresSursautent
++	def_special Genesis_JoursDuCerfVolant
++	def_special Genesis_PreparerCombat
  	def_special SetCableClubWarp
 diff --git a/graphics/battle_interface/battle_status_window_l.png b/graphics/battle_interface/battle_status_window_l.png
 index 3dfba150c963b3b68ee88d8ee6e504917d2550e4..ebab2667e94396a52064e8d35cfff8f5020e8989 100644
@@ -1093,14 +2067,16 @@ index 654d1e3c..958ec448 100644
 +#define I_VAR_LAST_REPEL_LURE_USED    VAR_GENESIS_DERNIER_REPOUSSE       // If this var has been assigned, the last Repel/Lure used will be saved and the player will be prompted with the vanilla repel YES/NO option, unless I_REPEL_LURE_MENU is set to TRUE.
  #define I_REPEL_LURE_MENU           TRUE    // If set to TRUE, the player is able to choose which Repel/Lure to use once the previous one runs out. Cursor position is saved by I_VAR_LAST_REPEL_LURE_USED if not 0.
 diff --git a/include/config/name_box.h b/include/config/name_box.h
-index 715b33ca..c0a5715a 100644
+index 715b33ca..990daa91 100644
 --- a/include/config/name_box.h
 +++ b/include/config/name_box.h
-@@ -7,3 +7,3 @@
+@@ -7,4 +7,4 @@
  #define OW_NAME_BOX_USE_DYNAMIC_WIDTH TRUE  // When TRUE, the namebox window can use different width depending on the length of the speaker's name.
 -#define OW_NAME_BOX_NPC_TRAINER       FALSE // When TRUE, any approaching NPC trainers will have a namebox shown automagically. The name will be taken from their trainer data.
+-#define OW_NAME_BOX_DEFAULT_WIDTH     8     // Maximum width of what OW_NAME_BOX_USE_DYNAMIC_WIDTH can set. Also the default width when the config above is set to FALSE (or the dynamic width exceeds this value).
 +#define OW_NAME_BOX_NPC_TRAINER       TRUE // When TRUE, any approaching NPC trainers will have a namebox shown automagically. The name will be taken from their trainer data.
- #define OW_NAME_BOX_DEFAULT_WIDTH     8     // Maximum width of what OW_NAME_BOX_USE_DYNAMIC_WIDTH can set. Also the default width when the config above is set to FALSE (or the dynamic width exceeds this value).
++#define OW_NAME_BOX_DEFAULT_WIDTH     14    // Maximum width of what OW_NAME_BOX_USE_DYNAMIC_WIDTH can set. Also the default width when the config above is set to FALSE (or the dynamic width exceeds this value).
+ #define OW_NAME_BOX_DEFAULT_HEIGHT    2     // Maximum height of the namebox window.
 diff --git a/include/config/overworld.h b/include/config/overworld.h
 index ba6dcea6..c68d3b2c 100644
 --- a/include/config/overworld.h
@@ -1198,6 +2174,34 @@ index cc1c01c4..6458583c 100644
 -#define WE_OWE_PREVENT_SHINY_DESPAWN            FALSE   // If TRUE, shiny OWEs will not be despawned when off-screen if on the same map as the player, or be replaced if WE_OWE_SPAWN_REPLACEMENT is TRUE.
 +#define WE_OWE_PREVENT_SHINY_DESPAWN            TRUE   // If TRUE, shiny OWEs will not be despawned when off-screen if on the same map as the player, or be replaced if WE_OWE_SPAWN_REPLACEMENT is TRUE.
  #define WE_OWE_PREVENT_FEEBAS_DESPAWN           FALSE   // If TRUE, Feebas OWEs spawned from special Feebas fishing spots (when WE_OWE_FEEBAS_SPOTS is TRUE) will not be despawned when off-screen if on the same map as the player, or be replaced if WE_OWE_SPAWN_REPLACEMENT is TRUE.
+diff --git a/include/constants/event_objects.h b/include/constants/event_objects.h
+index dd0e4466..22a387e4 100644
+--- a/include/constants/event_objects.h
++++ b/include/constants/event_objects.h
+@@ -415,2 +415,12 @@ enum
+     OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG,
++    // Genesis : personnages du récit (outils/personnages_jeu.py)
++    OBJ_EVENT_GFX_GENESIS_VERA,
++    OBJ_EVENT_GFX_GENESIS_OREE,
++    OBJ_EVENT_GFX_GENESIS_BASILE,
++    OBJ_EVENT_GFX_GENESIS_PHILOMENE,
++    OBJ_EVENT_GFX_GENESIS_FUSAIN,
++    OBJ_EVENT_GFX_GENESIS_SANGUINE,
++    OBJ_EVENT_GFX_GENESIS_LAVIS,
++    OBJ_EVENT_GFX_GENESIS_COPISTE,
++    // Genesis : fin
+     NUM_OBJ_EVENT_GFX,
+@@ -608,2 +618,10 @@ enum
+ // Used as a placeholder follower graphic
++#define OBJ_EVENT_PAL_TAG_GENESIS_VERA 0x1180
++#define OBJ_EVENT_PAL_TAG_GENESIS_OREE 0x1181
++#define OBJ_EVENT_PAL_TAG_GENESIS_BASILE 0x1182
++#define OBJ_EVENT_PAL_TAG_GENESIS_PHILOMENE 0x1183
++#define OBJ_EVENT_PAL_TAG_GENESIS_FUSAIN 0x1184
++#define OBJ_EVENT_PAL_TAG_GENESIS_SANGUINE 0x1185
++#define OBJ_EVENT_PAL_TAG_GENESIS_LAVIS 0x1186
++#define OBJ_EVENT_PAL_TAG_GENESIS_COPISTE 0x1187
+ #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611
 diff --git a/include/constants/flags.h b/include/constants/flags.h
 index e397fe7f..6818b6e5 100644
 --- a/include/constants/flags.h
@@ -1221,6 +2225,30 @@ index 60529fce..e079c2ae 100644
 -#define TYPE_NAME_LENGTH 8
 +#define TYPE_NAME_LENGTH 10 // « Stellaire », « Électrik »
  #define ABILITY_NAME_LENGTH 16
+diff --git a/include/constants/speaker_names.h b/include/constants/speaker_names.h
+index 1f4f399e..3bb50056 100644
+--- a/include/constants/speaker_names.h
++++ b/include/constants/speaker_names.h
+@@ -7,2 +7,19 @@ enum SpeakerNames {
+     SP_NAME_PLAYER,
++    // Genesis : personnages nommés (outils/textes_genesis.py)
++    SP_NAME_GENESIS_MAMAN,
++    SP_NAME_GENESIS_PAPA,
++    SP_NAME_GENESIS_SEKO,
++    SP_NAME_GENESIS_RIVAL,
++    SP_NAME_GENESIS_DOCK,
++    SP_NAME_GENESIS_DAME,
++    SP_NAME_GENESIS_VERA,
++    SP_NAME_GENESIS_CERFVOLANT,
++    SP_NAME_GENESIS_BASILE,
++    SP_NAME_GENESIS_PHILOMENE,
++    SP_NAME_GENESIS_EMILE,
++    SP_NAME_GENESIS_VISITEUR,
++    SP_NAME_GENESIS_ROCHARD,
++    SP_NAME_GENESIS_INSTIT,
++    SP_NAME_GENESIS_CONTEUR,
++    // Genesis : fin
+     SP_NAME_COUNT
 diff --git a/include/constants/vars.h b/include/constants/vars.h
 index ca938c20..4612a66f 100644
 --- a/include/constants/vars.h
@@ -2768,6 +3796,48 @@ index 9968c9d7..b82d3da9 100644
 +            "Attaque Dynamax Glace. Fait\n"
 +            "tomber la grêle."),
          .effect = EFFECT_MAX_MOVE,
+diff --git a/src/data/object_events/object_event_graphics.h b/src/data/object_events/object_event_graphics.h
+index 4e53633c..78c4bccd 100755
+--- a/src/data/object_events/object_event_graphics.h
++++ b/src/data/object_events/object_event_graphics.h
+@@ -60,2 +60,3 @@ const u32 gObjectEventPic_MayFishing[] = INCGFX_U32("graphics/object_events/pics
+ const u32 gObjectEventPic_MayWatering[] = INCGFX_U32("graphics/object_events/pics/people/may/watering.png", ".4bpp", "-mwidth 4 -mheight 4");
++#include "genesis_personnages_images.h"
+ const u16 gObjectEventPal_Npc1[] = INCGFX_U16("graphics/object_events/palettes/npc_1.pal", ".gbapal");
+diff --git a/src/data/object_events/object_event_graphics_info.h b/src/data/object_events/object_event_graphics_info.h
+index 802bbb8e..c1af523e 100755
+--- a/src/data/object_events/object_event_graphics_info.h
++++ b/src/data/object_events/object_event_graphics_info.h
+@@ -1062,2 +1062,3 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CyclingTriathleteF
+ 
++#include "genesis_personnages_infos.h"
+ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nurse = {
+diff --git a/src/data/object_events/object_event_graphics_info_pointers.h b/src/data/object_events/object_event_graphics_info_pointers.h
+index 90b888e6..7d3bf479 100755
+--- a/src/data/object_events/object_event_graphics_info_pointers.h
++++ b/src/data/object_events/object_event_graphics_info_pointers.h
+@@ -58,2 +58,10 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CyclingTria
+ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CyclingTriathleteF;
++extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GenesisVera;
++extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GenesisOree;
++extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GenesisBasile;
++extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GenesisPhilomene;
++extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GenesisFusain;
++extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GenesisSanguine;
++extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GenesisLavis;
++extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GenesisCopiste;
+ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nurse;
+@@ -462,2 +470,10 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
+     [OBJ_EVENT_GFX_CYCLING_TRIATHLETE_F] =     &gObjectEventGraphicsInfo_CyclingTriathleteF,
++    [OBJ_EVENT_GFX_GENESIS_VERA] = &gObjectEventGraphicsInfo_GenesisVera,
++    [OBJ_EVENT_GFX_GENESIS_OREE] = &gObjectEventGraphicsInfo_GenesisOree,
++    [OBJ_EVENT_GFX_GENESIS_BASILE] = &gObjectEventGraphicsInfo_GenesisBasile,
++    [OBJ_EVENT_GFX_GENESIS_PHILOMENE] = &gObjectEventGraphicsInfo_GenesisPhilomene,
++    [OBJ_EVENT_GFX_GENESIS_FUSAIN] = &gObjectEventGraphicsInfo_GenesisFusain,
++    [OBJ_EVENT_GFX_GENESIS_SANGUINE] = &gObjectEventGraphicsInfo_GenesisSanguine,
++    [OBJ_EVENT_GFX_GENESIS_LAVIS] = &gObjectEventGraphicsInfo_GenesisLavis,
++    [OBJ_EVENT_GFX_GENESIS_COPISTE] = &gObjectEventGraphicsInfo_GenesisCopiste,
+     [OBJ_EVENT_GFX_NURSE] =                    &gObjectEventGraphicsInfo_Nurse,
 diff --git a/src/data/region_map/region_map_sections.json b/src/data/region_map/region_map_sections.json
 index e1703383..5c41ee2c 100644
 --- a/src/data/region_map/region_map_sections.json
@@ -2807,6 +3877,14 @@ index e1703383..5c41ee2c 100644
 +      "width": 1,
 +      "height": 1
      }
+diff --git a/src/data/speaker_names.h b/src/data/speaker_names.h
+index 7f0ca56c..2e958f68 100644
+--- a/src/data/speaker_names.h
++++ b/src/data/speaker_names.h
+@@ -4,2 +4,3 @@ const u8 *const gSpeakerNamesTable[SP_NAME_COUNT] =
+     [SP_NAME_PLAYER] = COMPOUND_STRING("{PLAYER}"),
++#include "genesis_noms.h"
+ };
 diff --git a/src/data/trainers.party b/src/data/trainers.party
 index 72691940..aa3ae4c3 100644
 --- a/src/data/trainers.party
@@ -4545,13 +5623,21 @@ index 72691940..aa3ae4c3 100644
 +- Focus Energy
  
 diff --git a/src/event_object_movement.c b/src/event_object_movement.c
-index 2f070237..0d83a6ab 100644
+index 2f070237..5d573e86 100644
 --- a/src/event_object_movement.c
 +++ b/src/event_object_movement.c
-@@ -498,3 +498,3 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
+@@ -498,3 +498,11 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
  
 -static const struct SpritePalette sObjectEventSpritePalettes[] = {
 +const struct SpritePalette sObjectEventSpritePalettes[] = { // lue aussi par le moteur 3D (genesis_3d.c)
++    {gObjectEventPal_GenesisVera, OBJ_EVENT_PAL_TAG_GENESIS_VERA},
++    {gObjectEventPal_GenesisOree, OBJ_EVENT_PAL_TAG_GENESIS_OREE},
++    {gObjectEventPal_GenesisBasile, OBJ_EVENT_PAL_TAG_GENESIS_BASILE},
++    {gObjectEventPal_GenesisPhilomene, OBJ_EVENT_PAL_TAG_GENESIS_PHILOMENE},
++    {gObjectEventPal_GenesisFusain, OBJ_EVENT_PAL_TAG_GENESIS_FUSAIN},
++    {gObjectEventPal_GenesisSanguine, OBJ_EVENT_PAL_TAG_GENESIS_SANGUINE},
++    {gObjectEventPal_GenesisLavis, OBJ_EVENT_PAL_TAG_GENESIS_LAVIS},
++    {gObjectEventPal_GenesisCopiste, OBJ_EVENT_PAL_TAG_GENESIS_COPISTE},
      {gObjectEventPal_Npc1,                  OBJ_EVENT_PAL_TAG_NPC_1},
 diff --git a/src/field_camera.c b/src/field_camera.c
 index 0e54b506..ba49a0d1 100644
@@ -4638,6 +5724,20 @@ index 0e54b506..ba49a0d1 100644
 +        else
 +            RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
          if (crossedConnection)
+diff --git a/src/field_control_avatar.c b/src/field_control_avatar.c
+index 0ca29931..e5d26260 100644
+--- a/src/field_control_avatar.c
++++ b/src/field_control_avatar.c
+@@ -1,2 +1,3 @@
+ #include "global.h"
++#include "genesis_recit.h"
+ #include "battle_setup.h"
+@@ -180,2 +181,5 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
+ 
++    if (!input->tookStep && Genesis_SceneGenerale())
++        return TRUE;
++
+     if (input->pressedBButton && TrySetupDiveEmergeScript() == TRUE)
 diff --git a/src/field_door.c b/src/field_door.c
 index 1358374a..5849e49b 100644
 --- a/src/field_door.c
@@ -5183,6 +6283,54 @@ index 002bbb21..6fb0d1b0 100644
 +        Genesis3D_Publier();
 +    }
  }
+diff --git a/src/start_menu.c b/src/start_menu.c
+index 8ba59a71..a62b7f72 100644
+--- a/src/start_menu.c
++++ b/src/start_menu.c
+@@ -1,2 +1,3 @@
+ #include "global.h"
++#include "genesis_3d.h"
+ #include "config/save.h"
+@@ -71,2 +72,3 @@ enum
+     MENU_ACTION_DEXNAV,
++    MENU_ACTION_CARNET,
+ };
+@@ -113,2 +115,3 @@ static bool8 StartMenuDebugCallback(void);
+ static bool8 StartMenuDexNavCallback(void);
++static bool8 StartMenuCarnetCallback(void);
+ 
+@@ -190,2 +193,3 @@ static const struct WindowTemplate sWindowTemplate_PyramidPeak = {
+ static const u8 sText_MenuDebug[] = _("DEBUG");
++static const u8 sTexte_MenuCarnet[] = _("CARNET");
+ 
+@@ -208,2 +212,3 @@ static const struct MenuAction sStartMenuItems[] =
+     [MENU_ACTION_DEXNAV]          = {gText_MenuDexNav,  {.u8_void = StartMenuDexNavCallback}},
++    [MENU_ACTION_CARNET]          = {sTexte_MenuCarnet, {.u8_void = StartMenuCarnetCallback}},
+ };
+@@ -340,2 +345,5 @@ static void BuildNormalStartMenu(void)
+ 
++    if (FlagGet(FLAG_GENESIS_CARNET) && gGenesis3DActif)
++        AddStartMenuAction(MENU_ACTION_CARNET);
++
+     AddStartMenuAction(MENU_ACTION_PLAYER);
+@@ -343,3 +351,4 @@ static void BuildNormalStartMenu(void)
+     AddStartMenuAction(MENU_ACTION_OPTION);
+-    AddStartMenuAction(MENU_ACTION_EXIT);
++    if (sNumStartMenuActions < 8) // l'écran n'a que huit lignes ; B ferme aussi le menu
++        AddStartMenuAction(MENU_ACTION_EXIT);
+ }
+@@ -1498,2 +1507,11 @@ static bool8 StartMenuDexNavCallback(void)
+ 
++// Le Carnet est affiché par le moteur 3D, qui suspend le jeu tant qu'il est ouvert
++static bool8 StartMenuCarnetCallback(void)
++{
++    RemoveExtraStartMenuWindows();
++    HideStartMenu();
++    Genesis3D_Scene(SCENE_CARNET, 0);
++    return TRUE;
++}
++
+ void Script_ForceSaveGame(struct ScriptContext *ctx)
 diff --git a/src/tileset_anims.c b/src/tileset_anims.c
 index bee91512..2e360d71 100644
 --- a/src/tileset_anims.c

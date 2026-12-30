@@ -198,6 +198,15 @@ def banc():
     s = vide(16, 32); s[4:7, 1:31] = 4; s[4, 1:31] = 5; s[7, 1:31] = 2; s[8:11, 0:32] = 4; s[8, 0:32] = 5; s[11, 0:32] = 1
     for a in (3, 26): s[11:15, a:a+3] = 2; s[14, a:a+3] = 1; s[2:5, a:a+3] = 3
     return s
+def table():
+    """la grande table des absents : nappe brodée, onze assiettes, une aiguille à la douzième place"""
+    s = vide(22, 96); s[3:16, 1:95] = 7; s[3, 1:95] = 6; s[16:19, 1:95] = 6; s[19, 1:95] = 5; s[20, 2:94] = 1
+    for x in range(3, 94, 4): s[17, x] = 4; s[18, x-1:x+2:2] = 4
+    for k in range(12):
+        x, y = 8+(k % 6)*16, 6 if k < 6 else 12
+        if k == 11: s[y-1:y+2, x] = 3; continue
+        s[y-1:y+2, x-2:x+3] = 5; s[y, x-3:x+4] = 5; s[y, x-1:x+2] = 6
+    return contour(s, 2)
 def coquillage():
     return d('''
 ................

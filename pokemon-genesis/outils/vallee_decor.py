@@ -40,3 +40,12 @@ for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)): deux |= voisin(proche, a, b)
 aquatique((douce | haute) & large & deux & (m.y > 55), 18, O.NENUPHAR, 'fleurs'); aquatique((douce | haute) & large & deux, 9, O.ROSEAUX, 'fleurs')
 for x, y in ((25, 97), (41, 99), (35, 101), (22, 98)): c.poser(O.coquillage(), 'terre', x*16, y*16)
 objet(B.phare(), 'maison', 40, 91, w=3, h=2); entree(41, 91); objet(B.moulin(), 'roche', 41, 71 if False else 60, w=4, h=2) if False else None
+# --- le récit : ajouté à la fin, pour ne pas déplacer le décor semé au hasard -------------------------
+def degager(x0, y0, x1, y1):
+    """retire du journal les fleurs et touffes que recouvre un objet posé après coup"""
+    c.journal[:] = [e for e in c.journal if not (e[0] == 'poser' and e[1] and e[1].split(':')[0] in ('fleurs', 'TOUFFE_HERBE', 'herbe_drue', 'buisson_petit') and x0 <= (e[3]+e[5]/2)/16 < x1+1 and y0 <= (e[4]+e[6]-1)/16 < y1+1)]
+def poser_recit(s, x, y, w=1):
+    assert not (c.mur[y, x:x+w] | eaux[y, x:x+w] | (c.alt[y, x:x+w] == 0)).any(), (x, y); degager(x, y, x+w-1, y); objet(s, 'roche', x, y, w=w)
+poser_recit(O.table(), 30, 60, 6) # la grande table des absents, au sud-ouest du puits
+DRESSEE = O.menhir(23, 30)
+for k, (x, y) in enumerate(((32, 10), (30, 12), (32, 14), (34, 11), (36, 13), (38, 10), (40, 12), (38, 14))): poser_recit(DRESSEE, x, y) # huit pierres : un huit couché

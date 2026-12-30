@@ -29,6 +29,7 @@ extern const struct SpritePalette sObjectEventSpritePalettes[];
 
 EWRAM_DATA struct Genesis3DCliche gGenesis3DCliche = {0};
 EWRAM_DATA u8 gGenesis3DActif = 0;
+EWRAM_DATA struct Genesis3DScenes gGenesis3DScenes = {0};
 static EWRAM_DATA struct { u8 sprite, premier, nombre; } sListe[G3D_SPRITES_MAX] = {0};
 static EWRAM_DATA u8 sNombre = 0;
 
@@ -145,6 +146,14 @@ void Genesis3D_Porte(u32 x, u32 y, u32 etat)
     p->serie = c->portes;
 }
 
+void Genesis3D_Scene(u32 scene, u32 argument)
+{
+    u32 n = (gGenesis3DScenes.serie + 1) % G3D_SCENES_MAX;
+
+    gGenesis3DScenes.file[n] = (scene & 0xFF) | (argument & 0xFF) << 8;
+    gGenesis3DScenes.serie++;
+}
+
 // Nom du lieu : affiché par le moteur 3D quand il montre la carte, sinon par le jeu
 bool32 Genesis3D_Annoncer(void)
 {
@@ -177,6 +186,7 @@ __attribute__((used, section(".text.consts"))) const struct Genesis3DAnnuaire gG
         &gWeatherPtr, &gPlayerAvatar, UpdateShadowFieldEffect, sObjectEventSpritePalettes,
         gBattlerSpriteIds, &gBattlersCount, &gBattleEnvironment, gHealthboxSpriteIds, gBattlerPositions, &gBattleTypeFlags,
         gStringVar4, gDisplayedStringBattle, gSpeciesInfo, gBattleMons, gTasks,
+        &gGenesis3DScenes,
     },
     .mesures =
     {
